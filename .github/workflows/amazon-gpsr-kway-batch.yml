@@ -6,7 +6,7 @@ on:
       mode:
         description: 'PREVIEW writes nothing; LIVE writes to Amazon'
         type: choice
-        options: [PREVIEW, LIVE, INSPECT]
+        options: [PREVIEW, LIVE, INSPECT, SCHEMA]
         default: PREVIEW
       start:
         description: 'First SKU index in ops/amazon/gpsr/kway-skus.txt'
