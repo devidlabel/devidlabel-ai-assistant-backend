@@ -1,0 +1,62 @@
+name: Amazon diagnosi SKU inattivi (sola lettura)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-diag-all
+  cancel-in-progress: false
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Diagnose all inactive SKUs (read only)
+        env:
+          DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$DAILY_PULSE_ACCESS_TOKEN"
+          export DAILY_PULSE_ACCESS_TOKEN=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d '\r\n\t ')
+          cat > /tmp/diag.js <<'EOF'
+          const fs=require('fs');
+          const skus=fs.readFileSync('ops/amazon/gpsr/inactive-skus.txt','utf8').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+          (async()=>{
+            const out=[];
+            for(let i=0;i<skus.length;i+=25){
+              const body=JSON.stringify({mode:'DIAG',skus:skus.slice(i,i+25)});
+              let j=null;
+              for(let a=0;a<3&&!j;a++){
+                try{const r=await fetch('https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch',{method:'POST',headers:{'Authorization':'Bearer '+process.env.DAILY_PULSE_ACCESS_TOKEN,'Content-Type':'application/json'},body});
+                  const t=await r.text();const p=JSON.parse(t);if(p.ok)j=p;else console.log('batch',i,r.status,t.slice(0,200));}catch(e){console.log('err',i,String(e).slice(0,100));}
+                if(!j)await new Promise(r=>setTimeout(r,4000));
+              }
+              if(j)out.push(...j.results);
+              console.log('done',Math.min(i+25,skus.length),'/',skus.length);
+            }
+            fs.writeFileSync('/tmp/diag-all.json',JSON.stringify(out));
+          })();
+          EOF
+          node /tmp/diag.js
+      - name: Record result
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B amazon-diag-write origin/main
+            mkdir -p ops/amazon/gpsr
+            cp /tmp/diag-all.json ops/amazon/gpsr/diag-all.json
+            git add ops/amazon/gpsr/diag-all.json
+            if git diff --cached --quiet; then break; fi
+            git commit -m 'Record Amazon inactive SKU diagnosis'
+            if git push origin HEAD:main; then break; fi
+            sleep 5
+          done
