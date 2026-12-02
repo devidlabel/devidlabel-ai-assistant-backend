@@ -2,7 +2,7 @@
 const M = "APJ6JRA9NG5V4";
 const B = "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/";
 const SIZES = ["42", "44", "46", "48", "50", "52", "54"];
-const COUNTRY = process.env.MIRTOS_COUNTRY || "IT";
+const COUNTRY = process.env.MIRTOS_COUNTRY || "AL";
 const PRICE = 119.9;
 const COLORS = [
   { k: "NERO", s: "Nero", sku: "DL_MIRTOS NERO", c: "Nero", fam: "A", img: "devid-label-mirtos-pantalone-chino-skinny-nero-dl-mirtos-nero-foto-", n: 5, q: [2,4,3,6,6,1,1], pair: "Il nero è il colore jolly del guardaroba: perfetto con camicie bianche, maglieria, polo e giacche, da sneakers a mocassini." },
