@@ -43,6 +43,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$DAILY_PULSE_ACCESS_TOKEN"
+          DAILY_PULSE_ACCESS_TOKEN=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
+          export DAILY_PULSE_ACCESS_TOKEN
           node -e '
             const fs=require("fs");
             const skus=fs.readFileSync("ops/amazon/gpsr/kway-skus.txt","utf8").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
