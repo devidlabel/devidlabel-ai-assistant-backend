@@ -1,1 +1,1 @@
-{"ok":false,"error":"invalid_json"}
+{"ok":false,"error":"invalid_json","received_length":384,"content_type":null,"detail":"SyntaxError: Unexpected token 'C', \"Content-Ty\"... is not valid JSON","head":"Content-Type: application/json\r\nContent-"}
