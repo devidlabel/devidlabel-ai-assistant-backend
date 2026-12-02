@@ -1,3 +1,4 @@
+import { handleAmazonGpsrBatchRequest } from "./amazon-gpsr-batch-handler";
 import { readAmazonMarketplaceParticipations } from "./amazon-readonly";
 import { readAmazonListingReportMetadata } from "./amazon-listing-reports";
 import { readAmazonLatestListingReportSummary } from "./amazon-listing-report-summary";
@@ -21,6 +22,8 @@ function respond(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 export async function handleAmazonReadonlyRequest(request: Request, env: Env): Promise<Response | null> {
+  const gpsrBatchResponse = await handleAmazonGpsrBatchRequest(request, env);
+  if (gpsrBatchResponse) return gpsrBatchResponse;
   const url = new URL(request.url);
   if (!["/internal/amazon/marketplaces", "/internal/amazon/listing-reports", "/internal/amazon/listing-report-summary", "/internal/amazon/report-stream", "/internal/amazon/report-link", "/internal/amazon/shopify-eligible-page", "/internal/amazon/catalog-ean", "/internal/amazon/catalog-eans", "/internal/amazon/catalog-upcs"].includes(url.pathname)) return null;
   if (request.method !== "GET") return respond({ ok: false, error: "method_not_allowed" }, 405);
