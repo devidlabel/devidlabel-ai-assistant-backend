@@ -95,6 +95,7 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
     if (!present(attrs.gpsr_manufacturer_reference)) patches.push({ op: "replace", path: "/attributes/gpsr_manufacturer_reference", value: [{ gpsr_manufacturer_email_address: mfr, marketplace_id: MARKET }] });
     if (!present(attrs.dsa_responsible_party_address)) patches.push({ op: "replace", path: "/attributes/dsa_responsible_party_address", value: [{ value: rp, marketplace_id: MARKET }] });
     if (attest && !present(attrs.gpsr_safety_attestation)) patches.push({ op: "replace", path: "/attributes/gpsr_safety_attestation", value: [{ value: true, marketplace_id: MARKET }] });
+    if (typeof input.image === "string" && /^https:\/\/[^\s]+$/.test(input.image)) patches.push({ op: "replace", path: "/attributes/main_product_image_locator", value: [{ media_location: input.image, marketplace_id: MARKET }] });
     if (patches.length === 0) { results.push({ sku, ok: true, status: "ALREADY_COMPLETE_NO_CHANGE" }); continue; }
     const payload = { productType: summaries[0].productType, patches };
     const q = "?marketplaceIds=" + MARKET + "&issueLocale=en_US";
