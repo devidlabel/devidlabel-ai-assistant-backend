@@ -6,7 +6,7 @@ on:
       mode:
         description: 'PREVIEW writes nothing; LIVE writes to Amazon'
         type: choice
-        options: [PREVIEW, LIVE]
+        options: [PREVIEW, LIVE, INSPECT]
         default: PREVIEW
       start:
         description: 'First SKU index in ops/amazon/gpsr/kway-skus.txt'
@@ -14,6 +14,9 @@ on:
       count:
         description: 'How many SKUs (max 25 for LIVE, 100 for PREVIEW)'
         default: '10'
+      skus:
+        description: 'Optional comma-separated SKUs (overrides start/count)'
+        default: ''
       attest:
         description: 'Also send the safety attestation attribute'
         type: boolean
@@ -40,6 +43,7 @@ jobs:
           START: ${{ inputs.start }}
           COUNT: ${{ inputs.count }}
           ATTEST: ${{ inputs.attest }}
+          EXTRA_SKUS: ${{ inputs.skus }}
         run: |
           set -euo pipefail
           test -n "$DAILY_PULSE_ACCESS_TOKEN"
@@ -50,7 +54,7 @@ jobs:
             const skus=fs.readFileSync("ops/amazon/gpsr/kway-skus.txt","utf8").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
             const start=parseInt(process.env.START,10), count=parseInt(process.env.COUNT,10);
             const live=process.env.MODE==="LIVE";
-            const body={mode:live?"LIVE":"PREVIEW",skus:skus.slice(start,start+count),manufacturer:"customer@k-way.com",responsible:"customer@k-way.com",attest:process.env.ATTEST==="true"};
+            const extra=(process.env.EXTRA_SKUS||"").split(",").map(s=>s.trim()).filter(Boolean);const body={mode:process.env.MODE,skus:extra.length?extra:skus.slice(start,start+count),manufacturer:"customer@k-way.com",responsible:"customer@k-way.com",attest:process.env.ATTEST==="true"};
             if(live) body.confirm="INVIA";
             fs.writeFileSync("/tmp/gpsr-body.json",JSON.stringify(body));
           '
@@ -59,7 +63,7 @@ jobs:
             --data @/tmp/gpsr-body.json \
             'https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch') || status=000
           echo "HTTP $status"
-          node -e 'const j=JSON.parse(require("fs").readFileSync("/tmp/gpsr-result.json","utf8"));console.log(JSON.stringify({ok:j.ok,mode:j.mode,total:j.total,valid_or_submitted:j.valid_or_submitted,error:j.error}));for(const r of (j.results||[]))console.log(r.sku,r.status,(r.preview_errors||[]).join(" | "))' || cat /tmp/gpsr-result.json
+          node -e 'const j=JSON.parse(require("fs").readFileSync("/tmp/gpsr-result.json","utf8"));console.log(JSON.stringify({ok:j.ok,mode:j.mode,total:j.total,valid_or_submitted:j.valid_or_submitted,error:j.error}));if(j.mode==="INSPECT")console.log(JSON.stringify(j.results,null,1));for(const r of (j.results||[]))console.log(r.sku,r.status,(r.preview_errors||[]).join(" | "))' || cat /tmp/gpsr-result.json
       - name: Record sanitized result
         run: |
           set -euo pipefail
