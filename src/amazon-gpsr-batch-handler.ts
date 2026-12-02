@@ -62,12 +62,22 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   const rp = typeof input.responsible === "string" ? input.responsible.trim() : "";
   const attest = input.attest === true;
   const okContact = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^https:\/\/[^\s]+$/.test(v);
-  if (input.mode !== "INSPECT" && input.mode !== "SCHEMA" && (!okContact(mfr) || !okContact(rp))) return respond({ ok: false, error: "invalid_contacts" }, 400);
+  if (input.mode !== "INSPECT" && input.mode !== "SCHEMA" && input.mode !== "DIAG" && (!okContact(mfr) || !okContact(rp))) return respond({ ok: false, error: "invalid_contacts" }, 400);
   const sellerId = env.AMAZON_SP_API_SELLER_ID || "";
   if (!/^[A-Z0-9]{8,30}$/.test(sellerId)) return respond({ ok: false, error: "seller_id_missing" }, 500);
   let token: string;
   try { token = await getAmazonAccessToken(env); } catch { return respond({ ok: false, error: "amazon_auth_failed" }, 502); }
 
+  if (input.mode === "DIAG") {
+    const rows: Row[] = [];
+    for (const sku of skus.slice(0, 40)) {
+      const g = await amz("GET", HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + MARKET + "&includedData=summaries,issues&issueLocale=en_US", token);
+      const sm = Array.isArray(g.json?.summaries) ? obj((g.json?.summaries as unknown[])[0]) : {};
+      const is = Array.isArray(g.json?.issues) ? (g.json?.issues as unknown[]).map(obj) : [];
+      rows.push({ sku, http: g.status, status: sm.status, pt: sm.productType, asin: sm.asin, issues: is.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + String(x.message).slice(0, 110)).slice(0, 4), warn: is.filter((x) => x.severity !== "ERROR").map((x) => String(x.code)).slice(0, 6) });
+    }
+    return respond({ ok: true, mode: "DIAG", results: rows });
+  }
   if (input.mode === "SCHEMA") {
     const pt = typeof input.productType === "string" && /^[A-Z_]{2,40}$/.test(input.productType) ? input.productType : "COAT";
     const d = await amz("GET", HOST + "/definitions/2020-09-01/productTypes/" + pt + "?marketplaceIds=" + MARKET + "&requirements=LISTING&locale=en_US", token);
