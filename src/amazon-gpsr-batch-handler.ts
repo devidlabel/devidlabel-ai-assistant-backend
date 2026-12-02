@@ -52,7 +52,8 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   const bearer = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
   if (!equal(bearer, env.DAILY_PULSE_ACCESS_TOKEN || "")) return respond({ ok: false, error: "unauthorized" }, 401);
   let input: Row;
-  try { input = obj(await request.json()); } catch { return respond({ ok: false, error: "invalid_json" }, 400); }
+  let rawBody = "";
+  try { rawBody = await request.text(); input = obj(JSON.parse(rawBody)); } catch (e) { return respond({ ok: false, error: "invalid_json", received_length: rawBody.length, content_type: request.headers.get("content-type"), detail: String(e).slice(0, 120), head: rawBody.slice(0, 40) }, 400); }
   const live = input.mode === "LIVE";
   if (live && input.confirm !== "INVIA") return respond({ ok: false, error: "live_requires_confirm" }, 400);
   const skus = Array.isArray(input.skus) ? input.skus.filter((s): s is string => typeof s === "string" && s.length > 0 && s.length <= 80) : [];
