@@ -1,0 +1,83 @@
+name: Amazon create listing (preview by default)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'SCHEMA reads product type; PREVIEW validates only; LIVE creates'
+        type: choice
+        options: [SCHEMA, PREVIEW, LIVE]
+        default: PREVIEW
+      product_type:
+        description: 'Amazon product type'
+        default: 'PANTS'
+      filter:
+        description: 'SCHEMA: regex on attribute names'
+        default: '.'
+      spec:
+        description: 'Repo path of JSON spec with items[]'
+        default: 'ops/amazon/create/mirtos.json'
+      only:
+        description: 'Optional comma-separated SKU filter'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Call worker create-listing endpoint
+        env:
+          DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          PT: ${{ inputs.product_type }}
+          FILTER: ${{ inputs.filter }}
+          SPEC: ${{ inputs.spec }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          test -n "$DAILY_PULSE_ACCESS_TOKEN"
+          DAILY_PULSE_ACCESS_TOKEN=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
+          export DAILY_PULSE_ACCESS_TOKEN
+          node -e '
+            const fs=require("fs");
+            const body={mode:process.env.MODE,productType:process.env.PT,filter:process.env.FILTER};
+            if(process.env.MODE!=="SCHEMA"){
+              const spec=JSON.parse(fs.readFileSync(process.env.SPEC,"utf8"));
+              const only=(process.env.ONLY||"").split(",").map(s=>s.trim()).filter(Boolean);
+              body.items=only.length?spec.items.filter(i=>only.includes(i.sku)):spec.items;
+              if(process.env.MODE==="LIVE") body.confirm="INVIA";
+            }
+            fs.writeFileSync("/tmp/create-body.json",JSON.stringify(body));
+          '
+          status=$(curl --silent --show-error --max-time 900 -o /tmp/create-result.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $DAILY_PULSE_ACCESS_TOKEN" -H 'Content-Type: application/json' \
+            --data @/tmp/create-body.json \
+            'https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/create-listing') || status=000
+          echo "HTTP $status"
+          head -c 3000 /tmp/create-result.json || true
+      - name: Record sanitized result
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B amazon-create-write origin/main
+            mkdir -p ops/amazon/create
+            cp /tmp/create-result.json ops/amazon/create/last-result.json
+            git add ops/amazon/create/last-result.json
+            if git diff --cached --quiet; then break; fi
+            git commit -m 'Record Amazon create-listing result'
+            if git push origin HEAD:main; then break; fi
+            sleep 5
+          done
