@@ -17,6 +17,9 @@ on:
       skus:
         description: 'Optional comma-separated SKUs (overrides start/count)'
         default: ''
+      image:
+        description: 'Optional https main image URL applied to all listed SKUs (test)'
+        default: ''
       attest:
         description: 'Also send the safety attestation attribute'
         type: boolean
@@ -44,6 +47,7 @@ jobs:
           COUNT: ${{ inputs.count }}
           ATTEST: ${{ inputs.attest }}
           EXTRA_SKUS: ${{ inputs.skus }}
+          IMAGE_URL: ${{ inputs.image }}
         run: |
           set -euo pipefail
           test -n "$DAILY_PULSE_ACCESS_TOKEN"
@@ -54,7 +58,7 @@ jobs:
             const skus=fs.readFileSync("ops/amazon/gpsr/kway-skus.txt","utf8").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
             const start=parseInt(process.env.START,10), count=parseInt(process.env.COUNT,10);
             const live=process.env.MODE==="LIVE";
-            const extra=(process.env.EXTRA_SKUS||"").split(",").map(s=>s.trim()).filter(Boolean);const body={mode:process.env.MODE,skus:extra.length?extra:skus.slice(start,start+count),manufacturer:"customer@k-way.com",responsible:"customer@k-way.com",attest:process.env.ATTEST==="true"};
+            const extra=(process.env.EXTRA_SKUS||"").split(",").map(s=>s.trim()).filter(Boolean);const body={mode:process.env.MODE,skus:extra.length?extra:skus.slice(start,start+count),manufacturer:"customer@k-way.com",responsible:"customer@k-way.com",attest:process.env.ATTEST==="true"};if(process.env.IMAGE_URL)body.image=process.env.IMAGE_URL;if(process.env.IMAGE_URL)body.image=process.env.IMAGE_URL;
             if(live) body.confirm="INVIA";
             fs.writeFileSync("/tmp/gpsr-body.json",JSON.stringify(body));
           '
