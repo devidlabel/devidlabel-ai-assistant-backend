@@ -62,12 +62,25 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   const rp = typeof input.responsible === "string" ? input.responsible.trim() : "";
   const attest = input.attest === true;
   const okContact = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^https:\/\/[^\s]+$/.test(v);
-  if (!okContact(mfr) || !okContact(rp)) return respond({ ok: false, error: "invalid_contacts" }, 400);
+  if (input.mode !== "INSPECT" && (!okContact(mfr) || !okContact(rp))) return respond({ ok: false, error: "invalid_contacts" }, 400);
   const sellerId = env.AMAZON_SP_API_SELLER_ID || "";
   if (!/^[A-Z0-9]{8,30}$/.test(sellerId)) return respond({ ok: false, error: "seller_id_missing" }, 500);
   let token: string;
   try { token = await getAmazonAccessToken(env); } catch { return respond({ ok: false, error: "amazon_auth_failed" }, 502); }
 
+  if (input.mode === "INSPECT") {
+    const out: Row[] = [];
+    for (const sku of skus.slice(0, 5)) {
+      const g = await amz("GET", HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + MARKET + "&includedData=summaries,attributes,issues&issueLocale=en_US", token);
+      const a = obj(g.json?.attributes);
+      const keep: Row = {};
+      for (const k of Object.keys(a)) if (/gpsr|dsa|safety|warning|manufacturer|responsible|compliance|country/i.test(k)) keep[k] = a[k];
+      const is = Array.isArray(g.json?.issues) ? (g.json?.issues as unknown[]).map(obj) : [];
+      const sm = Array.isArray(g.json?.summaries) ? obj((g.json?.summaries as unknown[])[0]) : {};
+      out.push({ sku, http: g.status, status: sm.status, productType: sm.productType, attrs: keep, issues: is.map((x) => ({ code: x.code, severity: x.severity, attributeNames: x.attributeNames, message: String(x.message).slice(0, 300) })).slice(0, 8) });
+    }
+    return respond({ ok: true, mode: "INSPECT", results: out });
+  }
   const results: Row[] = [];
   for (const sku of skus) {
     const base = HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku);
