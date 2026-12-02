@@ -54,6 +54,11 @@ export async function handleAmazonCreateListingRequest(request: Request, env: En
     const sc = o(JSON.parse(await sr.text()));
     const props = o(sc.properties);
     const re = new RegExp(typeof input.filter === "string" && input.filter ? input.filter : ".", "i");
+    if (typeof input.filter === "string" && input.filter !== "." && input.filter !== "") {
+      const rawSel: Row = {};
+      for (const [k, v] of Object.entries(props)) if (re.test(k)) rawSel[k] = v;
+      return out({ ok: true, raw: JSON.stringify(rawSel).slice(0, 150000) });
+    }
     const sel: Row = {};
     for (const [k, v] of Object.entries(props)) {
       if (!re.test(k)) continue;
