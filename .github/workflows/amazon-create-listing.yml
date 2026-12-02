@@ -52,7 +52,7 @@ jobs:
             const fs=require("fs");
             const body={mode:process.env.MODE,productType:process.env.PT,filter:process.env.FILTER};
             if(process.env.MODE!=="SCHEMA"){
-              const spec=JSON.parse(fs.readFileSync(process.env.SPEC,"utf8"));
+              const sp=process.env.SPEC;const spec=sp.endsWith(".js")?require(require("path").resolve(sp)):JSON.parse(fs.readFileSync(sp,"utf8"));
               const only=(process.env.ONLY||"").split(",").map(s=>s.trim()).filter(Boolean);
               body.items=only.length?spec.items.filter(i=>only.includes(i.sku)):spec.items;
               if(process.env.MODE==="LIVE") body.confirm="INVIA";
