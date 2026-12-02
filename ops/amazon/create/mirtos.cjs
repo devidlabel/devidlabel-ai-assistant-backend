@@ -92,7 +92,7 @@ for (const col of COLORS) {
     const a = common(col);
     a.item_name = t("Devid Label Pantaloni Uomo Mirtos Chino Skinny Cotone Stretch 4 Stagioni - " + col.c + " - Taglia " + sz);
     a.color = [{ value: col.c, standardized_values: [col.s], language_tag: "it_IT", marketplace_id: M }];
-    a.bottoms_size = [{ size_system: "as6", size_class: "numeric", size: "numeric_" + sz, marketplace_id: M }];
+    a.bottoms_size = [{ size_system: "as6", size_class: "numeric", size: "numeric_" + sz, body_type: "regular", height_type: "regular", marketplace_id: M }];
     a.parentage_level = v("child");
     a.child_parent_sku_relationship = [{ child_relationship_type: "variation", parent_sku: parentSku, marketplace_id: M }];
     a.main_product_image_locator = [{ media_location: B + col.img + "01.jpg", marketplace_id: M }];
