@@ -87,7 +87,7 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
     const q = "?marketplaceIds=" + MARKET + "&issueLocale=en_US";
     const prev = await amz("PATCH", base + q + "&mode=VALIDATION_PREVIEW", token, payload);
     const issues = Array.isArray(prev.json?.issues) ? (prev.json?.issues as unknown[]).map(obj) : [];
-    const errors = issues.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + String(x.message).slice(0, 120)).slice(0, 5);
+    const errors = issues.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + String(x.message).slice(0, 700)).slice(0, 5);
     const valid = prev.status === 200 && prev.json?.status === "VALID" && errors.length === 0;
     const row: Row = { sku, product_type: summaries[0].productType, attributes: patches.map((p) => String(p.path).split("/").pop()), preview_valid: valid, preview_errors: errors };
     if (!valid) { results.push({ ...row, ok: false, status: "PREVIEW_NOT_VALID" }); continue; }
