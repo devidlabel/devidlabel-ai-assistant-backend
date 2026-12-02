@@ -1,4 +1,5 @@
 import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth";
+import { handleAmazonCreateListingRequest } from "./amazon-create-listing-handler";
 
 /** Batch GPSR contact patcher for EXISTING Amazon IT offers.
  *  POST /internal/amazon/gpsr-batch  (Bearer DAILY_PULSE_ACCESS_TOKEN)
@@ -45,6 +46,8 @@ async function amz(method: string, url: string, token: string, body?: unknown): 
 }
 
 export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): Promise<Response | null> {
+  const createResponse = await handleAmazonCreateListingRequest(request, env);
+  if (createResponse) return createResponse;
   const url = new URL(request.url);
   if (url.pathname !== "/internal/amazon/gpsr-batch") return null;
   if (request.method !== "POST") return respond({ ok: false, error: "method_not_allowed" }, 405);
