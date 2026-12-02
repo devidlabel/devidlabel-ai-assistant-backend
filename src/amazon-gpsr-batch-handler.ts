@@ -62,12 +62,25 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   const rp = typeof input.responsible === "string" ? input.responsible.trim() : "";
   const attest = input.attest === true;
   const okContact = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^https:\/\/[^\s]+$/.test(v);
-  if (input.mode !== "INSPECT" && (!okContact(mfr) || !okContact(rp))) return respond({ ok: false, error: "invalid_contacts" }, 400);
+  if (input.mode !== "INSPECT" && input.mode !== "SCHEMA" && (!okContact(mfr) || !okContact(rp))) return respond({ ok: false, error: "invalid_contacts" }, 400);
   const sellerId = env.AMAZON_SP_API_SELLER_ID || "";
   if (!/^[A-Z0-9]{8,30}$/.test(sellerId)) return respond({ ok: false, error: "seller_id_missing" }, 500);
   let token: string;
   try { token = await getAmazonAccessToken(env); } catch { return respond({ ok: false, error: "amazon_auth_failed" }, 502); }
 
+  if (input.mode === "SCHEMA") {
+    const pt = typeof input.productType === "string" && /^[A-Z_]{2,40}$/.test(input.productType) ? input.productType : "COAT";
+    const d = await amz("GET", HOST + "/definitions/2020-09-01/productTypes/" + pt + "?marketplaceIds=" + MARKET + "&requirements=LISTING&locale=en_US", token);
+    const link = String(obj(obj(d.json?.schema).link).resource || "");
+    if (!link.startsWith("https://")) return respond({ ok: false, error: "no_schema_link", http: d.status });
+    const sResp = await fetch(link, { signal: AbortSignal.timeout(25000) });
+    const sch = obj(await sResp.json().catch(() => ({})));
+    const props = obj(sch.properties);
+    const out: Row = {};
+    for (const k of Object.keys(props)) if (/gpsr|dsa|safety|warning|compliance|responsible|manufacturer|hazmat/i.test(k)) out[k] = JSON.stringify(props[k]).slice(0, 900);
+    const req = Array.isArray(sch.required) ? sch.required : [];
+    return respond({ ok: true, mode: "SCHEMA", productType: pt, required: req, matches: out, propertyGroups: JSON.stringify(d.json?.propertyGroups || {}).slice(0, 1500) });
+  }
   if (input.mode === "INSPECT") {
     const out: Row[] = [];
     for (const sku of skus.slice(0, 5)) {
