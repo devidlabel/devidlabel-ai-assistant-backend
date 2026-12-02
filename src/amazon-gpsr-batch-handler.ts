@@ -61,6 +61,7 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   const mfr = typeof input.manufacturer === "string" ? input.manufacturer.trim() : "";
   const rp = typeof input.responsible === "string" ? input.responsible.trim() : "";
   const attest = input.attest === true;
+  const overwrite = input.overwrite === true;
   const okContact = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^https:\/\/[^\s]+$/.test(v);
   if (input.mode !== "INSPECT" && input.mode !== "SCHEMA" && input.mode !== "DIAG" && (!okContact(mfr) || !okContact(rp))) return respond({ ok: false, error: "invalid_contacts" }, 400);
   const sellerId = env.AMAZON_SP_API_SELLER_ID || "";
@@ -115,8 +116,8 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
     }
     const attrs = obj(get.json.attributes);
     const patches: Row[] = [];
-    if (!present(attrs.gpsr_manufacturer_reference)) patches.push({ op: "replace", path: "/attributes/gpsr_manufacturer_reference", value: [{ gpsr_manufacturer_email_address: mfr, marketplace_id: MARKET }] });
-    if (!present(attrs.dsa_responsible_party_address)) patches.push({ op: "replace", path: "/attributes/dsa_responsible_party_address", value: [{ value: rp, marketplace_id: MARKET }] });
+    if (overwrite || !present(attrs.gpsr_manufacturer_reference)) patches.push({ op: "replace", path: "/attributes/gpsr_manufacturer_reference", value: [{ gpsr_manufacturer_email_address: mfr, marketplace_id: MARKET }] });
+    if (overwrite || !present(attrs.dsa_responsible_party_address)) patches.push({ op: "replace", path: "/attributes/dsa_responsible_party_address", value: [{ value: rp, marketplace_id: MARKET }] });
     if (attest && !present(attrs.gpsr_safety_attestation)) patches.push({ op: "replace", path: "/attributes/gpsr_safety_attestation", value: [{ value: true, marketplace_id: MARKET }] });
     if (typeof input.image === "string" && /^https:\/\/[^\s]+$/.test(input.image)) patches.push({ op: "replace", path: "/attributes/main_product_image_locator", value: [{ media_location: input.image, marketplace_id: MARKET }] });
     if (patches.length === 0) { results.push({ sku, ok: true, status: "ALREADY_COMPLETE_NO_CHANGE" }); continue; }
