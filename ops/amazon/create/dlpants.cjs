@@ -53,7 +53,7 @@ function common(cfg, man, g, col) {
     variation_theme: [{ name: "COLOR/SIZE" }],
     item_type_name: t(cfg.ty),
     water_resistance_level: v("not_water_resistant"),
-    style: t(cfg.style), special_size_type: t("Standard"),
+    style: t(cfg.style), special_size_type: t("Standard"), weave_type: t(cfg.ty === "Pantaloni in felpa" ? "Maglia" : "Twill"), rise: [{ style: [{ value: "Vita media", language_tag: "it_IT" }], marketplace_id: M }], leg: [{ style: [{ value: cfg.fit, language_tag: "it_IT" }], marketplace_id: M }], outer: [{ material: [{ value: "Cotone", language_tag: "it_IT" }], marketplace_id: M }], closure: [{ type: (cfg.ty === "Pantaloni in felpa" ? ["Elastico"] : ["Bottone", "Cerniera"]).map((value) => ({ value, language_tag: "it_IT" })), marketplace_id: M }],
   };
   return a;
 }
