@@ -49,7 +49,6 @@ function common(col, gender) {
     compliance_shoe_type: v("walking_shoe"),
     compliance_sole_material: v("rubber"),
     compliance_shoes_securing_method: v("lace_up"),
-    compliance_upper_height: v("height_below_15_cm"),
     compliance_height_map: v("not_covering_the_ankle"),
     compliance_is_handmade: v("true"),
     compliance_is_disposable: v("false"),
@@ -58,6 +57,14 @@ function common(col, gender) {
     compliance_inner_sole_material: v("other"),
     compliance_shoe_special_feature: v("other"),
     compliance_age_range: v(gender === "female" ? "women" : gender === "male" ? "men" : "women"),
+    batteries_required: v(false),
+    model_number: v("DLS"),
+    leather_type: t("Nappa e camoscio"),
+    lifestyle: t("Casual"),
+    strap_type: t("Nessuno"),
+    height_map: t("Sotto la caviglia"),
+    shaft: [{ height: [{ value: "Alla caviglia", language_tag: "it_IT" }], marketplace_id: M }],
+    closure: [{ type: [{ value: "Lacci", language_tag: "it_IT" }], marketplace_id: M }],
     list_price: [{ currency: "EUR", value_with_tax: PRICE, marketplace_id: M }],
   };
 }
