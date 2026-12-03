@@ -1,0 +1,63 @@
+name: Amazon image fix by group (preview by default)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'PREVIEW writes nothing; LIVE writes to Amazon'
+        type: choice
+        options: [PREVIEW, LIVE]
+        default: PREVIEW
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-image-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          DAILY_PULSE_ACCESS_TOKEN=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
+          export DAILY_PULSE_ACCESS_TOKEN
+          node -e '
+            const fs=require("fs");
+            const G=[["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/k-way-borsone-sirius-black-pure-kway-k4136rw-usy-foto-01.jpg?v=1787833406",["KWAY_K4136RW USY"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/k-way-borsone-sirius-green-blackish-kway-k4136rw-wmr-foto-01.jpg?v=1787833402",["KWAY_K4136RW WMR"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/k-way-polo-vincent-pique-orange-brownish-kway-k1125bw-896-foto-01.jpg?v=1787833395",["KWAY_K1125BW_896_L"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/UBK21515W___WMR_a46fa7f2-2899-4a83-8ad8-9edb034f7440.png?v=1789144399",["KWAY_K21515W_WMR_XXXL"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/k-way-giacca-le-vrai-4-0-eiffel-east-orsetto-black-pure-kway-k21516w-usy-foto-04_e280da9c-d39b-4ffa-9caa-e737ed219b63.png?v=1789144582",["KWAY_K21516W_USY_XXXL"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devidlabel-giacca-k-way-rossa-beige.png?v=1788611528",["KWAY_K6128VW_D04_M"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/9cf127d1f45918f042f2b1d62abf012f.png?v=1789146585",["KWAY_K6135HW_DD9_S","KWAY_K6135HW_DD9_M","KWAY_K6135HW_DD9_L"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/UBK6135HW___DDH_0229f561-f8c9-4dac-986c-4925423f4cec.png?v=1789146523",["KWAY_K6135HW_DDH_XS","KWAY_K6135HW_DDH_S","KWAY_K6135HW_DDH_M","KWAY_K6135HW_DDH_L"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/98d5637881bb47dea7a64d5d50fe20ad.png?v=1789295796",["KWAY_K7143JW_USY_S"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/UBK81449W___DCB_d17637c7-feb3-4397-8027-3927698bbe14.png?v=1789293471",["KWAY_K81449W_DCB_M","KWAY_K81449W_DCB_L"]],["https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devidlabel-giacca-k-way-beige-cashmere_ddaaca52-743e-427a-9085-fb4e90680608.png?v=1790857370",["KWAY_K8144CW_DDB_XS","KWAY_K8144CW_DDB_S","KWAY_K8144CW_DDB_M","KWAY_K8144CW_DDB_L","KWAY_K8144CW_DDB_XL"]]];
+            const c="info@basicnet.it"; const out=[];
+            (async()=>{
+              for(const [img,skus] of G){
+                const body={mode:process.env.MODE,skus,manufacturer:c,responsible:c,overwrite:false,attest:true,image:img};
+                if(process.env.MODE==="LIVE") body.confirm="INVIA";
+                const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+process.env.DAILY_PULSE_ACCESS_TOKEN,"Content-Type":"application/json"},body:JSON.stringify(body)});
+                const j=await r.json().catch(()=>({}));
+                console.log(skus[0],r.status,j.ok,j.error||"");
+                for(const x of (j.results||[])) out.push({sku:x.sku,status:x.status,errs:(x.preview_errors||[]).slice(0,2)});
+              }
+              fs.writeFileSync("/tmp/imgfix.json",JSON.stringify(out));
+              const s={};out.forEach(o=>{s[o.status]=(s[o.status]||0)+1});console.log(JSON.stringify(s));
+            })();
+          '
+      - name: Record result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B imgfix-write origin/main
+            cp /tmp/imgfix.json ops/amazon/gpsr/imgfix-last-result.json
+            git add ops/amazon/gpsr/imgfix-last-result.json
+            if git diff --cached --quiet; then break; fi
+            git commit -m 'Record Amazon image fix result'
+            if git push origin HEAD:main; then break; fi
+            sleep 5
+          done
