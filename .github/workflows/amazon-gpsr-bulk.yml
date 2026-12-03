@@ -1,0 +1,75 @@
+name: Amazon GPSR bulk by brand (preview by default)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'PREVIEW writes nothing; LIVE writes to Amazon'
+        type: choice
+        options: [PREVIEW, LIVE]
+        default: PREVIEW
+      brands:
+        description: 'Comma-separated SKU prefixes (KWAY,RPY,RFR,GML)'
+        default: 'KWAY,RPY,RFR,GML'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-gpsr-bulk
+  cancel-in-progress: false
+
+jobs:
+  bulk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bulk
+        env:
+          DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          BRANDS: ${{ inputs.brands }}
+        run: |
+          set -euo pipefail
+          DAILY_PULSE_ACCESS_TOKEN=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
+          export DAILY_PULSE_ACCESS_TOKEN
+          node -e '
+            const fs=require("fs");
+            const contacts={KWAY:"info@basicnet.it",RPY:"info@replay.it",RFR:"info@refrigiwear.com",GML:"eshop@graceandmila.com"};
+            const brands=process.env.BRANDS.split(",").map(s=>s.trim()).filter(Boolean);
+            const diag=JSON.parse(fs.readFileSync("ops/amazon/gpsr/diag-all.json","utf8"));
+            const live=process.env.MODE==="LIVE";
+            const out=[];
+            (async()=>{
+              for(const b of brands){
+                const c=contacts[b]; if(!c) continue;
+                const skus=diag.filter(r=>r.sku.startsWith(b+"_")&&(r.issues||[]).some(i=>i.startsWith("100632"))).map(r=>r.sku);
+                for(let i=0;i<skus.length;i+=25){
+                  const chunk=skus.slice(i,i+25);
+                  const body={mode:process.env.MODE,skus:chunk,manufacturer:c,responsible:c,overwrite:true,attest:true};
+                  if(live) body.confirm="INVIA";
+                  const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+process.env.DAILY_PULSE_ACCESS_TOKEN,"Content-Type":"application/json"},body:JSON.stringify(body)});
+                  const j=await r.json().catch(()=>({}));
+                  console.log(b,i,r.status,j.ok,j.error||"");
+                  for(const x of (j.results||[])) out.push({brand:b,sku:x.sku,status:x.status,errs:(x.preview_errors||[]).slice(0,2)});
+                }
+              }
+              fs.writeFileSync("/tmp/bulk.json",JSON.stringify(out));
+              const s={};out.forEach(o=>{const k=o.brand+":"+o.status;s[k]=(s[k]||0)+1});console.log(JSON.stringify(s));
+            })();
+          '
+      - name: Record result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B bulk-write origin/main
+            cp /tmp/bulk.json ops/amazon/gpsr/bulk-last-result.json
+            git add ops/amazon/gpsr/bulk-last-result.json
+            if git diff --cached --quiet; then break; fi
+            git commit -m 'Record Amazon GPSR bulk result'
+            if git push origin HEAD:main; then break; fi
+            sleep 5
+          done
