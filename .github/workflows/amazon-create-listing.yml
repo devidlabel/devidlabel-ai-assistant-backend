@@ -54,7 +54,7 @@ jobs:
             if(process.env.MODE!=="SCHEMA"){
               const sp=process.env.SPEC;const spec=/\.c?js$/.test(sp)?require(require("path").resolve(sp)):JSON.parse(fs.readFileSync(sp,"utf8"));
               const only=(process.env.ONLY||"").split(",").map(s=>s.trim()).filter(Boolean);
-              body.items=only.length?spec.items.filter(i=>only.includes(i.sku)):spec.items;
+                            body.items=(only.length?spec.items.filter(i=>only.includes(i.sku)||only.includes(i.blk)):spec.items).map(({blk,...r})=>r);
               if(process.env.MODE==="LIVE") body.confirm="INVIA";
             }
             fs.writeFileSync("/tmp/create-body.json",JSON.stringify(body));
