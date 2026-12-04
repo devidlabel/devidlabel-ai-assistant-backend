@@ -15,7 +15,7 @@ const P = [
 ];
 const items = [];
 const base = (model, col, price) => ({
-  brand: t("Back 70"), manufacturer: t("Back 70"), model_name: t(model),
+  brand: t("Back70 Streetwear"), manufacturer: t("Back 70"), model_name: t(model),
   country_of_origin: v("CN"),
   material: t("Tessuto e pelle"),
   outer: [{ material: [{ value: "Tessuto", language_tag: "it_IT" }], marketplace_id: M }],
