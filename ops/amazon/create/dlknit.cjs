@@ -6,7 +6,7 @@ const RESP = "devidlabel@hotmail.it";
 const t = (value) => [{ value, language_tag: "it_IT", marketplace_id: M }];
 const v = (value) => [{ value, marketplace_id: M }];
 const MIX = "35% lana, 30% viscosa, 30% poliammide, 5% cashmere";
-const MIXM = ["Lana", "Viscosa", "Poliammide", "Cashmere"];
+const MIXM = ["Lana", "Viscosa", "Poliammide"];
 const MODELS = {
   "Corniglia": { kind: "Maglia Girocollo", neck: "Girocollo", fit: "Regular", cl: null, desc: "Maglia Corniglia in 100% cotone finezza 14, girocollo classico e maniche lunghe, con logo Devid Label ricamato sul fondo. Leggera e morbida, si porta sopra una T-shirt sottile o sotto una giacca.", b3: "FINEZZA 14: tessuto leggero e pulito, perfetto sopra una T-shirt sottile o sotto una giacca senza creare volume." },
   "Copenaghen": { kind: "Polo in Maglia", neck: "Polo", fit: "Regular", cl: "Bottoni", desc: "Polo in maglia Copenaghen in filato di lana e cashmere, essenziale e sofisticata, 100% Made in Italy.", b3: "POLO ESSENZIALE: collo polo e linea pulita, un capo versatile per look eleganti e quotidiani." },
