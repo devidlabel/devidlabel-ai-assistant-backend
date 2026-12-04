@@ -8,6 +8,12 @@ on:
         type: choice
         options: [PREVIEW, LIVE]
         default: PREVIEW
+      offset:
+        description: 'skip first N SKUs per brand'
+        default: '0'
+      count:
+        description: 'max SKUs per brand'
+        default: '5000'
       brands:
         description: 'Comma-separated SKU prefixes (KWAY,RPY,RFR,GML)'
         default: 'KWAY,RFR,GML,MC2,ECO,COL,SPR,GST,DL'
@@ -30,6 +36,8 @@ jobs:
           DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
           MODE: ${{ inputs.mode }}
           BRANDS: ${{ inputs.brands }}
+          OFFSET: ${{ inputs.offset }}
+          COUNT: ${{ inputs.count }}
         run: |
           set -euo pipefail
           DAILY_PULSE_ACCESS_TOKEN=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
@@ -44,7 +52,7 @@ jobs:
             (async()=>{
               for(const b of brands){
                 const cc=contacts[b]; if(!cc) continue; const [c,rp]=cc.split("|");
-                let skus=diag.filter(r=>r.sku.startsWith(b+"_")&&(r.issues||[]).some(i=>i.startsWith("100632"))).map(r=>r.sku); 
+                let skus=diag.filter(r=>r.sku.startsWith(b+"_")&&(r.issues||[]).some(i=>i.startsWith("100632"))).map(r=>r.sku); skus=skus.slice(+process.env.OFFSET,+process.env.OFFSET+ +process.env.COUNT); 
                 for(let i=0;i<skus.length;i+=25){
                   const chunk=skus.slice(i,i+25);
                   const body={mode:process.env.MODE,skus:chunk,manufacturer:c,responsible:(rp||c),overwrite:true,attest:true};
@@ -60,6 +68,7 @@ jobs:
             })();
           '
       - name: Record result
+        if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
