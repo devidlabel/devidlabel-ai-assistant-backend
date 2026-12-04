@@ -1,8 +1,8 @@
 {
   "ok": false,
-  "generated_at": "2026-12-02T21:07:43.439Z",
-  "source_commit": "d02902d380559d7962c1f1ce9e5b9018b82353ec",
-  "workflow_run_id": 46970392630,
+  "generated_at": "2026-12-04T21:55:49.095Z",
+  "source_commit": "51770a9060fbb7876ff3e6106d5b5dbe664903dc",
+  "workflow_run_id": 47432850571,
   "worker_url": "https://devidlabel-ai-assistant-backend.devidlabel.workers.dev",
   "verification": {
     "worker_deployed": "success",
