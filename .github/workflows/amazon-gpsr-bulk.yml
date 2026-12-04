@@ -44,7 +44,7 @@ jobs:
             (async()=>{
               for(const b of brands){
                 const cc=contacts[b]; if(!cc) continue; const [c,rp]=cc.split("|");
-                let skus=diag.filter(r=>r.sku.startsWith(b+"_")&&(r.issues||[]).some(i=>i.startsWith("100632"))).map(r=>r.sku); if(b==="DL"){skus=require("./ops/amazon/create/mirtos.cjs").items.map(x=>x.sku);}
+                let skus=diag.filter(r=>r.sku.startsWith(b+"_")&&(r.issues||[]).some(i=>i.startsWith("100632"))).map(r=>r.sku); 
                 for(let i=0;i<skus.length;i+=25){
                   const chunk=skus.slice(i,i+25);
                   const body={mode:process.env.MODE,skus:chunk,manufacturer:c,responsible:(rp||c),overwrite:true,attest:true};
