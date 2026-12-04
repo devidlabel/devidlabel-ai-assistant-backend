@@ -60,7 +60,7 @@ for (const [sk, model, col, colStd, price, imgs, sizes] of P) {
     a.item_name = t("Back 70 Sneaker Donna " + model + " " + col + " - Taglia " + sz);
     a.color = [{ value: col, standardized_values: [colStd], language_tag: "it_IT", marketplace_id: M }];
     a.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: "numeric_" + sz, age_group: "adult", width: "medium", gender: "women", marketplace_id: M }];
-    a.supplier_declared_has_product_identifier_exemption = v(true);
+    a.externally_assigned_product_identifier = [{ type: "ean", value: ean, marketplace_id: M }];
     a.parentage_level = v("child");
     a.child_parent_sku_relationship = [{ child_relationship_type: "variation", parent_sku: parentSku, marketplace_id: M }];
     a.main_product_image_locator = [{ media_location: F + imgs[0], marketplace_id: M }];
