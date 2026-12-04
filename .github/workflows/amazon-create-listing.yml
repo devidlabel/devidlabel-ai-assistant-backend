@@ -20,6 +20,12 @@ on:
       only:
         description: 'Optional comma-separated SKU filter'
         default: ''
+      marketplace:
+        description: 'IT, DE, FR or ES'
+        default: 'IT'
+      requirements:
+        description: 'LISTING or LISTING_OFFER_ONLY'
+        default: 'LISTING'
 
 permissions:
   contents: write
@@ -43,6 +49,8 @@ jobs:
           FILTER: ${{ inputs.filter }}
           SPEC: ${{ inputs.spec }}
           ONLY: ${{ inputs.only }}
+          MKT: ${{ inputs.marketplace }}
+          REQS: ${{ inputs.requirements }}
         run: |
           set -euo pipefail
           test -n "$DAILY_PULSE_ACCESS_TOKEN"
@@ -50,7 +58,7 @@ jobs:
           export DAILY_PULSE_ACCESS_TOKEN
           node -e '
             const fs=require("fs");
-            const body={mode:process.env.MODE,productType:process.env.PT,filter:process.env.FILTER};
+            const body={mode:process.env.MODE,productType:process.env.PT,filter:process.env.FILTER,marketplace:process.env.MKT||"IT",requirements:process.env.REQS||"LISTING"};
             if(process.env.MODE!=="SCHEMA"){
               const sp=process.env.SPEC;const spec=/\.c?js$/.test(sp)?require(require("path").resolve(sp)):JSON.parse(fs.readFileSync(sp,"utf8"));
               const only=(process.env.ONLY||"").split(",").map(s=>s.trim()).filter(Boolean);

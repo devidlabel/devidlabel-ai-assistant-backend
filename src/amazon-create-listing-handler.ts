@@ -9,6 +9,12 @@ type Env = AmazonCredentials & { DAILY_PULSE_ACCESS_TOKEN?: string; AMAZON_SP_AP
 type Row = Record<string, unknown>;
 const HOST = "https://sellingpartnerapi-eu.amazon.com";
 const MARKET = "APJ6JRA9NG5V4";
+const EU_MARKETS: Record<string, { id: string; locale: string }> = { IT: { id: "APJ6JRA9NG5V4", locale: "it_IT" }, DE: { id: "A1PA6795UKMFR9", locale: "de_DE" }, FR: { id: "A13V1IB3VIYZZH", locale: "fr_FR" }, ES: { id: "A1RKKUPIHCS9HS", locale: "es_ES" } };
+function swapMarket(x: unknown, id: string): unknown {
+  if (Array.isArray(x)) return x.map((v) => swapMarket(v, id));
+  if (x && typeof x === "object") { const r: Row = {}; for (const [k, v] of Object.entries(x as Row)) r[k] = k === "marketplace_id" ? id : swapMarket(v, id); return r; }
+  return x;
+}
 function eq(a: string, b: string): boolean {
   if (!a || !b || a.length !== b.length) return false;
   let d = 0;
@@ -75,12 +81,14 @@ export async function handleAmazonCreateListingRequest(request: Request, env: En
   const items = Array.isArray(input.items) ? input.items.map(o) : [];
   if (items.length === 0 || items.length > (mode === "LIVE" ? 40 : 100)) return out({ ok: false, error: "invalid_item_count" }, 400);
   if (mode === "LIVE" && input.confirm !== "INVIA") return out({ ok: false, error: "live_requires_confirm" }, 400);
+  const mk = EU_MARKETS[typeof input.marketplace === "string" ? input.marketplace : "IT"] || EU_MARKETS.IT;
+  const reqs = input.requirements === "LISTING_OFFER_ONLY" ? "LISTING_OFFER_ONLY" : "LISTING";
   const results: Row[] = [];
   for (const it of items) {
     const sku = typeof it.sku === "string" ? it.sku : "";
     if (!sku || sku.length > 80) { results.push({ sku, error: "bad_sku" }); continue; }
-    const body = { productType: typeof it.productType === "string" ? it.productType : productType, requirements: "LISTING", attributes: o(it.attributes) };
-    const u = HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + MARKET + "&issueLocale=it_IT" + (mode === "LIVE" ? "" : "&mode=VALIDATION_PREVIEW");
+    const body = { productType: typeof it.productType === "string" ? it.productType : productType, requirements: reqs, attributes: o(swapMarket(o(it.attributes), mk.id)) };
+    const u = HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + mk.id + "&issueLocale=" + mk.locale + (mode === "LIVE" ? "" : "&mode=VALIDATION_PREVIEW");
     const r = await call("PUT", u, token, body);
     const issues = Array.isArray(r.json.issues) ? (r.json.issues as unknown[]).map(o) : [];
     results.push({
