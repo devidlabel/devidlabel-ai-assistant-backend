@@ -21,7 +21,7 @@ const MODELS = {
   "Stockholm": { kind: "Maglia Girocollo Tubolare", neck: "Girocollo", fit: "Regular", cl: null, desc: "Maglia girocollo tubolare Stockholm da uomo in 100% lana Merinos finezza 12, Made in Italy.", b3: "LANA MERINOS: lavorazione tubolare e finezza 12, da portare con jeans, chino o sotto un capospalla." },
   "Reykjavik": { kind: "Polo in Maglia 2 Bottoni", neck: "Polo", fit: "Regular", cl: "Bottoni", desc: "Polo in maglia a 2 bottoni Reykjavik da uomo in 100% lana Merinos finezza 12, Made in Italy.", b3: "POLO A 2 BOTTONI: lana Merinos e finezza 12, per un look smart casual." },
 };
-const LET = { XS: "x_s", S: "s", M: "m", L: "l", XL: "x_l", XXL: "xx_l", XXXL: "xxx_l" };
+const LET = { XS: "x_s", S: "s", M: "m", L: "l", XL: "x_l", XXL: "xx_l", XXXL: "3x_l" };
 function fabricOf(o) {
   if (o.mat.includes("Cotone")) return { fab: "100% cotone", mats: ["Cotone"] };
   if (o.mat.includes("Merinos")) return { fab: "100% lana merinos", mats: ["Lana merino"] };
