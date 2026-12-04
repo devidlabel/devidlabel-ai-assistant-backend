@@ -51,7 +51,7 @@ function common(cfg, o, col) {
     care_instructions: t("Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano"),
     number_of_items: v(1), item_package_quantity: v(1),
     supplier_declared_has_product_identifier_exemption: v(true),
-    gpsr_safety_attestation: v(true),
+    gpsr_safety_attestation: v(true), supplier_declared_dg_hz_regulation: v("not_applicable"), water_resistance_level: v("not_water_resistant"), weave_type: t("Maglia"),
     gpsr_manufacturer_reference: [{ gpsr_manufacturer_email_address: MFR, marketplace_id: M }],
     dsa_responsible_party_address: v(RESP),
     variation_theme: [{ name: "COLOR/SIZE" }],
