@@ -2,7 +2,7 @@
 const M = "APJ6JRA9NG5V4";
 const B = "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/";
 const COUNTRY = process.env.DL_COUNTRY || "AL";
-const MFR = "info@devidlabel.com";
+const MFR = "devidlabel@hotmail.it";
 const RESP = "devidlabel@hotmail.it";
 const t = (value) => [{ value, language_tag: "it_IT", marketplace_id: M }];
 const v = (value) => [{ value, marketplace_id: M }];
