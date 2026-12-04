@@ -84,7 +84,7 @@ for (const col of COLORS) {
     a.compliance_age_range = v(gender === "female" ? "women" : "men");
     a.item_name = t("Devid Label Como Sneaker Basse in Pelle e Camoscio - " + col.c + " - Taglia " + sz);
     a.color = [{ value: col.c, standardized_values: [col.s], language_tag: "it_IT", marketplace_id: M }];
-    a.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: "numeric_" + sz, gender: gender === "female" ? "women" : "men", marketplace_id: M }];
+    a.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: "numeric_" + sz, age_group: "adult", width: "medium", gender: gender === "female" ? "women" : "men", marketplace_id: M }];
     a.parentage_level = v("child");
     a.child_parent_sku_relationship = [{ child_relationship_type: "variation", parent_sku: "DL_DLS_PARENT", marketplace_id: M }];
     a.main_product_image_locator = [{ media_location: IMG + col.stem + "01.jpg", marketplace_id: M }];
