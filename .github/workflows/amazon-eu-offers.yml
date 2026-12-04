@@ -1,0 +1,66 @@
+name: Amazon EU offers (offer-only, batched)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'PREVIEW or LIVE', default: 'PREVIEW'}
+      marketplace: {description: 'DE, FR or ES', default: 'DE'}
+      spec: {description: 'Spec path', default: 'ops/amazon/eu/offers.json'}
+      offset: {description: 'start', default: '0'}
+      count: {description: 'how many', default: '1000'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send batches
+        env:
+          DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          MKT: ${{ inputs.marketplace }}
+          SPEC: ${{ inputs.spec }}
+          OFFSET: ${{ inputs.offset }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          set -euo pipefail
+          T=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
+          export T
+          mkdir -p ops/amazon/eu
+          node -e '
+            const fs=require("fs");
+            const spec=JSON.parse(fs.readFileSync(process.env.SPEC,"utf8"));
+            const all=spec.items.slice(+process.env.OFFSET,+process.env.OFFSET+ +process.env.COUNT);
+            (async()=>{
+              const res=[];
+              for(let i=0;i<all.length;i+=40){
+                const body={mode:process.env.MODE,marketplace:process.env.MKT,requirements:"LISTING_OFFER_ONLY",productType:"PANTS",items:all.slice(i,i+40).map(({blk,...r})=>r)};
+                if(process.env.MODE==="LIVE")body.confirm="INVIA";
+                try{
+                  const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/create-listing",{method:"POST",headers:{Authorization:"Bearer "+process.env.T,"Content-Type":"application/json"},body:JSON.stringify(body)});
+                  const j=await r.json();
+                  for(const x of (j.results||[]))res.push(x);
+                  if(!j.results)res.push({batch:i,err:JSON.stringify(j).slice(0,300)});
+                }catch(e){res.push({batch:i,err:String(e).slice(0,200)});}
+              }
+              const sum={};
+              for(const x of res){const k=x.err?"ERR":(x.status||"?")+":"+((x.errors||[]).length?x.errors[0].slice(0,90):"ok");sum[k]=(sum[k]||0)+1;}
+              fs.writeFileSync("ops/amazon/eu/result-"+process.env.MKT+"-"+process.env.MODE+"-"+process.env.OFFSET+".json",JSON.stringify({sum,res}));
+              console.log(JSON.stringify(sum,null,1));
+            })();
+          '
+      - name: Record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do
+            git add ops/amazon/eu
+            git commit -qm 'Record EU offers result' || break
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
