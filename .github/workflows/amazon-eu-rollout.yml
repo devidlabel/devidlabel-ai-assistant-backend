@@ -5,6 +5,7 @@ on:
       live: {description: 'true = submit valid offers', default: 'false'}
       markets: {description: 'comma list', default: 'DE,FR,ES'}
       reuse: {description: 'true = reuse asin-map.json', default: 'false'}
+      only: {description: 'vendors to include only (comma, empty=all)', default: ''}
       exclude: {description: 'vendors to exclude (comma)', default: 'Devid Label,Sprayground,MC2 Saint Barth,P448'}
 permissions:
   contents: write
@@ -24,6 +25,7 @@ jobs:
           MARKETS: ${{ inputs.markets }}
           REUSE: ${{ inputs.reuse }}
           EXCL: ${{ inputs.exclude }}
+          ONLY: ${{ inputs.only }}
         run: |
           set -uo pipefail
           mkdir -p ops/amazon/eu
@@ -32,7 +34,7 @@ jobs:
           const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
           const H="https://devidlabel-ai-assistant-backend.devidlabel.workers.dev";
           const hdr={Authorization:"Bearer "+T,"Content-Type":"application/json"};
-          const MAP="ops/amazon/eu/asin-map.json";
+          const MAP=process.env.ONLY?"ops/amazon/eu/asin-map-only.json":"ops/amazon/eu/asin-map.json";
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           async function jget(u){for(let k=0;k<4;k++){try{const r=await fetch(u,{headers:hdr});const j=await r.json();if(j.ok)return j;}catch(e){}await sleep(2000);}return null;}
           async function jpost(p,b){for(let k=0;k<3;k++){try{const r=await fetch(H+p,{method:"POST",headers:hdr,body:JSON.stringify(b)});const j=await r.json();if(j.ok)return j;}catch(e){}await sleep(3000);}return null;}
@@ -45,7 +47,7 @@ jobs:
               for(;;){
                 const j=await jget(H+"/internal/amazon/shopify-eligible-page"+(after?"?after="+encodeURIComponent(after):""));
                 if(!j){console.log("page fail");break;}
-                for(const e of j.eligible_variants)if(!ex.includes((e.vendor||"").trim().toLowerCase())&&e.price)elig.push(e);
+                for(const e of j.eligible_variants){const vn=(e.vendor||"").trim().toLowerCase();const on=(process.env.ONLY||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);if((on.length?on.includes(vn):!ex.includes(vn))&&e.price)elig.push(e);}
                 if(!j.has_more)break;after=j.next_cursor;
               }
               console.log("eligible target",elig.length);
@@ -60,7 +62,7 @@ jobs:
               }
               fs.writeFileSync(MAP,JSON.stringify(map));
             }
-            console.log("asin map",map.length);
+            console.log("asin map",map.length);const GC=JSON.parse(fs.readFileSync("ops/amazon/eu/gpsr-contacts.json","utf8"));
             const byV={};for(const m of map)byV[m.vendor]=(byV[m.vendor]||0)+1;console.log(JSON.stringify(byV));
             const out={};
             const markets=process.env.MARKETS.split(",");
@@ -69,7 +71,7 @@ jobs:
                 merchant_suggested_asin:[{value:m.asin,marketplace_id:"X"}],
                 condition_type:[{value:"new_new",marketplace_id:"X"}],
                 purchasable_offer:[{marketplace_id:"X",currency:"EUR",our_price:[{schedule:[{value_with_tax:+m.price}]}],minimum_seller_allowed_price:[{schedule:[{value_with_tax:Math.round(m.price*50)/100}]}],maximum_seller_allowed_price:[{schedule:[{value_with_tax:Math.round(m.price*200)/100}]}]}],
-                fulfillment_availability:[{fulfillment_channel_code:"DEFAULT",quantity:m.qty,marketplace_id:"X"}]}}));
+                fulfillment_availability:[{fulfillment_channel_code:"DEFAULT",quantity:m.qty,marketplace_id:"X"}],...((GC[(m.vendor||"").toLowerCase()])?{gpsr_manufacturer_reference:[{gpsr_manufacturer_email_address:GC[(m.vendor||"").toLowerCase()][0],marketplace_id:"X"}],dsa_responsible_party_address:[{value:GC[(m.vendor||"").toLowerCase()][1],marketplace_id:"X"}],gpsr_safety_attestation:[{value:true,marketplace_id:"X"}]}:{})}}));
               const res=[];
               for(let i=0;i<items.length;i+=40){
                 const j=await jpost("/internal/amazon/create-listing",{mode:"PREVIEW",marketplace:mk,requirements:"LISTING_OFFER_ONLY",productType:"PRODUCT",items:items.slice(i,i+40)});
@@ -88,7 +90,7 @@ jobs:
               out[mk]={sum,live_accepted:live,errs:res.filter(r=>r.errors&&r.errors.length).slice(0,40).map(r=>({sku:r.sku,e:r.errors.map(x=>x.slice(0,200))}))};
               console.log(mk,JSON.stringify(sum),"live",live);
             }));
-            fs.writeFileSync("ops/amazon/eu/rollout-result.json",JSON.stringify(out));
+            fs.writeFileSync((process.env.ONLY?"ops/amazon/eu/rollout-result-only.json":"ops/amazon/eu/rollout-result.json"),JSON.stringify(out));
           })();
           JS
           node /tmp/r.cjs
