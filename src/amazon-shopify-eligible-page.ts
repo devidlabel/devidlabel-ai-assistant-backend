@@ -1,6 +1,6 @@
 import { shopifyGraphQL, type Env as ShopifyEnv } from "./index.js";
 
-type Variant = { id: string; sku: string | null; barcode?: string | null; inventoryQuantity: number | null };
+type Variant = { id: string; sku: string | null; barcode?: string | null; price?: string | null; inventoryQuantity: number | null };
 type PageInfo = { hasNextPage: boolean; endCursor: string | null };
 type VariantConnection = { nodes: Variant[]; pageInfo: PageInfo };
 type Product = {
@@ -22,7 +22,7 @@ query AmazonShopifyEligiblePage($after: String) {
       id status vendor productType
       variants(first: 20) {
         pageInfo { hasNextPage endCursor }
-        nodes { id sku barcode inventoryQuantity }
+        nodes { id sku barcode price inventoryQuantity }
       }
     }
   }
@@ -32,7 +32,7 @@ query AmazonShopifyExtraVariants($id: ID!, $after: String) {
   product(id: $id) {
     variants(first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
-      nodes { id sku barcode inventoryQuantity }
+      nodes { id sku barcode price inventoryQuantity }
     }
   }
 }`;
@@ -79,7 +79,7 @@ export async function readAmazonShopifyEligiblePage(
   }
   const eligible: Array<{
     sku: string; vendor: string; product_type: string; inventory_quantity: number;
-    product_id: string; variant_id: string; barcode: string | null;
+    product_id: string; variant_id: string; barcode: string | null; price: string | null;
   }> = [];
   const excluded = { p448: 0, not_active: 0, no_stock: 0, blank_sku: 0 };
   let variantCount = 0;
@@ -97,7 +97,7 @@ export async function readAmazonShopifyEligiblePage(
       eligible.push({
         sku: variant.sku, vendor: product.vendor || "", product_type: product.productType || "",
         inventory_quantity: variant.inventoryQuantity,
-        product_id: product.id, variant_id: variant.id, barcode: variant.barcode || null
+        product_id: product.id, variant_id: variant.id, barcode: variant.barcode || null, price: variant.price || null
       });
     }
   }

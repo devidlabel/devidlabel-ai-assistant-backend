@@ -1,0 +1,106 @@
+name: Amazon EU rollout (build ASIN map + offers)
+on:
+  workflow_dispatch:
+    inputs:
+      live: {description: 'true = submit valid offers', default: 'false'}
+      markets: {description: 'comma list', default: 'DE,FR,ES'}
+      reuse: {description: 'true = reuse asin-map.json', default: 'false'}
+      exclude: {description: 'vendors to exclude (comma)', default: 'Devid Label,Sprayground,MC2 Saint Barth,P448'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and send
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          LIVE: ${{ inputs.live }}
+          MARKETS: ${{ inputs.markets }}
+          REUSE: ${{ inputs.reuse }}
+          EXCL: ${{ inputs.exclude }}
+        run: |
+          set -uo pipefail
+          mkdir -p ops/amazon/eu
+          cat > /tmp/r.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const H="https://devidlabel-ai-assistant-backend.devidlabel.workers.dev";
+          const hdr={Authorization:"Bearer "+T,"Content-Type":"application/json"};
+          const MAP="ops/amazon/eu/asin-map.json";
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          async function jget(u){for(let k=0;k<4;k++){try{const r=await fetch(u,{headers:hdr});const j=await r.json();if(j.ok)return j;}catch(e){}await sleep(2000);}return null;}
+          async function jpost(p,b){for(let k=0;k<3;k++){try{const r=await fetch(H+p,{method:"POST",headers:hdr,body:JSON.stringify(b)});const j=await r.json();if(j.ok)return j;}catch(e){}await sleep(3000);}return null;}
+          (async()=>{
+            let map;
+            if(process.env.REUSE==="true"&&fs.existsSync(MAP)){map=JSON.parse(fs.readFileSync(MAP,"utf8"));}
+            else{
+              const ex=process.env.EXCL.split(",").map(s=>s.trim().toLowerCase());
+              let after=null,elig=[];
+              for(;;){
+                const j=await jget(H+"/internal/amazon/shopify-eligible-page"+(after?"?after="+encodeURIComponent(after):""));
+                if(!j){console.log("page fail");break;}
+                for(const e of j.eligible_variants)if(!ex.includes((e.vendor||"").trim().toLowerCase())&&e.price)elig.push(e);
+                if(!j.has_more)break;after=j.next_cursor;
+              }
+              console.log("eligible target",elig.length);
+              const bySku={};for(const e of elig)bySku[e.sku]=e;
+              const skus=Object.keys(bySku);
+              map=[];
+              for(let i=0;i<skus.length;i+=25){
+                const j=await jpost("/internal/amazon/gpsr-batch",{mode:"DIAG",skus:skus.slice(i,i+25)});
+                if(!j){console.log("diag fail",i);continue;}
+                for(const x of (j.results||j.items||[])){const e=bySku[x.sku];if(x.asin&&e)map.push({sku:x.sku,asin:x.asin,vendor:e.vendor,price:e.price,qty:e.inventory_quantity,status:x.status});}
+                if(i%250===0)console.log("diag",i,map.length);
+              }
+              fs.writeFileSync(MAP,JSON.stringify(map));
+            }
+            console.log("asin map",map.length);
+            const byV={};for(const m of map)byV[m.vendor]=(byV[m.vendor]||0)+1;console.log(JSON.stringify(byV));
+            const out={};
+            const markets=process.env.MARKETS.split(",");
+            await Promise.all(markets.map(async mk=>{
+              const items=map.map(m=>({sku:m.sku,productType:"PRODUCT",attributes:{
+                merchant_suggested_asin:[{value:m.asin,marketplace_id:"X"}],
+                condition_type:[{value:"new_new",marketplace_id:"X"}],
+                purchasable_offer:[{marketplace_id:"X",currency:"EUR",our_price:[{schedule:[{value_with_tax:+m.price}]}]}],
+                fulfillment_availability:[{fulfillment_channel_code:"DEFAULT",quantity:m.qty,marketplace_id:"X"}]}}));
+              const res=[];
+              for(let i=0;i<items.length;i+=40){
+                const j=await jpost("/internal/amazon/create-listing",{mode:"PREVIEW",marketplace:mk,requirements:"LISTING_OFFER_ONLY",productType:"PRODUCT",items:items.slice(i,i+40)});
+                if(j)res.push(...j.results);else res.push(...items.slice(i,i+40).map(x=>({sku:x.sku,err:1})));
+              }
+              const ok=new Set(res.filter(r=>!r.err&&(!r.errors||!r.errors.length)).map(r=>r.sku));
+              const sum={};for(const r of res){const k=r.err?"ERR":(ok.has(r.sku)?"VALID":(r.errors[0]||"").slice(0,70));sum[k]=(sum[k]||0)+1;}
+              let live=0;
+              if(process.env.LIVE==="true"){
+                const li=items.filter(x=>ok.has(x.sku));
+                for(let i=0;i<li.length;i+=40){
+                  const j=await jpost("/internal/amazon/create-listing",{mode:"LIVE",confirm:"INVIA",marketplace:mk,requirements:"LISTING_OFFER_ONLY",productType:"PRODUCT",items:li.slice(i,i+40)});
+                  if(j)live+=j.results.filter(r=>r.status==="ACCEPTED").length;
+                }
+              }
+              out[mk]={sum,live_accepted:live,errs:res.filter(r=>r.errors&&r.errors.length).slice(0,40).map(r=>({sku:r.sku,e:r.errors.map(x=>x.slice(0,200))}))};
+              console.log(mk,JSON.stringify(sum),"live",live);
+            }));
+            fs.writeFileSync("ops/amazon/eu/rollout-result.json",JSON.stringify(out));
+          })();
+          JS
+          node /tmp/r.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do
+            git add ops/amazon/eu
+            git commit -qm 'Record EU rollout' || break
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
