@@ -1,0 +1,30 @@
+name: Amazon inspect SKU
+on:
+  workflow_dispatch:
+    inputs:
+      skus: {description: 'comma SKUs (max 5)', default: ''}
+      marketplace: {description: 'IT/DE/FR/ES', default: 'IT'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-inspect
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          SK: ${{ inputs.skus }}
+          MK: ${{ inputs.marketplace }}
+        run: |
+          T=$(printf %s "$T0" | tr -d "\r\n\t ")
+          node -e '
+            const b={mode:"INSPECT",marketplace:process.env.MK,skus:process.env.SK.split(",").slice(0,5)};
+            require("fs").writeFileSync("/tmp/b.json",JSON.stringify(b));'
+          curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" --data @/tmp/b.json https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch -o /tmp/o.json
+          mkdir -p ops/amazon/eu; cp /tmp/o.json ops/amazon/eu/inspect-latest.json
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3; do git add ops/amazon/eu/inspect-latest.json; git commit -qm 'inspect result' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 4; done
