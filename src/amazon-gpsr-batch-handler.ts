@@ -99,11 +99,11 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   }
   if (input.mode === "INSPECT") {
     const out: Row[] = [];
-    for (const sku of skus.slice(0, 5)) {
+    for (const sku of skus.slice(0, 40)) {
       const g = await amz("GET", HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + MARKET + "&includedData=summaries,attributes,issues&issueLocale=en_US", token);
       const a = obj(g.json?.attributes);
       const keep: Row = {};
-      for (const k of Object.keys(a)) if (/gpsr|dsa|safety|warning|manufacturer|responsible|compliance|country/i.test(k)) keep[k] = a[k];
+      for (const k of Object.keys(a)) if (/gpsr|dsa|safety|warning|manufacturer|responsible|compliance|country|item_name|^color|^brand|^size/i.test(k)) keep[k] = a[k];
       const is = Array.isArray(g.json?.issues) ? (g.json?.issues as unknown[]).map(obj) : [];
       const sm = Array.isArray(g.json?.summaries) ? obj((g.json?.summaries as unknown[])[0]) : {};
       out.push({ sku, http: g.status, status: sm.status, productType: sm.productType, attrs: keep, issues: is.map((x) => ({ code: x.code, severity: x.severity, attributeNames: x.attributeNames, message: String(x.message).slice(0, 300) })).slice(0, 8) });

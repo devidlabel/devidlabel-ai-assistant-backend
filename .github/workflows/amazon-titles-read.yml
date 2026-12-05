@@ -1,0 +1,38 @@
+name: Amazon read IT titles
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amazon-inspect
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          cat > /tmp/t.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const skus=Object.keys(JSON.parse(fs.readFileSync("ops/amazon/eu/title-missing.json","utf8")));
+          const out={};
+          (async()=>{
+            for(let i=0;i<skus.length;i+=40){
+              try{const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify({mode:"INSPECT",marketplace:"IT",skus:skus.slice(i,i+40)})});
+              const j=await r.json();
+              for(const x of j.results||[]){const a=x.attrs||{};const g=k=>a[k]&&a[k][0]&&(a[k][0].value||a[k][0].name);out[x.sku]={t:g("item_name"),b:g("brand"),c:g("color"),s:g("size"),pt:x.productType};}
+              }catch(e){console.log("err",i,String(e).slice(0,80));}
+            }
+            fs.writeFileSync("ops/amazon/eu/it-titles.json",JSON.stringify(out));console.log(Object.keys(out).length);
+          })();
+          JS
+          node /tmp/t.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3; do git add ops/amazon/eu; git commit -qm 'IT titles' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 4; done
