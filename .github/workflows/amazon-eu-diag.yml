@@ -1,0 +1,48 @@
+name: Amazon EU diag (status and issues per market)
+on:
+  workflow_dispatch:
+    inputs:
+      markets: {description: 'comma list', default: 'DE,FR,ES'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-eu-diag
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diag
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MARKETS: ${{ inputs.markets }}
+        run: |
+          cat > /tmp/d.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const map=JSON.parse(fs.readFileSync("ops/amazon/eu/asin-map.json","utf8"));
+          const vend={};for(const x of map)vend[x.sku]=x.vendor;
+          const skus=map.map(x=>x.sku);
+          const out={};
+          (async()=>{
+            await Promise.all(process.env.MARKETS.split(",").map(async mk=>{
+              const rows=[];
+              for(let i=0;i<skus.length;i+=25){
+                let j=null;
+                for(let k=0;k<2&&!j;k++){try{const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify({mode:"DIAG",marketplace:mk,skus:skus.slice(i,i+25)})});const x=await r.json();if(x.ok)j=x;}catch(e){}}
+                if(!j)continue;
+                for(const x of j.results||[])rows.push({s:x.sku,v:vend[x.sku],h:x.http,st:(x.status||[]).join("+"),i:(x.issues||[]).map(t=>t.split(":")[0]).slice(0,3).join(",")});
+              }
+              out[mk]=rows;console.log(mk,rows.length);
+            }));
+            fs.writeFileSync("ops/amazon/eu/eu-diag.json",JSON.stringify(out));
+          })();
+          JS
+          node /tmp/d.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do git add ops/amazon/eu; git commit -qm 'EU diag' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 5; done
