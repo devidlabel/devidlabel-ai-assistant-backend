@@ -68,7 +68,7 @@ jobs:
               const items=map.map(m=>({sku:m.sku,productType:"PRODUCT",attributes:{
                 merchant_suggested_asin:[{value:m.asin,marketplace_id:"X"}],
                 condition_type:[{value:"new_new",marketplace_id:"X"}],
-                purchasable_offer:[{marketplace_id:"X",currency:"EUR",our_price:[{schedule:[{value_with_tax:+m.price}]}]}],
+                purchasable_offer:[{marketplace_id:"X",currency:"EUR",our_price:[{schedule:[{value_with_tax:+m.price}]}],minimum_seller_allowed_price:[{schedule:[{value_with_tax:Math.round(m.price*50)/100}]}],maximum_seller_allowed_price:[{schedule:[{value_with_tax:Math.round(m.price*200)/100}]}]}],
                 fulfillment_availability:[{fulfillment_channel_code:"DEFAULT",quantity:m.qty,marketplace_id:"X"}]}}));
               const res=[];
               for(let i=0;i<items.length;i+=40){
