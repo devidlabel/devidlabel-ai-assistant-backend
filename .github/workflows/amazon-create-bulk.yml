@@ -1,0 +1,65 @@
+name: Amazon create bulk (IT, non-live SKUs, batched)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'PREVIEW or LIVE', default: 'PREVIEW'}
+      files: {description: 'spec files comma', default: 'brands1,brands2,brands3,brands4,brands5,brands6,shoes1'}
+      brands: {description: 'brand allow-list (comma, empty=all)', default: ''}
+      only_notlive: {description: 'skip SKUs already BUYABLE per diag-all.json', default: 'true'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          FILES: ${{ inputs.files }}
+          BRANDS: ${{ inputs.brands }}
+          NOTLIVE: ${{ inputs.only_notlive }}
+        run: |
+          cat > /tmp/c.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const live=new Set();
+          if(process.env.NOTLIVE==="true"){try{for(const x of JSON.parse(fs.readFileSync("ops/amazon/gpsr/diag-all.json","utf8")))if((x.status||[]).includes("BUYABLE"))live.add(x.sku);}catch(e){}}
+          const br=(process.env.BRANDS||"").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+          const items=[];
+          for(const f of process.env.FILES.split(",")){
+            const d=JSON.parse(fs.readFileSync("ops/amazon/create/"+f.trim()+".json","utf8"));
+            for(const it of d.items||[]){
+              const b=((it.attributes.brand||[{}])[0].value||"").toLowerCase();
+              if(br.length&&!br.includes(b))continue;
+              if(live.has(it.sku))continue;
+              items.push({sku:it.sku,productType:it.productType,attributes:it.attributes});
+            }
+          }
+          console.log("items",items.length,"skipped live",live.size);
+          (async()=>{
+            const res=[];
+            for(let i=0;i<items.length;i+=40){
+              const body={mode:process.env.MODE,marketplace:"IT",requirements:"LISTING",productType:"PANTS",items:items.slice(i,i+40)};
+              if(process.env.MODE==="LIVE")body.confirm="INVIA";
+              let j=null;
+              for(let k=0;k<2&&!j;k++){try{const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/create-listing",{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify(body)});const x=await r.json();if(x.results)j=x;}catch(e){}}
+              if(j)res.push(...j.results);else res.push(...items.slice(i,i+40).map(x=>({sku:x.sku,err:1})));
+            }
+            const sum={};for(const r of res){const k=r.err?"ERR":(r.status||"?")+":"+((r.errors||[])[0]||"ok").slice(0,70);sum[k]=(sum[k]||0)+1;}
+            fs.mkdirSync("ops/amazon/create-results",{recursive:true});
+            fs.writeFileSync("ops/amazon/create-results/bulk-"+process.env.MODE+".json",JSON.stringify({sum,res:res.map(r=>({sku:r.sku,st:r.status,e:(r.errors||[]).slice(0,2).map(x=>x.slice(0,160))}))}));
+            console.log(JSON.stringify(sum,null,1));
+          })();
+          JS
+          node /tmp/c.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do git add ops/amazon/create-results; git commit -qm 'Bulk create result' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 5; done
