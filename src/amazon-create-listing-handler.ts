@@ -87,9 +87,14 @@ export async function handleAmazonCreateListingRequest(request: Request, env: En
   for (const it of items) {
     const sku = typeof it.sku === "string" ? it.sku : "";
     if (!sku || sku.length > 80) { results.push({ sku, error: "bad_sku" }); continue; }
-    const body = { productType: typeof it.productType === "string" ? it.productType : productType, requirements: reqs, attributes: o(swapMarket(o(it.attributes), mk.id)) };
+    const isPatch = input.method === "PATCH";
+    const ptype = typeof it.productType === "string" ? it.productType : productType;
+    const swapped = o(swapMarket(o(it.attributes), mk.id));
+    const body = isPatch
+      ? { productType: ptype, patches: Object.entries(swapped).map(([k, v]) => ({ op: "replace", path: "/attributes/" + k, value: v })) }
+      : { productType: ptype, requirements: reqs, attributes: swapped };
     const u = HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + mk.id + "&issueLocale=" + mk.locale + (mode === "LIVE" ? "" : "&mode=VALIDATION_PREVIEW");
-    const r = await call("PUT", u, token, body);
+    const r = await call(isPatch ? "PATCH" : "PUT", u, token, body);
     const issues = Array.isArray(r.json.issues) ? (r.json.issues as unknown[]).map(o) : [];
     results.push({
       sku, http: r.status, status: r.json.status, submissionId: r.json.submissionId,

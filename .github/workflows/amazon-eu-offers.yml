@@ -7,6 +7,7 @@ on:
       spec: {description: 'Spec path', default: 'ops/amazon/eu/offers.json'}
       offset: {description: 'start', default: '0'}
       count: {description: 'how many', default: '1000'}
+      method: {description: 'PUT or PATCH', default: 'PUT'}
 permissions:
   contents: write
 concurrency:
@@ -26,6 +27,7 @@ jobs:
           SPEC: ${{ inputs.spec }}
           OFFSET: ${{ inputs.offset }}
           COUNT: ${{ inputs.count }}
+          METHOD: ${{ inputs.method }}
         run: |
           set -euo pipefail
           T=$(printf %s "$DAILY_PULSE_ACCESS_TOKEN" | tr -d "\r\n\t ")
@@ -38,7 +40,7 @@ jobs:
             (async()=>{
               const res=[];
               for(let i=0;i<all.length;i+=40){
-                const body={mode:process.env.MODE,marketplace:process.env.MKT,requirements:"LISTING_OFFER_ONLY",productType:"PANTS",items:all.slice(i,i+40).map(({blk,...r})=>r)};
+                const body={mode:process.env.MODE,marketplace:process.env.MKT,requirements:"LISTING_OFFER_ONLY",method:process.env.METHOD||"PUT",productType:"PANTS",items:all.slice(i,i+40).map(({blk,...r})=>r)};
                 if(process.env.MODE==="LIVE")body.confirm="INVIA";
                 try{
                   const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/create-listing",{method:"POST",headers:{Authorization:"Bearer "+process.env.T,"Content-Type":"application/json"},body:JSON.stringify(body)});
