@@ -10,7 +10,8 @@ import { handleAmazonCreateListingRequest } from "./amazon-create-listing-handle
 type Env = AmazonCredentials & { DAILY_PULSE_ACCESS_TOKEN?: string; AMAZON_SP_API_SELLER_ID?: string };
 type Row = Record<string, unknown>;
 const HOST = "https://sellingpartnerapi-eu.amazon.com";
-const MARKET = "APJ6JRA9NG5V4";
+const MARKETS: Record<string, string> = { IT: "APJ6JRA9NG5V4", DE: "A1PA6795UKMFR9", FR: "A13V1IB3VIYZZH", ES: "A1RKKUPIHCS9HS" };
+let MARKET = MARKETS.IT;
 const MAX_PREVIEW = 100;
 const MAX_LIVE = 25;
 
@@ -59,6 +60,7 @@ export async function handleAmazonGpsrBatchRequest(request: Request, env: Env): 
   try { rawBody = await request.text(); input = obj(JSON.parse(rawBody)); } catch (e) { return respond({ ok: false, error: "invalid_json", received_length: rawBody.length, content_type: request.headers.get("content-type"), detail: String(e).slice(0, 120), head: rawBody.slice(0, 40) }, 400); }
   const live = input.mode === "LIVE";
   if (live && input.confirm !== "INVIA") return respond({ ok: false, error: "live_requires_confirm" }, 400);
+  MARKET = MARKETS[typeof input.marketplace === "string" ? input.marketplace : "IT"] || MARKETS.IT;
   const skus = Array.isArray(input.skus) ? input.skus.filter((s): s is string => typeof s === "string" && s.length > 0 && s.length <= 80) : [];
   if (skus.length === 0 || skus.length > (live ? MAX_LIVE : MAX_PREVIEW)) return respond({ ok: false, error: "invalid_sku_count", max: live ? MAX_LIVE : MAX_PREVIEW }, 400);
   const mfr = typeof input.manufacturer === "string" ? input.manufacturer.trim() : "";
