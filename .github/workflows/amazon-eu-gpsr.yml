@@ -1,0 +1,70 @@
+name: Amazon EU GPSR patch (existing listings)
+on:
+  workflow_dispatch:
+    inputs:
+      live: {description: 'true = write', default: 'false'}
+      markets: {description: 'comma list', default: 'DE,FR,ES'}
+      limit: {description: 'max SKUs per market (0=all)', default: '0'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          LIVE: ${{ inputs.live }}
+          MARKETS: ${{ inputs.markets }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -uo pipefail
+          cat > /tmp/g.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const GC=JSON.parse(fs.readFileSync("ops/amazon/eu/gpsr-contacts.json","utf8"));
+          let map=JSON.parse(fs.readFileSync("ops/amazon/eu/asin-map.json","utf8"));
+          const seen=new Set(map.map(x=>x.sku));
+          for(const f of ["ops/amazon/eu/asin-map-only.json"]){try{for(const x of JSON.parse(fs.readFileSync(f,"utf8")))if(!seen.has(x.sku)){map.push(x);seen.add(x.sku);}}catch(e){}}
+          map=map.filter(x=>GC[(x.vendor||"").toLowerCase()]);
+          const lim=+process.env.LIMIT; if(lim>0)map=map.slice(0,lim);
+          const live=process.env.LIVE==="true";
+          const out={};
+          (async()=>{
+            await Promise.all(process.env.MARKETS.split(",").map(async mk=>{
+              const by={};for(const x of map){(by[x.vendor]=by[x.vendor]||[]).push(x.sku);}
+              const sum={};
+              for(const [v,skus] of Object.entries(by)){
+                const [m,rp]=GC[v.toLowerCase()];
+                for(let i=0;i<skus.length;i+=25){
+                  const body={mode:live?"LIVE":"PREVIEW",marketplace:mk,skus:skus.slice(i,i+25),manufacturer:m,responsible:rp||m,overwrite:false,attest:true};
+                  if(live)body.confirm="INVIA";
+                  let j=null;
+                  for(let k=0;k<2&&!j;k++){try{const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify(body)});const x=await r.json();if(x.ok)j=x;}catch(e){}}
+                  if(!j){sum["ERR"]=(sum["ERR"]||0)+25;continue;}
+                  for(const x of j.results||[]){const key=x.status+(x.status==="PREVIEW_NOT_VALID"?":"+((x.preview_errors||[])[0]||"").slice(0,60):"");sum[key]=(sum[key]||0)+1;}
+                }
+              }
+              out[mk]=sum;console.log(mk,JSON.stringify(sum));
+            }));
+            fs.writeFileSync("ops/amazon/eu/gpsr-result.json",JSON.stringify(out));
+          })();
+          JS
+          node /tmp/g.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do
+            git add ops/amazon/eu
+            git commit -qm 'Record EU GPSR result' || break
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
