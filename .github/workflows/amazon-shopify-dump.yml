@@ -1,0 +1,41 @@
+name: Amazon Shopify variants dump (sku, vendor, barcode, price, qty)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amazon-inspect
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dump
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          cat > /tmp/s.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const H="https://devidlabel-ai-assistant-backend.devidlabel.workers.dev";
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          (async()=>{
+            let after=null;const out=[];
+            for(;;){
+              let j=null;
+              for(let k=0;k<4&&!j;k++){try{const r=await fetch(H+"/internal/amazon/shopify-eligible-page"+(after?"?after="+encodeURIComponent(after):""),{headers:{Authorization:"Bearer "+T}});const x=await r.json();if(x.ok)j=x;}catch(e){}if(!j)await sleep(2000);}
+              if(!j)break;
+              for(const e of j.eligible_variants)out.push({s:e.sku,v:e.vendor,b:e.barcode,p:e.price,q:e.inventory_quantity});
+              if(!j.has_more)break;after=j.next_cursor;
+            }
+            fs.mkdirSync("ops/amazon/eu",{recursive:true});fs.writeFileSync("ops/amazon/eu/shopify-variants.json",JSON.stringify(out));
+            console.log(out.length,out.filter(x=>x.b).length);
+          })();
+          JS
+          node /tmp/s.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3; do git add ops/amazon/eu; git commit -qm 'Shopify variants dump' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 4; done
