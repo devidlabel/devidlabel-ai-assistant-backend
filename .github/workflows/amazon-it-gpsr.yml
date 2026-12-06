@@ -1,0 +1,59 @@
+name: Amazon IT GPSR patch (SKUs with 100632 per diag-all)
+on:
+  workflow_dispatch:
+    inputs:
+      live: {description: 'true = write', default: 'true'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          LIVE: ${{ inputs.live }}
+        run: |
+          cat > /tmp/i.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const GC=JSON.parse(fs.readFileSync("ops/amazon/eu/gpsr-contacts.json","utf8"));
+          const brand={};
+          for(const f of fs.readdirSync("ops/amazon/create").filter(x=>/^(brands\d|shoes1)\.json$/.test(x))){
+            for(const it of JSON.parse(fs.readFileSync("ops/amazon/create/"+f,"utf8")).items||[]){try{brand[it.sku]=it.attributes.brand[0].value.toLowerCase();}catch(e){}}
+          }
+          const diag=JSON.parse(fs.readFileSync("ops/amazon/gpsr/diag-all.json","utf8"));
+          const by={};let nocontact={};
+          for(const x of diag){
+            if(!(x.issues||[]).some(i=>i.startsWith("100632")))continue;
+            const b=brand[x.sku];if(!b||!GC[b]){nocontact[b||"?"]=(nocontact[b||"?"]||0)+1;continue;}
+            (by[b]=by[b]||[]).push(x.sku);
+          }
+          console.log("nocontact",JSON.stringify(nocontact));
+          const sum={};
+          (async()=>{
+            for(const [b,skus] of Object.entries(by)){
+              const [m,rp]=GC[b];
+              for(let i=0;i<skus.length;i+=25){
+                const body={mode:process.env.LIVE==="true"?"LIVE":"PREVIEW",marketplace:"IT",skus:skus.slice(i,i+25),manufacturer:m,responsible:rp||m,overwrite:false,attest:true};
+                if(process.env.LIVE==="true")body.confirm="INVIA";
+                let j=null;for(let k=0;k<2&&!j;k++){try{const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify(body)});const x=await r.json();if(x.ok)j=x;}catch(e){}}
+                if(!j){sum.ERR=(sum.ERR||0)+25;continue;}
+                for(const x of j.results||[]){const k=b+":"+x.status;sum[k]=(sum[k]||0)+1;}
+              }
+            }
+            fs.mkdirSync("ops/amazon/eu",{recursive:true});fs.writeFileSync("ops/amazon/eu/it-gpsr-result.json",JSON.stringify({sum,nocontact}));
+            console.log(JSON.stringify(sum,null,1));
+          })();
+          JS
+          node /tmp/i.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do git add ops/amazon/eu; git commit -qm 'IT GPSR result' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 5; done
