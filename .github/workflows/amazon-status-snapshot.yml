@@ -1,0 +1,43 @@
+name: Amazon status snapshot (read only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/amazon-status-snapshot.yml'
+      - 'scripts/amazon-status-snapshot.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-status-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Snapshot (read only)
+        env:
+          DAILY_PULSE_ACCESS_TOKEN: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: node scripts/amazon-status-snapshot.mjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p /tmp/keep; cp -r ops/amazon/status /tmp/keep/ 2>/dev/null || true; cp ops/amazon/shopify-audit-latest.json /tmp/keep/ 2>/dev/null || true
+          for a in 1 2 3 4 5; do
+            git fetch -q origin main; git checkout -q -B status-write origin/main
+            mkdir -p ops/amazon/status; cp -r /tmp/keep/status/. ops/amazon/status/ 2>/dev/null || true; cp /tmp/keep/shopify-audit-latest.json ops/amazon/ 2>/dev/null || true
+            git add ops/amazon/status ops/amazon/shopify-audit-latest.json
+            git diff --cached --quiet && break
+            git commit -qm 'Amazon status snapshot'
+            git push -q origin HEAD:main && break; sleep 5
+          done
