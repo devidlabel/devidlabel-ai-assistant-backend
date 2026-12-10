@@ -4117,6 +4117,30 @@
      "price": 361.9
     }
    ]
+  },
+  {
+   "id": "2026-12-10-de-sprayground-apparel-preview1",
+   "kind": "put",
+   "mode": "PREVIEW",
+   "marketplace": "DE",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-apparel-de.json"
+  },
+  {
+   "id": "2026-12-10-fr-sprayground-apparel-preview1",
+   "kind": "put",
+   "mode": "PREVIEW",
+   "marketplace": "FR",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-apparel-fr.json"
+  },
+  {
+   "id": "2026-12-10-es-sprayground-apparel-preview1",
+   "kind": "put",
+   "mode": "PREVIEW",
+   "marketplace": "ES",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-apparel-es.json"
   }
  ]
 }
