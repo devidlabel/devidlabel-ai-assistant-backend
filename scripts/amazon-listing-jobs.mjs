@@ -7,6 +7,7 @@
 //   diag    -> /internal/amazon/gpsr-batch mode DIAG (status + error codes)
 // mode PREVIEW validates only; mode LIVE writes (confirm INVIA added here).
 import fs from "node:fs";
+import { execSync } from "node:child_process";
 
 const BASE = "https://devidlabel-ai-assistant-backend.devidlabel.workers.dev";
 const T = (process.env.T0 || "").replace(/[\r\n\t ]/g, "");
@@ -149,18 +150,21 @@ async function runMatchOffers(job) {
   const skip = new Set((job.skip_vendors || []).map((x) => x.toLowerCase()));
   const cand = [];
   const notes = { not_eligible: 0, bad_ean: 0, skipped_vendor: 0 };
-  for (const sku of job.skus) {
+  const known = new Map((job.pairs || []).map((p) => [p.sku, p.asin]));
+  for (const sku of job.pairs ? [...known.keys()] : job.skus) {
     const v = sh.get(sku);
     if (!v) { notes.not_eligible++; continue; }
     if (skip.has((v.vendor || "").toLowerCase())) { notes.skipped_vendor++; continue; }
     const ean = String(v.barcode || "").trim();
+    if (known.has(sku)) { cand.push({ sku, v, ean: "ASIN:" + known.get(sku), asin: known.get(sku) }); continue; }
     if (!validEan13(ean)) { notes.bad_ean++; continue; }
     cand.push({ sku, v, ean });
   }
   const byEan = new Map();
   for (const c of cand) byEan.set(c.ean, (byEan.get(c.ean) || []).concat(c));
-  const eans = [...byEan.keys()];
+  const eans = [...byEan.keys()].filter((e) => !e.startsWith("ASIN:"));
   const match = new Map();
+  for (const c of cand) if (c.asin) match.set(c.ean, { ean: c.ean, state: "EXACT_ONE", asins: [c.asin] });
   for (let i = 0; i < eans.length; i += 20) {
     const u = new URL(BASE + "/internal/amazon/catalog-eans");
     u.searchParams.set("marketplace", mk);
@@ -198,8 +202,13 @@ async function runMatchOffers(job) {
   fs.writeFileSync(specPath, JSON.stringify({ items }));
   console.log("match", JSON.stringify({ notes, states, offers: items.length }));
   let submit = null;
-  if (job.mode && items.length) submit = await runListing({ ...job, kind: "put", requirements: "LISTING_OFFER_ONLY", spec: specPath });
-  return { sum: { notes, states, offers: items.length, submit: submit && submit.sum }, res: submit ? submit.res : [] };
+  let live = null;
+  if (job.mode === "PREVIEW_THEN_LIVE" && items.length) {
+    submit = await runListing({ ...job, mode: "PREVIEW", kind: "put", requirements: "LISTING_OFFER_ONLY", spec: specPath, offset: 0, count: 0, only: null });
+    const ok = submit.res.filter((r) => r.http === 200 && !(r.e || []).length).map((r) => r.sku);
+    if (ok.length) live = await runListing({ ...job, mode: "LIVE", kind: "put", requirements: "LISTING_OFFER_ONLY", spec: specPath, only: ok, offset: 0, count: 0 });
+  } else if (job.mode && items.length) submit = await runListing({ ...job, kind: "put", requirements: "LISTING_OFFER_ONLY", spec: specPath });
+  return { sum: { notes, states, offers: items.length, submit: submit && submit.sum, live: live && live.sum }, res: submit ? submit.res : [], live: live ? live.res : [] };
 }
 
 const q = JSON.parse(fs.readFileSync(QUEUE, "utf8"));
@@ -214,4 +223,12 @@ for (const job of q.jobs || []) {
     : job.kind === "match_offers" ? await runMatchOffers(job) : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
   console.log(job.id, JSON.stringify(out.sum, null, 1));
+  if (process.env.PUSH_EACH === "1") {
+    for (let a = 0; a < 5; a++) {
+      try {
+        execSync("git add ops/amazon/jobs/results && (git commit -qm 'Amazon job " + job.id + "' || true) && git pull -q --rebase origin main && git push -q origin HEAD:main", { stdio: "inherit" });
+        break;
+      } catch (e) { await sleep(4000); }
+    }
+  }
 }

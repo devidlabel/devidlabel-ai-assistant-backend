@@ -2244,6 +2244,1057 @@
     "RFR_B31908_MA9083_A00010_UN"
    ],
    "wait_minutes": 20
+  },
+  {
+   "id": "2026-12-10-de-rollout-it-active",
+   "kind": "match_offers",
+   "marketplace": "DE",
+   "mode": "PREVIEW_THEN_LIVE",
+   "pairs": [
+    {
+     "sku": "RFR_W53800_NY2303_E06107_S",
+     "asin": "B0HPY8J51M"
+    },
+    {
+     "sku": "RFR_W53800_NY2303_E06107_M",
+     "asin": "B0HPYGHFY7"
+    },
+    {
+     "sku": "RFR_W53800_NY2303_E06107_L",
+     "asin": "B0HPYCSRLX"
+    },
+    {
+     "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+     "asin": "B0FXMFJPVL"
+    },
+    {
+     "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU",
+     "asin": "B0FXMJ7Q7K"
+    },
+    {
+     "sku": "RFR_G92708_NY0185_E04010_XXL",
+     "asin": "B0G2CWW45Z"
+    },
+    {
+     "sku": "MBU_S6CMMABE026_412_L",
+     "asin": "B0GS74DDFX"
+    },
+    {
+     "sku": "COL_IN252214_2YO_99_44",
+     "asin": "B0HTFTX3WZ"
+    },
+    {
+     "sku": "FWM_2020101-70-1A08_41_EU",
+     "asin": "B00YZXQBYW"
+    },
+    {
+     "sku": "FWM_2020101-70-1A08_42_EU",
+     "asin": "B0HHHTW5WF"
+    },
+    {
+     "sku": "FWM_2020101-70-1A08_43_EU",
+     "asin": "B0HHHNZYGB"
+    },
+    {
+     "sku": "4B12_PLAYNEW_D2026_38_EU",
+     "asin": "B0HTXD2TTT"
+    },
+    {
+     "sku": "4B12_PLAYNEWSKY_D2041_38_EU",
+     "asin": "B0HTWWKSM8"
+    },
+    {
+     "sku": "4B12_HYPER_U3012_44_EU",
+     "asin": "B0HTX52JK5"
+    },
+    {
+     "sku": "4B12_HYPER_U3027_40_EU",
+     "asin": "B0HTWK2GWS"
+    },
+    {
+     "sku": "4B12_HYPER_U3027_41_EU",
+     "asin": "B0HTX6TLL9"
+    },
+    {
+     "sku": "4B12_HYPER_U3027_42_EU",
+     "asin": "B0HTX327DW"
+    },
+    {
+     "sku": "KWAY_K5122SW_B0A_XXXL",
+     "asin": "B0HRZTSKSJ"
+    },
+    {
+     "sku": "KWAY_K6133HW_B0A_M",
+     "asin": "B0HRVXPKVM"
+    },
+    {
+     "sku": "KWAY_K6133HW_B0A_XL",
+     "asin": "B0HRVDBBBG"
+    },
+    {
+     "sku": "KWAY_K21515W_USY_XXXL",
+     "asin": "B0HS1FGT6C"
+    },
+    {
+     "sku": "KWAY_K21516W_K89_XXXL",
+     "asin": "B0HS1QTP38"
+    },
+    {
+     "sku": "KWAY_K21516W_WMR_XXXL",
+     "asin": "B0HS1FJWBR"
+    },
+    {
+     "sku": "KWAY_K4157FW_XBE_M",
+     "asin": "B0HQ1KW896"
+    },
+    {
+     "sku": "KWAY_K8127WW_AGQ_XL",
+     "asin": "B0HRVD7D41"
+    },
+    {
+     "sku": "KWAY_K8127XW_DC4_L",
+     "asin": "B0HRVWS2G8"
+    },
+    {
+     "sku": "RFR_W52500_NY0185_G06000_S",
+     "asin": "B0HPYFQGBS"
+    },
+    {
+     "sku": "RFR_G00808_XT3792_G06000_S",
+     "asin": "B0HPYLG4ML"
+    },
+    {
+     "sku": "RFR_G00808_XT3792_G06000_M",
+     "asin": "B0HPYHQLG3"
+    },
+    {
+     "sku": "RFR_G00808_XT3792_G06000_XL",
+     "asin": "B0HPYL19KS"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_S",
+     "asin": "B0HNPPB3GL"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_M",
+     "asin": "B0HNPRYS49"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_L",
+     "asin": "B0HNPMLMNW"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_XL",
+     "asin": "B0HNPSRCZF"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_A00152_XS",
+     "asin": "B0HPY3ZL7L"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_A00152_S",
+     "asin": "B0HPYD1JTY"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_XS",
+     "asin": "B0HPYKQD2S"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_S",
+     "asin": "B0HPYF62PV"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_M",
+     "asin": "B0HPYDZS82"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_H01911_XS",
+     "asin": "B0HPY554XV"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_H01911_S",
+     "asin": "B0HPYBRT2Q"
+    },
+    {
+     "sku": "RFR_W98108_RA0035_H01911_XS",
+     "asin": "B0HPY4STNS"
+    },
+    {
+     "sku": "RFR_W99218_XT3790_G06000_XS",
+     "asin": "B0HPY7NM9W"
+    },
+    {
+     "sku": "RFR_W99218_XT3790_G06000_S",
+     "asin": "B0HPYGYN24"
+    },
+    {
+     "sku": "RFR_W99218_XT3790_G06000_M",
+     "asin": "B0HPYRGLFQ"
+    },
+    {
+     "sku": "RFR_W99218_XT3790_G06000_L",
+     "asin": "B0HPYFHZ7H"
+    },
+    {
+     "sku": "ECO_MCMGAKNBAYON0666W26_361_XL",
+     "asin": "B0HGMHR3M4"
+    },
+    {
+     "sku": "ECO_MCWGAJKVERIN0987W26_420_L",
+     "asin": "B0HNWQL8NW"
+    },
+    {
+     "sku": "RNS_15580_CND",
+     "asin": "B0HGPFMTHJ"
+    },
+    {
+     "sku": "MBU_COMAF261024UNICA0969",
+     "asin": "B0HTW2P1FN"
+    },
+    {
+     "sku": "COL_11000050_8ZR_378_54",
+     "asin": "B0HTFZLZ41"
+    },
+    {
+     "sku": "COL_20000014_1JX_624_40",
+     "asin": "B0HTFMSN7J"
+    },
+    {
+     "sku": "COL_20000014_1JX_624_44",
+     "asin": "B0HTFMBDH4"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_40",
+     "asin": "B0HTG3VNXG"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_42",
+     "asin": "B0HTFTH5LF"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_44",
+     "asin": "B0HTFQNVX6"
+    },
+    {
+     "sku": "COL_22000013_2YO_99_44",
+     "asin": "B0HTFZ1MGT"
+    },
+    {
+     "sku": "COL_22000020_2YO_636_44",
+     "asin": "B0HTFXVV58"
+    }
+   ],
+   "skip_vendors": [
+    "Devid Label",
+    "Kangol"
+   ]
+  },
+  {
+   "id": "2026-12-10-de-diag-inactive-it-active",
+   "kind": "diag",
+   "marketplace": "DE",
+   "skus": [
+    "BST_BC2143 RST BLK_38.5 EU",
+    "GOB_137-0043-BLK_S",
+    "GOB_137-0043-BLK_M",
+    "GST_D27173-D969_H590_M",
+    "RNS_21490_BLACK_S",
+    "RNS_21490_BLACK_M",
+    "MC2_SHBM0002_00509I",
+    "RFR_G92708_NY0185_A00140_L",
+    "RLU_714844759001_BLACK_M",
+    "RLU_714844759001_BLACK_XL",
+    "RLU_714844759001_BLACK_XXL",
+    "RLU_714P03152001_BLACK_XL",
+    "RLU_714844759004_WHITE_S",
+    "RLU_714844759004_WHITE_M",
+    "RLU_714844759004_WHITE_L",
+    "MC2_SIK0001 00245H_M",
+    "MC2_QUE0010_02226I_S",
+    "MC2_CBF0001_00587L",
+    "RLU_714844759002_NAVY_S",
+    "RLU_714844759002_NAVY_L",
+    "RLU_714844759003_GREY_S",
+    "RLU_714844759003_GREY_M",
+    "RLU_714830299057_NAVY_L",
+    "RLU_714835884003_MULTI_L",
+    "RLU_714844756003_GREY_S",
+    "RLU_714844756003_GREY_XL",
+    "4B12_HYPER_U3001_40_EU",
+    "MC2_CHS0001_00123L_M",
+    "MC2_LCM0001_00097L_XXL",
+    "MC2_SLO0009_00097L_S",
+    "MC2_SLO0010_00109L_S",
+    "MC2_SLO0010_00109L_M",
+    "MC2_SLO0010_00109L_XL",
+    "MC2_MRL0013_08627L_L",
+    "MC2_LEH00014_08627L_L",
+    "MC2_EMI0001_09768L_L",
+    "MC2_EMI0001_08614L_XS",
+    "MC2_EMI0001_09069L_M",
+    "COL_IN252214_2YO_16_42",
+    "COL_IN252214_2YO_16_44",
+    "COL_IN252214_2YO_99_42",
+    "GOB_101-2698-CRU_ONE",
+    "GOB_101-2995-GRO_ONE",
+    "GOB_101-2696-GLO_ONE",
+    "GOB_101-2700-DUS_ONE",
+    "GOB_101-2392-MUL_ONE",
+    "GOB_101-2959-DEN_ONE",
+    "GOB_101-2686-PEN_ONE",
+    "GOB_101-2686-SKY_ONE",
+    "GOB_101-3684-DUS_ONE",
+    "4B12_PLAYNEWSKY_D2041_41_EU",
+    "4B12_PLAYNEW_U1024_40_EU",
+    "4B12_PLAYNEW_U1024_41_EU",
+    "4B12_PLAYNEW_U1024_43_EU",
+    "4B12_PLAYNEW_U1024_45_EU",
+    "KWAY_K5141QW_USY_M",
+    "KWAY_K8144NW_A10_XL",
+    "KWAY_K81449W_DCB_M",
+    "KWAY_K8134DW_DBN_XL",
+    "KWAY_K8127XW_DC4_S",
+    "KWAY_K8127XW_DC4_XL",
+    "RFR_B96400_NY9136_G06000_UN",
+    "RFR_F20308_FG9102_G06000_L",
+    "RFR_G03508_NY2480_E04010_S",
+    "RFR_G92708_NY0185_F02700_XL",
+    "RFR_G92708_NY0185_F03700_L",
+    "RFR_G92708_NY0185_F03700_XL",
+    "KANGOL_K0875FA_DB410_M",
+    "KANGOL_K0875FA_VI503_M",
+    "KANGOL_K3191ST_DE301_S",
+    "KANGOL_K3477_BK001_S",
+    "KANGOL_K3477_BK001_M",
+    "KANGOL_K3523_IV105_UN",
+    "KANGOL_K3523_BK001_UN",
+    "MC2_HER0001_00626M_M",
+    "RNS_12940_GRN",
+    "RPY_UK00AS_000_7246IG_C07W_XL",
+    "GML_FW2617008_CHOCOLAT_0",
+    "GML_FW2617008_CHOCOLAT_1",
+    "GML_FW2617008_CHOCOLAT_2",
+    "GML_FW2617008_SABLE_0",
+    "GML_FW2617008_SABLE_2",
+    "GML_FW2617021_MARINE_0",
+    "GML_FW2617021_MARINE_1",
+    "GML_FW2617021_MARINE_2",
+    "GML_FW2617049_ECRU_XS",
+    "GML_FW2617049_ECRU_S",
+    "GML_FW2617049_ECRU_M",
+    "GML_FW2617049_ECRU_L",
+    "GML_FW2617049_NOIR_S",
+    "GML_FW2617049_NOIR_M",
+    "GML_FW2617049_NOIR_L",
+    "GOB_101-2998-DES01",
+    "GOB_101-2392-VOI01",
+    "GOB_101-3831-DUS02",
+    "GOB_101-2459-HEA02",
+    "GOB_101-2449-EDG01",
+    "GOB_101-2536-VOI01",
+    "GOB_101-2540-VOI01",
+    "GOB_101-3712-VOI01",
+    "GOB_101-3225-DES01",
+    "GOB_101-3266-MULTI",
+    "GOB_101-3152-DEN02",
+    "PEU_PEU593901182061215_215_M",
+    "PEU_PEU593901182061215_215_L",
+    "PEU_PEU593901182061NER_NER_XL",
+    "PEU_PEU598101182061215_215_M",
+    "COL_11000050_8ZR_378_50",
+    "COL_11000050_8ZR_378_52",
+    "COL_12000023_3JQ_68_46",
+    "COL_12000053R_4ZP_68_48",
+    "COL_12000053R_4ZP_68_50",
+    "COL_12000053R_4ZP_68_52",
+    "COL_12000053R_4ZP_68_54",
+    "COL_12000053R_4ZP_99_48",
+    "COL_12000053R_4ZP_99_52",
+    "COL_20000014_1JX_624_42",
+    "COL_22000013_2YO_636_46",
+    "COL_22000013_2YO_99_40",
+    "COL_22000013_2YO_99_42",
+    "COL_22000020_2YO_636_40",
+    "COL_22000020_2YO_99_40",
+    "COL_22000020_2YO_99_42",
+    "COL_22000020_2YO_99_44",
+    "COL_44000015_3LW_942_XL",
+    "COL_92000021_3ZN_624_M",
+    "COL_92000021_3ZN_624_XS",
+    "COL_92000026_3ZN_624_XS",
+    "SPR_910B9934NSZ",
+    "SPR_910B9823NSZ",
+    "S3148NW***AML40****",
+    "S6144RW***APK36****",
+    "S6144RW***APK37****",
+    "S6144RW***APK38****",
+    "S6144RW***APK39****",
+    "S6144RW***APK40****",
+    "S6144RW***G0836****",
+    "S6144RW***G0837****",
+    "S6144RW***G0838****",
+    "S6144RW***G0839****",
+    "S6144RW***G0840****"
+   ]
+  },
+  {
+   "id": "2026-12-10-fr-rollout-it-active",
+   "kind": "match_offers",
+   "marketplace": "FR",
+   "mode": "PREVIEW_THEN_LIVE",
+   "pairs": [
+    {
+     "sku": "RFR_W53800_NY2303_E06107_S",
+     "asin": "B0HPY8J51M"
+    },
+    {
+     "sku": "RFR_W53800_NY2303_E06107_M",
+     "asin": "B0HPYGHFY7"
+    },
+    {
+     "sku": "RFR_W53800_NY2303_E06107_L",
+     "asin": "B0HPYCSRLX"
+    },
+    {
+     "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+     "asin": "B0FXMFJPVL"
+    },
+    {
+     "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU",
+     "asin": "B0FXMJ7Q7K"
+    },
+    {
+     "sku": "RFR_G92708_NY0185_E04010_XXL",
+     "asin": "B0G2CWW45Z"
+    },
+    {
+     "sku": "MBU_S6CMMABE026_412_L",
+     "asin": "B0GS74DDFX"
+    },
+    {
+     "sku": "COL_IN252214_2YO_99_42",
+     "asin": "B0HTFSBMBF"
+    },
+    {
+     "sku": "COL_IN252214_2YO_99_44",
+     "asin": "B0HTFTX3WZ"
+    },
+    {
+     "sku": "FWM_2020101-70-1A08_41_EU",
+     "asin": "B00YZXQBYW"
+    },
+    {
+     "sku": "FWM_2020101-70-1A08_42_EU",
+     "asin": "B0HHHTW5WF"
+    },
+    {
+     "sku": "FWM_2020101-70-1A08_43_EU",
+     "asin": "B0HHHNZYGB"
+    },
+    {
+     "sku": "4B12_HYPER_U3027_40_EU",
+     "asin": "B0HTWK2GWS"
+    },
+    {
+     "sku": "4B12_HYPER_U3027_42_EU",
+     "asin": "B0HTX327DW"
+    },
+    {
+     "sku": "KWAY_K5122SW_B0A_XXXL",
+     "asin": "B0HRZTSKSJ"
+    },
+    {
+     "sku": "KWAY_K21515W_WMR_XXXL",
+     "asin": "B0HS1MQL2S"
+    },
+    {
+     "sku": "KWAY_K21516W_K89_XXXL",
+     "asin": "B0HS1QTP38"
+    },
+    {
+     "sku": "KWAY_K21516W_WMR_XXXL",
+     "asin": "B0HS1FJWBR"
+    },
+    {
+     "sku": "KWAY_K8127WW_AGQ_XL",
+     "asin": "B0HRVD7D41"
+    },
+    {
+     "sku": "KWAY_K6135HW_DDH_XS",
+     "asin": "B0HQ1DZGJF"
+    },
+    {
+     "sku": "KWAY_K6135HW_DDH_L",
+     "asin": "B0HQ1HBPPY"
+    },
+    {
+     "sku": "KWAY_K2133FW_USY_XL",
+     "asin": "B0HQ1PZ24F"
+    },
+    {
+     "sku": "KWAY_K2133FW_490_M",
+     "asin": "B0HRVX2D4V"
+    },
+    {
+     "sku": "KWAY_K8127XW_DC4_L",
+     "asin": "B0HRVWS2G8"
+    },
+    {
+     "sku": "RFR_W52500_NY0185_G06000_S",
+     "asin": "B0HPYFQGBS"
+    },
+    {
+     "sku": "RFR_G00808_XT3792_G06000_S",
+     "asin": "B0HPYLG4ML"
+    },
+    {
+     "sku": "RFR_G00808_XT3792_G06000_M",
+     "asin": "B0HPYHQLG3"
+    },
+    {
+     "sku": "RFR_G00808_XT3792_G06000_XL",
+     "asin": "B0HPYL19KS"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_S",
+     "asin": "B0HNPPB3GL"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_M",
+     "asin": "B0HNPRYS49"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_L",
+     "asin": "B0HNPMLMNW"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_XL",
+     "asin": "B0HNPSRCZF"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_A00152_XS",
+     "asin": "B0HPY3ZL7L"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_A00152_S",
+     "asin": "B0HPYD1JTY"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_XS",
+     "asin": "B0HPYKQD2S"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_S",
+     "asin": "B0HPYF62PV"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_M",
+     "asin": "B0HPYDZS82"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_H01911_XS",
+     "asin": "B0HPY554XV"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_H01911_S",
+     "asin": "B0HPYBRT2Q"
+    },
+    {
+     "sku": "RFR_W98108_RA0035_H01911_XS",
+     "asin": "B0HPY4STNS"
+    },
+    {
+     "sku": "ECO_MCMGAKNBAYON0666W26_361_L",
+     "asin": "B0HGMK9361"
+    },
+    {
+     "sku": "ECO_MCMGAKNBAYON0666W26_128_L",
+     "asin": "B0HGM92VMZ"
+    },
+    {
+     "sku": "ECO_MCWGAJKVERIN0987W26_420_L",
+     "asin": "B0HNWQL8NW"
+    },
+    {
+     "sku": "RNS_15580_CND",
+     "asin": "B0HGPFMTHJ"
+    },
+    {
+     "sku": "PEU_PEU593901182061NER_NER_XL",
+     "asin": "B0HTNZ4H7Y"
+    },
+    {
+     "sku": "COL_11000050_8ZR_378_54",
+     "asin": "B0HTFZLZ41"
+    },
+    {
+     "sku": "COL_20000014_1JX_624_40",
+     "asin": "B0HTFMSN7J"
+    },
+    {
+     "sku": "COL_20000014_1JX_624_44",
+     "asin": "B0HTFMBDH4"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_40",
+     "asin": "B0HTG3VNXG"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_42",
+     "asin": "B0HTFTH5LF"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_44",
+     "asin": "B0HTFQNVX6"
+    },
+    {
+     "sku": "COL_22000013_2YO_99_44",
+     "asin": "B0HTFZ1MGT"
+    },
+    {
+     "sku": "COL_22000020_2YO_636_44",
+     "asin": "B0HTFXVV58"
+    },
+    {
+     "sku": "S6144RW***G0836****",
+     "asin": "B0HKN1VC6P"
+    },
+    {
+     "sku": "S6144RW***G0837****",
+     "asin": "B0HKN2YCBN"
+    },
+    {
+     "sku": "S6144RW***G0838****",
+     "asin": "B0HKNJCP3V"
+    },
+    {
+     "sku": "S6144RW***G0839****",
+     "asin": "B0HKNBXBWR"
+    },
+    {
+     "sku": "S6144RW***G0840****",
+     "asin": "B0HKN9S7DG"
+    }
+   ],
+   "skip_vendors": [
+    "Devid Label",
+    "Kangol"
+   ]
+  },
+  {
+   "id": "2026-12-10-fr-diag-inactive-it-active",
+   "kind": "diag",
+   "marketplace": "FR",
+   "skus": [
+    "GOB_137-0042-RED_S",
+    "RNS_21490_BLACK_S",
+    "FSA_TRAIL_SBL_07_BLACK-LAND_44_EU",
+    "MC2_SHBM0002_00509I",
+    "RLU_714844759001_BLACK_M",
+    "RLU_714844759001_BLACK_XL",
+    "RLU_714844759001_BLACK_XXL",
+    "RLU_714P03152001_BLACK_XL",
+    "RLU_714844759004_WHITE_S",
+    "RLU_714844759004_WHITE_M",
+    "RLU_714844759004_WHITE_L",
+    "MC2_SIK0001 00245H_M",
+    "MC2_QUE0010_02226I_S",
+    "RLU_714844759002_NAVY_S",
+    "RLU_714844759002_NAVY_L",
+    "RLU_714844759003_GREY_S",
+    "RLU_714844759003_GREY_M",
+    "RLU_714830299057_NAVY_L",
+    "RLU_714835884003_MULTI_L",
+    "RLU_714844756003_GREY_S",
+    "RLU_714844756003_GREY_XL",
+    "4B12_HYPER_U3001_40_EU",
+    "MC2_CHS0001_00123L_M",
+    "GST_D23006-D252_H954_M",
+    "MC2_LEH00014_08627L_L",
+    "GOB_101-2698-CRU_ONE",
+    "GOB_101-2995-GRO_ONE",
+    "GOB_101-2696-GLO_ONE",
+    "GOB_101-2700-DUS_ONE",
+    "GOB_101-2392-MUL_ONE",
+    "GOB_101-2959-DEN_ONE",
+    "GOB_101-2686-PEN_ONE",
+    "GOB_101-2686-SKY_ONE",
+    "GOB_101-2911-DIG_ONE",
+    "FWM_2020101-70-4D53_37_EU",
+    "MBU_F6CMMATH040_412_S",
+    "RFR_G92708_NY0185_F03700_L",
+    "KANGOL_K0875FA_VI503_M",
+    "MC2_DELP001_00023M_M",
+    "MC2_HER0001_00626M_M",
+    "MC2_MIND005_00623M_M",
+    "MC2_VRG0001_01949M_S",
+    "RPY_UK00AS_000_7246IG_C07W_S",
+    "RPY_UK00AS_000_7246IG_C07W_M",
+    "MBU_COMAF261024UNICA0969",
+    "GOB_101-2998-DES01",
+    "GOB_101-3831-DUS02",
+    "GOB_101-2453-PAL01",
+    "GOB_101-2459-HEA02",
+    "GOB_101-2449-EDG01",
+    "GOB_101-2510-PAL",
+    "GOB_101-2510-VOI01",
+    "GOB_101-3225-DES01",
+    "GOB_101-3266-MULTI",
+    "GOB_101-3152-DEN02",
+    "PEU_PED574801181967689_689_42",
+    "PEU_PEU593901182061215_215_M",
+    "PEU_PEU593901182061215_215_L",
+    "PEU_PEU593901182061NER_NER_M",
+    "PEU_PEU598101182061215_215_S",
+    "PEU_PEU598101182061215_215_M",
+    "PEU_PEU598101182061215_215_L",
+    "PEU_PEU598101182061215_215_XL",
+    "COL_92000026_3ZN_624_S",
+    "COL_92000026_3ZN_624_XS",
+    "SPR_910B9823NSZ",
+    "S3148NW***AML40****",
+    "S6144RW***APK36****",
+    "S6144RW***APK37****",
+    "S6144RW***APK38****",
+    "S6144RW***APK39****",
+    "S6144RW***APK40****"
+   ]
+  },
+  {
+   "id": "2026-12-10-es-rollout-it-active",
+   "kind": "match_offers",
+   "marketplace": "ES",
+   "mode": "PREVIEW_THEN_LIVE",
+   "pairs": [
+    {
+     "sku": "RFR_W53800_NY2303_E06107_S",
+     "asin": "B0HPY8J51M"
+    },
+    {
+     "sku": "RFR_W53800_NY2303_E06107_M",
+     "asin": "B0HPYGHFY7"
+    },
+    {
+     "sku": "RFR_W53800_NY2303_E06107_L",
+     "asin": "B0HPYCSRLX"
+    },
+    {
+     "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+     "asin": "B0FXMFJPVL"
+    },
+    {
+     "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU",
+     "asin": "B0FXMJ7Q7K"
+    },
+    {
+     "sku": "RFR_G92708_NY0185_E04010_XXL",
+     "asin": "B0G2CWW45Z"
+    },
+    {
+     "sku": "KWAY_K4136RW WMR",
+     "asin": "B0HSWNRK35"
+    },
+    {
+     "sku": "MBU_S6CMMABE026_412_L",
+     "asin": "B0GS74DDFX"
+    },
+    {
+     "sku": "COL_IN252214_2YO_99_44",
+     "asin": "B0HTFTX3WZ"
+    },
+    {
+     "sku": "4B12_HYPER_U3012_44_EU",
+     "asin": "B0HTX52JK5"
+    },
+    {
+     "sku": "4B12_HYPER_U3012_45_EU",
+     "asin": "B0HTWRSSFM"
+    },
+    {
+     "sku": "KWAY_K21515W_WMR_XXXL",
+     "asin": "B0HS1MQL2S"
+    },
+    {
+     "sku": "KWAY_K21516W_WMR_XXXL",
+     "asin": "B0HS1FJWBR"
+    },
+    {
+     "sku": "KWAY_K8133FW_AL7_S",
+     "asin": "B0HRVT8G7H"
+    },
+    {
+     "sku": "KWAY_K8133FW_AL7_XXL",
+     "asin": "B0HRVK1X1S"
+    },
+    {
+     "sku": "KWAY_K8133EW_AL8_S",
+     "asin": "B0HRVL98R4"
+    },
+    {
+     "sku": "KWAY_K8133EW_AL9_S",
+     "asin": "B0F8J8T8T3"
+    },
+    {
+     "sku": "KWAY_K8127WW_AGQ_XXL",
+     "asin": "B0HRVWTGG4"
+    },
+    {
+     "sku": "KWAY_K6135HW_DD9_S",
+     "asin": "B0HRVQGFW9"
+    },
+    {
+     "sku": "KWAY_K2133FW_490_XS",
+     "asin": "B0HRVTNC2D"
+    },
+    {
+     "sku": "KWAY_K8144CW_DDB_XL",
+     "asin": "B0HQ1K4GJ2"
+    },
+    {
+     "sku": "KWAY_K8127XW_DC4_S",
+     "asin": "B0HRVKZFD9"
+    },
+    {
+     "sku": "KWAY_K8127XW_DC4_M",
+     "asin": "B0HRVF7TT9"
+    },
+    {
+     "sku": "RFR_W52500_NY0185_G06000_S",
+     "asin": "B0HPYFQGBS"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_S",
+     "asin": "B0HNPPB3GL"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_M",
+     "asin": "B0HNPRYS49"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_L",
+     "asin": "B0HNPMLMNW"
+    },
+    {
+     "sku": "RFR_G23308_NY0185_E04010_XL",
+     "asin": "B0HNPSRCZF"
+    },
+    {
+     "sku": "RFR_G92708_NY0185_F02700_S",
+     "asin": "B0HPYCTV8K"
+    },
+    {
+     "sku": "RFR_G92708_NY0185_F02700_XL",
+     "asin": "B0HPYCCFJS"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_A00152_XS",
+     "asin": "B0HPY3ZL7L"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_A00152_S",
+     "asin": "B0HPYD1JTY"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_XS",
+     "asin": "B0HPYKQD2S"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_S",
+     "asin": "B0HPYF62PV"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_G06000_M",
+     "asin": "B0HPYDZS82"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_H01911_XS",
+     "asin": "B0HPY554XV"
+    },
+    {
+     "sku": "RFR_R71100_FG9102_H01911_S",
+     "asin": "B0HPYBRT2Q"
+    },
+    {
+     "sku": "RFR_W98108_RA0035_H01911_XS",
+     "asin": "B0HPY4STNS"
+    },
+    {
+     "sku": "RNS_15580_CND",
+     "asin": "B0HGPFMTHJ"
+    },
+    {
+     "sku": "COL_12000053R_4ZP_68_50",
+     "asin": "B0HTFWM6W8"
+    },
+    {
+     "sku": "COL_12000053R_4ZP_68_52",
+     "asin": "B0HTG17LLV"
+    },
+    {
+     "sku": "COL_12000053R_4ZP_68_54",
+     "asin": "B0HTFXR5MM"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_40",
+     "asin": "B0HTG3VNXG"
+    },
+    {
+     "sku": "COL_22000013_2YO_636_42",
+     "asin": "B0HTFTH5LF"
+    },
+    {
+     "sku": "COL_22000013_2YO_99_40",
+     "asin": "B0HTFY9PKK"
+    },
+    {
+     "sku": "COL_22000013_2YO_99_42",
+     "asin": "B0HTFX1Z5V"
+    },
+    {
+     "sku": "COL_22000020_2YO_99_40",
+     "asin": "B0HTFSVRDL"
+    },
+    {
+     "sku": "S6144RW***G0836****",
+     "asin": "B0HKN1VC6P"
+    },
+    {
+     "sku": "S6144RW***G0837****",
+     "asin": "B0HKN2YCBN"
+    },
+    {
+     "sku": "S6144RW***G0838****",
+     "asin": "B0HKNJCP3V"
+    },
+    {
+     "sku": "S6144RW***G0839****",
+     "asin": "B0HKNBXBWR"
+    },
+    {
+     "sku": "S6144RW***G0840****",
+     "asin": "B0HKN9S7DG"
+    }
+   ],
+   "skip_vendors": [
+    "Devid Label",
+    "Kangol"
+   ]
+  },
+  {
+   "id": "2026-12-10-es-diag-inactive-it-active",
+   "kind": "diag",
+   "marketplace": "ES",
+   "skus": [
+    "GOB_137-0043-BLK_S",
+    "GOB_137-0042-RED_L",
+    "MOR_BASIC MAR_Taglia unica",
+    "MOR_BASIC BLU_Taglia unica",
+    "MOR_RIG MARSCU_Taglia unica",
+    "MOR_BOR MAR_Taglia unica",
+    "RNS_21490_BLACK_S",
+    "RNS_21490_BLACK_M",
+    "RNS_21450_BLACK_XL",
+    "RNS_14040_MARSH",
+    "MC2_ALI0034_00499I",
+    "FSA_TRAIL_SBL_07_BLACK-LAND_37_EU",
+    "FSA_TRAIL_SBL_07_BLACK-LAND_39_EU",
+    "FSA_TRAIL_SBL_07_BLACK-LAND_40_EU",
+    "FSA_TRAIL_SBL_07_BLACK-LAND_41_EU",
+    "FSA_TRAIL_SBL_07_BLACK-LAND_44_EU",
+    "RLU_714844759001_BLACK_M",
+    "RLU_714844759001_BLACK_XL",
+    "RLU_714844759001_BLACK_XXL",
+    "RLU_714P03152001_BLACK_XL",
+    "RLU_714844759004_WHITE_S",
+    "RLU_714844759004_WHITE_M",
+    "RLU_714844759004_WHITE_L",
+    "MC2_QUE0010_02226I_S",
+    "RPY_MY8Z1_000938_90J_099_L",
+    "MC2_CBF0001_00587L",
+    "RLU_714844759002_NAVY_S",
+    "RLU_714844759002_NAVY_L",
+    "RLU_714844759003_GREY_S",
+    "RLU_714844759003_GREY_M",
+    "RLU_714830299057_NAVY_L",
+    "RLU_714835884003_MULTI_L",
+    "RLU_714844756003_GREY_S",
+    "RLU_714844756003_GREY_XL",
+    "4B12_HYPER_U3001_40_EU",
+    "MC2_CHS0001_00123L_M",
+    "MC2_LCM0001_00097L_XXL",
+    "MC2_SLO0009_00097L_S",
+    "MC2_SLO0009_00097L_XL",
+    "RPY_WN533_000923_977_009_25",
+    "MC2_SLO0010_00109L_S",
+    "MC2_MRL0013_08627L_L",
+    "MC2_LEH00014_08627L_L",
+    "MC2_EMI0001_09768L_L",
+    "MC2_EMI0001_08610L_XS",
+    "MC2_EMI0001_08614L_XS",
+    "MC2_EMI0001_09069L_M",
+    "GOB_101-2698-CRU_ONE",
+    "GOB_101-2995-GRO_ONE",
+    "GOB_101-2696-GLO_ONE",
+    "GOB_101-2700-DUS_ONE",
+    "GOB_101-2392-MUL_ONE",
+    "GOB_101-2959-DEN_ONE",
+    "GOB_101-2911-DIG_ONE",
+    "MBU_F6CMMATH040_412_S",
+    "PUI_101_101_VINTAGE_BAILEYS_41_EU",
+    "4B12_PLAYNEW_U1024_40_EU",
+    "4B12_PLAYNEW_U1024_41_EU",
+    "4B12_PLAYNEW_U1024_43_EU",
+    "4B12_PLAYNEW_U1024_45_EU",
+    "RFR_G92708_NY0185_F03700_L",
+    "KANGOL_K0875FA_DB410_M",
+    "KANGOL_K0875FA_VI503_M",
+    "KANGOL_K3191ST_DE301_S",
+    "KANGOL_K3477_BK001_S",
+    "KANGOL_K3477_BK001_M",
+    "KANGOL_K3523_IV105_UN",
+    "KANGOL_K3523_BK001_UN",
+    "MC2_HER0001_00626M_M",
+    "MC2_MIND005_00623M_M",
+    "MC2_VRG0001_01949M_S",
+    "GML_FW2617008_CHOCOLAT_0",
+    "GML_FW2617008_CHOCOLAT_1",
+    "GML_FW2617008_CHOCOLAT_2",
+    "GML_FW2617008_SABLE_0",
+    "GML_FW2617008_SABLE_2",
+    "GML_FW2617021_MARINE_0",
+    "GML_FW2617021_MARINE_1",
+    "GML_FW2617021_MARINE_2",
+    "GML_FW2617049_ECRU_XS",
+    "GML_FW2617049_ECRU_S",
+    "GML_FW2617049_ECRU_M",
+    "GML_FW2617049_ECRU_L",
+    "GML_FW2617049_NOIR_S",
+    "GML_FW2617049_NOIR_M",
+    "GML_FW2617049_NOIR_L",
+    "MBU_COMAF261024UNICA0969",
+    "GOB_101-2998-DES01",
+    "GOB_101-3831-DUS02",
+    "GOB_101-2453-PAL01",
+    "GOB_101-2459-HEA02",
+    "GOB_101-2449-EDG01",
+    "GOB_101-2510-VOI01",
+    "GOB_101-3225-DES01",
+    "GOB_101-3266-MULTI",
+    "GOB_101-3152-DEN02",
+    "PEU_PED574801181967689_689_42",
+    "PEU_PEU593901182061215_215_M",
+    "PEU_PEU593901182061215_215_L",
+    "PEU_PEU593901182061NER_NER_M",
+    "PEU_PEU593901182061NER_NER_XL",
+    "PEU_PEU598101182061215_215_M",
+    "SPR_910B9934NSZ",
+    "S3148NW***AML40****",
+    "S6144RW***APK36****",
+    "S6144RW***APK37****",
+    "S6144RW***APK38****",
+    "S6144RW***APK39****",
+    "S6144RW***APK40****"
+   ]
   }
  ]
 }
