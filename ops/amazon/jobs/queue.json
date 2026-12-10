@@ -3782,6 +3782,20 @@
    "mode": "LIVE",
    "marketplace": "ES",
    "spec": "ops/amazon/gpsr-fix/es-d12-mbu.json"
+  },
+  {
+   "id": "2026-12-10-de-gpsr-fix-itactive",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "DE",
+   "spec": "ops/amazon/gpsr-fix/de-itactive.json"
+  },
+  {
+   "id": "2026-12-10-fr-gpsr-fix-itactive",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "FR",
+   "spec": "ops/amazon/gpsr-fix/fr-itactive.json"
   }
  ]
 }
