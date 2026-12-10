@@ -4021,6 +4021,30 @@
    "marketplace": "DE",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/test-handbag-de.json"
+  },
+  {
+   "id": "2026-12-10-de-sprayground-create-bags2",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "DE",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-de-bags2.json"
+  },
+  {
+   "id": "2026-12-10-fr-sprayground-create-bags2",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "FR",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-fr-bags2.json"
+  },
+  {
+   "id": "2026-12-10-es-sprayground-create-bags2",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "ES",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-es-bags2.json"
   }
  ]
 }
