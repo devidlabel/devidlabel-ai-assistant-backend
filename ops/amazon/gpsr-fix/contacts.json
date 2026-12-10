@@ -1,0 +1,87 @@
+{
+ "mc2 saint barth": {
+  "mfr": "info@mc2saintbarth.com",
+  "rp": "http://www.mc2saintbarth.com",
+  "entity": "ST. BARTH SRL / St. Barth Srl"
+ },
+ "grace & mila": {
+  "mfr": "eshop@graceandmila.com",
+  "rp": "eshop@graceandmila.com",
+  "entity": "GRACE & MILA SARL"
+ },
+ "replay": {
+  "mfr": "replayjeans.com",
+  "rp": "info@replay.it",
+  "entity": "Fashion Box S.P.A."
+ },
+ "ecoalf": {
+  "mfr": "contacto@ecoalf.com",
+  "rp": null,
+  "entity": "Ecoalf Recycled Fabrics, S.L."
+ },
+ "4b12": {
+  "mfr": "amministrazione@medusashoes.com",
+  "rp": "amministrazione@medusashoes.com",
+  "entity": "MEDUSA SRL"
+ },
+ "refrigiwear": {
+  "mfr": "info@refrigiwear.com",
+  "rp": "info@refrigiwear.com",
+  "entity": "REFRIGIWEAR DISTRIBUTION SRL"
+ },
+ "k-way": {
+  "mfr": "info@basicnet.it",
+  "rp": "info@basicnet.it",
+  "entity": "K-Way Spa"
+ },
+ "colmar originals": {
+  "mfr": "infoedatabreach@mmcol.it",
+  "rp": "amministrazionemmc@legalmail.it",
+  "entity": "Manifattura Mario Colombo & C. Spa"
+ },
+ "rains": {
+  "mfr": "www.rains.com",
+  "rp": "mail@rains.com",
+  "entity": "RAINS ApS"
+ },
+ "g-star": {
+  "mfr": "support@g-star.com",
+  "rp": null,
+  "entity": "G-Star Raw C.V."
+ },
+ "sprayground": {
+  "mfr": "https://www.sprayground.com",
+  "rp": null,
+  "entity": "Spray Moret, LLC"
+ },
+ "fessura": {
+  "mfr": "https://www.fessura.com",
+  "rp": "https://www.fessura.com",
+  "entity": "FESSURA ITALIA S.r.l."
+ },
+ "flower mountain": {
+  "mfr": "gspr@falc.biz",
+  "rp": "http://www.falc.biz",
+  "entity": "FALC S.p.A."
+ },
+ "puraai": {
+  "mfr": "info@puraai.it",
+  "rp": "info@puraai.it",
+  "entity": "STUDIO S.R.L."
+ },
+ "back70": {
+  "mfr": "office@back70.it",
+  "rp": "office@back70.it",
+  "entity": "Back70 SRL"
+ },
+ "peuterey": {
+  "mfr": "https://www.peuterey.com/it",
+  "rp": "http://www.peuterey.it",
+  "entity": "Peuterey S.r.l."
+ },
+ "devid label": {
+  "mfr": "__DL__",
+  "rp": "devidlabel@hotmail.it",
+  "entity": "M.A.R.E. Srl / Devid Label"
+ }
+}

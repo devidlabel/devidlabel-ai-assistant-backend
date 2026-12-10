@@ -131,6 +131,77 @@ async function runRead(job) {
   return { sum, res };
 }
 
+const MKT_ID = { IT: "APJ6JRA9NG5V4", DE: "A1PA6795UKMFR9", FR: "A13V1IB3VIYZZH", ES: "A1RKKUPIHCS9HS" };
+function validEan13(s) {
+  if (!/^\d{13}$/.test(s)) return false;
+  let t = 0;
+  for (let i = 0; i < 12; i++) t += Number(s[i]) * (i % 2 ? 3 : 1);
+  return (10 - (t % 10)) % 10 === Number(s[12]);
+}
+
+// Offer-only on existing catalog ASINs found by exact EAN (one ASIN only).
+// Price and quantity come from live Shopify; GPSR contacts from the registered library map.
+async function runMatchOffers(job) {
+  const mk = job.marketplace || "IT";
+  const mid = MKT_ID[mk];
+  const sh = await shopifyEligible();
+  const contacts = JSON.parse(fs.readFileSync(job.contacts || "ops/amazon/gpsr-fix/contacts.json", "utf8"));
+  const skip = new Set((job.skip_vendors || []).map((x) => x.toLowerCase()));
+  const cand = [];
+  const notes = { not_eligible: 0, bad_ean: 0, skipped_vendor: 0 };
+  for (const sku of job.skus) {
+    const v = sh.get(sku);
+    if (!v) { notes.not_eligible++; continue; }
+    if (skip.has((v.vendor || "").toLowerCase())) { notes.skipped_vendor++; continue; }
+    const ean = String(v.barcode || "").trim();
+    if (!validEan13(ean)) { notes.bad_ean++; continue; }
+    cand.push({ sku, v, ean });
+  }
+  const byEan = new Map();
+  for (const c of cand) byEan.set(c.ean, (byEan.get(c.ean) || []).concat(c));
+  const eans = [...byEan.keys()];
+  const match = new Map();
+  for (let i = 0; i < eans.length; i += 20) {
+    const u = new URL(BASE + "/internal/amazon/catalog-eans");
+    u.searchParams.set("marketplace", mk);
+    u.searchParams.set("eans", eans.slice(i, i + 20).join(","));
+    let j = null;
+    for (let k = 0; k < 4 && !j; k++) {
+      try { const r = await fetch(u, { headers: { Authorization: "Bearer " + T } }); const x = await r.json(); if (x.ok) j = x; } catch (e) { /* retry */ }
+      if (!j) await sleep(2500 * (k + 1));
+    }
+    for (const id of (j && j.result && j.result.identifiers) || []) match.set(id.ean, id);
+    await sleep(600);
+  }
+  const items = [];
+  const states = {};
+  for (const c of cand) {
+    const m = match.get(c.ean);
+    const st = m ? m.state : "LOOKUP_FAILED";
+    states[st] = (states[st] || 0) + 1;
+    if (!m || m.state !== "EXACT_ONE" || byEan.get(c.ean).length > 1) continue;
+    const price = Number(c.v.price);
+    if (!(price > 0)) continue;
+    const a = {
+      merchant_suggested_asin: [{ value: m.asins[0], marketplace_id: mid }],
+      condition_type: [{ value: "new_new", marketplace_id: mid }],
+      purchasable_offer: [{ marketplace_id: mid, currency: "EUR", our_price: [{ schedule: [{ value_with_tax: price }] }] }],
+      fulfillment_availability: [{ fulfillment_channel_code: "DEFAULT", quantity: c.v.inventory_quantity, marketplace_id: mid }],
+    };
+    const g = contacts[(c.v.vendor || "").toLowerCase()];
+    if (g && g.mfr && !g.mfr.startsWith("__")) a.gpsr_manufacturer_reference = [{ gpsr_manufacturer_email_address: g.mfr, marketplace_id: mid }];
+    if (g && g.rp) a.dsa_responsible_party_address = [{ value: g.rp, marketplace_id: mid }];
+    if (g) a.gpsr_safety_attestation = [{ value: true, marketplace_id: mid }];
+    items.push({ sku: c.sku, productType: job.product_type || "PRODUCT", attributes: a, vendor: c.v.vendor, asin: m.asins[0] });
+  }
+  const specPath = OUT + "/" + job.id + "-spec.json";
+  fs.writeFileSync(specPath, JSON.stringify({ items }));
+  console.log("match", JSON.stringify({ notes, states, offers: items.length }));
+  let submit = null;
+  if (job.mode && items.length) submit = await runListing({ ...job, kind: "put", requirements: "LISTING_OFFER_ONLY", spec: specPath });
+  return { sum: { notes, states, offers: items.length, submit: submit && submit.sum }, res: submit ? submit.res : [] };
+}
+
 const q = JSON.parse(fs.readFileSync(QUEUE, "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
 for (const job of q.jobs || []) {
@@ -139,7 +210,8 @@ for (const job of q.jobs || []) {
   if (job.wait_minutes) { console.log("wait", job.wait_minutes, "min before", job.id); await sleep(job.wait_minutes * 60000); }
   console.log("run", job.id, job.kind, job.mode || "", job.marketplace || "IT");
   const t0 = Date.now();
-  const out = job.kind === "patch" || job.kind === "put" ? await runListing(job) : await runRead(job);
+  const out = job.kind === "patch" || job.kind === "put" ? await runListing(job)
+    : job.kind === "match_offers" ? await runMatchOffers(job) : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
   console.log(job.id, JSON.stringify(out.sum, null, 1));
 }
