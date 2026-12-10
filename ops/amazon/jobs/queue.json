@@ -4007,6 +4007,20 @@
    "marketplace": "ES",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/sprayground-es-bags.json"
+  },
+  {
+   "id": "2026-12-10-schema3-handbag-raw",
+   "kind": "schema",
+   "product_type": "HANDBAG",
+   "filter": "^(capacity|inner|number_of_pockets|size_info|strap_type|item_type_name|number_of_compartments)$"
+  },
+  {
+   "id": "2026-12-10-de-test-handbag-preview",
+   "kind": "put",
+   "mode": "PREVIEW",
+   "marketplace": "DE",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/test-handbag-de.json"
   }
  ]
 }

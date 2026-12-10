@@ -1,0 +1,2895 @@
+{
+ "items": [
+  {
+   "sku": "SPR_910B9508NSZ-T0",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T1",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T2",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T3",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T4",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T5",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T6",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-T7",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 0.5,
+      "unit": "liters",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 0,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Ohne Riemen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": "Einheitsgröße",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B9508NSZ-TALL",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Spray Moret, LLC",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Raised Check Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Raised Check",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "MASSE: ca. 25 x 18 x 1 cm.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "ORIGINAL SPRAYGROUND: Clutch Raised Check mit dem ikonischen Design der New Yorker Streetwear-Marke. MASSE: ca. 25 x 18 x 1 cm. VIELSEITIG: Kompakt für die wichtigsten Dinge des Alltags. UNISEX: Statement-Accessoire mit dem typischen Sprayground-Look.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "upc",
+      "value": "195029075136",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Mehrfarbig",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_package_weight": [
+     {
+      "value": 0.4,
+      "unit": "kilograms",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 82.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "devidlabel@hotmail.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 82.5,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B9508NSZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Streetwear",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Synthetik",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 18.0,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 1.0,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 25.0,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Synthetik",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Clutch",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-01.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-02.jpg?v=1787834333",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-03.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-04.jpg?v=1787834334",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-raised-check-crossover-clutch-spr-910b9508nsz-foto-05.jpg?v=1787834335",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}
