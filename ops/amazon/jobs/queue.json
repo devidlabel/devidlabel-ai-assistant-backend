@@ -1,6 +1,21 @@
 {
  "jobs": [
   {
+   "id": "2026-12-10-inspect-create-errors",
+   "kind": "inspect",
+   "marketplace": "IT",
+   "skus": [
+    "MTR_FW67903_BISCOTTO_38",
+    "MBU_BL00CON00040001",
+    "BL00COZ11130002",
+    "MNG_B810EU_MA001",
+    "PROKEDS_RC426SLM_SL_TU00001_40",
+    "4B12_PLAYNEW-D225_39_EU",
+    "TOC_M_LPV_ESSENTIAL_CREAM_M",
+    "JUI_VIJD70781WCOWB3_27"
+   ]
+  },
+  {
    "id": "2026-12-10-gpsr-pilot-patch",
    "kind": "patch",
    "mode": "LIVE",
