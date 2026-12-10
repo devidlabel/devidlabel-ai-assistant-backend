@@ -4045,6 +4045,42 @@
    "marketplace": "ES",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/sprayground-es-bags2.json"
+  },
+  {
+   "id": "2026-12-10-schema4-shirt-raw",
+   "kind": "schema",
+   "product_type": "SHIRT",
+   "filter": "^(shirt_size|sleeve|neck|fit_type|care_instructions)$"
+  },
+  {
+   "id": "2026-12-10-schema4-sweatshirt-raw",
+   "kind": "schema",
+   "product_type": "SWEATSHIRT",
+   "filter": "^(apparel_size|shirt_size)$"
+  },
+  {
+   "id": "2026-12-10-schema4-pants-raw",
+   "kind": "schema",
+   "product_type": "PANTS",
+   "filter": "^(bottoms_size)$"
+  },
+  {
+   "id": "2026-12-10-schema4-hat-raw",
+   "kind": "schema",
+   "product_type": "HAT",
+   "filter": "^(headwear_size)$"
+  },
+  {
+   "id": "2026-12-10-schema4-coat-raw",
+   "kind": "schema",
+   "product_type": "COAT",
+   "filter": "^(apparel_size)$"
+  },
+  {
+   "id": "2026-12-10-schema4-vest-raw",
+   "kind": "schema",
+   "product_type": "VEST",
+   "filter": "^(apparel_size|shirt_size)$"
   }
  ]
 }
