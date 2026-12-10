@@ -3966,6 +3966,23 @@
    "marketplace": "ES",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/sprayground-es-luggage-cosmetic.json"
+  },
+  {
+   "id": "2026-12-10-inspect-remaining-gpsr",
+   "kind": "inspect",
+   "marketplace": "IT",
+   "skus": [
+    "MC2_WENG001_00420I",
+    "MC2_VANMD001_00777I",
+    "MC2_SHBM0002_00505I",
+    "RPY_M0914_00Q_141_252_C009_33_L32",
+    "RPY_M1075_0TQ_795_26E_C009_29_L32",
+    "RPY_UK00AS_000_7246IG_C00H_XL",
+    "D12_C5UTS1564T0731DD000039_L",
+    "D12_F6DPA1747T0607DD00002202",
+    "SPR_910CL290NSZ",
+    "SPR_910B8026NSZ"
+   ]
   }
  ]
 }
