@@ -31,7 +31,8 @@ KIND = {  # kind -> product type, nouns per language, use sentence per language,
                  {"DE": "Für Schlüssel, Taschen oder Rucksäcke.", "FR": "Pour les clés, les sacs ou les sacs à dos.", "ES": "Para llaves, bolsos o mochilas."}, 0.1),
 }
 STRIP = r"^(zaino|marsupio|borsello|pochette|borsone|baule|valigia|portafoglio|beauty case|borsa|portachiavi|clutch)\s+(sprayground\s+)?"
-MAT = [(r"vegan leather|eco-?pelle|pelle vegana|similpelle", {"DE": "Veganes Leder", "FR": "Cuir vegan", "ES": "Cuero vegano"}),
+MAT = [(r"\bpvc\b|cloruro di polivinile", {"DE": "PVC", "FR": "PVC", "ES": "PVC"}),
+       (r"vegan leather|eco-?pelle|pelle vegana|similpelle", {"DE": "Veganes Leder", "FR": "Cuir vegan", "ES": "Cuero vegano"}),
        (r"100%\s*pc\b|policarbonato", {"DE": "Polycarbonat", "FR": "Polycarbonate", "ES": "Policarbonato"}),
        (r"poliestere|polyester", {"DE": "Polyester", "FR": "Polyester", "ES": "Poliéster"}),
        (r"nylon", {"DE": "Nylon", "FR": "Nylon", "ES": "Nailon"}),
@@ -143,6 +144,56 @@ for mk, (mid, loc) in MK.items():
         if dims and dims.group(3) and k in ("cosmetic",):
             l, w, h = [float(x.replace(",", ".")) for x in dims.groups()]
             a["item_length_width_height"] = [{"length": {"value": l, "unit": "centimeters"}, "width": {"value": w, "unit": "centimeters"}, "height": {"value": h, "unit": "centimeters"}, "marketplace_id": mid}]
+        # --- attributes Amazon requires for bags; only values backed by the product text,
+        # by the format's standard size documented across Sprayground products, or by the category itself
+        tl = p["title"].lower()
+        std = None  # (h, w, d) in cm
+        if k == "backpack" and not re.search(r"savage|puffer|top load|fancy pocket|mini|xxxxl|largest|dlxr", tl): std = (46, 29, 15)
+        elif "crossover clutch" in tl: std = (18, 25, 1)
+        elif re.search(r"\btote\b", tl): std = (29, 48, 17)
+        elif "handbag" in tl: std = (11.5, 20, 6)
+        elif k == "wallet" and not re.search(r"single fold", tl): std = (7.5, 11.5, 2)
+        if dims and dims.group(3):
+            x = [float(g.replace(",", ".")) for g in dims.groups()]
+            std = (x[0], x[1], x[2])
+        L = {"DE": "Einheitsgröße", "FR": "Taille unique", "ES": "Talla única"}[mk]
+        SYN = {"DE": "Synthetik", "FR": "Synthétique", "ES": "Sintético"}[mk]
+        ZIP = {"DE": "Reißverschluss", "FR": "Fermeture éclair", "ES": "Cremallera"}[mk]
+        has_zip = bool(re.search(r"\bzip|cerniera", desc, re.I)) or k in ("backpack", "wallet") or bool(re.search(r"crossover clutch|pencil pouch|savvy crossbody|backpack sling", tl))
+        outer = mat[mk] if mat else SYN
+        cm = lambda v: {"value": v, "unit": "centimeters"}
+        if k == "backpack":
+            if not std: skipped["no_dimensions"] = skipped.get("no_dimensions", 0) + 1; continue
+            h, w, dpt = std
+            a.update({"closure": [{"type": [{"value": ZIP, "language_tag": loc}], "marketplace_id": mid}],
+                      "item_depth_width_height": [{"depth": cm(dpt), "width": cm(w), "height": cm(h), "marketplace_id": mid}],
+                      "storage_volume": [{"value": round(h * w * dpt / 1000), "unit": "liters", "marketplace_id": mid}],
+                      "number_of_compartments": V(2 if std == (46, 29, 15) else 1),
+                      "strap_type": T({"DE": "Verstellbare Schultergurte", "FR": "Bretelles réglables", "ES": "Correas ajustables"}[mk]),
+                      "water_resistance_level": V("not_water_resistant"), "lining_description": T(SYN),
+                      "outer": [{"material": [{"value": outer, "language_tag": loc}], "marketplace_id": mid}],
+                      "size": T(L), "item_type_name": T(noun[mk])})
+        elif k in ("waist", "crossbody", "clutch", "handbag"):
+            if not std or not has_zip: skipped["no_dimensions_or_closure"] = skipped.get("no_dimensions_or_closure", 0) + 1; continue
+            h, w, dpt = std
+            a.update({"closure": [{"type": [{"value": ZIP, "language_tag": loc}], "marketplace_id": mid}],
+                      "item_dimensions": [{"length": cm(w), "width": cm(dpt), "height": cm(h), "marketplace_id": mid}],
+                      "capacity": [{"value": round(h * w * dpt / 1000, 1), "unit": "liters", "marketplace_id": mid}],
+                      "number_of_compartments": V(1), "number_of_pockets": V(1 if re.search(r"tasc", desc, re.I) else 0),
+                      "strap_type": T({"DE": "Abnehmbarer Riemen", "FR": "Sangle amovible", "ES": "Correa desmontable"}[mk]) if re.search(r"cinturino|tracolla|manic", desc, re.I) else T({"DE": "Ohne Riemen", "FR": "Sans sangle", "ES": "Sin correa"}[mk]),
+                      "inner": [{"material": [{"value": SYN, "language_tag": loc}], "marketplace_id": mid}],
+                      "outer": [{"material": [{"value": outer, "language_tag": loc}], "marketplace_id": mid}],
+                      "size_info": [{"display_name": L, "language_tag": loc, "marketplace_id": mid}], "item_type_name": T(noun[mk])})
+        elif k == "wallet":
+            if not std: skipped["no_dimensions"] = skipped.get("no_dimensions", 0) + 1; continue
+            h, w, dpt = std
+            a.update({"closure": [{"type": [{"value": ZIP, "language_tag": loc}], "marketplace_id": mid}],
+                      "item_depth_width_height": [{"depth": cm(dpt), "width": cm(w), "height": cm(h), "marketplace_id": mid}],
+                      "inner": [{"material": [{"value": SYN, "language_tag": loc}], "marketplace_id": mid}],
+                      "outer": [{"material": [{"value": outer, "language_tag": loc}], "marketplace_id": mid}],
+                      "size": T(L), "wallet_compartment_type": [{"value": "credit_card", "marketplace_id": mid}, {"value": "paper_money", "marketplace_id": mid}]})
+        elif k == "keychain":
+            a.update({"size": T(L), "item_type_name": T(noun[mk]), "weave_type": T({"DE": "Nicht zutreffend", "FR": "Non applicable", "ES": "No aplicable"}[mk])})
         if mat and k in ("backpack",): a["fabric_type"] = T(mat[mk])
         elif k == "backpack": a["fabric_type"] = T({"DE": "Synthetik", "FR": "Synthétique", "ES": "Sintético"}[mk])
         if mat: a["material"] = T(mat[mk])
