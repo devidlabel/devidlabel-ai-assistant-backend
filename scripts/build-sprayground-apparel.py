@@ -41,8 +41,15 @@ P = {  # parent code -> data taken from the Shopify product page
                   det={"DE": "Wendbar: eine Seite schwarz, eine Seite schwarz-braun kariert; wattiert, mit Cargotaschen.", "FR": "Réversible : une face noire, une face à damier noir et marron ; matelassé, avec poches cargo.", "ES": "Reversible: una cara negra y otra de cuadros negros y marrones; acolchado, con bolsillos cargo."}),
     "SP991": dict(pt="SHIRT", model="Shaded New Regular T-Shirt", gender="male", origin="IT", color=BLACKBROWN, mat=COTTON, mat1=COTTON1, sleeve=SHORT, fit="Regular",
                   noun={"DE": "T-Shirt", "FR": "T-shirt", "ES": "Camiseta"},
-                  det={"DE": "Farbverlauf Schwarz-Braun und Shark-Print auf der Vorderseite.", "FR": "Dégradé noir et marron et imprimé Shark sur le devant.", "ES": "Degradado negro y marrón y estampado Shark en la parte delantera."}),
+                  det={"DE": "Regular Fit, Baumwolljersey 230 g/m², handgefärbter Farbverlauf Schwarz-Braun und Shark-Print vorne.", "FR": "Coupe regular, jersey de coton 230 g/m², dégradé noir et marron teint à la main et imprimé Shark sur le devant.", "ES": "Corte regular, punto jersey de algodón de 230 g/m², degradado negro y marrón teñido a mano y estampado Shark delantero."}),
 }
+# Weave, collar and water resistance: T-shirt = cotton jersey 230 g/m2, regular fit (retailer page for SP991);
+# hoodies are sweatshirt knit; the cap is a woven cotton cap. Jacket SP982BLK, pants SP960G and vest SP994
+# stay out until closure / fit / rise are checked on the garment (Amazon requires them).
+WEAVE = {"SHIRT": {"DE": "Jersey", "FR": "Jersey", "ES": "Punto jersey"},
+         "SWEATSHIRT": {"DE": "Strick", "FR": "Maille", "ES": "Punto"},
+         "HAT": {"DE": "Gewebe", "FR": "Tissé", "ES": "Tejido"}}
+HOLD = {"SP982BLK", "SP960G", "SP994"}
 SIZE_ATTR = {"HAT": "headwear_size", "COAT": "apparel_size", "SWEATSHIRT": "apparel_size", "PANTS": "bottoms_size", "VEST": "apparel_size", "SHIRT": "shirt_size"}
 DEPT = {"male": {"DE": "Herren", "FR": "Homme", "ES": "Hombre"}, "unisex": {"DE": "Unisex", "FR": "Unisexe", "ES": "Unisex"}}
 ORIGIN = {"IT": {"DE": "Hergestellt in Italien.", "FR": "Fabriqué en Italie.", "ES": "Fabricado en Italia."},
@@ -62,6 +69,7 @@ for mk, (mid, loc) in MK.items():
     V = lambda val: [{"value": val, "marketplace_id": mid}]
     items = []
     for code, d in P.items():
+        if code in HOLD: continue
         vs = [v for v in variants if code_of(v["sku"]) == code]
         if not vs: continue
         prod = vs[0]["product"]
@@ -82,6 +90,10 @@ for mk, (mid, loc) in MK.items():
             "dsa_responsible_party_address": V("devidlabel@hotmail.it"), "gpsr_safety_attestation": V(True),
         }
         if d.get("fit"): base["fit_type"] = T(d["fit"])
+        if d["pt"] in WEAVE: base["weave_type"] = T(WEAVE[d["pt"]][mk])
+        if d["pt"] == "SHIRT":
+            base["collar_style"] = T({"DE": "Ohne Kragen", "FR": "Sans col", "ES": "Sin cuello"}[mk])
+            base["water_resistance_level"] = V("not_water_resistant")
         if d["sleeve"]: base["sleeve"] = [{"type": [{"value": d["sleeve"][mk], "language_tag": loc}], "marketplace_id": mid}]
         name = f"Sprayground {d['model']} – {d['noun'][mk]} {DEPT[d['gender']][mk]} {d['color'][mk]}"
         bl = {
