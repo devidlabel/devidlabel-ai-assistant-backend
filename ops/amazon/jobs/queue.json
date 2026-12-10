@@ -4081,6 +4081,42 @@
    "kind": "schema",
    "product_type": "VEST",
    "filter": "^(apparel_size|shirt_size)$"
+  },
+  {
+   "id": "2026-12-10-fr-sprayground-offers-on-existing-asin",
+   "kind": "match_offers",
+   "marketplace": "FR",
+   "mode": "PREVIEW_THEN_LIVE",
+   "pairs": [
+    {
+     "sku": "SPR_910CL288NSZ",
+     "asin": "B0GPRTFYKK",
+     "price": 361.9
+    },
+    {
+     "sku": "SPR_910CL290NSZ",
+     "asin": "B0GPRKLH83",
+     "price": 361.9
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-es-sprayground-offers-on-existing-asin",
+   "kind": "match_offers",
+   "marketplace": "ES",
+   "mode": "PREVIEW_THEN_LIVE",
+   "pairs": [
+    {
+     "sku": "SPR_910CL288NSZ",
+     "asin": "B0GPRTFYKK",
+     "price": 361.9
+    },
+    {
+     "sku": "SPR_910CL290NSZ",
+     "asin": "B0GPRKLH83",
+     "price": 361.9
+    }
+   ]
   }
  ]
 }

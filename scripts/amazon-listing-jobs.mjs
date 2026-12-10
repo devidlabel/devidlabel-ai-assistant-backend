@@ -204,7 +204,8 @@ async function runMatchOffers(job) {
     const st = m ? m.state : "LOOKUP_FAILED";
     states[st] = (states[st] || 0) + 1;
     if (!m || m.state !== "EXACT_ONE" || byEan.get(c.ean).length > 1) continue;
-    const price = Number(c.v.price);
+    const pp = (job.pairs || []).find((x) => x.sku === c.sku && x.price);
+    const price = pp ? Number(pp.price) : Number(c.v.price);
     if (!(price > 0)) continue;
     const a = {
       merchant_suggested_asin: [{ value: m.asins[0], marketplace_id: mid }],
