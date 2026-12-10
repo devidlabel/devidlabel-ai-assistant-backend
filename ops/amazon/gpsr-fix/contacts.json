@@ -93,5 +93,10 @@
   "mfr": "https://www.marceloburlon.eu",
   "rp": "https://www.marceloburlon.eu",
   "entity": "Marcelo Burlon S.r.l. (Milano) - registrata 2026-12-10, in revisione"
+ },
+ "superga": {
+  "mfr": "https://www.superga.com",
+  "rp": null,
+  "entity": "BasicNet S.p.A. (Torino) - registrata 2026-12-10, in revisione"
  }
 }

@@ -3796,6 +3796,27 @@
    "mode": "LIVE",
    "marketplace": "FR",
    "spec": "ops/amazon/gpsr-fix/fr-itactive.json"
+  },
+  {
+   "id": "2026-12-10-it-gpsr-fix-superga",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "IT",
+   "spec": "ops/amazon/gpsr-fix/it-superga.json"
+  },
+  {
+   "id": "2026-12-10-de-gpsr-fix-superga",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "DE",
+   "spec": "ops/amazon/gpsr-fix/de-superga.json"
+  },
+  {
+   "id": "2026-12-10-fr-gpsr-fix-superga",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "FR",
+   "spec": "ops/amazon/gpsr-fix/fr-superga.json"
   }
  ]
 }
