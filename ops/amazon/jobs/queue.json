@@ -4141,6 +4141,30 @@
    "marketplace": "ES",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/sprayground-apparel-es.json"
+  },
+  {
+   "id": "2026-12-10-de-sprayground-apparel-create",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "DE",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-apparel-de.json"
+  },
+  {
+   "id": "2026-12-10-fr-sprayground-apparel-create",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "FR",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-apparel-fr.json"
+  },
+  {
+   "id": "2026-12-10-es-sprayground-apparel-create",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "ES",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-apparel-es.json"
   }
  ]
 }
