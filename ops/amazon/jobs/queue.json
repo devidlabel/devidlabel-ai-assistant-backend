@@ -3711,6 +3711,34 @@
     "SPR_910B9769NSZ",
     "SPR_910B9756NSZ"
    ]
+  },
+  {
+   "id": "2026-12-10-it-gpsr-fix-all",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "IT",
+   "spec": "ops/amazon/gpsr-fix/it-all.json"
+  },
+  {
+   "id": "2026-12-10-de-gpsr-fix-all",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "DE",
+   "spec": "ops/amazon/gpsr-fix/de-all.json"
+  },
+  {
+   "id": "2026-12-10-fr-gpsr-fix-all",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "FR",
+   "spec": "ops/amazon/gpsr-fix/fr-all.json"
+  },
+  {
+   "id": "2026-12-10-es-gpsr-fix-all",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "ES",
+   "spec": "ops/amazon/gpsr-fix/es-all.json"
   }
  ]
 }
