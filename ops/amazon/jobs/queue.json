@@ -3739,6 +3739,34 @@
    "mode": "LIVE",
    "marketplace": "ES",
    "spec": "ops/amazon/gpsr-fix/es-all.json"
+  },
+  {
+   "id": "2026-12-10-it-gpsr-fix-d12-mbu",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "IT",
+   "spec": "ops/amazon/gpsr-fix/it-d12-mbu.json"
+  },
+  {
+   "id": "2026-12-10-de-gpsr-fix-d12-mbu",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "DE",
+   "spec": "ops/amazon/gpsr-fix/de-d12-mbu.json"
+  },
+  {
+   "id": "2026-12-10-fr-gpsr-fix-d12-mbu",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "FR",
+   "spec": "ops/amazon/gpsr-fix/fr-d12-mbu.json"
+  },
+  {
+   "id": "2026-12-10-es-gpsr-fix-d12-mbu",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "ES",
+   "spec": "ops/amazon/gpsr-fix/es-d12-mbu.json"
   }
  ]
 }

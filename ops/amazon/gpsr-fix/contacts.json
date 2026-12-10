@@ -83,5 +83,15 @@
   "mfr": "__DL__",
   "rp": "devidlabel@hotmail.it",
   "entity": "M.A.R.E. Srl / Devid Label"
+ },
+ "distretto 12": {
+  "mfr": "cs@distretto12.com",
+  "rp": "cs@distretto12.com",
+  "entity": "Voxi Group S.r.l. (Firenze) - registrata 2026-12-10, in revisione"
+ },
+ "marcelo burlon - county of milan": {
+  "mfr": "https://www.marceloburlon.eu",
+  "rp": "https://www.marceloburlon.eu",
+  "entity": "Marcelo Burlon S.r.l. (Milano) - registrata 2026-12-10, in revisione"
  }
 }
