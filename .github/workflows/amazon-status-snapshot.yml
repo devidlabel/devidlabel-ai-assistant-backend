@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/amazon-status-snapshot.yml'
       - 'scripts/amazon-status-snapshot.mjs'
+      - 'ops/amazon/status/trigger.txt'
 
 permissions:
   contents: write
