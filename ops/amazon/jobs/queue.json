@@ -3942,6 +3942,30 @@
    "marketplace": "ES",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/sprayground-es.json"
+  },
+  {
+   "id": "2026-12-10-de-sprayground-create-luggage",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "DE",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-de-luggage-cosmetic.json"
+  },
+  {
+   "id": "2026-12-10-fr-sprayground-create-luggage",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "FR",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-fr-luggage-cosmetic.json"
+  },
+  {
+   "id": "2026-12-10-es-sprayground-create-luggage",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "ES",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-es-luggage-cosmetic.json"
   }
  ]
 }

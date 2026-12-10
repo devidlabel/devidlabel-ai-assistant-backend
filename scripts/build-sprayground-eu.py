@@ -68,6 +68,8 @@ def clean_model(title):
     return " ".join(w if w.isupper() and len(w) <= 4 else w.title() if w.isupper() else w for w in m.split())
 
 
+import os
+ONLY = set(filter(None, os.environ.get("KINDS", "").split(",")))
 variants = json.load(open(src))
 rows = {r["sku"]: r for r in json.load(open("ops/amazon/status/snapshot-latest.json"))["rows"]}
 for mk, (mid, loc) in MK.items():
@@ -78,7 +80,7 @@ for mk, (mid, loc) in MK.items():
         k = kind_of(p["productType"], p["title"])
         why = None
         if not r or r.get(mk) != "NOT_FOUND": why = "already_on_amazon_or_not_eligible"
-        elif not k: why = "category_not_in_scope"
+        elif not k or (ONLY and k not in ONLY): why = "category_not_in_scope"
         elif not valid_code(r.get("ean")): why = "no_valid_barcode"
         elif v["inventoryQuantity"] <= 0: why = "no_stock"
         if why:
@@ -131,6 +133,16 @@ for mk, (mid, loc) in MK.items():
             "dsa_responsible_party_address": V("devidlabel@hotmail.it"),
             "gpsr_safety_attestation": V(True),
         }
+        code_model = v["sku"].replace("SPR_", "").split("_")[0]
+        a["list_price"] = [{"currency": "EUR", "value_with_tax": price, "marketplace_id": mid}]
+        a["model_number"] = V(code_model)
+        a["part_number"] = V(code_model)
+        a["style"] = T("Streetwear")
+        if not mat:
+            a["material"] = T({"DE": "Synthetik", "FR": "Synthétique", "ES": "Sintético"}[mk])
+        if dims and dims.group(3) and k in ("cosmetic",):
+            l, w, h = [float(x.replace(",", ".")) for x in dims.groups()]
+            a["item_length_width_height"] = [{"length": {"value": l, "unit": "centimeters"}, "width": {"value": w, "unit": "centimeters"}, "height": {"value": h, "unit": "centimeters"}, "marketplace_id": mid}]
         if mat and k in ("backpack",): a["fabric_type"] = T(mat[mk])
         elif k == "backpack": a["fabric_type"] = T({"DE": "Synthetik", "FR": "Synthétique", "ES": "Sintético"}[mk])
         if mat: a["material"] = T(mat[mk])
