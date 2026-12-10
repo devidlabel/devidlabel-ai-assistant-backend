@@ -3918,6 +3918,30 @@
    "id": "2026-12-10-schema2-cosmetic_case",
    "kind": "schema",
    "product_type": "COSMETIC_CASE"
+  },
+  {
+   "id": "2026-12-10-de-sprayground-create",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "DE",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-de.json"
+  },
+  {
+   "id": "2026-12-10-fr-sprayground-create",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "FR",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-fr.json"
+  },
+  {
+   "id": "2026-12-10-es-sprayground-create",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "ES",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/sprayground/sprayground-es.json"
   }
  ]
 }
