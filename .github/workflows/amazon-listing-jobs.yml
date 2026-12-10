@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
       - name: Run queued jobs

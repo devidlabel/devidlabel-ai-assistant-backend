@@ -34,8 +34,67 @@ function loadItems(job) {
   return items;
 }
 
+let shopifyCache = null;
+async function shopifyEligible() {
+  if (shopifyCache) return shopifyCache;
+  const map = new Map();
+  let after = null;
+  for (let page = 0; page < 1000; page++) {
+    const u = new URL(BASE + "/internal/amazon/shopify-eligible-page");
+    if (after) u.searchParams.set("after", after);
+    let j = null;
+    for (let k = 0; k < 4 && !j; k++) {
+      try { const r = await fetch(u, { headers: { Authorization: "Bearer " + T, Accept: "application/json" } }); if (r.ok) j = await r.json(); } catch (e) { /* retry */ }
+      if (!j) await sleep(3000 * (k + 1));
+    }
+    if (!j) throw new Error("shopify_page_failed");
+    for (const v of j.eligible_variants || []) if (v.sku) map.set(v.sku, v);
+    after = j.next_cursor || null;
+    if (!j.has_more || !after) break;
+  }
+  console.log("shopify eligible variants", map.size);
+  shopifyCache = map;
+  return map;
+}
+
+// Sets quantity and price from live Shopify (active, stock > 0) and drops children
+// that are no longer eligible, plus parents left without children.
+async function refreshFromShopify(items, mkt) {
+  const sh = await shopifyEligible();
+  const kept = [];
+  let dropped = 0;
+  for (const it of items) {
+    const a = it.attributes || {};
+    const isParent = (a.parentage_level || [{}])[0].value === "parent";
+    if (isParent) { kept.push(it); continue; }
+    const v = sh.get(it.sku);
+    if (!v) { dropped++; continue; }
+    const price = Number(v.price);
+    if (a.fulfillment_availability) a.fulfillment_availability = [{ fulfillment_channel_code: "DEFAULT", quantity: v.inventory_quantity, marketplace_id: mkt }];
+    if (a.purchasable_offer && Number.isFinite(price) && price > 0) {
+      a.purchasable_offer = [{ marketplace_id: mkt, currency: "EUR", our_price: [{ schedule: [{ value_with_tax: price }] }] }];
+      const lp = a.list_price && Number(a.list_price[0].value_with_tax);
+      if (!lp || lp < price) a.list_price = [{ currency: "EUR", value_with_tax: price, marketplace_id: mkt }];
+    }
+    kept.push(it);
+  }
+  const parentsWithKids = new Set(kept.map((x) => ((x.attributes.child_parent_sku_relationship || [{}])[0] || {}).parent_sku).filter(Boolean));
+  const out = kept.filter((x) => (x.attributes.parentage_level || [{}])[0].value !== "parent" || parentsWithKids.has(x.sku));
+  console.log("refresh: kept", out.length, "dropped not eligible", dropped, "dropped empty parents", kept.length - out.length);
+  // parents first so children can attach
+  out.sort((x, y) => ((y.attributes.parentage_level || [{}])[0].value === "parent") - ((x.attributes.parentage_level || [{}])[0].value === "parent"));
+  return out;
+}
+
+function applyOverrides(items, ov) {
+  if (!ov) return items;
+  for (const it of items) for (const [k, v] of Object.entries(ov)) it.attributes[k] = JSON.parse(JSON.stringify(v));
+  return items;
+}
+
 async function runListing(job) {
-  const items = loadItems(job);
+  let items = applyOverrides(loadItems(job), job.overrides);
+  if (job.refresh) items = await refreshFromShopify(items, "APJ6JRA9NG5V4");
   const res = [];
   let queue = items.slice();
   for (let round = 0; round < 4 && queue.length; round++) {
