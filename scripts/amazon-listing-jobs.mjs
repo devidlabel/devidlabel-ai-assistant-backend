@@ -20,7 +20,7 @@ async function post(path, body) {
     try {
       const r = await fetch(BASE + path, { method: "POST", headers: { Authorization: "Bearer " + T, "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json();
-      if (j && (j.results || j.ok === false)) return j;
+      if (j && (j.results || typeof j.ok === "boolean")) return j;
     } catch (e) { /* retry */ }
     await sleep(3000 * (k + 1));
   }
@@ -123,7 +123,7 @@ async function runListing(job) {
   for (const x of queue) res.push({ sku: x.sku, err: "throttled" });
   const sum = {};
   for (const r of res) { const k = r.err ? "ERR:" + r.err : (r.status || "?") + ":" + ((r.errors || [])[0] || "ok").slice(0, 90); sum[k] = (sum[k] || 0) + 1; }
-  return { sum, res: res.map((r) => ({ sku: r.sku, http: r.http, st: r.status, e: (r.errors || []).map((x) => x.slice(0, 220)), w: (r.warnings || []).slice(0, 6), err: r.err })) };
+  return { sum, res: res.map((r) => ({ sku: r.sku, http: r.http, st: r.status, e: (r.errors || []).map((x) => x.slice(0, 220)), w: (r.warnings || []).slice(0, 6), err: r.err, detail: r.detail })) };
 }
 
 async function runRead(job) {

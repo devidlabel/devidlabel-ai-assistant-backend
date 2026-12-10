@@ -98,6 +98,7 @@ export async function handleAmazonCreateListingRequest(request: Request, env: En
     const issues = Array.isArray(r.json.issues) ? (r.json.issues as unknown[]).map(o) : [];
     results.push({
       sku, http: r.status, status: r.json.status, submissionId: r.json.submissionId,
+      detail: r.status >= 400 && !issues.length ? JSON.stringify(r.json.errors || r.json).slice(0, 600) : undefined,
       errors: issues.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "") + ":" + String(x.message).slice(0, 260)),
       warnings: issues.filter((x) => x.severity !== "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "")),
     });

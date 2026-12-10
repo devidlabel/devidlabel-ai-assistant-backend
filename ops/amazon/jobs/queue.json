@@ -3876,6 +3876,48 @@
    "id": "2026-12-10-schema-duffel_bag",
    "kind": "schema",
    "product_type": "DUFFEL_BAG"
+  },
+  {
+   "id": "2026-12-10-it-cdz-preview-detail",
+   "kind": "put",
+   "mode": "PREVIEW",
+   "marketplace": "IT",
+   "requirements": "LISTING",
+   "spec": "ops/amazon/create/dl-missing-2026-12-10.json",
+   "only": [
+    "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_46"
+   ],
+   "wait_minutes": 3
+  },
+  {
+   "id": "2026-12-10-schema2-backpack",
+   "kind": "schema",
+   "product_type": "BACKPACK"
+  },
+  {
+   "id": "2026-12-10-schema2-handbag",
+   "kind": "schema",
+   "product_type": "HANDBAG"
+  },
+  {
+   "id": "2026-12-10-schema2-luggage",
+   "kind": "schema",
+   "product_type": "LUGGAGE"
+  },
+  {
+   "id": "2026-12-10-schema2-wallet",
+   "kind": "schema",
+   "product_type": "WALLET"
+  },
+  {
+   "id": "2026-12-10-schema2-keychain",
+   "kind": "schema",
+   "product_type": "KEYCHAIN"
+  },
+  {
+   "id": "2026-12-10-schema2-cosmetic_case",
+   "kind": "schema",
+   "product_type": "COSMETIC_CASE"
   }
  ]
 }
