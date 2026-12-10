@@ -3834,6 +3834,23 @@
    "marketplace": "DE",
    "requirements": "LISTING",
    "spec": "ops/amazon/jobs/sprayground-probe.json"
+  },
+  {
+   "id": "2026-12-10-it-create-dl-cdz-retry",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "IT",
+   "requirements": "LISTING",
+   "refresh": true,
+   "spec": "ops/amazon/create/dl-missing-2026-12-10.json",
+   "only": [
+    "DLG_CARPENTERESS1081CARTAD9AAA2",
+    "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_42",
+    "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_46",
+    "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_48",
+    "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_50",
+    "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_52"
+   ]
   }
  ]
 }
