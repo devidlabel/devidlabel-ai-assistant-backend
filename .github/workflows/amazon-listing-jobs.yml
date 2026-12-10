@@ -1,0 +1,28 @@
+name: Amazon listing jobs (queue)
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['ops/amazon/jobs/queue.json']
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Run queued jobs
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: node scripts/amazon-listing-jobs.mjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do git add ops/amazon/jobs/results; git commit -qm 'Amazon listing jobs result' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 5; done

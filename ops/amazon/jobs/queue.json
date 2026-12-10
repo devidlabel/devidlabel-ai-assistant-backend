@@ -1,0 +1,27 @@
+{
+ "jobs": [
+  {
+   "id": "2026-12-10-gpsr-pilot-patch",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "IT",
+   "spec": "ops/amazon/gpsr-fix/pilot-it.json"
+  },
+  {
+   "id": "2026-12-10-gpsr-pilot-inspect-15m",
+   "kind": "inspect",
+   "marketplace": "IT",
+   "skus": [
+    "DL_CORNIGLIA MT25122 PANNA_M",
+    "DL_CORNIGLIA MT25122 PANNA_L",
+    "MC2_OLM0001_01540L_M",
+    "GML_FW26111010_CHOCOLAT_1",
+    "RPY_M0914_00Q_141_252_C009_33_L32",
+    "ECO_MCMGAJKPARKO0255W26_128_S",
+    "4B12_HYPER_D4006_38_EU",
+    "RFR_B31908_MA9083_A00010_UN"
+   ],
+   "wait_minutes": 15
+  }
+ ]
+}
