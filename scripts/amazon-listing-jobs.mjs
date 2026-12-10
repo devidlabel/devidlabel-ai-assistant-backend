@@ -157,12 +157,14 @@ async function runMatchOffers(job) {
     if (skip.has((v.vendor || "").toLowerCase())) { notes.skipped_vendor++; continue; }
     const ean = String(v.barcode || "").trim();
     if (known.has(sku)) { cand.push({ sku, v, ean: "ASIN:" + known.get(sku), asin: known.get(sku) }); continue; }
+    if (/^\d{12}$/.test(ean) && validEan13("0" + ean)) { cand.push({ sku, v, ean: "UPC:" + ean }); continue; }
     if (!validEan13(ean)) { notes.bad_ean++; continue; }
     cand.push({ sku, v, ean });
   }
   const byEan = new Map();
   for (const c of cand) byEan.set(c.ean, (byEan.get(c.ean) || []).concat(c));
-  const eans = [...byEan.keys()].filter((e) => !e.startsWith("ASIN:"));
+  const eans = [...byEan.keys()].filter((e) => !e.startsWith("ASIN:") && !e.startsWith("UPC:"));
+  const upcs = [...byEan.keys()].filter((e) => e.startsWith("UPC:")).map((e) => e.slice(4));
   const match = new Map();
   for (const c of cand) if (c.asin) match.set(c.ean, { ean: c.ean, state: "EXACT_ONE", asins: [c.asin] });
   for (let i = 0; i < eans.length; i += 20) {
@@ -175,6 +177,18 @@ async function runMatchOffers(job) {
       if (!j) await sleep(2500 * (k + 1));
     }
     for (const id of (j && j.result && j.result.identifiers) || []) match.set(id.ean, id);
+    await sleep(600);
+  }
+  for (let i = 0; i < upcs.length; i += 20) {
+    const u = new URL(BASE + "/internal/amazon/catalog-upcs");
+    u.searchParams.set("marketplace", mk);
+    u.searchParams.set("upcs", upcs.slice(i, i + 20).join(","));
+    let j = null;
+    for (let k = 0; k < 4 && !j; k++) {
+      try { const r = await fetch(u, { headers: { Authorization: "Bearer " + T } }); const x = await r.json(); if (x.ok) j = x; } catch (e) { /* retry */ }
+      if (!j) await sleep(2500 * (k + 1));
+    }
+    for (const id of (j && j.result && j.result.identifiers) || []) match.set("UPC:" + id.upc, id);
     await sleep(600);
   }
   const items = [];
