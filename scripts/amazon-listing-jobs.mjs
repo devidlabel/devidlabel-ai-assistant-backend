@@ -94,6 +94,12 @@ function applyOverrides(items, ov) {
 }
 
 async function runListing(job) {
+  if (job.mode === "PREVIEW_THEN_LIVE") {
+    const pre = await runListing({ ...job, mode: "PREVIEW" });
+    const ok = pre.res.filter((r) => r.http === 200 && !(r.e || []).length).map((r) => r.sku);
+    const live = ok.length ? await runListing({ ...job, mode: "LIVE", only: ok, refresh: job.refresh }) : { sum: {}, res: [] };
+    return { sum: { preview: pre.sum, live: live.sum }, res: pre.res, live: live.res };
+  }
   let items = applyOverrides(loadItems(job), job.overrides);
   if (job.refresh) items = await refreshFromShopify(items, "APJ6JRA9NG5V4");
   const res = [];

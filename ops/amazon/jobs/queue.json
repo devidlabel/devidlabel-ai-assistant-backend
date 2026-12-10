@@ -3817,6 +3817,15 @@
    "mode": "LIVE",
    "marketplace": "FR",
    "spec": "ops/amazon/gpsr-fix/fr-superga.json"
+  },
+  {
+   "id": "2026-12-10-it-create-dl-missing",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "IT",
+   "requirements": "LISTING",
+   "refresh": true,
+   "spec": "ops/amazon/create/dl-missing-2026-12-10.json"
   }
  ]
 }
