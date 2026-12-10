@@ -3851,6 +3851,31 @@
     "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_50",
     "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_52"
    ]
+  },
+  {
+   "id": "2026-12-10-schema-backpack",
+   "kind": "schema",
+   "product_type": "BACKPACK"
+  },
+  {
+   "id": "2026-12-10-schema-handbag",
+   "kind": "schema",
+   "product_type": "HANDBAG"
+  },
+  {
+   "id": "2026-12-10-schema-luggage",
+   "kind": "schema",
+   "product_type": "LUGGAGE"
+  },
+  {
+   "id": "2026-12-10-schema-wallet",
+   "kind": "schema",
+   "product_type": "WALLET"
+  },
+  {
+   "id": "2026-12-10-schema-duffel_bag",
+   "kind": "schema",
+   "product_type": "DUFFEL_BAG"
   }
  ]
 }
