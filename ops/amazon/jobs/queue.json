@@ -4165,6 +4165,42 @@
    "marketplace": "ES",
    "requirements": "LISTING",
    "spec": "ops/amazon/create/sprayground/sprayground-apparel-es.json"
+  },
+  {
+   "id": "2026-12-11-it-inspect-gpsr-tests",
+   "kind": "inspect",
+   "marketplace": "IT",
+   "skus": [
+    "MC2_BEA0002 EEMV31",
+    "RPY_UK00AU_000_7246IG_C00H_L"
+   ]
+  },
+  {
+   "id": "2026-12-11-de-inspect-gpsr-tests",
+   "kind": "inspect",
+   "marketplace": "DE",
+   "skus": [
+    "MC2_BEA0002 EEMV31",
+    "RPY_UK00AU_000_7246IG_C00H_L"
+   ]
+  },
+  {
+   "id": "2026-12-11-fr-inspect-gpsr-tests",
+   "kind": "inspect",
+   "marketplace": "FR",
+   "skus": [
+    "MC2_BEA0002 EEMV31",
+    "RPY_UK00AU_000_7246IG_C00H_L"
+   ]
+  },
+  {
+   "id": "2026-12-11-es-inspect-gpsr-tests",
+   "kind": "inspect",
+   "marketplace": "ES",
+   "skus": [
+    "MC2_BEA0002 EEMV31",
+    "RPY_UK00AU_000_7246IG_C00H_L"
+   ]
   }
  ]
 }
