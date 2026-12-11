@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T19:39:53.660Z",
+  "generated_at": "2026-12-11T07:21:04.717Z",
   "source": "shopify_live_vs_amazon_reports",
   "read_only": true,
   "no_listing_writes": true,
@@ -8,37 +8,37 @@
     "IT": {
       "ok": true,
       "compare_ready": true,
-      "report_created_at": "2026-12-10T19:21:18.000Z",
-      "report_unique_skus": 4291,
-      "report_active": 2365,
-      "report_inactive": 1926,
+      "report_created_at": "2026-12-11T07:18:20.000Z",
+      "report_unique_skus": 4289,
+      "report_active": 2381,
+      "report_inactive": 1908,
       "error_code": null
     },
     "DE": {
       "ok": true,
       "compare_ready": true,
-      "report_created_at": "2026-12-10T19:28:20.000Z",
-      "report_unique_skus": 16036,
-      "report_active": 1773,
+      "report_created_at": "2026-12-11T07:19:21.000Z",
+      "report_unique_skus": 16109,
+      "report_active": 1846,
       "report_inactive": 14263,
       "error_code": null
     },
     "FR": {
       "ok": true,
       "compare_ready": true,
-      "report_created_at": "2026-12-10T19:23:39.000Z",
-      "report_unique_skus": 18264,
-      "report_active": 1793,
-      "report_inactive": 16471,
+      "report_created_at": "2026-12-11T07:20:36.000Z",
+      "report_unique_skus": 18358,
+      "report_active": 1894,
+      "report_inactive": 16464,
       "error_code": null
     },
     "ES": {
       "ok": true,
       "compare_ready": true,
-      "report_created_at": "2026-12-10T19:26:41.000Z",
-      "report_unique_skus": 16335,
-      "report_active": 1609,
-      "report_inactive": 14726,
+      "report_created_at": "2026-12-11T07:19:52.000Z",
+      "report_unique_skus": 16432,
+      "report_active": 1684,
+      "report_inactive": 14748,
       "error_code": null
     }
   },
@@ -47,49 +47,49 @@
     "pages_scanned": 147,
     "products_scanned": 2939,
     "variants_scanned": 7771,
-    "eligible_variants": 4200,
-    "eligible_unique_skus": 4200,
+    "eligible_variants": 4197,
+    "eligible_unique_skus": 4197,
     "ambiguous_duplicate_variant_rows": 0,
     "excluded": {
       "p448": 0,
       "not_active": 0,
-      "no_stock": 3571,
+      "no_stock": 3574,
       "blank_sku": 0
     },
-    "duration_seconds": 82,
+    "duration_seconds": 78,
     "duration_within_hour": true
   },
   "results": {
     "markets": {
       "IT": {
-        "PRESENT_ACTIVE": 2357,
-        "PRESENT_INACTIVE": 224,
+        "PRESENT_ACTIVE": 2373,
+        "PRESENT_INACTIVE": 206,
         "PRESENT_UNKNOWN": 0,
-        "NOT_FOUND_IN_AMAZON_REPORT": 1619,
+        "NOT_FOUND_IN_AMAZON_REPORT": 1618,
         "UNVERIFIED": 0,
         "DUPLICATE_SHOPIFY_SKU": 0
       },
       "DE": {
-        "PRESENT_ACTIVE": 1769,
-        "PRESENT_INACTIVE": 248,
+        "PRESENT_ACTIVE": 1842,
+        "PRESENT_INACTIVE": 246,
         "PRESENT_UNKNOWN": 0,
-        "NOT_FOUND_IN_AMAZON_REPORT": 2183,
+        "NOT_FOUND_IN_AMAZON_REPORT": 2109,
         "UNVERIFIED": 0,
         "DUPLICATE_SHOPIFY_SKU": 0
       },
       "FR": {
-        "PRESENT_ACTIVE": 1774,
+        "PRESENT_ACTIVE": 1868,
         "PRESENT_INACTIVE": 246,
         "PRESENT_UNKNOWN": 0,
-        "NOT_FOUND_IN_AMAZON_REPORT": 2180,
+        "NOT_FOUND_IN_AMAZON_REPORT": 2083,
         "UNVERIFIED": 0,
         "DUPLICATE_SHOPIFY_SKU": 0
       },
       "ES": {
-        "PRESENT_ACTIVE": 1604,
-        "PRESENT_INACTIVE": 312,
+        "PRESENT_ACTIVE": 1679,
+        "PRESENT_INACTIVE": 332,
         "PRESENT_UNKNOWN": 0,
-        "NOT_FOUND_IN_AMAZON_REPORT": 2284,
+        "NOT_FOUND_IN_AMAZON_REPORT": 2186,
         "UNVERIFIED": 0,
         "DUPLICATE_SHOPIFY_SKU": 0
       }
@@ -100,8 +100,8 @@
         "eligible_variants": 653,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 534,
-            "PRESENT_INACTIVE": 25,
+            "PRESENT_ACTIVE": 543,
+            "PRESENT_INACTIVE": 16,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 94,
             "UNVERIFIED": 0,
@@ -116,18 +116,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 387,
-            "PRESENT_INACTIVE": 11,
+            "PRESENT_ACTIVE": 398,
+            "PRESENT_INACTIVE": 10,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 255,
+            "NOT_FOUND_IN_AMAZON_REPORT": 245,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 360,
-            "PRESENT_INACTIVE": 11,
+            "PRESENT_INACTIVE": 22,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 282,
+            "NOT_FOUND_IN_AMAZON_REPORT": 271,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -135,37 +135,37 @@
       },
       {
         "label": "Giacche e cappotti",
-        "eligible_variants": 584,
+        "eligible_variants": 582,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 423,
-            "PRESENT_INACTIVE": 7,
+            "PRESENT_ACTIVE": 418,
+            "PRESENT_INACTIVE": 12,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 154,
+            "NOT_FOUND_IN_AMAZON_REPORT": 152,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 343,
-            "PRESENT_INACTIVE": 38,
+            "PRESENT_ACTIVE": 344,
+            "PRESENT_INACTIVE": 36,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 203,
+            "NOT_FOUND_IN_AMAZON_REPORT": 202,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 299,
-            "PRESENT_INACTIVE": 66,
+            "PRESENT_ACTIVE": 301,
+            "PRESENT_INACTIVE": 65,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 219,
+            "NOT_FOUND_IN_AMAZON_REPORT": 216,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 296,
+            "PRESENT_ACTIVE": 299,
             "PRESENT_INACTIVE": 65,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 223,
+            "NOT_FOUND_IN_AMAZON_REPORT": 218,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -192,18 +192,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 263,
+            "PRESENT_ACTIVE": 270,
             "PRESENT_INACTIVE": 19,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 267,
+            "NOT_FOUND_IN_AMAZON_REPORT": 260,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 244,
-            "PRESENT_INACTIVE": 39,
+            "PRESENT_INACTIVE": 46,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 266,
+            "NOT_FOUND_IN_AMAZON_REPORT": 259,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -260,8 +260,8 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 46,
-            "PRESENT_INACTIVE": 6,
+            "PRESENT_ACTIVE": 47,
+            "PRESENT_INACTIVE": 5,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 203,
             "UNVERIFIED": 0,
@@ -290,10 +290,10 @@
         "eligible_variants": 232,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 155,
-            "PRESENT_INACTIVE": 18,
+            "PRESENT_ACTIVE": 163,
+            "PRESENT_INACTIVE": 9,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 59,
+            "NOT_FOUND_IN_AMAZON_REPORT": 60,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -306,18 +306,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 147,
-            "PRESENT_INACTIVE": 14,
+            "PRESENT_ACTIVE": 149,
+            "PRESENT_INACTIVE": 16,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 71,
+            "NOT_FOUND_IN_AMAZON_REPORT": 67,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 138,
+            "PRESENT_ACTIVE": 140,
             "PRESENT_INACTIVE": 25,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 69,
+            "NOT_FOUND_IN_AMAZON_REPORT": 67,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -450,26 +450,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 37,
+            "PRESENT_ACTIVE": 40,
             "PRESENT_INACTIVE": 12,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 68,
+            "NOT_FOUND_IN_AMAZON_REPORT": 65,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 38,
+            "PRESENT_ACTIVE": 41,
             "PRESENT_INACTIVE": 11,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 68,
+            "NOT_FOUND_IN_AMAZON_REPORT": 65,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 36,
+            "PRESENT_ACTIVE": 39,
             "PRESENT_INACTIVE": 13,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 68,
+            "NOT_FOUND_IN_AMAZON_REPORT": 65,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -477,18 +477,18 @@
       },
       {
         "label": "Cappelli e berretti",
-        "eligible_variants": 100,
+        "eligible_variants": 99,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 38,
-            "PRESENT_INACTIVE": 20,
+            "PRESENT_ACTIVE": 39,
+            "PRESENT_INACTIVE": 18,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 42,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 14,
+            "PRESENT_ACTIVE": 13,
             "PRESENT_INACTIVE": 43,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 43,
@@ -496,7 +496,7 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 22,
+            "PRESENT_ACTIVE": 21,
             "PRESENT_INACTIVE": 35,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 43,
@@ -504,7 +504,7 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 19,
+            "PRESENT_ACTIVE": 18,
             "PRESENT_INACTIVE": 38,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 43,
@@ -564,26 +564,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 21,
+            "PRESENT_ACTIVE": 42,
             "PRESENT_INACTIVE": 8,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 59,
+            "NOT_FOUND_IN_AMAZON_REPORT": 38,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 21,
+            "PRESENT_ACTIVE": 42,
             "PRESENT_INACTIVE": 9,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 58,
+            "NOT_FOUND_IN_AMAZON_REPORT": 37,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 21,
+            "PRESENT_ACTIVE": 42,
             "PRESENT_INACTIVE": 9,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 58,
+            "NOT_FOUND_IN_AMAZON_REPORT": 37,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -640,26 +640,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 23,
-            "PRESENT_INACTIVE": 3,
+            "PRESENT_ACTIVE": 46,
+            "PRESENT_INACTIVE": 4,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 41,
+            "NOT_FOUND_IN_AMAZON_REPORT": 17,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 22,
+            "PRESENT_ACTIVE": 48,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 43,
+            "NOT_FOUND_IN_AMAZON_REPORT": 17,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 23,
+            "PRESENT_ACTIVE": 48,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 42,
+            "NOT_FOUND_IN_AMAZON_REPORT": 17,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -746,8 +746,8 @@
         "eligible_variants": 43,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 12,
-            "PRESENT_INACTIVE": 2,
+            "PRESENT_ACTIVE": 14,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 29,
             "UNVERIFIED": 0,
@@ -784,18 +784,18 @@
         "eligible_variants": 33,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 7,
-            "PRESENT_INACTIVE": 6,
+            "PRESENT_ACTIVE": 8,
+            "PRESENT_INACTIVE": 5,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 20,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 22,
+            "PRESENT_ACTIVE": 23,
             "PRESENT_INACTIVE": 3,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -808,10 +808,10 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 22,
+            "PRESENT_ACTIVE": 23,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 8,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -868,26 +868,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 7,
+            "PRESENT_ACTIVE": 10,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 11,
+            "NOT_FOUND_IN_AMAZON_REPORT": 8,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 7,
+            "PRESENT_ACTIVE": 10,
             "PRESENT_INACTIVE": 4,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 7,
-            "PRESENT_INACTIVE": 5,
+            "PRESENT_ACTIVE": 9,
+            "PRESENT_INACTIVE": 6,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -906,26 +906,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 12,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 18,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 12,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 18,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
+            "PRESENT_ACTIVE": 11,
+            "PRESENT_INACTIVE": 1,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 18,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -1286,26 +1286,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 9,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 9,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 9,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -1590,10 +1590,10 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 2,
+            "PRESENT_ACTIVE": 3,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 1,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -1904,18 +1904,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 969,
-            "PRESENT_INACTIVE": 4,
+            "PRESENT_ACTIVE": 987,
+            "PRESENT_INACTIVE": 3,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 344,
+            "NOT_FOUND_IN_AMAZON_REPORT": 327,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 828,
-            "PRESENT_INACTIVE": 7,
+            "PRESENT_INACTIVE": 25,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 482,
+            "NOT_FOUND_IN_AMAZON_REPORT": 464,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -1980,18 +1980,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 199,
+            "PRESENT_ACTIVE": 201,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 18,
+            "NOT_FOUND_IN_AMAZON_REPORT": 16,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 196,
+            "PRESENT_ACTIVE": 201,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 21,
+            "NOT_FOUND_IN_AMAZON_REPORT": 16,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -2048,26 +2048,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 35,
-            "PRESENT_INACTIVE": 7,
+            "PRESENT_ACTIVE": 107,
+            "PRESENT_INACTIVE": 8,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 121,
+            "NOT_FOUND_IN_AMAZON_REPORT": 48,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 36,
+            "PRESENT_ACTIVE": 109,
             "PRESENT_INACTIVE": 5,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 122,
+            "NOT_FOUND_IN_AMAZON_REPORT": 49,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 37,
-            "PRESENT_INACTIVE": 5,
+            "PRESENT_ACTIVE": 107,
+            "PRESENT_INACTIVE": 7,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 121,
+            "NOT_FOUND_IN_AMAZON_REPORT": 49,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -2116,10 +2116,10 @@
         "eligible_variants": 126,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 44,
+            "PRESENT_ACTIVE": 45,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 80,
+            "NOT_FOUND_IN_AMAZON_REPORT": 79,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -2192,8 +2192,8 @@
         "eligible_variants": 104,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 63,
-            "PRESENT_INACTIVE": 25,
+            "PRESENT_ACTIVE": 72,
+            "PRESENT_INACTIVE": 16,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 16,
             "UNVERIFIED": 0,
@@ -2264,44 +2264,6 @@
         }
       },
       {
-        "label": "Refrigiwear",
-        "eligible_variants": 96,
-        "markets": {
-          "IT": {
-            "PRESENT_ACTIVE": 63,
-            "PRESENT_INACTIVE": 5,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 28,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "DE": {
-            "PRESENT_ACTIVE": 38,
-            "PRESENT_INACTIVE": 2,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 56,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "FR": {
-            "PRESENT_ACTIVE": 44,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 52,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "ES": {
-            "PRESENT_ACTIVE": 44,
-            "PRESENT_INACTIVE": 1,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 51,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          }
-        }
-      },
-      {
         "label": "Colmar Originals",
         "eligible_variants": 95,
         "markets": {
@@ -2334,6 +2296,44 @@
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 25,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          }
+        }
+      },
+      {
+        "label": "Refrigiwear",
+        "eligible_variants": 95,
+        "markets": {
+          "IT": {
+            "PRESENT_ACTIVE": 62,
+            "PRESENT_INACTIVE": 5,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 28,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "DE": {
+            "PRESENT_ACTIVE": 39,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 56,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "FR": {
+            "PRESENT_ACTIVE": 43,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 52,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "ES": {
+            "PRESENT_ACTIVE": 43,
+            "PRESENT_INACTIVE": 1,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 51,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -2496,10 +2496,10 @@
         "eligible_variants": 56,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 49,
-            "PRESENT_INACTIVE": 3,
+            "PRESENT_ACTIVE": 50,
+            "PRESENT_INACTIVE": 1,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 4,
+            "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -2524,44 +2524,6 @@
             "PRESENT_INACTIVE": 3,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 4,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          }
-        }
-      },
-      {
-        "label": "Grace & Mila",
-        "eligible_variants": 43,
-        "markets": {
-          "IT": {
-            "PRESENT_ACTIVE": 40,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 3,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "DE": {
-            "PRESENT_ACTIVE": 18,
-            "PRESENT_INACTIVE": 17,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "FR": {
-            "PRESENT_ACTIVE": 37,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 6,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "ES": {
-            "PRESENT_ACTIVE": 21,
-            "PRESENT_INACTIVE": 15,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -2572,8 +2534,8 @@
         "eligible_variants": 42,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 23,
-            "PRESENT_INACTIVE": 7,
+            "PRESENT_ACTIVE": 30,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 12,
             "UNVERIFIED": 0,
@@ -2588,18 +2550,56 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 28,
+            "PRESENT_ACTIVE": 30,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 14,
+            "NOT_FOUND_IN_AMAZON_REPORT": 12,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 22,
-            "PRESENT_INACTIVE": 6,
+            "PRESENT_ACTIVE": 24,
+            "PRESENT_INACTIVE": 5,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 14,
+            "NOT_FOUND_IN_AMAZON_REPORT": 13,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          }
+        }
+      },
+      {
+        "label": "Grace & Mila",
+        "eligible_variants": 42,
+        "markets": {
+          "IT": {
+            "PRESENT_ACTIVE": 39,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 3,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "DE": {
+            "PRESENT_ACTIVE": 18,
+            "PRESENT_INACTIVE": 16,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "FR": {
+            "PRESENT_ACTIVE": 36,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "ES": {
+            "PRESENT_ACTIVE": 20,
+            "PRESENT_INACTIVE": 15,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -2778,8 +2778,8 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 28,
-            "PRESENT_INACTIVE": 1,
+            "PRESENT_ACTIVE": 29,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
@@ -3197,17 +3197,17 @@
           },
           "FR": {
             "PRESENT_ACTIVE": 5,
-            "PRESENT_INACTIVE": 0,
+            "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 6,
+            "PRESENT_INACTIVE": 7,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -3328,44 +3328,6 @@
         }
       },
       {
-        "label": "Disclaimer",
-        "eligible_variants": 8,
-        "markets": {
-          "IT": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "DE": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "FR": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "ES": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          }
-        }
-      },
-      {
         "label": "American Needle",
         "eligible_variants": 7,
         "markets": {
@@ -3398,6 +3360,44 @@
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 5,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          }
+        }
+      },
+      {
+        "label": "Disclaimer",
+        "eligible_variants": 7,
+        "markets": {
+          "IT": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "DE": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "FR": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "ES": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -3578,18 +3578,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 376,
-            "PRESENT_INACTIVE": 2,
+            "PRESENT_ACTIVE": 387,
+            "PRESENT_INACTIVE": 1,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 133,
+            "NOT_FOUND_IN_AMAZON_REPORT": 123,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 347,
-            "PRESENT_INACTIVE": 2,
+            "PRESENT_INACTIVE": 13,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 162,
+            "NOT_FOUND_IN_AMAZON_REPORT": 151,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -3616,18 +3616,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 176,
+            "PRESENT_ACTIVE": 183,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 73,
+            "NOT_FOUND_IN_AMAZON_REPORT": 66,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 169,
-            "PRESENT_INACTIVE": 3,
+            "PRESENT_INACTIVE": 10,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 77,
+            "NOT_FOUND_IN_AMAZON_REPORT": 70,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -3768,18 +3768,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 147,
+            "PRESENT_ACTIVE": 149,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 11,
+            "NOT_FOUND_IN_AMAZON_REPORT": 9,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 144,
+            "PRESENT_ACTIVE": 148,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 14,
+            "NOT_FOUND_IN_AMAZON_REPORT": 10,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -3866,10 +3866,10 @@
         "eligible_variants": 77,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 35,
+            "PRESENT_ACTIVE": 36,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 42,
+            "NOT_FOUND_IN_AMAZON_REPORT": 41,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -4094,16 +4094,16 @@
         "eligible_variants": 64,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 47,
-            "PRESENT_INACTIVE": 0,
+            "PRESENT_ACTIVE": 42,
+            "PRESENT_INACTIVE": 5,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 17,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 27,
-            "PRESENT_INACTIVE": 1,
+            "PRESENT_ACTIVE": 28,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 36,
             "UNVERIFIED": 0,
@@ -4284,10 +4284,10 @@
         "eligible_variants": 52,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 49,
-            "PRESENT_INACTIVE": 3,
+            "PRESENT_ACTIVE": 50,
+            "PRESENT_INACTIVE": 1,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 1,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -4398,8 +4398,8 @@
         "eligible_variants": 42,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 23,
-            "PRESENT_INACTIVE": 7,
+            "PRESENT_ACTIVE": 30,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 12,
             "UNVERIFIED": 0,
@@ -4414,18 +4414,18 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 28,
+            "PRESENT_ACTIVE": 30,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 14,
+            "NOT_FOUND_IN_AMAZON_REPORT": 12,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 22,
-            "PRESENT_INACTIVE": 6,
+            "PRESENT_ACTIVE": 24,
+            "PRESENT_INACTIVE": 5,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 14,
+            "NOT_FOUND_IN_AMAZON_REPORT": 13,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -4482,26 +4482,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 6,
-            "PRESENT_INACTIVE": 3,
+            "PRESENT_ACTIVE": 29,
+            "PRESENT_INACTIVE": 4,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 30,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 5,
+            "PRESENT_ACTIVE": 31,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 32,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 6,
+            "PRESENT_ACTIVE": 31,
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 31,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -4634,26 +4634,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 7,
+            "PRESENT_ACTIVE": 28,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 26,
+            "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 7,
+            "PRESENT_ACTIVE": 28,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 26,
+            "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 7,
+            "PRESENT_ACTIVE": 28,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 26,
+            "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -4816,8 +4816,8 @@
         "eligible_variants": 29,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 24,
+            "PRESENT_ACTIVE": 9,
+            "PRESENT_INACTIVE": 15,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 5,
             "UNVERIFIED": 0,
@@ -5204,10 +5204,10 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 15,
+            "PRESENT_ACTIVE": 16,
             "PRESENT_INACTIVE": 3,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 5,
+            "NOT_FOUND_IN_AMAZON_REPORT": 4,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -5707,17 +5707,17 @@
           },
           "FR": {
             "PRESENT_ACTIVE": 5,
-            "PRESENT_INACTIVE": 0,
+            "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
             "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 6,
+            "PRESENT_INACTIVE": 7,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -6040,8 +6040,8 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 3,
-            "PRESENT_INACTIVE": 1,
+            "PRESENT_ACTIVE": 4,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 8,
             "UNVERIFIED": 0,
@@ -6078,26 +6078,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 12,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 12,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 12,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 12,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
+            "PRESENT_ACTIVE": 11,
+            "PRESENT_INACTIVE": 1,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 12,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -6686,26 +6686,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 3,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 3,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 0,
+            "PRESENT_ACTIVE": 3,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 9,
+            "NOT_FOUND_IN_AMAZON_REPORT": 6,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -6724,26 +6724,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 9,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 9,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 9,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -6782,44 +6782,6 @@
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 7,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          }
-        }
-      },
-      {
-        "label": "Disclaimer | Giacche e cappotti",
-        "eligible_variants": 8,
-        "markets": {
-          "IT": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "DE": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "FR": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "ES": {
-            "PRESENT_ACTIVE": 0,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 8,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -7028,26 +6990,26 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 4,
+            "PRESENT_ACTIVE": 7,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 4,
+            "NOT_FOUND_IN_AMAZON_REPORT": 1,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 4,
+            "PRESENT_ACTIVE": 7,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 4,
+            "NOT_FOUND_IN_AMAZON_REPORT": 1,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 4,
-            "PRESENT_INACTIVE": 1,
+            "PRESENT_ACTIVE": 6,
+            "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 3,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -7124,6 +7086,44 @@
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 5,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          }
+        }
+      },
+      {
+        "label": "Disclaimer | Giacche e cappotti",
+        "eligible_variants": 7,
+        "markets": {
+          "IT": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "DE": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "FR": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "ES": {
+            "PRESENT_ACTIVE": 0,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 7,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -7390,44 +7390,6 @@
             "PRESENT_INACTIVE": 2,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          }
-        }
-      },
-      {
-        "label": "Grace & Mila | Giacche e cappotti",
-        "eligible_variants": 6,
-        "markets": {
-          "IT": {
-            "PRESENT_ACTIVE": 6,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 0,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "DE": {
-            "PRESENT_ACTIVE": 3,
-            "PRESENT_INACTIVE": 1,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 2,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "FR": {
-            "PRESENT_ACTIVE": 5,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 1,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "ES": {
-            "PRESENT_ACTIVE": 4,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 2,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -8112,6 +8074,44 @@
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          }
+        }
+      },
+      {
+        "label": "Grace & Mila | Giacche e cappotti",
+        "eligible_variants": 5,
+        "markets": {
+          "IT": {
+            "PRESENT_ACTIVE": 5,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "DE": {
+            "PRESENT_ACTIVE": 3,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 2,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "FR": {
+            "PRESENT_ACTIVE": 4,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 1,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "ES": {
+            "PRESENT_ACTIVE": 3,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 2,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -9012,8 +9012,8 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "FR": {
-            "PRESENT_ACTIVE": 3,
-            "PRESENT_INACTIVE": 1,
+            "PRESENT_ACTIVE": 4,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
@@ -9024,44 +9024,6 @@
             "PRESENT_INACTIVE": 3,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          }
-        }
-      },
-      {
-        "label": "Refrigiwear | Cappelli e berretti",
-        "eligible_variants": 4,
-        "markets": {
-          "IT": {
-            "PRESENT_ACTIVE": 2,
-            "PRESENT_INACTIVE": 2,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 0,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "DE": {
-            "PRESENT_ACTIVE": 2,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 2,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "FR": {
-            "PRESENT_ACTIVE": 2,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 2,
-            "UNVERIFIED": 0,
-            "DUPLICATE_SHOPIFY_SKU": 0
-          },
-          "ES": {
-            "PRESENT_ACTIVE": 2,
-            "PRESENT_INACTIVE": 0,
-            "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 2,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -9680,8 +9642,8 @@
         "eligible_variants": 3,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 1,
-            "PRESENT_INACTIVE": 2,
+            "PRESENT_ACTIVE": 3,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
@@ -9708,6 +9670,44 @@
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          }
+        }
+      },
+      {
+        "label": "Refrigiwear | Cappelli e berretti",
+        "eligible_variants": 3,
+        "markets": {
+          "IT": {
+            "PRESENT_ACTIVE": 3,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "DE": {
+            "PRESENT_ACTIVE": 1,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 2,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "FR": {
+            "PRESENT_ACTIVE": 1,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 2,
+            "UNVERIFIED": 0,
+            "DUPLICATE_SHOPIFY_SKU": 0
+          },
+          "ES": {
+            "PRESENT_ACTIVE": 1,
+            "PRESENT_INACTIVE": 0,
+            "PRESENT_UNKNOWN": 0,
+            "NOT_FOUND_IN_AMAZON_REPORT": 2,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -9916,10 +9916,10 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "DE": {
-            "PRESENT_ACTIVE": 2,
+            "PRESENT_ACTIVE": 3,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 1,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           },
@@ -10198,10 +10198,10 @@
             "DUPLICATE_SHOPIFY_SKU": 0
           },
           "ES": {
-            "PRESENT_ACTIVE": 1,
+            "PRESENT_ACTIVE": 2,
             "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
-            "NOT_FOUND_IN_AMAZON_REPORT": 1,
+            "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
             "DUPLICATE_SHOPIFY_SKU": 0
           }
@@ -10516,8 +10516,8 @@
         "eligible_variants": 2,
         "markets": {
           "IT": {
-            "PRESENT_ACTIVE": 1,
-            "PRESENT_INACTIVE": 1,
+            "PRESENT_ACTIVE": 2,
+            "PRESENT_INACTIVE": 0,
             "PRESENT_UNKNOWN": 0,
             "NOT_FOUND_IN_AMAZON_REPORT": 0,
             "UNVERIFIED": 0,
