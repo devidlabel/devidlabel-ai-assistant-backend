@@ -1,0 +1,724 @@
+{
+  "workflow": "amazon-inspect.yml",
+  "note": "Solo lettura. Eseguire in sequenza salvando inspect-latest prima del successivo. FR/ES da diagnosi storica. IT da Shopify attivo, stock positivo, controllo formale EAN.",
+  "jobs": [
+    {
+      "marketplace": "IT",
+      "skus": "MC2_REGE008_00023I_S,MC2_REGE008_00023I_L,MC2_REGE008_00031I_L,MC2_HER0024_03447I_M,MC2_COL0047_00462M,MBU_BL00CON00040001,MBU_BL00CON00040005,MBU_BL00CON00080001,MBU_BL00CON00080005,MBU_BL00CON00110001,MBU_BL00CON00110002,MBU_BL00CON00240001,MBU_BL00CON00240002,MNG_E047PU_ME001_40,MNG_E113PU_ME008_40,MNG_E113PU_ME008_42,MNG_K050CU_ME003_40,MNG_K050CU_ME003_42,MNG_M469VU_ME001_S,MNG_M469VU_ME001_M,MNG_M469VU_ME001_L,MNG_M476VU_ME001_S,MNG_M476VU_ME001_M,MNG_M476VU_ME001_L,MNG_M476VU_ME014_S,MNG_M476VU_ME018_S,MNG_P006VU_ME001_38,MNG_P006VU_ME001_40,MNG_P006VU_ME001_42,MNG_P006VU_ME001_44,MNG_P006VU_ME001_46,MNG_B811EU_ME016_TU,MNG_B821EU_ME009_TU,MNG_B823EU_ME021_TU,BL00COZ11130002,BL00COZ11130003,BL00COZ11180001,CP00CMZ11100002,CP00CMZ11100003,CP00CMZ11100004"
+    },
+    {
+      "marketplace": "IT",
+      "skus": "CP00CMZ11380002,CP00CMZ11380003,CP00CMZ11120001,MTR_FW67903_BISCOTTO_38,MTR_FW67903_BISCOTTO_40,DSC_25IDS55158_MACULATO_S"
+    },
+    {
+      "marketplace": "FR",
+      "skus": "D12_CPUPA1585T0154DD320003_44,D12_C5UTS1564T0731DD000039_L,D12_F6DCP1626T1085DD00002301,D12_F6DCP1626T1085DD00002302,D12_F6DCP1626T1085DD00002303,D12_F6DCP1626T1085DD00008402,D12_F6DCP1626T1085DD00008404,D12_F6DGA2458T0607DD00002202,D12_F6DGA2458T0607DD00002203,D12_F6DGA2458T0607DD00002204,D12_F6DCP1629T0499DD00002203,D12_F6DCP1629T0499DD00002204,D12_F6DGA2458T0607DD00008402,D12_F6DGA2458T0607DD00008404,D12_F6UCP1320T0499DD00000304,D12_F6UCP1320T0499DD00000306,D12_F6UCP1320T0499DD00002004,D12_F6UCP1320T0499DD00002005,D12_F6UCP1320T0499DD00002006,D12_F6UCP1320T0790DD00000304,D12_F6UCP1320T0790DD00002005,D12_F6UCP1320T0790DD00002006,D12_F6UCP1516T0792DD00000303,D12_F6UCP1516T0792DD00000304,D12_F6UCP1516T0792DD00000305,D12_F6UCP1516T0792DD00000306,D12_F6UCP1516T0792DD00002404,D12_F6UCP1516T0792DD00002405,D12_F6UCP1516T0792DD00002406,D12_F6UGA1559T0607DD00002004,D12_F6UGA1559T0607DD00002005,D12_F6UGA1559T0607DD00002006,D12_F6UGA1559T0607DD00009203,D12_F6UGA1559T0607DD00009204,D12_F6UGA1559T0607DD00009206,D12_F6UGA1559T0646DD00000303,D12_F6UGA1559T0646DD00000304,D12_F6UGA1559T0646DD00002703,D12_F6UGA1559T0646DD00002704,D12_F6UGA1559T0646DD00002705"
+    },
+    {
+      "marketplace": "FR",
+      "skus": "D12_F6UGA1559T0646DD00002706,D12_F6UGA1559T0646DD00002707,D12_F6UGB1509T0499DD00000304,D12_F6UGB1509T0499DD00000305,D12_F6UGB1509T0499DD00000306,D12_F6UGB1509T0499DD00002005,D12_F6UGB1509T0499DD00002006,D12_F6UGB1594T1085DD00003304,D12_F6UGB1594T1085DD00003305,D12_F6UGB1594T1085DD00003306,D12_F6UPA1548T0646DD32000303,D12_F6UPA1548T0646DD32000304,D12_F6UPA1548T0646DD32000307,D12_F6UPA1678T0607DD32009203,D12_F6UPA1678T0607DD32009205,D12_F6UPA1678T0607DD32009206"
+    },
+    {
+      "marketplace": "ES",
+      "skus": "MTR_FW47507 712 URBAN 20_40,FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU,FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU,FSA_TRAIL_SBL_07_BLACK-LAND_37_EU,FSA_TRAIL_SBL_07_BLACK-LAND_39_EU,FSA_TRAIL_SBL_07_BLACK-LAND_40_EU,FSA_TRAIL_SBL_07_BLACK-LAND_41_EU,FSA_TRAIL_SBL_07_BLACK-LAND_44_EU,D12_CPUPA1585T0154DD320003_44,MBU_F5CAMAFP026_110_XL,RSX_62484G_V4763_-_GENZIANA,RSX_RF30055_V5266_-_ITS_YOU_NERO,RSX_RF30055_V5267_-_ITS_YOU_BURRO,RSX_67167G2_903B4_-_ASSNERO,RSX_67167G2_903D6_-_ASSLATTE,RSX_64226G_V1311_-_COBALTO,MBU_25ICM30005_LATTE-PINK_WINGS_M,MBU_F5CAMASW010_110_XL,MTR_FW47549 993+790 1_38,MTR_FW47549 993+790 1_40,MBU_F6CMMATH040_412_S,KANGOL_K0875FA_DB410_S,KANGOL_K0875FA_DB410_M,KANGOL_K3191ST_BK001_S,KANGOL_K3191ST_BK001_M,KANGOL_K3191ST_DE301_S,KANGOL_K3477_BK001_S,KANGOL_K3477_BK001_M,KANGOL_K3477_CP202_M,KANGOL_K3523_IV105_UN,KANGOL_K3523_BK001_UN,D12_F6DCP1626T1085DD00002301,D12_F6DCP1626T1085DD00002302,D12_F6DCP1626T1085DD00002303,D12_F6DCP1626T1085DD00008404,D12_F6DGA2458T0607DD00002202,D12_F6DGA2458T0607DD00002204,D12_F6DCP1629T0499DD00002202,D12_F6DCP1629T0499DD00002203,D12_F6DCP1629T0499DD00002204"
+    },
+    {
+      "marketplace": "ES",
+      "skus": "D12_F6DGA2458T0607DD00008402,D12_F6DGA2458T0607DD00008403,D12_F6DGA2458T0607DD00008404,D12_F6UCP1320T0499DD00000305,D12_F6UCP1320T0499DD00000306,D12_F6UCP1320T0499DD00002004,D12_F6UCP1320T0499DD00002005,D12_F6UCP1320T0499DD00002006,D12_F6UCP1320T0790DD00000304,D12_F6UCP1320T0790DD00000306,D12_F6UCP1320T0790DD00002004,D12_F6UCP1320T0790DD00002006,D12_F6UCP1516T0792DD00000303,D12_F6UCP1516T0792DD00000304,D12_F6UCP1516T0792DD00000305,D12_F6UCP1516T0792DD00000306,D12_F6UCP1516T0792DD00002404,D12_F6UCP1516T0792DD00002405,D12_F6UCP1516T0792DD00002406,D12_F6UGA1559T0607DD00002003,D12_F6UGA1559T0607DD00002004,D12_F6UGA1559T0607DD00009203,D12_F6UGA1559T0607DD00009204,D12_F6UGA1559T0607DD00009205,D12_F6UGA1559T0646DD00000303,D12_F6UGA1559T0646DD00000305,D12_F6UGA1559T0646DD00002707,D12_F6UGB1509T0499DD00000304,D12_F6UGB1509T0499DD00000305,D12_F6UGB1509T0499DD00000306,D12_F6UGB1509T0499DD00002004,D12_F6UGB1509T0499DD00002005,D12_F6UGB1509T0499DD00002006,D12_F6UGB1509T0790DD00000304,D12_F6UGB1509T0790DD00000305,D12_F6UGB1509T0790DD00000306,D12_F6UGB1594T1085DD00003304,D12_F6UGB1594T1085DD00003305,D12_F6UGB1594T1085DD00003306,D12_F6UPA1548T0646DD32000303"
+    },
+    {
+      "marketplace": "ES",
+      "skus": "D12_F6UPA1548T0646DD32000304,D12_F6UPA1548T0646DD32000305,D12_F6UPA1678T0607DD32009203,D12_F6UPA1678T0607DD32009204,D12_F6UPA1678T0607DD32009205,D12_F6UPA1678T0607DD32009206,MBU_COMAF261020UNICA0888,MBU_COMAF261021UNICA0151,MBU_COMAF261024UNICA0969,MBU_COMAF261056UNICA0151,MBU_COMAF261249UNICA0151,VTD_SCF-RPL-011,VTD_SCF-RPL-C2,VTD_SCF-RPL-C3,VTD_SCF-RPL-C6,VTD_SCF-RPL-C9,VTD_SCF-RPL-M6,VTD_SCF-RPL-M7,VTD_SCF-RPL-R2,VTD_SCF-RPL-R5,VTD-JSY-RPL-M6-S,S3148NW***AML40****,S3148NW***AML41****,S3148NW***AML43****,S3148NW***AML44****,S3148NW***AML45****,S6144RW***APK36****,S6144RW***APK37****,S6144RW***APK38****,S6144RW***APK39****,S6144RW***APK40****"
+    }
+  ],
+  "IT": [
+    {
+      "sku": "MC2_REGE008_00023I_S",
+      "codes": [
+        "8541",
+        "13013"
+      ],
+      "brand": "MC2 Saint Barth",
+      "b": "8057338568667",
+      "state": "ean"
+    },
+    {
+      "sku": "MC2_REGE008_00023I_L",
+      "codes": [
+        "13013",
+        "8541"
+      ],
+      "brand": "MC2 Saint Barth",
+      "b": "8057338568681",
+      "state": "ean"
+    },
+    {
+      "sku": "MC2_REGE008_00031I_L",
+      "codes": [
+        "8541",
+        "13013"
+      ],
+      "brand": "MC2 Saint Barth",
+      "b": "8057338506775",
+      "state": "ean"
+    },
+    {
+      "sku": "MC2_HER0024_03447I_M",
+      "codes": [
+        "13013",
+        "8541"
+      ],
+      "brand": "MC2 Saint Barth",
+      "b": "8057338699071",
+      "state": "ean"
+    },
+    {
+      "sku": "MC2_COL0047_00462M",
+      "codes": [
+        "8541",
+        "13013"
+      ],
+      "brand": "MC2 Saint Barth",
+      "b": "8051689581603",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_E047PU_ME001_40",
+      "codes": [
+        "8572",
+        "8566",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670484446",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_E113PU_ME008_40",
+      "codes": [
+        "8566",
+        "13013",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670484453",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_E113PU_ME008_42",
+      "codes": [
+        "8572",
+        "13013",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670509835",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_K050CU_ME003_40",
+      "codes": [
+        "8566",
+        "8572",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670484415",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_K050CU_ME003_42",
+      "codes": [
+        "8566",
+        "8572",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670509873",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M469VU_ME001_S",
+      "codes": [
+        "8560",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670485184",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M469VU_ME001_M",
+      "codes": [
+        "8560",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670501273",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M469VU_ME001_L",
+      "codes": [
+        "8560",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670501280",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M476VU_ME001_S",
+      "codes": [
+        "13013",
+        "8572",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670502683",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M476VU_ME001_M",
+      "codes": [
+        "8572",
+        "13013",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670502690",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M476VU_ME001_L",
+      "codes": [
+        "13013",
+        "8572",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670502706",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M476VU_ME014_S",
+      "codes": [
+        "8566",
+        "13013",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670502911",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_M476VU_ME018_S",
+      "codes": [
+        "8572",
+        "13013",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670503000",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_P006VU_ME001_38",
+      "codes": [
+        "13013",
+        "8572",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670513887",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_P006VU_ME001_40",
+      "codes": [
+        "8566",
+        "8572",
+        "13013"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670513894",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_P006VU_ME001_42",
+      "codes": [
+        "13013",
+        "8572",
+        "8566"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670513900",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_P006VU_ME001_44",
+      "codes": [
+        "8566",
+        "13013",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670513917",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_P006VU_ME001_46",
+      "codes": [
+        "13013",
+        "8566",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670513924",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_B811EU_ME016_TU",
+      "codes": [
+        "8566",
+        "13013",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670484620",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_B821EU_ME009_TU",
+      "codes": [
+        "13013",
+        "8566",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670499211",
+      "state": "ean"
+    },
+    {
+      "sku": "MNG_B823EU_ME021_TU",
+      "codes": [
+        "8566",
+        "13013",
+        "8572"
+      ],
+      "brand": "Manila Grace",
+      "b": "8052670484743",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00040001",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071708730",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00040005",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071717732",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00080001",
+      "codes": [
+        "13013",
+        "8567"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071717763",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00080005",
+      "codes": [
+        "13013",
+        "8567"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071720459",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00110001",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071708686",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00110002",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071720701",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00240001",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071722347",
+      "state": "ean"
+    },
+    {
+      "sku": "MBU_BL00CON00240002",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Marcelo Burlon - County Of Milan",
+      "b": "9910071708808",
+      "state": "ean"
+    },
+    {
+      "sku": "BL00COZ11130002",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071687653",
+      "state": "ean"
+    },
+    {
+      "sku": "BL00COZ11130003",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071687660",
+      "state": "ean"
+    },
+    {
+      "sku": "BL00COZ11180001",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071693630",
+      "state": "ean"
+    },
+    {
+      "sku": "CP00CMZ11100002",
+      "codes": [
+        "13013",
+        "8567"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071686199",
+      "state": "ean"
+    },
+    {
+      "sku": "CP00CMZ11100003",
+      "codes": [
+        "13013",
+        "8567"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071686205",
+      "state": "ean"
+    },
+    {
+      "sku": "CP00CMZ11100004",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071686212",
+      "state": "ean"
+    },
+    {
+      "sku": "CP00CMZ11380002",
+      "codes": [
+        "13013",
+        "8567"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071695115",
+      "state": "ean"
+    },
+    {
+      "sku": "CP00CMZ11380003",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071694514",
+      "state": "ean"
+    },
+    {
+      "sku": "CP00CMZ11120001",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Palm Angels",
+      "b": "9910071695108",
+      "state": "ean"
+    },
+    {
+      "sku": "MTR_FW67903_BISCOTTO_38",
+      "codes": [
+        "13013",
+        "8567"
+      ],
+      "brand": "Montereggi",
+      "b": "0509001001004",
+      "state": "ean"
+    },
+    {
+      "sku": "MTR_FW67903_BISCOTTO_40",
+      "codes": [
+        "8567",
+        "13013"
+      ],
+      "brand": "Montereggi",
+      "b": "0509001002001",
+      "state": "ean"
+    },
+    {
+      "sku": "DSC_25IDS55158_MACULATO_S",
+      "codes": [
+        "8541",
+        "13013"
+      ],
+      "brand": "Disclaimer",
+      "b": "8301029700158",
+      "state": "ean"
+    }
+  ],
+  "missingBarcodeIT": [
+    "D12_CPUPA1585T0154DD320003_50",
+    "D12_CPUPA1585T0154DD320003_52",
+    "D12_CPUPA1585T0154DD320003_54",
+    "D12_CPUPA1585T0154DD320003_56",
+    "D12_C5UTS1564T0731DD000039_S",
+    "D12_C5UTS1564T0731DD000039_M",
+    "D12_C5UTS1564T0731DD000039_XL",
+    "D12_C5UTS1564T0731DD000035_S",
+    "D12_C5UTS1564T0731DD000035_L",
+    "RSX_RF25131_V0058_BLU_M",
+    "RSX_RF25131_V0058_BLU_L",
+    "RSX_RF25131_V0058_BLU_XL",
+    "RSX_RF25131_V0058_BLU_S",
+    "RSX_RF20074_V2066_BEIGE_XL",
+    "RSX_RF20074_V2066_BEIGE_M",
+    "RSX_RF20074_V0058_BLU_L",
+    "RSX_RF20074_V0058_BLU_S",
+    "RSX_RF25131_V5028_VERDE_MILITARE_M",
+    "RSX_RF25131_V5028_VERDE_MILITARE_L",
+    "RSX_RF25131_V5028_VERDE_MILITARE_XL",
+    "RSX_RF25131_V5028_VERDE_MILITARE_S",
+    "RSX_RF10151_V0525_SALVIA_L",
+    "RSX_RF10151_V0525_SALVIA_XL",
+    "RSX_RF10151_V1945_NAVY_M",
+    "RSX_RF10151_V1945_NAVY_XL",
+    "RSX_RF10151_V2690_VERDE_ACQUA_M",
+    "RSX_RF10151_V2690_VERDE_ACQUA_XL",
+    "RSX_RF10151_V2690_VERDE_ACQUA_S",
+    "RSX_RF10097_V0011_BLU_S",
+    "RSX_RF10097_V5028_VERDE_MILITARE_M",
+    "RSX_RF10097_V5028_VERDE_MILITARE_S",
+    "D12_C5UTS1564T0731DD000035_BIANCO_S",
+    "D12_C5UTS1564T0731DD000035_BIANCO_M",
+    "D12_C5UTS1564T0731DD000035_BIANCO_XL",
+    "D12_CPUGA1595T0154DD000003_46",
+    "D12_CPUGA1595T0154DD000003_50",
+    "D12_CPUGA1595T0154DD000003_52",
+    "TOC_M_LPV_ESSENTIAL_CREAM_M",
+    "FST_35595_COGNAC_M",
+    "TOC_M_OSV_ESSENTIAL_CREAM_S",
+    "TOC_M_OSV_ESSENTIAL_CREAM_M",
+    "TOC_M_OSV_ESSENTIAL_CREAM_L",
+    "TOC_M_5PC_DENIM_DARK_BLUE_29",
+    "TOC_M_5PC_DENIM_DARK_BLUE_30",
+    "TOC_M_5PC_DENIM_DARK_BLUE_31",
+    "TOC_M_5PC_DENIM_DARK_BLUE_32",
+    "TOC_M_5PC_DENIM_DARK_BLUE_33",
+    "TOC_M_5PC_DENIM_DARK_BLUE_36",
+    "TOC_M_PLK_MALIBU_SOLO_NAVY_L",
+    "TOC_M_PLK_MALIBU_SOLO_NAVY_XL",
+    "TOC_M_PLK_MALIBU_SOLO_GREY_S",
+    "TOC_M_PLK_MALIBU_SOLO_GREY_M",
+    "TOC_M_PLK_MALIBU_SOLO_GREY_L",
+    "TOC_M_PLK_MALIBU_SOLO_CREAM_XL",
+    "FST_37081_BIANCO_XS",
+    "FST_37134_NERO_XS",
+    "FST_37134_NERO_S",
+    "FST_37134_NERO_M",
+    "FST_37197_MARRONE_S",
+    "FST_37200_ANTIQUE_XS",
+    "FST_37200_ANTIQUE_S",
+    "FST_37251_NERO_XS",
+    "FST_37251_NERO_S",
+    "TOC_TOCOM_CLB_TOBACC_S",
+    "TOC_TOCOM_CLB_TOBACC_XL",
+    "TOC_TOCOM_CLB_SUDAN_M",
+    "TOC_TOCOM_CLB_SUDAN_XL",
+    "TOC_TOCOM_SSH_WINGDA_S",
+    "TOC_TOCOM_SSH_WINGDA_L",
+    "TOC_TOCOM_SSH_WINGDA_XL",
+    "TOC_TOCOM_STH_TEXANA_S",
+    "TOC_TOCOM_STH_TEXANA_M",
+    "TOC_TOCOM_STH_TEXANA_L",
+    "TOC_TOCOM_STH_TEXANA_XL",
+    "TOC_TOCOM_TSE_SUNSET_S",
+    "TOC_TOCOM_TSE_SUNSET_M",
+    "TOC_TOCOM_TSE _SEXPA_S",
+    "TOC_TOCOM_TSE _SEXPA_M",
+    "TOC_TOCOM_TSE _SEXPA_L",
+    "TOC_TOCOM_TSR_DRINK_M",
+    "TOC_TOCOM_TSR_ENDLES_S",
+    "TOC_M_CLB_LOMBOK_CRM_S",
+    "TOC_M_CLB_TOBACCO_BRWN_L",
+    "TOC_M_CLB_SUDAN_BRWN_S",
+    "TOC_M_CLB_SUDAN_BRWN_L",
+    "PLA1UMBTS01SI-BLA-S",
+    "PLA1UMBTS01SI-BLA-M",
+    "PLA1UMBTS01SI-BLA-L",
+    "PLA1UMBTS01SI-BLA-XL",
+    "PLA1UMBTS01SI-BLA-XXL",
+    "PLA1UMBTS01SI-NAV-S",
+    "PLA1UMBTS01SI-NAV-M",
+    "PLA1UMBTS01SI-NAV-L",
+    "PLA1UMBTS01SI-NAV-XXL",
+    "PLA1UMBTS01SI-WHI-S",
+    "PLA1UMBTS01SI-WHI-M",
+    "PLA1UMBTS01SI-WHI-L",
+    "PLA1UMBTS01SI-WHI-XL",
+    "PLA1UMBTS01SI-WHI-XXL",
+    "PLA1UMWTS04TR-BLA-S",
+    "PLA1UMWTS04TR-BLA-M",
+    "PLA1UMWTS04TR-BLA-L",
+    "PLA1UMWTS04TR-BLA-XL",
+    "PLA1UMWTS04TR-BLA-XXL",
+    "PLA1UMWTS04TR-WHI-S",
+    "PLA1UMWTS04TR-WHI-M",
+    "PLA1UMWTS04TR-WHI-L",
+    "PLA1UMWTS04TR-WHI-XL",
+    "PLA1UMWTS04TR-WHI-XXL",
+    "FST_38139_UNICA_S",
+    "FST_38139_UNICA_M",
+    "FST_38172_NAVY_S",
+    "FST_38172_NAVY_M",
+    "FST_38172_NAVY_L",
+    "FST_38175_NERO_S",
+    "FST_38175_NERO_L",
+    "FST_38181_CAMMELLO_XS",
+    "FST_38181_CAMMELLO_S",
+    "FST_38181_CAMMELLO_M",
+    "FST_38181_CAMMELLO_L",
+    "FST_38181_CAMMELLO_XL",
+    "FST_38181_AGAVE_GREEN_XS",
+    "FST_38181_AGAVE_GREEN_M",
+    "FST_38181_AGAVE_GREEN_XL",
+    "FST_38230_MILITARY_GREEN_M",
+    "FST_38230_MILITARY_GREEN_L",
+    "FST_38236_UNICA_XS",
+    "FST_38236_UNICA_S",
+    "FST_38236_UNICA_M",
+    "FST_38323_ANTRACITE_S",
+    "FST_38323_ANTRACITE_M",
+    "FST_38329_UNICA_XS",
+    "FST_38329_UNICA_S",
+    "FST_38329_UNICA_M",
+    "FST_38435_UNICA_S",
+    "FST_38435_UNICA_M",
+    "FST_38435_UNICA_L",
+    "MTR_FW67950_VERDE_MILITARE_42",
+    "TAV_26211SKY_S",
+    "TAV_26211SKY_M",
+    "TAV_26211SKY_L",
+    "TAV_26260LYNX_M",
+    "TAV_26260LYNX_L",
+    "TAV_26261GRALEO_S",
+    "TAV_26261GRALEO_M",
+    "TAV_26261GRALEO_L",
+    "TAV_26261PNKLEO_S",
+    "TAV_26261PNKLEO_M",
+    "TAV_26261PNKLEO_L",
+    "TAV_26262GRALEO_S",
+    "TAV_26262GRALEO_M",
+    "TAV_26262GRALEO_L",
+    "TAV_26263NUTLEO_S",
+    "TAV_26263NUTLEO_M",
+    "TAV_26263NUTLEO_L",
+    "TAV_26251BIS_M",
+    "TAV_26251BIS_L",
+    "TAV_26286WHTGRA_S",
+    "TAV_26286WHTGRA_M",
+    "TAV_26286WHTGRA_L",
+    "TAV_26296FANNUT_M",
+    "TAV_26296FANNUT_L",
+    "TAV_26314TAU_S",
+    "TAV_26314TAU_M",
+    "TAV_26314TAU_L",
+    "TAV_26314TAU_XL",
+    "VOS_VS008TE-02_OFF_WHITE_M",
+    "VOS_VS008TE-02_OFF_WHITE_L",
+    "VOS_VS007TE-01_NERO_XS",
+    "VOS_VS007TE-02_OFF_WHITE_L",
+    "VOS_VS008TE-01_NERO_XS",
+    "VOS_VS030TR-01_NERO_28",
+    "VOS_VS030TR-01_NERO_32",
+    "VOS_VS030TR-01_NERO_34",
+    "VOS_VS030TR-01_NERO_36",
+    "VOS_VS039SW-01_NERO_XS",
+    "VOS_VS039SW-01_NERO_S",
+    "VOS_VS039SW-01_NERO_M",
+    "VOS_VS039SW-01_NERO_L",
+    "VOS_VS006TE-03_STONE_WASH_XS",
+    "VOS_VS006TE-03_STONE_WASH_L",
+    "VOS_VS006TE-04_STONE_WASH_L",
+    "RPY_W000H_000_800_G03_C01D_29_L30",
+    "RPY_W000H_000_800_G03_C01D_30_L30",
+    "JUI_VIJD70781WCOWB3_27",
+    "JUI_VIJD70781WCOWB3_28",
+    "JUI_VEJB70001WJZJ32_S",
+    "JUI_VEJB70001WJZJ32_M",
+    "JUI_VIJP70695WJCJ10_M",
+    "JUI_VIJJ40740WPOJ00_S",
+    "JUI_VIJJ40740WPOJ00_M",
+    "JUI_VIJJ40740WPOJ00_L",
+    "JUI_VIJH70699WPFJ00_M",
+    "JUI_VIJH70699WPFJ00_L",
+    "JUI_VIJH80457WPOJ00_S",
+    "JUI_VIJH80457WPOJ00_L",
+    "JUI_VIJH70698WPFJ00_L",
+    "JUI_VIJB70776WJZJ32_S",
+    "4B12_HYPER-U122_44_EU",
+    "4B12_PLAYNEWSKY-D217_36_EU",
+    "4B12_PLAYNEWSKY-D217_37_EU",
+    "4B12_HYPER-D122_38_EU",
+    "4B12_PLAYNEWSKY-D221_41_EU",
+    "4B12_HYPER-U114_40_EU",
+    "4B12_HYPER-U116_41_EU",
+    "4B12_HYPER-U116_44_EU",
+    "4B12_KYLE-U111_41_EU",
+    "4B12_KYLE-U111_44_EU"
+  ]
+}
