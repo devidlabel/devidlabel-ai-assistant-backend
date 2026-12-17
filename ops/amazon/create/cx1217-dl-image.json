@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "sku": "DL_DL020_22834_MORO_XS",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
