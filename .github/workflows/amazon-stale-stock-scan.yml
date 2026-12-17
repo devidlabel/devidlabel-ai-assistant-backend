@@ -1,0 +1,51 @@
+name: Amazon stale stock scan (numeric and orphan SKUs with quantity > 0)
+on:
+  workflow_dispatch:
+    inputs:
+      marketplace: {description: 'IT/DE/FR/ES', default: 'IT'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-stale-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest listings report and filter
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          MK: ${{ inputs.marketplace }}
+        run: |
+          T=$(printf %s "$T0" | tr -d "\r\n\t ")
+          curl -s -D /tmp/h.txt -o /tmp/report.bin --max-time 300 -H "Authorization: Bearer $T" "https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/report-stream?marketplace=$MK"
+          head -c 600 /tmp/h.txt; ls -l /tmp/report.bin
+          file /tmp/report.bin
+          (gzip -t /tmp/report.bin 2>/dev/null && zcat /tmp/report.bin > /tmp/report.tsv) || cp /tmp/report.bin /tmp/report.tsv
+          head -c 400 /tmp/report.tsv; echo
+          cat > /tmp/f.cjs <<'JS'
+          const fs=require("fs");
+          const raw=fs.readFileSync("/tmp/report.tsv","latin1").replace(/^\uFEFF/,"").split(/\r?\n/);
+          const hd=raw.shift().split("\t").map(s=>s.trim().toLowerCase());
+          const ix=n=>hd.indexOf(n);
+          const iS=ix("seller-sku"),iQ=ix("quantity"),iSt=ix("status"),iN=ix("item-name"),iA=ix("asin1"),iP=ix("price"),iC=ix("fulfillment-channel");
+          const shop=new Set(JSON.parse(fs.readFileSync("ops/amazon/eu/shopify-variants.json","utf8")).map(x=>x.s));
+          const out={header:hd,total:0,withQty:0,numericQty:[],orphanQty:[]};
+          for(const l of raw){ if(!l)continue; const c=l.split("\t"); out.total++;
+            const q=parseInt(c[iQ]||"0",10)||0; if(q<=0)continue; out.withQty++;
+            const sku=c[iS]; const row={sku,q,st:c[iSt],name:(c[iN]||"").slice(0,60),asin:c[iA],price:c[iP],fc:c[iC]};
+            if(/^\d+$/.test(sku)) out.numericQty.push(row);
+            else if(!shop.has(sku)) out.orphanQty.push(row);
+          }
+          fs.mkdirSync("ops/amazon/stock",{recursive:true});
+          fs.writeFileSync("ops/amazon/stock/stale-"+process.env.MK+".json",JSON.stringify(out));
+          console.log(JSON.stringify({total:out.total,withQty:out.withQty,numeric:out.numericQty.length,orphan:out.orphanQty.length}));
+          JS
+          node /tmp/f.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3 4 5; do git add ops/amazon/stock; git commit -qm 'stale stock scan' || break; git pull -q --rebase origin main || true; git push -q origin HEAD:main && break; sleep 5; done
