@@ -1,0 +1,144 @@
+{
+ "items": [
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Pull en coton demi-zip Vert militaire M",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Pull en coton demi-zip Vert militaire L",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Pull en coton demi-zip Vert militaire XL",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Pull en coton demi-zip Bleu marine M",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bleu marine",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Cardigan zippé en coton Bleu marine M",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bleu marine",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Cardigan zippé en coton Bleu marine XL",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bleu marine",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_W000H_000_800_G03_C01D_28_L30",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jean coupe barrel Hallebee Beige 28",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "language_tag": "fr_FR"
+     }
+    ]
+   }
+  }
+ ]
+}
