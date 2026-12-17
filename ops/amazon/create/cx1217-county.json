@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "sku": "MBU_25ICM30005_LATTE-PINK_WINGS_XS",
+      "productType": "PRODUCT",
+      "attributes": {
+        "item_name": [
+          {
+            "value": "County Of Milan - Giubbotti Beige art.25ICM30005 BEIGE XS",
+            "language_tag": "it_IT",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "MBU_25ICM30005_LATTE-PINK_WINGS_S",
+      "productType": "PRODUCT",
+      "attributes": {
+        "item_name": [
+          {
+            "value": "County Of Milan - Giubbotti Beige art.25ICM30005 BEIGE S",
+            "language_tag": "it_IT",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    }
+  ]
+}
