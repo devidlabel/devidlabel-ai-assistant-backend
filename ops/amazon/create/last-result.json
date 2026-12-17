@@ -1,1 +1,1 @@
-{"ok":true,"mode":"LIVE","total":1,"results":[{"sku":"35973","http":200,"status":"ACCEPTED","submissionId":"5b00f263a40d4e05b405e56e206ed195","errors":[],"warnings":[]}]}
+{"ok":false,"error":"invalid_item_count"}
