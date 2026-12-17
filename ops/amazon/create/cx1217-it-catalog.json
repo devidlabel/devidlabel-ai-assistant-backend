@@ -1,0 +1,407 @@
+{
+ "items": [
+  {
+   "sku": "D12_C5UTS1564T0731DD000039_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "color": [
+     {
+      "value": "Sandalo",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DPA1747T0607DD00002202",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Sabbia",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DPA1747T0607DD00002203",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Sabbia",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DPA1747T0607DD00002204",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Sabbia",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DPA1747T0607DD00008402",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Vino",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DPA1747T0607DD00008403",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Vino",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DPA1747T0607DD00008404",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Vino",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002703",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Moro",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002704",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Moro",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002705",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Moro",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002706",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Moro",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002707",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Moro",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002003",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Cacha",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002004",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Cacha",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002005",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Cacha",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002006",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Cacha",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_M0914_00Q_141_252_C009_33_L32",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Pantaloni M0914.00Q.141252 33",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militare",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militare",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militare",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militare",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militare",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Total Eclipse",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_W000H_000_800_G03_C01D_28_L30",
+   "productType": "PANTS",
+   "attributes": {
+    "color": [
+     {
+      "value": "Savannah Tan",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "language_tag": "it_IT"
+     }
+    ]
+   }
+  }
+ ]
+}
