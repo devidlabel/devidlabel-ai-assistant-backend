@@ -20,9 +20,11 @@ jobs:
           MK: ${{ inputs.marketplace }}
         run: |
           T=$(printf %s "$T0" | tr -d "\r\n\t ")
-          curl -s -D /tmp/h.txt -o /tmp/report.bin --max-time 300 -H "Authorization: Bearer $T" "https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/report-stream?marketplace=$MK"
-          head -c 600 /tmp/h.txt; ls -l /tmp/report.bin
-          file /tmp/report.bin
+          curl -s -D /tmp/h.txt -o /tmp/link.out --max-time 60 -H "Authorization: Bearer $T" "https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/report-link?marketplace=$MK"
+          head -c 300 /tmp/h.txt | sed -E 's#(https://[^/]+/)[^ ]*#\1...#'
+          LOC=$(grep -i '^location:' /tmp/h.txt | head -1 | cut -d' ' -f2- | tr -d '\r\n')
+          test -n "$LOC" || { head -c 300 /tmp/link.out; exit 1; }
+          curl -s --max-time 240 -o /tmp/report.bin "$LOC"; ls -l /tmp/report.bin; file /tmp/report.bin
           (gzip -t /tmp/report.bin 2>/dev/null && zcat /tmp/report.bin > /tmp/report.tsv) || cp /tmp/report.bin /tmp/report.tsv
           head -c 400 /tmp/report.tsv; echo
           cat > /tmp/f.cjs <<'JS'
