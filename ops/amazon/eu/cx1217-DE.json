@@ -1,0 +1,530 @@
+{
+ "items": [
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Rundhals Dunkelblau L",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Dunkelblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Rundhals Dunkelblau XL",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Dunkelblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Halbzip Militärgrün S",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Halbzip Militärgrün M",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Halbzip Militärgrün L",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Halbzip Militärgrün XL",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwollpullover mit Halbzip Dunkelblau M",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Dunkelblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwolljacke mit Reißverschluss Dunkelblau M",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Dunkelblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Baumwolljacke mit Reißverschluss Dunkelblau XL",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Dunkelblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_W000H_000_800_G03_C01D_28_L30",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Hallebee Barrel-Fit Jeans Beige 28",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Salvador Lurexpullover mit V-Ausschnitt Schokoladenbraun 0",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Schokoladenbraun",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Salvador Lurexpullover mit V-Ausschnitt Schokoladenbraun 1",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Schokoladenbraun",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Salvador Lurexpullover mit V-Ausschnitt Schokoladenbraun 2",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Schokoladenbraun",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_SABLE_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Salvador Lurexpullover mit V-Ausschnitt Sand 0",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Sand",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_SABLE_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Salvador Lurexpullover mit V-Ausschnitt Sand 2",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Sand",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aimond Streifenpullover mit Wolle und Alpaka Marineblau 0",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marineblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aimond Streifenpullover mit Wolle und Alpaka Marineblau 1",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marineblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aimond Streifenpullover mit Wolle und Alpaka Marineblau 2",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marineblau",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_XS",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Ecru XS",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ecru",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Ecru S",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ecru",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Ecru M",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ecru",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Ecru L",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ecru",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_NOIR_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Schwarz S",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Schwarz",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_NOIR_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Schwarz M",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Schwarz",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_NOIR_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Aube Langarmtop aus Spitze Schwarz L",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ],
+    "color": [
+     {
+      "value": "Schwarz",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PEU593901182061215_215_M",
+   "productType": "COAT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Peuterey Kurze Steppjacke Keke LKS GRS Linear Graphitblau M",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Peuterey Kurze Steppjacke Keke LKS GRS Linear Graphitblau L",
+      "marketplace_id": "A1PA6795UKMFR9",
+      "language_tag": "de_DE"
+     }
+    ]
+   }
+  }
+ ]
+}
