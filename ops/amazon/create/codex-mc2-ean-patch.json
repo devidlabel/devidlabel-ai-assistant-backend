@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "sku": "MC2_REGE008_00023I_S",
+      "productType": "PRODUCT",
+      "attributes": {
+        "externally_assigned_product_identifier": [
+          {
+            "type": "ean",
+            "value": "8057338568667",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "MC2_REGE008_00023I_L",
+      "productType": "PRODUCT",
+      "attributes": {
+        "externally_assigned_product_identifier": [
+          {
+            "type": "ean",
+            "value": "8057338568681",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "MC2_REGE008_00031I_L",
+      "productType": "PRODUCT",
+      "attributes": {
+        "externally_assigned_product_identifier": [
+          {
+            "type": "ean",
+            "value": "8057338506775",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "MC2_HER0024_03447I_M",
+      "productType": "PRODUCT",
+      "attributes": {
+        "externally_assigned_product_identifier": [
+          {
+            "type": "ean",
+            "value": "8057338699071",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "MC2_COL0047_00462M",
+      "productType": "PRODUCT",
+      "attributes": {
+        "externally_assigned_product_identifier": [
+          {
+            "type": "ean",
+            "value": "8051689581603",
+            "marketplace_id": "APJ6JRA9NG5V4"
+          }
+        ]
+      }
+    }
+  ]
+}
