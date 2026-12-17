@@ -5886,6 +5886,109 @@
     "DL_COURMAYEUR_VEL_CAMMELLO_52",
     "DL_COURMAYEUR_VEL_CAMMELLO_54"
    ]
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-county",
+   "marketplace": "IT",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/create/cx1217-county.json"
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-dl-image",
+   "marketplace": "IT",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/create/cx1217-dl-image.json"
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-it-catalog",
+   "marketplace": "IT",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/create/cx1217-it-catalog.json"
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-como-IT",
+   "marketplace": "IT",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/eu/cx1217-como-IT.json"
+  },
+  {
+   "kind": "diag",
+   "id": "cx1217-check-como-DE",
+   "marketplace": "DE",
+   "skus": [
+    "DL_DLS BIANCO_36 EU",
+    "DL_DLS BIANCO_37 EU",
+    "DL_DLS BIANCO_39 EU",
+    "DL_DLS RIPOR NERO_46 EU",
+    "DL_DLS RIPOR VERDE_40 EU",
+    "DL_DLS RIPOR VERDE_46 EU",
+    "DL_DLS BLU ROYAL_46 EU",
+    "DL_DLS RIPOR LILLA_37 EU",
+    "DL_DLS RIPOR LILLA_40 EU",
+    "DL_DLS RIPOR PLATINO_36 EU",
+    "DL_DLS RIPOR PLATINO_37 EU"
+   ]
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-como-DE",
+   "marketplace": "DE",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/eu/cx1217-como-DE.json"
+  },
+  {
+   "kind": "diag",
+   "id": "cx1217-check-como-FR",
+   "marketplace": "FR",
+   "skus": [
+    "DL_DLS BIANCO_36 EU",
+    "DL_DLS BIANCO_37 EU",
+    "DL_DLS BIANCO_39 EU",
+    "DL_DLS RIPOR NERO_46 EU",
+    "DL_DLS RIPOR VERDE_40 EU",
+    "DL_DLS RIPOR VERDE_46 EU",
+    "DL_DLS BLU ROYAL_46 EU",
+    "DL_DLS RIPOR LILLA_37 EU",
+    "DL_DLS RIPOR LILLA_40 EU",
+    "DL_DLS RIPOR PLATINO_36 EU",
+    "DL_DLS RIPOR PLATINO_37 EU"
+   ]
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-como-FR",
+   "marketplace": "FR",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/eu/cx1217-como-FR.json"
+  },
+  {
+   "kind": "diag",
+   "id": "cx1217-check-como-ES",
+   "marketplace": "ES",
+   "skus": [
+    "DL_DLS BIANCO_36 EU",
+    "DL_DLS BIANCO_37 EU",
+    "DL_DLS BIANCO_39 EU",
+    "DL_DLS RIPOR NERO_46 EU",
+    "DL_DLS RIPOR VERDE_40 EU",
+    "DL_DLS RIPOR VERDE_46 EU",
+    "DL_DLS BLU ROYAL_46 EU",
+    "DL_DLS RIPOR LILLA_37 EU",
+    "DL_DLS RIPOR LILLA_40 EU",
+    "DL_DLS RIPOR PLATINO_36 EU",
+    "DL_DLS RIPOR PLATINO_37 EU"
+   ]
+  },
+  {
+   "kind": "patch",
+   "id": "cx1217-pre-como-ES",
+   "marketplace": "ES",
+   "mode": "PREVIEW",
+   "spec": "ops/amazon/eu/cx1217-como-ES.json"
   }
  ]
 }
