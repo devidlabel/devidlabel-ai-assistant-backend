@@ -1,0 +1,1808 @@
+{
+ "items": [
+  {
+   "sku": "DLG_CARPENTERESS1081CARTAD9AAA2",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Devid Label",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "M.A.R.E. S.R.L.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "PANTALONE CARPENTER: modello Belfast Devid Label in resistente gabardina di cotone, vestibilità regular con vita leggermente cropped e gamba affusolata.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "STILE WORKWEAR: patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "LAVAGGIO OLD: trattamento con pietre e molature per un look vissuto e contemporaneo, mai uguale da un capo all'altro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE CARTA DA ZUCCHERO: azzurro polvere facile da abbinare a t-shirt, felpe, maglieria e sneakers.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "PRODOTTO ORIGINALE DEVID LABEL: verifica la tua misura nella tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone Devid Label Carpenter in gabardina di cotone, fit regular con gamba affusolata e dettagli workwear dal carattere deciso.</p><p>Il modello Belfast presenta una vestibilità regular con vita leggermente cropped; la gamba morbida si assottiglia verso il fondo. Patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale richiamano l'autentico stile workwear. Il trattamento old con pietre e molature conferisce un look vissuto e contemporaneo.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "devid label uomo, pantaloni uomo, regalo per lui",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "variation_theme": [
+     {
+      "name": "SIZE"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Twill",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Regular",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottone",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantaloni Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "parentage_level": [
+     {
+      "value": "parent",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   },
+   "blk": "DLP12"
+  },
+  {
+   "sku": "DL_CARPENTER_ESS1081_CDZ_42",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Devid Label",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "M.A.R.E. S.R.L.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "PANTALONE CARPENTER: modello Belfast Devid Label in resistente gabardina di cotone, vestibilità regular con vita leggermente cropped e gamba affusolata.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "STILE WORKWEAR: patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "LAVAGGIO OLD: trattamento con pietre e molature per un look vissuto e contemporaneo, mai uguale da un capo all'altro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE CARTA DA ZUCCHERO: azzurro polvere facile da abbinare a t-shirt, felpe, maglieria e sneakers.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "PRODOTTO ORIGINALE DEVID LABEL: verifica la tua misura nella tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone Devid Label Carpenter in gabardina di cotone, fit regular con gamba affusolata e dettagli workwear dal carattere deciso.</p><p>Il modello Belfast presenta una vestibilità regular con vita leggermente cropped; la gamba morbida si assottiglia verso il fondo. Patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale richiamano l'autentico stile workwear. Il trattamento old con pietre e molature conferisce un look vissuto e contemporaneo.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "devid label uomo, pantaloni uomo, regalo per lui",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "variation_theme": [
+     {
+      "name": "SIZE"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Twill",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Regular",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottone",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantaloni Belfast - Carta da zucchero - 42",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Carta da zucchero",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "parentage_level": [
+     {
+      "value": "child",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "child_parent_sku_relationship": [
+     {
+      "child_relationship_type": "variation",
+      "parent_sku": "DLG_CARPENTERESS1081CARTAD9AAA2",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-01.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-02.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-03.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-04.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   },
+   "blk": "DLP11"
+  },
+  {
+   "sku": "DL_CARPENTER_ESS1081_CDZ_46",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Devid Label",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "M.A.R.E. S.R.L.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "PANTALONE CARPENTER: modello Belfast Devid Label in resistente gabardina di cotone, vestibilità regular con vita leggermente cropped e gamba affusolata.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "STILE WORKWEAR: patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "LAVAGGIO OLD: trattamento con pietre e molature per un look vissuto e contemporaneo, mai uguale da un capo all'altro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE CARTA DA ZUCCHERO: azzurro polvere facile da abbinare a t-shirt, felpe, maglieria e sneakers.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "PRODOTTO ORIGINALE DEVID LABEL: verifica la tua misura nella tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone Devid Label Carpenter in gabardina di cotone, fit regular con gamba affusolata e dettagli workwear dal carattere deciso.</p><p>Il modello Belfast presenta una vestibilità regular con vita leggermente cropped; la gamba morbida si assottiglia verso il fondo. Patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale richiamano l'autentico stile workwear. Il trattamento old con pietre e molature conferisce un look vissuto e contemporaneo.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "devid label uomo, pantaloni uomo, regalo per lui",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "variation_theme": [
+     {
+      "name": "SIZE"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Twill",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Regular",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottone",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantaloni Belfast - Carta da zucchero - 46",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Carta da zucchero",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "parentage_level": [
+     {
+      "value": "child",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "child_parent_sku_relationship": [
+     {
+      "child_relationship_type": "variation",
+      "parent_sku": "DLG_CARPENTERESS1081CARTAD9AAA2",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-01.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-02.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-03.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-04.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   },
+   "blk": "DLP11"
+  },
+  {
+   "sku": "DL_CARPENTER_ESS1081_CDZ_48",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Devid Label",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "M.A.R.E. S.R.L.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "PANTALONE CARPENTER: modello Belfast Devid Label in resistente gabardina di cotone, vestibilità regular con vita leggermente cropped e gamba affusolata.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "STILE WORKWEAR: patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "LAVAGGIO OLD: trattamento con pietre e molature per un look vissuto e contemporaneo, mai uguale da un capo all'altro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE CARTA DA ZUCCHERO: azzurro polvere facile da abbinare a t-shirt, felpe, maglieria e sneakers.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "PRODOTTO ORIGINALE DEVID LABEL: verifica la tua misura nella tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone Devid Label Carpenter in gabardina di cotone, fit regular con gamba affusolata e dettagli workwear dal carattere deciso.</p><p>Il modello Belfast presenta una vestibilità regular con vita leggermente cropped; la gamba morbida si assottiglia verso il fondo. Patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale richiamano l'autentico stile workwear. Il trattamento old con pietre e molature conferisce un look vissuto e contemporaneo.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "devid label uomo, pantaloni uomo, regalo per lui",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "variation_theme": [
+     {
+      "name": "SIZE"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Twill",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Regular",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottone",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantaloni Belfast - Carta da zucchero - 48",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Carta da zucchero",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "parentage_level": [
+     {
+      "value": "child",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "child_parent_sku_relationship": [
+     {
+      "child_relationship_type": "variation",
+      "parent_sku": "DLG_CARPENTERESS1081CARTAD9AAA2",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-01.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-02.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-03.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-04.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   },
+   "blk": "DLP11"
+  },
+  {
+   "sku": "DL_CARPENTER_ESS1081_CDZ_50",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Devid Label",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "M.A.R.E. S.R.L.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "PANTALONE CARPENTER: modello Belfast Devid Label in resistente gabardina di cotone, vestibilità regular con vita leggermente cropped e gamba affusolata.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "STILE WORKWEAR: patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "LAVAGGIO OLD: trattamento con pietre e molature per un look vissuto e contemporaneo, mai uguale da un capo all'altro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE CARTA DA ZUCCHERO: azzurro polvere facile da abbinare a t-shirt, felpe, maglieria e sneakers.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "PRODOTTO ORIGINALE DEVID LABEL: verifica la tua misura nella tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone Devid Label Carpenter in gabardina di cotone, fit regular con gamba affusolata e dettagli workwear dal carattere deciso.</p><p>Il modello Belfast presenta una vestibilità regular con vita leggermente cropped; la gamba morbida si assottiglia verso il fondo. Patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale richiamano l'autentico stile workwear. Il trattamento old con pietre e molature conferisce un look vissuto e contemporaneo.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "devid label uomo, pantaloni uomo, regalo per lui",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "variation_theme": [
+     {
+      "name": "SIZE"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Twill",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Regular",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottone",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantaloni Belfast - Carta da zucchero - 50",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Carta da zucchero",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_50",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "parentage_level": [
+     {
+      "value": "child",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "child_parent_sku_relationship": [
+     {
+      "child_relationship_type": "variation",
+      "parent_sku": "DLG_CARPENTERESS1081CARTAD9AAA2",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-01.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-02.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-03.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-04.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   },
+   "blk": "DLP11"
+  },
+  {
+   "sku": "DL_CARPENTER_ESS1081_CDZ_52",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Devid Label",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "M.A.R.E. S.R.L.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Belfast",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "PANTALONE CARPENTER: modello Belfast Devid Label in resistente gabardina di cotone, vestibilità regular con vita leggermente cropped e gamba affusolata.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "STILE WORKWEAR: patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "LAVAGGIO OLD: trattamento con pietre e molature per un look vissuto e contemporaneo, mai uguale da un capo all'altro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE CARTA DA ZUCCHERO: azzurro polvere facile da abbinare a t-shirt, felpe, maglieria e sneakers.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "PRODOTTO ORIGINALE DEVID LABEL: verifica la tua misura nella tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone Devid Label Carpenter in gabardina di cotone, fit regular con gamba affusolata e dettagli workwear dal carattere deciso.</p><p>Il modello Belfast presenta una vestibilità regular con vita leggermente cropped; la gamba morbida si assottiglia verso il fondo. Patch tono su tono su entrambe le gambe, tasca laterale utility sulla gamba destra e mini taschino frontale richiamano l'autentico stile workwear. Il trattamento old con pietre e molature conferisce un look vissuto e contemporaneo.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "devid label uomo, pantaloni uomo, regalo per lui",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Lavaggio a mano a 30 gradi o ciclo delicato, non candeggiare, asciugare in piano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "variation_theme": [
+     {
+      "name": "SIZE"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Twill",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Regular",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottone",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantaloni Belfast - Carta da zucchero - 52",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Carta da zucchero",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_52",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "parentage_level": [
+     {
+      "value": "child",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "child_parent_sku_relationship": [
+     {
+      "child_relationship_type": "variation",
+      "parent_sku": "DLG_CARPENTERESS1081CARTAD9AAA2",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-01.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-02.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-03.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-belfast-pantalone-carpenter-vintage-dl-carpenter-ess1081-carta-da-zucchero-foto-04.jpg",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   },
+   "blk": "DLP11"
+  }
+ ],
+ "shopifySkuByAmazonSku": {
+  "DL_CARPENTER_ESS1081_CDZ_42": "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_42",
+  "DL_CARPENTER_ESS1081_CDZ_46": "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_46",
+  "DL_CARPENTER_ESS1081_CDZ_48": "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_48",
+  "DL_CARPENTER_ESS1081_CDZ_50": "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_50",
+  "DL_CARPENTER_ESS1081_CDZ_52": "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_52"
+ }
+}
