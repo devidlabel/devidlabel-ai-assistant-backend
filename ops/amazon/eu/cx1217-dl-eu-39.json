@@ -1,0 +1,706 @@
+{
+ "items": [
+  {
+   "sku": "DL_DENIM_GLOBE_ESS105_46",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKQKG9D",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_LLORENTE CORDA_S",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV17927W",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_LLORENTE CORDA_M",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZYLYBQ",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_LLORENTE CORDA_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZXNM8C",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_V COLLAR ZEBRA BIANCO_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKVZ2PX",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKY75NF",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_OXFORD306_C14_TABACCO_44",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV12ZLJR",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_OXFORD306_C14_TABACCO_46",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV14FLTW",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_OXFORD306_C14_TABACCO_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV135S3F",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_OXFORD306_C14_TABACCO_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZKRCQF",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_OXFORD306_C14_TABACCO_52",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV11BSC3",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_OXFORD306_C14_TABACCO_54",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV1748DP",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_BERMUDA_DSQ_LONG_C17_RUGGINE_44",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKP489B",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_BERMUDA_DSQ_LONG_C17_RUGGINE_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKS64S5",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_BERMUDA_DSQ_LONG_C13_SABBIA_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKRS4HN",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER DARK NAVY_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZWJGHH",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER DARK NAVY_52",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV14P927",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_GLOBE ESS1084 BLACK PLAIN_44",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZXK4L2",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_GLOBE ESS1084 BLACK PLAIN_46",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZX8JZN",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_GLOBE ESS1084 BLACK PLAIN_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV12QHRS",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_GLOBE ESS1084 BLACK PLAIN_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZZ9YVT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_44",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV11JL2X",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_46",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZYNKKC",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV13PDKL",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV12F46N",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_RUGGINE_46",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV11KZ1B",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_RUGGINE_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV11JGZ5",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_RUGGINE_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZZHC9H",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_RUGGINE_54",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZZ5KNK",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_PANNA_44",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKPVG19",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_PANNA_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKYHXWV",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_PANNA_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKR2VTX",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_PANNA_52",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKNNTL9",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_PANNA_54",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKYYGZR",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_OCRA_46",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKZ5BPK",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_OCRA_48",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKV2KVX",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_OCRA_50",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVKT634R",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_OCRA_52",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVL1FMHN",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYEUR_VEL_OCRA_54",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HVL19BWF",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
