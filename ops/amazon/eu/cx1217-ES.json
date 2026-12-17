@@ -1,0 +1,675 @@
+{
+ "items": [
+  {
+   "sku": "MOR_BASIC MAR_Taglia unica",
+   "productType": "APPAREL_BELT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Morado Cinturón de piel Marrón Talla única",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOR_BASIC BLU_Taglia unica",
+   "productType": "APPAREL_BELT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Morado Cinturón de piel Azul Talla única",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOR_RIG MARSCU_Taglia unica",
+   "productType": "APPAREL_BELT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Morado Cinturón de piel Marrón Talla única",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOR_BOR MAR_Taglia unica",
+   "productType": "APPAREL_BELT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Morado Cinturón de piel Marrón Talla única",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_M0914_00Q_141_252_C009_33_L32",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Vaqueros Anbass Slim Fit 141-252 Azul medio 33",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón de cuello redondo Verde militar XL",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón de cuello redondo Azul marino L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AS_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón de cuello redondo Azul marino XL",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Verde militar S",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Verde militar M",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Verde militar L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Verde militar XL",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Azul marino M",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Azul marino L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Jersey de algodón con media cremallera Azul marino XL",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Cárdigan de algodón con cremallera Azul marino M",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Cárdigan de algodón con cremallera Azul marino L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AV_000_7246IG_C07W_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Cárdigan de algodón con cremallera Azul marino XL",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_W000H_000_800_G03_C01D_28_L30",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Replay Vaqueros Hallebee corte barrel Beige 28",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Salvador de lúrex con cuello de pico Marrón chocolate 0",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrón chocolate",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Salvador de lúrex con cuello de pico Marrón chocolate 1",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrón chocolate",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Salvador de lúrex con cuello de pico Marrón chocolate 2",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrón chocolate",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_SABLE_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Salvador de lúrex con cuello de pico Arena 0",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Arena",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_SABLE_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Salvador de lúrex con cuello de pico Arena 2",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Arena",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Aimond de rayas con lana y alpaca Azul marino 0",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Aimond de rayas con lana y alpaca Azul marino 1",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Jersey Aimond de rayas con lana y alpaca Azul marino 2",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azul marino",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_XS",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Crudo XS",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Crudo",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Crudo S",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Crudo",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Crudo M",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Crudo",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Crudo L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Crudo",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_NOIR_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Negro S",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Negro",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_NOIR_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Negro M",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Negro",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_NOIR_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Top Aube de encaje con manga larga Negro L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ],
+    "color": [
+     {
+      "value": "Negro",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PEU593901182061215_215_M",
+   "productType": "COAT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Peuterey Plumífero corto Keke LKS GRS Linear Azul grafito M",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Peuterey Plumífero corto Keke LKS GRS Linear Azul grafito L",
+      "marketplace_id": "A1RKKUPIHCS9HS",
+      "language_tag": "es_ES"
+     }
+    ]
+   }
+  }
+ ]
+}
