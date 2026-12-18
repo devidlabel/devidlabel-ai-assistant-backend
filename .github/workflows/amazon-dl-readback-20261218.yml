@@ -1,0 +1,29 @@
+name: Amazon DL EU readback and 8058
+on:
+  workflow_run:
+    workflows: ['Amazon Devid Label EU missing offers 20261218']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.id == 50259958707 && github.event.workflow_run.conclusion == 'success' && github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read current status and correct validated missing titles only after the 18 December run
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          ACTION_MODE: ${{ github.event_name == 'workflow_run' && 'LIVE' || 'READ' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node ops/amazon/coverage/dl-readback-20261218.mjs
