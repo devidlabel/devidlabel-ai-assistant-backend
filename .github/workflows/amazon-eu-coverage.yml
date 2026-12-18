@@ -30,6 +30,7 @@ jobs:
             const out={marketplace,at:new Date().toISOString(),listings:[],detail:[]};
             try{
               const link=await fetch(base+'report-link?marketplace='+marketplace,{headers,redirect:'manual'});
+              out.reportCreated=link.headers.get("x-amazon-report-created-at");
               const url=new URL(link.headers.get('location'));
               if(url.protocol!=='https:'||!url.hostname.endsWith('.amazonaws.com'))throw Error();
               const r=await fetch(url,{redirect:'error'});
@@ -38,8 +39,8 @@ jobs:
               const lines=(buf[0]===31?gunzipSync(buf):buf).toString('latin1').split(/\r?\n/);
               const header=lines.shift().split('\t').map(x=>x.trim().toLowerCase());
               const keys=['seller-sku','asin1','status','quantity'].map(k=>header.indexOf(k));
-              if(keys.includes(-1))throw Error();
-              for(const line of lines){if(line){const c=line.split('\t');out.listings.push(keys.map(i=>c[i]))}}
+              if([keys[0],keys[2],keys[3]].includes(-1))throw Error();
+              for(const line of lines){if(line){const c=line.split('\t');out.listings.push(keys.map(i=>i<0?null:c[i]))}}
             }catch{out.reportUnavailable=true}
             const skus=marketplace==='IT'?images:target;
             for(let i=0;i<skus.length;i+=25){
