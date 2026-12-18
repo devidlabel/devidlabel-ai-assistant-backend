@@ -36,8 +36,9 @@ jobs:
             return j.results;
           }
           const b=JSON.parse(fs.readFileSync('ops/amazon/create/cx1217-belfast-preview.json'));
-          if(b.items.every(x=>!rows.has(x.sku)&&it.detail.some(y=>y.sku===x.sku&&y.http===404))){
-            results.push({marketplace:'IT',preview:await call('IT','PREVIEW',b.items,'PUT')});
+          const children=b.items.slice(1);
+          if(it.detail.some(x=>x.sku===b.items[0].sku&&x.asin==='B0HTVQMFBG')&&children.every(x=>!rows.has(x.sku)&&it.detail.some(y=>y.sku===x.sku&&y.http===404))){
+            results.push({marketplace:'IT',preview:await call('IT','PREVIEW',children,'PUT')});
           }
           for(const [m,id,lang] of [['DE','A1PA6795UKMFR9','de_DE'],['FR','A13V1IB3VIYZZH','fr_FR'],['ES','A1RKKUPIHCS9HS','es_ES']]){
             const state=read('full-'+m).detail;
