@@ -1,0 +1,59 @@
+name: Amazon EU coverage (read only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read four reports and check target listings
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ops/amazon/coverage
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          const headers={Authorization:'Bearer '+process.env.T0.trim()};
+          const base='https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/';
+          const read=p=>JSON.parse(fs.readFileSync('ops/amazon/'+p)).items.map(x=>x.sku);
+          const target=read('eu/cx1217-dl-eu-39.json');
+          const images=read('create/cx1217-dl-valid.json');
+          for(const marketplace of ['IT','DE','FR','ES']){
+            const out={marketplace,at:new Date().toISOString(),listings:[],detail:[]};
+            try{
+              const link=await fetch(base+'report-link?marketplace='+marketplace,{headers,redirect:'manual'});
+              const url=new URL(link.headers.get('location'));
+              if(url.protocol!=='https:'||!url.hostname.endsWith('.amazonaws.com'))throw Error();
+              const r=await fetch(url,{redirect:'error'});
+              if(!r.ok)throw Error();
+              const buf=Buffer.from(await r.arrayBuffer());
+              const lines=(buf[0]===31?gunzipSync(buf):buf).toString('latin1').split(/\r?\n/);
+              const header=lines.shift().split('\t').map(x=>x.trim().toLowerCase());
+              const keys=['seller-sku','asin1','status','quantity'].map(k=>header.indexOf(k));
+              if(keys.includes(-1))throw Error();
+              for(const line of lines){if(line){const c=line.split('\t');out.listings.push(keys.map(i=>c[i]))}}
+            }catch{out.reportUnavailable=true}
+            const skus=marketplace==='IT'?images:target;
+            for(let i=0;i<skus.length;i+=25){
+              const r=await fetch(base+'gpsr-batch',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({marketplace,mode:'DIAG',skus:skus.slice(i,i+25)})});
+              if(r.ok){const j=await r.json();out.detail.push(...(j.results||[]))}
+            }
+            console.log(marketplace,out.listings.length,out.detail.length);
+            fs.writeFileSync('ops/amazon/coverage/'+marketplace+'.json',JSON.stringify(out));
+          }
+          JS
+      - name: Save coverage
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage
+          git commit -m 'Amazon EU: snapshot of listings and target statuses'
+          git fetch origin main && git rebase origin/main && git push origin HEAD:main
