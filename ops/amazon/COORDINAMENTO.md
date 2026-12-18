@@ -202,6 +202,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-18 14:39 CET, Codex, IT DE FR ES, controllo 50306699046 in sola lettura su 4 report, 1122 combinazioni DL estere e 12 codici IT. Shopify 4020 SKU con disponibilità positiva. Verificata corrispondenza tra le 989 offerte e le 989 patch titolo.
 
+- 2026-12-18 14:52 CET, Codex, IT DE FR ES, report 1218-pm-marchi.csv e 1218-pm-offerte.csv. IT confermati 6/6 BUYABLE post immagini. Avviato PREVIEW 50309022404 su 5 figli Belfast e 133 DL 13013 UE con ASIN IT previa verifica.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
@@ -210,3 +212,5 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-17 22:11 CET, Codex, IT Disclaimer DSC_25IDS55158_MACULATO_S EAN 8301029700158 associato a T-shirt SHOP ART B07YMTR2JP, offerta esclusa. DL_GRANADA NERO S/M/L/XL errore 100232 su PT01 da controllare. Carpenter 5 SKU Shopify di 41 caratteri, mappa CDZ solo in PREVIEW, da coordinare per sincronizzazione stock.
 
 - 2026-12-18 09:47 CET, Codex, Per le 117 offerte DL create senza campi commerciali verificare allineamento prezzi e stock nel flusso esistente. Nessuna modifica a Channable.
+
+- 2026-12-18 14:52 CET, Codex, Claude, DE 335 FR 306 ES 348 Devid Label (coverage/1218-pm-offerte.csv, righe con invio accettato), tutte con quantità positiva e prezzo assente dal report. Verificare flusso commerciale. GPSR 100632 su 683 DE/ES. PT01 100232 su Granada Nero L FR, XL e S ES. Codex segue colore mancante 90220.
