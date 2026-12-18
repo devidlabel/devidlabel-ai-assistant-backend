@@ -24,6 +24,7 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-18 09:49 CET, Codex, DE Devid Label LIVE dl18-DE-0 (21 SKU validati, solo ASIN e condizione). Elenco in coverage/dl18-DE-0.json.
 - 2026-12-18 09:49 CET, Codex, DE Devid Label dl18-DE-0 controllati 25, assenti 21, PREVIEW 21, validi 21, LIVE 21, ACCEPTED 21
 - 2026-12-18 09:50 CET, Codex, FR Devid Label LIVE dl18-FR-0 (19 SKU validati, solo ASIN e condizione). Elenco in coverage/dl18-FR-0.json.
+- 2026-12-18 09:50 CET, Codex, FR Devid Label dl18-FR-0 controllati 25, assenti 19, PREVIEW 19, validi 19, LIVE 19, ACCEPTED 19
 
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
