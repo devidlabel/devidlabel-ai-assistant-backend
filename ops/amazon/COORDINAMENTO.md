@@ -218,6 +218,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-18 15:06 CET, Codex, FR DL colori 50310646364 lotto 50 PREVIEW 25 LIVE 25 ACCEPTED 25
 
+- 2026-12-18 15:07 CET, Codex, FR DL 50310646364 LIVE PATCH solo colore 90220, 25 SKU in ops/amazon/coverage/color-FR-75.json
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
