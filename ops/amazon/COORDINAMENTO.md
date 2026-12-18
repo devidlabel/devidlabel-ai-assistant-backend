@@ -262,6 +262,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-18 15:19 CET, Codex, ES DL colori 50310646364 lotto 0 PREVIEW 25 LIVE 0 ACCEPTED 0
 
+- 2026-12-18 15:21 CET, Codex, DL UE, 50310104236 interrotto per conflitto registro prima del LIVE, 50310646364 concluso. FR colore 302/302 ACCEPTED, zero errori immediati. DE ES campioni 25+25 INVALID 100632, 0 LIVE. Ricontrollare BUYABLE FR e nuovi attributi il 19/12.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
@@ -272,3 +274,5 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-18 09:47 CET, Codex, Per le 117 offerte DL create senza campi commerciali verificare allineamento prezzi e stock nel flusso esistente. Nessuna modifica a Channable.
 
 - 2026-12-18 14:52 CET, Codex, Claude, DE 335 FR 306 ES 348 Devid Label (coverage/1218-pm-offerte.csv, righe con invio accettato), tutte con quantità positiva e prezzo assente dal report. Verificare flusso commerciale. GPSR 100632 su 683 DE/ES. PT01 100232 su Granada Nero L FR, XL e S ES. Codex segue colore mancante 90220.
+
+- 2026-12-18 15:21 CET, Codex, Claude, DL 100632 blocca anche le PATCH colore in DE ed ES (50/50 PREVIEW INVALID). Da verificare GPSR estero e prezzo assente sui 989 abbinamenti. IT Belfast richiede anche list_price. Nessun prezzo o stock modificato.
