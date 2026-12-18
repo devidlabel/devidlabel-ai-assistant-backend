@@ -206,6 +206,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-18 14:58 CET, Codex, PREVIEW 50309022404, 133 INVALID 13013 DE FR ES anche con ASIN IT verificato e titolo. IT Belfast 5 INVALID 90220 peso, dimensioni imballaggio e list_price. Zero LIVE su questi. Run 50310104236 per 980 possibili PATCH colore DL verificati su Shopify, con PREVIEW e registrazione autonoma per lotto. Esclusi 9 abbinamenti DAV J 9041, Mosca Azzurro, Siviglia Cocco Scuro.
 
+- 2026-12-18 15:03 CET, Codex, FR DL 50310646364 LIVE PATCH solo colore 90220, 25 SKU in ops/amazon/coverage/color-FR-0.json
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
