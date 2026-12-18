@@ -1,0 +1,30 @@
+name: Amazon DL EU 90220 color only 1218
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'INVIA = PATCH color only after valid preview'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && inputs.action == 'INVIA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check missing color and PATCH only validated items
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          ACTION_MODE: LIVE
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node ops/amazon/coverage/dl-color-1218.mjs
