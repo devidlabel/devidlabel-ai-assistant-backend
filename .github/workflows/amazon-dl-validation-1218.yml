@@ -1,0 +1,60 @@
+name: Amazon DL 13013 and Belfast validation only 1218
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate existing ASIN and title together without publishing
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ops/amazon/coverage
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const headers={Authorization:'Bearer '+process.env.T0.trim()};
+          const base='https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/';
+          const root='ops/amazon/coverage/';
+          const read=p=>JSON.parse(fs.readFileSync(root+p+'.json','utf8'));
+          const it=read('full-IT'), rows=new Map(it.listings.map(x=>[x[0],x]));
+          const titles=read('dl-titles-20261218'), sources=read('dl-20261218');
+          const results=[];
+          async function call(marketplace,mode,items,method='PATCH'){
+            const body=mode==='DIAG'?{mode,marketplace,skus:items}:{mode:'PREVIEW',marketplace,items,method,requirements:'LISTING',productType:method==='PUT'?'PANTS':'PRODUCT'};
+            const r=await fetch(base+(mode==='DIAG'?'gpsr-batch':'create-listing'),{headers:{...headers,'Content-Type':'application/json'},method:'POST',redirect:'error',body:JSON.stringify(body)});
+            if(!r.ok)throw Error('HTTP '+r.status);
+            const j=await r.json();
+            if(j.mode!==mode||j.results?.length!==items.length)throw Error('Incomplete response');
+            return j.results;
+          }
+          const b=JSON.parse(fs.readFileSync('ops/amazon/create/cx1217-belfast-preview.json'));
+          if(b.items.every(x=>!rows.has(x.sku)&&it.detail.some(y=>y.sku===x.sku&&y.http===404))){
+            results.push({marketplace:'IT',preview:await call('IT','PREVIEW',b.items,'PUT')});
+          }
+          for(const [m,id,lang] of [['DE','A1PA6795UKMFR9','de_DE'],['FR','A13V1IB3VIYZZH','fr_FR'],['ES','A1RKKUPIHCS9HS','es_ES']]){
+            const state=read('full-'+m).detail;
+            const selected=sources[m].filter(([s,a])=>s.length<=40&&s.startsWith('DL_')&&/^B0[A-Z0-9]{8}$/.test(a)&&rows.get(s)?.[1]===a&&rows.get(s)[2]==='Active'&&titles[m][s]?.length<=75&&state.some(x=>x.sku===s&&x.http===200&&!x.status?.includes('BUYABLE')&&(!x.asin||x.asin===a)&&x.issues?.some(k=>k.startsWith('13013:'))&&x.issues.every(k=>/^(13013|8058):/.test(k))));
+            while(selected.length){
+              const set=selected.splice(0,20);
+              const src=await call('IT','DIAG',set.map(([s])=>s));
+              const items=set.filter(([s,a])=>src.some(x=>x.sku===s&&x.asin===a&&x.status?.includes('BUYABLE'))).map(([sku,a])=>({sku,productType:'PRODUCT',attributes:{merchant_suggested_asin:[{value:a,marketplace_id:id}],item_name:[{value:titles[m][sku],marketplace_id:id,language_tag:lang}]}}));
+              results.push({marketplace:m,src,preview:items.length?await call(m,'PREVIEW',items):[]});
+            }
+          }
+          fs.writeFileSync(root+'dl-validation-1218.json',JSON.stringify(results));
+          JS
+      - name: Save coverage
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage
+          git commit -m 'Amazon EU: DL PREVIEW only 13013 and Belfast'
+          git fetch origin main && git rebase origin/main && git push origin HEAD:main
