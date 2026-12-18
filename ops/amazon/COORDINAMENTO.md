@@ -20,6 +20,7 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-18 09:35 CET, Codex, IT/DE/FR/ES report e DIAG #1 coverage. Foto DL IT 6/6 BUYABLE e DISCOVERABLE senza errori. DE avvio LIVE LISTING_OFFER_ONLY eu/cx1217-dl-eu-39.json, 39 Devid Label con stock, PREVIEW #331 VALID, 39 assenti. Solo ASIN e condizione, nessun prezzo o quantità.
 - 2026-12-18 09:40 CET, Codex, FR lancio LIVE Devid Label eu/cx1217-dl-eu-39.json, 39 offerte assenti confermate, PREVIEW #333 39 VALID, solo ASIN e condizione.
 - 2026-12-18 09:43 CET, Codex, ES lancio LIVE Devid Label eu/cx1217-dl-eu-39.json, 39 offerte assenti confermate, PREVIEW #335 39 VALID, solo ASIN e condizione.
+- 2026-12-18 09:47 CET, Codex, DE/FR/ES DL #332 #334 #336, 117/117 ACCEPTED, controllo #3 HTTP 200 senza BUYABLE né errori. Inizio procedura DL 18/12 per 1005 candidati (DE 312, FR 277, ES 416), solo SKU assenti con ASIN IT acquistabile, PREVIEW prima di ogni LIVE, lotti fino a 25. Esiti in coverage/dl18-*.json.
 
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
@@ -27,3 +28,5 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-17 21:54 CET, Codex, ES Morado 4 SKU 18570 richiedono approvazione. GPSR 100632 su 66 offerte UE in jobs/results/cx1217-local-{DE,FR,ES}.json. Nessun intervento su GPSR o autorizzazioni.
 
 - 2026-12-17 22:11 CET, Codex, IT Disclaimer DSC_25IDS55158_MACULATO_S EAN 8301029700158 associato a T-shirt SHOP ART B07YMTR2JP, offerta esclusa. DL_GRANADA NERO S/M/L/XL errore 100232 su PT01 da controllare. Carpenter 5 SKU Shopify di 41 caratteri, mappa CDZ solo in PREVIEW, da coordinare per sincronizzazione stock.
+
+- 2026-12-18 09:47 CET, Codex, Per le 117 offerte DL create senza campi commerciali verificare allineamento prezzi e stock nel flusso esistente. Nessuna modifica a Channable.
