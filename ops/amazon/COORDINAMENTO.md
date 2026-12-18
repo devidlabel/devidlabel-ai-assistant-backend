@@ -174,6 +174,7 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-18 11:27 CET, Codex, ES DL LIVE PATCH solo titolo mancante 8058. Elenco in ops/amazon/coverage/check-50269339896-ES-125.json
 - 2026-12-18 11:27 CET, Codex, ES DL 50269339896 lotto 125 verificati 25, BUYABLE 0, titoli LIVE 16, ACCEPTED 16
 - 2026-12-18 11:28 CET, Codex, ES DL LIVE PATCH solo titolo mancante 8058. Elenco in ops/amazon/coverage/check-50269339896-ES-150.json
+- 2026-12-18 11:29 CET, Codex, ES DL 50269339896 lotto 150 verificati 25, BUYABLE 0, titoli LIVE 20, ACCEPTED 20
 
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
