@@ -18,6 +18,7 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-17 21:54 CET, Codex, IT/DE/FR/ES lavorazione cx1217 in jobs/queue.json. DL IT 120 BUYABLE su 126, 2 pochette 101067 LABEL vs HANDBAG, Globe 46 duplicato in elaborazione. INSPECT 77 UE. PREVIEW localizzate Replay, Grace & Mila, Peuterey e Morado 27 DE, 7 FR, 36 ES, tutte INVALID (59 con 8541 e GPSR, 7 solo GPSR, 4 approvazione). Confronto 143 SKU IT multibrand in sola lettura.
 - 2026-12-17 22:11 CET, Codex, IT Devid Label, lancio LIVE PATCH sola foto principale, create/cx1217-dl-valid.json. PREVIEW 6 VALID, stock e immagine ricontrollati. Tromsoe Moro XS/S/M e Helsinki Grigio Blu S/XL/XXL. Esclusi 3 GPSR. Controllo IT 1304 BUYABLE su 1310, di cui 1298 DISCOVERABLE. Como 11 già BUYABLE in DE/FR/ES.
 - 2026-12-18 09:35 CET, Codex, IT/DE/FR/ES report e DIAG #1 coverage. Foto DL IT 6/6 BUYABLE e DISCOVERABLE senza errori. DE avvio LIVE LISTING_OFFER_ONLY eu/cx1217-dl-eu-39.json, 39 Devid Label con stock, PREVIEW #331 VALID, 39 assenti. Solo ASIN e condizione, nessun prezzo o quantità.
+- 2026-12-18 09:40 CET, Codex, FR lancio LIVE Devid Label eu/cx1217-dl-eu-39.json, 39 offerte assenti confermate, PREVIEW #333 39 VALID, solo ASIN e condizione.
 
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
