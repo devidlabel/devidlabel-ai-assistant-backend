@@ -1,0 +1,29 @@
+name: Amazon Devid Label EU missing offers 20261218
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: 'Devid Label only - ASIN and condition only, validate each new offer'
+        options: [PREVIEW, LIVE]
+        default: PREVIEW
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  offers:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check stock, verify missing SKUs, validate and process
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          ACTION_MODE: ${{ inputs.mode }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node scripts/amazon-dl-20261218.mjs
