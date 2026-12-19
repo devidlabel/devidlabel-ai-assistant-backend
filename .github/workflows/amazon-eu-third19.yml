@@ -115,10 +115,12 @@ jobs:
             const r=await report(m),present=new Set(r.listings.map(x=>x[0]));
             const sent=new Set(old[m].batches.flatMap(b=>b.live.map(x=>x.sku)));
             const dl=r.listings.filter(x=>sent.has(x[0]));
+            const sample=[...sent].slice(0,4);
+            const issues=(await request('gpsr-batch',{mode:'INSPECT',marketplace:m,skus:sample})).results.map(x=>({sku:x.sku,status:x.status,issues:x.issues}));
             const gap=read('gap-50510097334-'+m);
             const t=gap.filter(([s,v,state])=>state==='absent'&&!present.has(s)&&!itGap.has(s)&&s.length<=40&&s.trim()===s&&stock.get(s)?.vendor===v&&v!=='Devid Label'&&!/^MC2|^P448/i.test(v)&&!s.startsWith('DL_'));
             targets[m]=t.sort((a,b)=>Number(/Sprayground/i.test(a[1]))-Number(/Sprayground/i.test(b[1])));
-            data[m]={report:r.reportCreated,dl,batches:[],candidates:t.length,blocked:[]};
+            data[m]={report:r.reportCreated,dl,issues,batches:[],candidates:t.length,blocked:[]};
           }
           record('DE FR ES controllo prezzi DL e offerte terzi mancanti '+file);
           const input=[...new Set(Object.values(targets).flat().map(x=>x[0]))];
