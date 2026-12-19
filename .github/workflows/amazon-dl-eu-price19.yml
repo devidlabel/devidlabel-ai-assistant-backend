@@ -1,0 +1,165 @@
+name: Amazon DL EU Shopify price and catalog 19
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'INVIA missing DL prices from Shopify only'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  coverage:
+    if: github.ref == 'refs/heads/main' && inputs.action == 'INVIA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify empty prices and apply Shopify EUR
+        env:
+          ACTION_MODE: LIVE
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p ops/amazon/coverage
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const base='https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/';
+          const path='ops/amazon/coverage/', log='ops/amazon/COORDINAMENTO.md';
+          const read=p=>JSON.parse(fs.readFileSync(path+p+'.json','utf8'));
+          import {gunzipSync} from 'node:zlib';
+          const live=process.env.ACTION_MODE==='LIVE';
+          const headers={Authorization:'Bearer '+process.env.T0.trim(),'Content-Type':'application/json'};
+          const git=(...args)=>execFileSync('git',args,{stdio:'inherit'});
+          function save(file,msg){
+            git('add',file,log);git('commit','-m',msg);git('fetch','origin','main');git('rebase','origin/main');git('push','origin','HEAD:main');
+          }
+          function logLine(msg){
+            const s=fs.readFileSync(log,'utf8'), marker='\n## Segnalazioni';
+            if(!s.includes(marker))throw Error('Missing coordination section');
+            const at=new Date(Date.now()+3600000).toISOString().slice(0,16).replace('T',' ');
+            fs.writeFileSync(log,s.replace(marker,()=>'\n- '+at+' CET, Codex, '+msg+'\n'+marker));
+          }
+          async function request(url,body){
+            const r=await fetch(base+url,{headers,redirect:'error',...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+            if(!r.ok)throw Error('Worker HTTP '+r.status);
+            const j=await r.json();if(j.ok!==true)throw Error('Worker failure');return j;
+          }
+          let stock,stamp=0;
+          async function refresh(){
+            if(Date.now()-stamp<600000)return;
+            const eligible=new Map(),seen=new Set();let after='';
+            for(let page=0;page<1000;page++){
+              const r=await request('shopify-eligible-page'+(after?'?after='+encodeURIComponent(after):''));
+              for(const v of r.eligible_variants){
+                if(seen.has(v.sku))eligible.delete(v.sku);
+                else if(v.inventory_quantity>0&&v.sku&&v.vendor)eligible.set(v.sku,v);
+                seen.add(v.sku);
+              }
+              if(!r.has_more){stock=eligible;stamp=Date.now();return}
+              if(!r.next_cursor||after===r.next_cursor)throw Error('Shopify pagination');
+              after=r.next_cursor;
+            }
+            throw Error('Incomplete stock');
+          }
+          async function diag(marketplace,skus){
+            if(!skus.length)return [];
+            const j=await request('gpsr-batch',{mode:'DIAG',marketplace,skus});
+            if(j.mode!=='DIAG'||!skus.every(s=>j.results.filter(x=>x.sku===s).length===1))throw Error('Incomplete DIAG');
+            return j.results;
+          }
+          async function send(marketplace,mode,items){
+            if(!items.length||items.length>40||(!live&&mode==='LIVE'))throw Error('Invalid batch');
+            const j=await request('create-listing',{mode,marketplace,method:'PATCH',requirements:'LISTING_OFFER_ONLY',productType:'PRODUCT',items,...(mode==='LIVE'?{confirm:'INVIA'}:{})});
+            if(j.mode!==mode||!items.every(x=>j.results.filter(y=>x.sku===y.sku).length===1))throw Error('Incomplete response');
+            return j.results;
+          }
+          const batch=process.env.GITHUB_RUN_ID;
+          if(!/^\d+$/.test(batch))throw Error('Missing execution ID');
+          
+          async function report(marketplace){
+            const out={listings:[]};
+            const link=await fetch(base+'report-link?marketplace='+marketplace,{headers,redirect:'manual'});
+            out.reportCreated=link.headers.get("x-amazon-report-created-at");
+            const url=new URL(link.headers.get('location'));
+            if(url.protocol!=='https:'||!url.hostname.endsWith('.amazonaws.com'))throw Error();
+            const r=await fetch(url,{redirect:'error'});
+            if(!r.ok)throw Error();
+            const buf=Buffer.from(await r.arrayBuffer());
+            const lines=(buf[0]===31?gunzipSync(buf):buf).toString('latin1').split(/\r?\n/);
+            const header=lines.shift().split('\t').map(x=>x.trim().toLowerCase());
+            const keys=['seller-sku','asin1','status','quantity'].map(k=>header.indexOf(k));
+            if(keys.includes(-1)||!header.includes('price'))throw Error();
+            for(const line of lines){if(line){const c=line.split('\t');if(c.length<=Math.max(...keys,header.indexOf("price")))continue;out.listings.push([...keys.map(i=>i<0?null:c[i]),header.includes('price')?!!c[header.indexOf('price')]?.trim():null])}}
+            const age=Date.now()-Date.parse(out.reportCreated);
+            if(!(age>=0&&age<7200000)||!out.listings.length)throw Error('Missing or stale report '+marketplace);
+            return out;
+          }
+          if(process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('No retry');
+          const ids={DE:'A1PA6795UKMFR9',FR:'A13V1IB3VIYZZH',ES:'A1RKKUPIHCS9HS'};
+          const markets=Object.keys(ids);
+          const snapshots=Object.fromEntries(markets.map(m=>[m,read('dec19-progress-'+m)]));
+          const prices=new Map();
+          for(const x of JSON.parse(fs.readFileSync('ops/amazon/eu/shopify-variants.json')))prices.set(x.s,+x.p);
+          await refresh();
+          const file=path+'price-'+batch+'.json', data={};
+          function record(msg){fs.writeFileSync(file,JSON.stringify(data));logLine(msg);save(file,'Amazon '+batch+' '+msg.slice(0,72))}
+          for(const m of [...markets,'IT']){
+            let r;try{r=await report(m)}catch(e){if(m!=='IT')throw e;data.IT={unavailable:true};continue}
+            const rows=new Map();
+            for(const x of r.listings)rows.set(x[0],rows.has(x[0])?null:x);
+            const catalog=[];
+            for(const [sku,v] of stock){
+              const x=rows.get(sku);
+              if(x?.[2]==='Active'&&+x[3]>0&&x[4])continue;
+              catalog.push([sku,v.vendor,x?.[2]??(rows.has(sku)?'duplicate':'absent'),x?.[1],x?.[4],x?.[3]]);
+            }
+            data[m]={at:r.reportCreated,catalog,batches:[]};
+          }
+          record('IT DE FR ES catalogo Shopify positivo, verifica report '+file);
+          const todo={};
+          for(const m of markets){
+            const old=snapshots[m],missing=new Set(old.listings.filter(x=>x[2]==='Incomplete'&&+x[3]>0&&x[4]===false).map(x=>x[0]));
+            todo[m]=old.detail.filter(x=>missing.has(x.sku)&&x.http===200&&x.asin&&x.sku.length<=40&&x.sku.startsWith('DL_'));
+          }
+          async function apply(m,group){
+            await refresh();
+            const r=await report(m);
+            const candidates=group.filter(({sku,asin})=>{
+              const v=stock.get(sku),a=r.listings.filter(x=>x[0]===sku);
+              return a.length===1&&(!a[0][1]||a[0][1]===asin)&&a[0][2]==='Incomplete'&&+a[0][3]>0&&a[0][4]===false&&v?.vendor==='Devid Label'&&+v.price>0&&+v.price===prices.get(sku)&&/^\d+(\.\d{1,2})?$/.test(String(v.price));
+            });
+            if(!candidates.length)return;
+            const d=await diag(m,candidates.map(x=>x.sku));
+            const items=d.filter(x=>x.http===200&&x.asin&&x.asin===candidates.find(y=>y.sku===x.sku)?.asin&&!x.status?.includes('BUYABLE')).map(({sku})=>({sku,productType:'PRODUCT',attributes:{purchasable_offer:[{marketplace_id:ids[m],currency:'EUR',our_price:[{schedule:[{value_with_tax:+stock.get(sku).price}]}]}]}}));
+            if(!items.length)return;
+            const pre=await send(m,'PREVIEW',items);
+            const ok=items.filter(x=>pre.some(y=>y.sku===x.sku&&y.status==='VALID'&&!y.errors.length&&!y.warnings.some(w=>/price|18155/i.test(w))));
+            const b={at:r.reportCreated,items,pre,live:[]};data[m].batches.push(b);
+            if(ok.length){
+              b.pending=ok.map(x=>x.sku);
+              record(m+' DL LIVE prezzo Shopify solo mancante, '+ok.length+' VALID, '+file+' lotto '+data[m].batches.length);
+              b.live=await send(m,'LIVE',ok);delete b.pending;
+            }
+            const n=b.live.filter(x=>x.status==='ACCEPTED').length;
+            record(m+' DL prezzo '+batch+' PREVIEW '+pre.length+' LIVE '+b.live.length+' ACCEPTED '+n);
+            if(n!==ok.length||pre.some(x=>x.http!==200))throw Error('Review submissions');
+          }
+          for(const m of markets)await apply(m,todo[m].splice(0,3));
+          for(const m of markets){
+            if(!data[m].batches.some(b=>b.live.length))continue;
+            while(todo[m].length)await apply(m,todo[m].splice(0,30));
+          }
+          for(const m of markets){
+            const a=data[m].batches.flatMap(b=>b.live.map(x=>x.sku)),out=[];
+            while(a.length)out.push(...await diag(m,a.splice(0,25)));
+            data[m].check=out;data[m].end=new Date().toISOString();
+            record(m+' DL '+batch+' riscontro '+out.length+' BUYABLE '+out.filter(x=>x.status?.includes('BUYABLE')).length);
+          }
+          JS
