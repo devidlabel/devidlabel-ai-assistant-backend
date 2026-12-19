@@ -1,0 +1,95 @@
+name: Amazon DL 1219 contact email PREVIEW
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check DL 1219 contact email PREVIEW
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ops/amazon/coverage
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const base='https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/';
+          const path='ops/amazon/coverage/', log='ops/amazon/COORDINAMENTO.md';
+          const read=p=>JSON.parse(fs.readFileSync(path+p+'.json','utf8'));
+          const colors=read('dl-colors-1218');
+          const live=false;
+          const headers={Authorization:'Bearer '+process.env.T0.trim(),'Content-Type':'application/json'};
+          const git=(...args)=>execFileSync('git',args,{stdio:'inherit'});
+          function save(file,msg){
+            git('add',file,log);git('commit','-m',msg);git('fetch','origin','main');git('rebase','origin/main');git('push','origin','HEAD:main');
+          }
+          function logLine(msg){
+            const s=fs.readFileSync(log,'utf8'), marker='\n## Segnalazioni';
+            if(!s.includes(marker))throw Error('Missing coordination section');
+            const at=new Date(Date.now()+3600000).toISOString().slice(0,16).replace('T',' ');
+            fs.writeFileSync(log,s.replace(marker,()=>'\n- '+at+' CET, Codex, '+msg+'\n'+marker));
+          }
+          async function request(url,body){
+            const r=await fetch(base+url,{headers,redirect:'error',...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+            if(!r.ok)throw Error('Worker HTTP '+r.status);
+            const j=await r.json();if(j.ok!==true)throw Error('Worker failure');return j;
+          }
+          let stock,stamp=0;
+          async function refresh(){
+            if(Date.now()-stamp<900000)return;
+            const eligible=new Set(),seen=new Set();let after='';
+            for(let page=0;page<1000;page++){
+              const r=await request('shopify-eligible-page'+(after?'?after='+encodeURIComponent(after):''));
+              for(const v of r.eligible_variants){
+                if(seen.has(v.sku))eligible.delete(v.sku);
+                else if(v.vendor==='Devid Label'&&v.inventory_quantity>0)eligible.add(v.sku);
+                seen.add(v.sku);
+              }
+              if(!r.has_more){stock=eligible;stamp=Date.now();return}
+              if(!r.next_cursor||after===r.next_cursor)throw Error('Shopify pagination');
+              after=r.next_cursor;
+            }
+            throw Error('Incomplete stock');
+          }
+          async function diag(marketplace,skus){
+            if(!skus.length)return [];
+            const j=await request('gpsr-batch',{mode:'DIAG',marketplace,skus});
+            if(j.mode!=='DIAG'||!skus.every(s=>j.results.filter(x=>x.sku===s).length===1))throw Error('Incomplete DIAG');
+            return j.results;
+          }
+          async function send(marketplace,mode,items){
+            if(!items.length||items.length>40||(!live&&mode==='LIVE'))throw Error('Invalid batch');
+            const j=await request('create-listing',{mode,marketplace,method:'PATCH',requirements:'LISTING',productType:'PRODUCT',items,...(mode==='LIVE'?{confirm:'INVIA'}:{})});
+            if(j.mode!==mode||!items.every(x=>j.results.filter(y=>x.sku===y.sku).length===1))throw Error('Incomplete response');
+            return j.results;
+          }
+          const batch=process.env.GITHUB_RUN_ID;
+          if(!/^\d+$/.test(batch))throw Error('Missing execution ID');
+          
+          const pilot=read('dl-1219-pilot');
+          const [manufacturer,responsible]=JSON.parse(fs.readFileSync('ops/amazon/eu/gpsr-contacts.json','utf8'))['devid label'];
+          const results={};
+          for(const m of ['DE','ES']){
+           const items=pilot[m].items.filter(x=>x.attributes.gpsr_manufacturer_reference&&x.attributes.dsa_responsible_party_address?.[0]?.value===responsible);
+           for(const x of items)x.attributes.gpsr_manufacturer_reference[0].gpsr_manufacturer_email_address=manufacturer;
+           const preview=await send(m,'PREVIEW',items);
+           const gpsr=await request('gpsr-batch',{marketplace:m,mode:'PREVIEW',skus:items.slice(0,3).map(x=>x.sku),manufacturer,responsible,overwrite:false,attest:true});
+           results[m]={preview,gpsr};
+          }
+          fs.writeFileSync(path+'dl-1219-contact.json',JSON.stringify(results));
+          JS
+      - name: Save coverage
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage
+          git commit -m 'Amazon EU: 1219 contact email PREVIEW'
+          git fetch origin main && git rebase origin/main && git push origin HEAD:main
