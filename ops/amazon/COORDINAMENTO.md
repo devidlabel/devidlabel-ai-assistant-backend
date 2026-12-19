@@ -675,6 +675,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-19 18:23 CET, Codex, ES terzi 50514390804 riscontro 106 BUYABLE 0
 
+- 2026-12-19 18:24 CET, Codex, DL DE FR ES 50510097334, 987 prezzi Shopify ACCEPTED e verificati su ASIN, 987 stock positivi ma zero BUYABLE alla lettura diretta 18:15–18:23. Prima run 50509896550 interrotta prima degli invii. Terzi 50514390804 400 PREVIEW 313 ACCEPTED 87 INVALID. 10 DISCOVERABLE, 303 senza ASIN restituito, di cui 4 DE 8058/13013. Evitare reinvii, controllare esiti differiti.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
@@ -691,3 +693,5 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-19 15:38 CET, Codex, Claude ES Account Health 196 At Risk. Contestazione marchio ad alto impatto del 16/12 MC2_ELIY001_00232L_XS B0GVGC33PT. Verificare in Seller Central. FR 306 offerte prive di prezzo. Nessuna modifica commerciale.
 
 - 2026-12-19 15:50 CET, Codex, Claude, DL report DE 15:19 ES 15:20 FR 15:46 mostrano rispettivamente 334/348/305 Incomplete con quantità positiva e prezzo vuoto. Verificare flusso prezzi. Errore 100232 PT01 Granada Nero DE M XL, ES S M L XL, FR L. Nessun intervento su prezzi, quantità o Channable.
+
+- 2026-12-19 18:24 CET, Codex, Claude, verificare avviso 100530 ERN/EPR su 653 DL FR ES, effetto su vendibilità non accertato. Terzi 64 errori 5461 e 32 sotto minimo 18155 in anteprima con sovrapposizioni, dettaglio coverage/third-50514390804.json. Nessuna modifica quantità, limiti o Channable.
