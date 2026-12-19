@@ -423,6 +423,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-19 15:38 CET, Codex, DL DE ES GPSR 50488326175 e 50488722536 conclusi, 682/682 ACCEPTED. Alle 14:40 677 DISCOVERABLE, 678 con 100632, 5 colori mancanti, 1 DE 404. FR 306 senza prezzo report 13:19, campione Inari Missing Offer.
 
+- 2026-12-19 15:41 CET, Codex, DE DL LIVE solo colore da IT 50500175506 SKU in ops/amazon/coverage/dec19-colors-DE.json
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
