@@ -437,6 +437,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-19 15:50 CET, Codex, DL DE/ES/FR 50500175506 concluso. Incrocio 989 ricevute e 989 titoli ACCEPTED. Ore 15:44 DE 332 DISCOVERABLE, 15:47 ES 347, 15:50 FR 305. Zero BUYABLE. GPSR DE 0 ES 9 FR 0. I 9 ES sono già ACCEPTED e nel modello RP, nessun reinvio. ES DL_DAV J 9041_48 colore 90220 dopo PREVIEW 100632. DL_COURMA_STRONG_CAMEL_44 esaurito, 404 DE FR.
 
+- 2026-12-19 17:19 CET, Codex, IT DE FR ES catalogo Shopify positivo, verifica report ops/amazon/coverage/price-50510097334.json
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
