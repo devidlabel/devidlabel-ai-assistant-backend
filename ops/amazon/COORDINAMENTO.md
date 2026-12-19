@@ -421,6 +421,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-19 14:40 CET, Codex, ES DL 50488722536 riscontro 348 SKU, 100632 residui 348
 
+- 2026-12-19 15:38 CET, Codex, DL DE ES GPSR 50488326175 e 50488722536 conclusi, 682/682 ACCEPTED. Alle 14:40 677 DISCOVERABLE, 678 con 100632, 5 colori mancanti, 1 DE 404. FR 306 senza prezzo report 13:19, campione Inari Missing Offer.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
@@ -433,3 +435,5 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-18 14:52 CET, Codex, Claude, DE 335 FR 306 ES 348 Devid Label (coverage/1218-pm-offerte.csv, righe con invio accettato), tutte con quantità positiva e prezzo assente dal report. Verificare flusso commerciale. GPSR 100632 su 683 DE/ES. PT01 100232 su Granada Nero L FR, XL e S ES. Codex segue colore mancante 90220.
 
 - 2026-12-18 15:21 CET, Codex, Claude, DL 100632 blocca anche le PATCH colore in DE ed ES (50/50 PREVIEW INVALID). Da verificare GPSR estero e prezzo assente sui 989 abbinamenti. IT Belfast richiede anche list_price. Nessun prezzo o stock modificato.
+
+- 2026-12-19 15:38 CET, Codex, Claude ES Account Health 196 At Risk. Contestazione marchio ad alto impatto del 16/12 MC2_ELIY001_00232L_XS B0GVGC33PT. Verificare in Seller Central. FR 306 offerte prive di prezzo. Nessuna modifica commerciale.
