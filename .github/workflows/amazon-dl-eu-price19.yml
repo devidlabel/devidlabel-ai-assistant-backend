@@ -95,7 +95,7 @@ jobs:
             const lines=(buf[0]===31?gunzipSync(buf):buf).toString('latin1').split(/\r?\n/);
             const header=lines.shift().split('\t').map(x=>x.trim().toLowerCase());
             const keys=['seller-sku','asin1','status','quantity'].map(k=>header.indexOf(k));
-            if(keys.includes(-1)||!header.includes('price'))throw Error();
+            if([keys[0],keys[2],keys[3]].includes(-1)||!header.includes('price'))throw Error('Missing columns '+marketplace+' '+keys);
             for(const line of lines){if(line){const c=line.split('\t');if(c.length<=Math.max(...keys,header.indexOf("price")))continue;out.listings.push([...keys.map(i=>i<0?null:c[i]),header.includes('price')?!!c[header.indexOf('price')]?.trim():null])}}
             const age=Date.now()-Date.parse(out.reportCreated);
             if(!(age>=0&&age<7200000)||!out.listings.length)throw Error('Missing or stale report '+marketplace);
@@ -120,7 +120,7 @@ jobs:
               if(x?.[2]==='Active'&&+x[3]>0&&x[4])continue;
               catalog.push([sku,v.vendor,x?.[2]??(rows.has(sku)?'duplicate':'absent'),x?.[1],x?.[4],x?.[3]]);
             }
-            data[m]={at:r.reportCreated,catalog,batches:[]};
+            fs.writeFileSync(path+'gap-'+batch+'-'+m+'.json',JSON.stringify(catalog));git('add',path+'gap-'+batch+'-'+m+'.json');data[m]={at:r.reportCreated,batches:[]};
           }
           record('IT DE FR ES catalogo Shopify positivo, verifica report '+file);
           const todo={};
