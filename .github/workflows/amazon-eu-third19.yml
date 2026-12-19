@@ -1,0 +1,169 @@
+name: Amazon EU third party new offers 19
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'INVIA new third party EU offers from BUYABLE IT excluding MC2'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  coverage:
+    if: github.ref == 'refs/heads/main' && inputs.action == 'INVIA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check EU catalog and create only missing offers
+        env:
+          ACTION_MODE: LIVE
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p ops/amazon/coverage
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const base='https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/';
+          const path='ops/amazon/coverage/', log='ops/amazon/COORDINAMENTO.md';
+          const read=p=>JSON.parse(fs.readFileSync(path+p+'.json','utf8'));
+          import {gunzipSync} from 'node:zlib';
+          const live=process.env.ACTION_MODE==='LIVE';
+          const headers={Authorization:'Bearer '+process.env.T0.trim(),'Content-Type':'application/json'};
+          const git=(...args)=>execFileSync('git',args,{stdio:'inherit'});
+          function save(file,msg){
+            git('add',file,log);git('commit','-m',msg);git('fetch','origin','main');git('rebase','origin/main');git('push','origin','HEAD:main');
+          }
+          function logLine(msg){
+            const s=fs.readFileSync(log,'utf8'), marker='\n## Segnalazioni';
+            if(!s.includes(marker))throw Error('Missing coordination section');
+            const at=new Date(Date.now()+3600000).toISOString().slice(0,16).replace('T',' ');
+            fs.writeFileSync(log,s.replace(marker,()=>'\n- '+at+' CET, Codex, '+msg+'\n'+marker));
+          }
+          async function request(url,body){
+            const r=await fetch(base+url,{headers,redirect:'error',...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+            if(!r.ok)throw Error('Worker HTTP '+r.status);
+            const j=await r.json();if(j.ok!==true)throw Error('Worker failure');return j;
+          }
+          let stock,stamp=0;
+          async function refresh(){
+            if(Date.now()-stamp<600000)return;
+            const eligible=new Map(),seen=new Set();let after='';
+            for(let page=0;page<1000;page++){
+              const r=await request('shopify-eligible-page'+(after?'?after='+encodeURIComponent(after):''));
+              for(const v of r.eligible_variants){
+                if(seen.has(v.sku))eligible.delete(v.sku);
+                else if(v.inventory_quantity>0&&v.sku&&v.vendor)eligible.set(v.sku,v);
+                seen.add(v.sku);
+              }
+              if(!r.has_more){stock=eligible;stamp=Date.now();return}
+              if(!r.next_cursor||after===r.next_cursor)throw Error('Shopify pagination');
+              after=r.next_cursor;
+            }
+            throw Error('Incomplete stock');
+          }
+          async function diag(marketplace,skus){
+            if(!skus.length)return [];
+            const j=await request('gpsr-batch',{mode:'DIAG',marketplace,skus});
+            if(j.mode!=='DIAG'||!skus.every(s=>j.results.filter(x=>x.sku===s).length===1))throw Error('Incomplete DIAG');
+            return j.results;
+          }
+          async function send(marketplace,mode,items){
+            if(!items.length||items.length>40||(!live&&mode==='LIVE'))throw Error('Invalid batch');
+            const j=await request('create-listing',{mode,marketplace,method:'PUT',requirements:'LISTING_OFFER_ONLY',productType:'PRODUCT',items,...(mode==='LIVE'?{confirm:'INVIA'}:{})});
+            if(j.mode!==mode||!items.every(x=>j.results.filter(y=>x.sku===y.sku).length===1))throw Error('Incomplete response');
+            return j.results;
+          }
+          const batch=process.env.GITHUB_RUN_ID;
+          if(!/^\d+$/.test(batch))throw Error('Missing execution ID');
+          
+          async function report(marketplace){
+            const out={listings:[]};
+            const link=await fetch(base+'report-link?marketplace='+marketplace,{headers,redirect:'manual'});
+            out.reportCreated=link.headers.get("x-amazon-report-created-at");
+            const url=new URL(link.headers.get('location'));
+            if(url.protocol!=='https:'||!url.hostname.endsWith('.amazonaws.com'))throw Error();
+            const r=await fetch(url,{redirect:'error'});
+            if(!r.ok)throw Error();
+            const buf=Buffer.from(await r.arrayBuffer());
+            const lines=(buf[0]===31?gunzipSync(buf):buf).toString('latin1').split(/\r?\n/);
+            const header=lines.shift().split('\t').map(x=>x.trim().toLowerCase());
+            const keys=['seller-sku','asin1','status','quantity'].map(k=>header.indexOf(k));
+            if([keys[0],keys[2],keys[3]].includes(-1)||!header.includes('price'))throw Error('Missing columns '+marketplace+' '+keys);
+            for(const line of lines){if(line){const c=line.split('\t');if(c.length<=Math.max(...keys,header.indexOf("price")))continue;out.listings.push([...keys.map(i=>i<0?null:c[i]),header.includes('price')?!!c[header.indexOf('price')]?.trim():null])}}
+            const age=Date.now()-Date.parse(out.reportCreated);
+            if(!(age>=0&&age<7200000)||!out.listings.length)throw Error('Missing or stale report '+marketplace);
+            return out;
+          }
+          if(process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('No retry');
+          const ids={DE:'A1PA6795UKMFR9',FR:'A13V1IB3VIYZZH',ES:'A1RKKUPIHCS9HS'};
+          const markets=Object.keys(ids);
+          const old=read('price-50510097334');
+          const file=path+'third-'+batch+'.json', data={};
+          function record(msg){fs.writeFileSync(file,JSON.stringify(data));logLine(msg);save(file,'Amazon '+batch+' '+msg.slice(0,70))}
+          const prices=new Map(JSON.parse(fs.readFileSync('ops/amazon/eu/shopify-variants.json')).map(x=>[x.s,[x.v,+x.p]]));
+          const itGap=new Set(read('gap-50510097334-IT').map(x=>x[0]));
+          const source=new Map(),targets={};
+          await refresh();
+          for(const m of markets){
+            const r=await report(m),present=new Set(r.listings.map(x=>x[0]));
+            const sent=new Set(old[m].batches.flatMap(b=>b.live.map(x=>x.sku)));
+            const dl=r.listings.filter(x=>sent.has(x[0]));
+            const gap=read('gap-50510097334-'+m);
+            const t=gap.filter(([s,v,state])=>state==='absent'&&!present.has(s)&&!itGap.has(s)&&s.length<=40&&s.trim()===s&&stock.get(s)?.vendor===v&&v!=='Devid Label'&&!/^MC2|^P448/i.test(v)&&!s.startsWith('DL_'));
+            targets[m]=t.sort((a,b)=>Number(/Sprayground/i.test(a[1]))-Number(/Sprayground/i.test(b[1])));
+            data[m]={report:r.reportCreated,dl,batches:[],candidates:t.length,blocked:[]};
+          }
+          record('DE FR ES controllo prezzi DL e offerte terzi mancanti '+file);
+          const input=[...new Set(Object.values(targets).flat().map(x=>x[0]))];
+          while(input.length){
+            for(const x of await diag('IT',input.splice(0,25)))if(x.http===200&&x.status?.includes('BUYABLE')&&/^[A-Z0-9]{10}$/.test(x.asin)&&!x.issues.length)source.set(x.sku,x.asin);
+          }
+          data.source=[...source];
+          record('IT verifica ASIN acquistabili terzi '+source.size+' '+file);
+          async function sendNew(m,group){
+            await refresh();
+            const r=await report(m),present=new Set(r.listings.map(x=>x[0]));
+            const a=group.filter(([s,v])=>{
+              const x=stock.get(s),p=prices.get(s);
+              return !present.has(s)&&x?.vendor===v&&p?.[0]===v&&p[1]===+x.price&&+x.price>0&&/^\d+(\.\d{1,2})?$/.test(String(x.price));
+            }).map(x=>x[0]);
+            if(!a.length)return;
+            const before=await diag(m,a),items=[];
+            for(const {sku,http} of before)if(http===404){
+              const marketplace_id=ids[m];
+              items.push({sku,productType:'PRODUCT',attributes:{
+                merchant_suggested_asin:[{value:source.get(sku),marketplace_id}],
+                condition_type:[{value:'new_new',marketplace_id}],
+                purchasable_offer:[{currency:'EUR',marketplace_id,our_price:[{schedule:[{value_with_tax:+stock.get(sku).price}]}]}]
+              }});
+            }
+            const pre=items.length?await send(m,'PREVIEW',items):[];
+            const ok=items.filter(x=>pre.some(y=>y.sku===x.sku&&y.http===200&&y.status==='VALID'&&!y.errors.length&&!y.warnings.some(w=>/price|8541|brand|18155/i.test(w))));
+            const b={before,pre,items,live:[]};data[m].batches.push(b);
+            if(ok.length){
+              b.pending=ok.map(x=>x.sku);
+              record(m+' LIVE terzi '+[...new Set(ok.map(x=>stock.get(x.sku).vendor))].join(', ')+' '+ok.length+' VALID '+file+' lotto '+data[m].batches.length);
+              b.live=await send(m,'LIVE',ok);delete b.pending;
+            }
+            const n=b.live.filter(x=>x.status==='ACCEPTED').length;
+            record(m+' terzi '+batch+' PREVIEW '+pre.length+' LIVE '+b.live.length+' ACCEPTED '+n);
+            if(n!==ok.length||pre.some(x=>x.http!==200))throw Error('Review submissions');
+          }
+          for(const spray of [false,true])for(const m of markets){
+            const a=targets[m].filter(([s,v])=>source.has(s)&&/Sprayground/i.test(v)===spray);
+            while(a.length)await sendNew(m,a.splice(0,25));
+          }
+          for(const m of markets){
+            const a=data[m].batches.flatMap(b=>b.live.map(x=>x.sku)),out=[];
+            while(a.length)out.push(...await diag(m,a.splice(0,25)));
+            data[m].check=out;data[m].end=new Date().toISOString();
+            record(m+' terzi '+batch+' riscontro '+out.length+' BUYABLE '+out.filter(x=>x.status?.includes('BUYABLE')).length);
+          }
+          JS
