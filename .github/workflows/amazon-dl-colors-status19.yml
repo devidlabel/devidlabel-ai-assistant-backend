@@ -1,0 +1,167 @@
+name: Amazon DL 1219 remaining colors and EU status
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'INVIA color only DE ES FR after VALID'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  coverage:
+    if: github.ref == 'refs/heads/main' && inputs.action == 'INVIA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check DL 1219 remaining colors and EU status
+        env:
+          ACTION_MODE: LIVE
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p ops/amazon/coverage
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const base='https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/';
+          const path='ops/amazon/coverage/', log='ops/amazon/COORDINAMENTO.md';
+          const read=p=>JSON.parse(fs.readFileSync(path+p+'.json','utf8'));
+          const colors=read('dl-colors-1218');
+          const live=process.env.ACTION_MODE==='LIVE';
+          const headers={Authorization:'Bearer '+process.env.T0.trim(),'Content-Type':'application/json'};
+          const git=(...args)=>execFileSync('git',args,{stdio:'inherit'});
+          function save(file,msg){
+            git('add',file,log);git('commit','-m',msg);git('fetch','origin','main');git('rebase','origin/main');git('push','origin','HEAD:main');
+          }
+          function logLine(msg){
+            const s=fs.readFileSync(log,'utf8'), marker='\n## Segnalazioni';
+            if(!s.includes(marker))throw Error('Missing coordination section');
+            const at=new Date(Date.now()+3600000).toISOString().slice(0,16).replace('T',' ');
+            fs.writeFileSync(log,s.replace(marker,()=>'\n- '+at+' CET, Codex, '+msg+'\n'+marker));
+          }
+          async function request(url,body){
+            const r=await fetch(base+url,{headers,redirect:'error',...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+            if(!r.ok)throw Error('Worker HTTP '+r.status);
+            const j=await r.json();if(j.ok!==true)throw Error('Worker failure');return j;
+          }
+          let stock,stamp=0;
+          async function refresh(){
+            if(Date.now()-stamp<900000)return;
+            const eligible=new Set(),seen=new Set();let after='';
+            for(let page=0;page<1000;page++){
+              const r=await request('shopify-eligible-page'+(after?'?after='+encodeURIComponent(after):''));
+              for(const v of r.eligible_variants){
+                if(seen.has(v.sku))eligible.delete(v.sku);
+                else if(v.vendor==='Devid Label'&&v.inventory_quantity>0)eligible.add(v.sku);
+                seen.add(v.sku);
+              }
+              if(!r.has_more){stock=eligible;stamp=Date.now();return}
+              if(!r.next_cursor||after===r.next_cursor)throw Error('Shopify pagination');
+              after=r.next_cursor;
+            }
+            throw Error('Incomplete stock');
+          }
+          async function diag(marketplace,skus){
+            if(!skus.length)return [];
+            const j=await request('gpsr-batch',{mode:'DIAG',marketplace,skus});
+            if(j.mode!=='DIAG'||!skus.every(s=>j.results.filter(x=>x.sku===s).length===1))throw Error('Incomplete DIAG');
+            return j.results;
+          }
+          async function send(marketplace,mode,items){
+            if(!items.length||items.length>40||(!live&&mode==='LIVE'))throw Error('Invalid batch');
+            const j=await request('create-listing',{mode,marketplace,method:'PATCH',requirements:'LISTING',productType:'PRODUCT',items,...(mode==='LIVE'?{confirm:'INVIA'}:{})});
+            if(j.mode!==mode||!items.every(x=>j.results.filter(y=>x.sku===y.sku).length===1))throw Error('Incomplete response');
+            return j.results;
+          }
+          const batch=process.env.GITHUB_RUN_ID;
+          if(!/^\d+$/.test(batch))throw Error('Missing execution ID');
+          
+          const markets=[['DE','A1PA6795UKMFR9','de_DE',1],['ES','A1RKKUPIHCS9HS','es_ES',3]];
+          function scope(m){
+           const a=[];
+           for(let i=0;i<({DE:351,FR:316,ES:455})[m];i+=25)a.push(...read('check-50465509798-'+m+'-'+i).state);
+           return a.filter(x=>x.asin&&x.http===200&&x.sku.startsWith('DL_')&&x.sku.length<=40);
+          }
+          async function inspect(marketplace,skus){
+           const res=await request('gpsr-batch',{mode:'INSPECT',marketplace,skus});
+           if(res.mode!=='INSPECT'||!skus.every(s=>res.results.filter(x=>x.sku===s).length===1))throw Error('Incomplete INSPECT');
+           return res.results;
+          }
+          const fields=['gpsr_manufacturer_reference','dsa_responsible_party_address','gpsr_safety_attestation'];
+          function patch(x,src,dst,id,lang,idx){
+           const sku=x.sku, attributes={};
+           for(const k of fields){
+            const v=src.attrs[k];
+            if(!dst.attrs[k]?.length&&v?.length===1)attributes[k]=[{...v[0],marketplace_id:id}];
+           }
+           if(!dst.attrs.color?.length&&colors[sku]?.[idx])attributes.color=[{value:colors[sku][idx],marketplace_id:id,language_tag:lang}];
+           return {sku,productType:x.pt,attributes};
+          }
+          if(!live||process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('Explicit first dispatch required');
+          import {gunzipSync} from 'node:zlib';
+          const tr={'Blu denim':['Denimblau','Azul denim','Bleu denim'],'Multicolore':['Mehrfarbig','Multicolor','Multicolore'],'Azzurro':['Hellblau','Azul claro','Bleu ciel']};
+          const groups=[...markets,['FR','A13V1IB3VIYZZH','fr_FR',2]];
+          for(const [m,id,lang] of groups){
+           const old=m==='FR'?scope(m):read('gpsr19-status-'+m).state;
+           const skus=old.filter(x=>x.issues.some(i=>i.includes("'Color'"))&&/^DL_(DAV J 9041|SIVIGLIA COCCO SCURO|MOSCA AZZURRO)_/.test(x.sku)).map(x=>x.sku);
+           if(!skus.length)continue;
+           const it=await diag('IT',skus),src=await inspect('IT',skus),dst=await diag(m,skus);
+           await refresh();
+           const items=[];
+           for(const x of dst){
+            const sku=x.sku,a=src.find(y=>y.sku===sku)?.attrs,v=tr[a?.color?.[0]?.value]?.[{DE:0,ES:1,FR:2}[m]];
+            if(!v||!stock.has(sku)||a.brand?.[0]?.value!=='Devid Label'||!x.asin||!it.some(y=>y.sku===sku&&y.asin===x.asin&&y.status?.includes('BUYABLE'))||!x.issues.some(i=>i.includes("'Color'"))||x.status?.includes('BUYABLE'))continue;
+            items.push({sku,productType:x.pt,attributes:{color:[{value:v,language_tag:lang,marketplace_id:id}]}});
+           }
+           const file=path+'dec19-colors-'+m+'.json';
+           if(fs.existsSync(file))throw Error('No replay');
+           const pre=items.length?await send(m,'PREVIEW',items):[];
+           const ok=items.filter(x=>pre.some(y=>y.sku===x.sku&&y.http===200&&y.status==='VALID'&&!y.errors.length));
+           const data={pre,items,live:[]};
+           if(ok.length){
+            data.pending=ok.map(x=>x.sku);fs.writeFileSync(file,JSON.stringify(data));
+            logLine(m+' DL LIVE solo colore da IT '+batch+' SKU in '+file);save(file,'Amazon DL prima del colore da IT '+m);
+            data.live=await send(m,'LIVE',ok);delete data.pending;
+           }
+           fs.writeFileSync(file,JSON.stringify(data));logLine(m+' DL '+batch+' colori PREVIEW '+pre.length+' LIVE '+data.live.length+' ACCEPTED '+data.live.filter(x=>x.status==='ACCEPTED').length);save(file,'Amazon DL colore da IT '+m);
+          }
+          for(const [marketplace] of groups){
+           const out={listings:[],detail:[],at:new Date().toISOString()};
+           try{
+            const link=await fetch(base+'report-link?marketplace='+marketplace,{headers,redirect:'manual'});
+            out.reportCreated=link.headers.get("x-amazon-report-created-at");
+            const url=new URL(link.headers.get('location'));
+            if(url.protocol!=='https:'||!url.hostname.endsWith('.amazonaws.com'))throw Error();
+            const r=await fetch(url,{redirect:'error'});
+            if(!r.ok)throw Error();
+            const buf=Buffer.from(await r.arrayBuffer());
+            const lines=(buf[0]===31?gunzipSync(buf):buf).toString('latin1').split(/\r?\n/);
+            const header=lines.shift().split('\t').map(x=>x.trim().toLowerCase());
+            const keys=['seller-sku','asin1','status','quantity'].map(k=>header.indexOf(k));
+            if([keys[0],keys[2],keys[3]].includes(-1))throw Error();
+            for(const line of lines){if(line){const c=line.split('\t');out.listings.push([...keys.map(i=>i<0?null:c[i]),header.includes('price')?!!c[header.indexOf('price')]?.trim():null])}}
+          }catch{out.reportUnavailable=true}
+          
+           const skus=scope(marketplace).map(x=>x.sku);
+           out.listings=out.listings.filter(x=>skus.includes(x[0]));
+           for(let i=0;i<skus.length;i+=25)out.detail.push(...await diag(marketplace,skus.slice(i,i+25)));
+           out.end=new Date().toISOString();
+           const file=path+'dec19-progress-'+marketplace+'.json';
+           fs.writeFileSync(file,JSON.stringify(out));save(file,'Amazon DL riscontro pomeridiano '+marketplace);
+          }
+          JS
+      - name: Save coverage
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage
+          git diff --cached --quiet && exit 0
+          git commit -m 'Amazon EU: 1219 remaining colors and EU status'
+          git fetch origin main && git rebase origin/main && git push origin HEAD:main
