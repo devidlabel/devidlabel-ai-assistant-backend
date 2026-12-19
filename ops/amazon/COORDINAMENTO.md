@@ -267,6 +267,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-19 09:33 CET, Codex, FR DL 50465509798 lotto 0 verificati 25, BUYABLE 0, titoli LIVE 0, ACCEPTED 0
 - 2026-12-19 09:36 CET, Codex, ES DL 50465509798 lotto 0 verificati 25, BUYABLE 0, titoli LIVE 0, ACCEPTED 0
 
+- 2026-12-19 13:31 CET, Codex, Devid Label DE ES, avviata simulazione combinata 50487633071 su 6+6 SKU con confronto attributi IT. FR controllo report delle offerte del 18/12. Nessun LIVE.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
