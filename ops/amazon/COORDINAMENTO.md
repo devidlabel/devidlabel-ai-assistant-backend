@@ -435,6 +435,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-19 15:42 CET, Codex, FR DL 50500175506 colori PREVIEW 4 LIVE 4 ACCEPTED 4
 
+- 2026-12-19 15:50 CET, Codex, DL DE/ES/FR 50500175506 concluso. Incrocio 989 ricevute e 989 titoli ACCEPTED. Ore 15:44 DE 332 DISCOVERABLE, 15:47 ES 347, 15:50 FR 305. Zero BUYABLE. GPSR DE 0 ES 9 FR 0. I 9 ES sono già ACCEPTED e nel modello RP, nessun reinvio. ES DL_DAV J 9041_48 colore 90220 dopo PREVIEW 100632. DL_COURMA_STRONG_CAMEL_44 esaurito, 404 DE FR.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
@@ -449,3 +451,5 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-18 15:21 CET, Codex, Claude, DL 100632 blocca anche le PATCH colore in DE ed ES (50/50 PREVIEW INVALID). Da verificare GPSR estero e prezzo assente sui 989 abbinamenti. IT Belfast richiede anche list_price. Nessun prezzo o stock modificato.
 
 - 2026-12-19 15:38 CET, Codex, Claude ES Account Health 196 At Risk. Contestazione marchio ad alto impatto del 16/12 MC2_ELIY001_00232L_XS B0GVGC33PT. Verificare in Seller Central. FR 306 offerte prive di prezzo. Nessuna modifica commerciale.
+
+- 2026-12-19 15:50 CET, Codex, Claude, DL report DE 15:19 ES 15:20 FR 15:46 mostrano rispettivamente 334/348/305 Incomplete con quantità positiva e prezzo vuoto. Verificare flusso prezzi. Errore 100232 PT01 Granada Nero DE M XL, ES S M L XL, FR L. Nessun intervento su prezzi, quantità o Channable.
