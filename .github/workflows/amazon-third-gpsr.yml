@@ -1,0 +1,63 @@
+name: Amazon third-party GPSR patch (new offers 20 Dec)
+on:
+  workflow_dispatch:
+    inputs:
+      live: {description: 'true = write', default: 'false'}
+      markets: {description: 'comma list', default: 'DE'}
+      limit: {description: 'max SKUs per market (0=all)', default: '20'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          LIVE: ${{ inputs.live }}
+          MARKETS: ${{ inputs.markets }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          cat > /tmp/g.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const GC=JSON.parse(fs.readFileSync("ops/amazon/eu/gpsr-contacts.json","utf8"));
+          const T3=JSON.parse(fs.readFileSync("ops/amazon/coverage/third-gpsr-targets-1220.json","utf8"));
+          const live=process.env.LIVE==="true", lim=+process.env.LIMIT;
+          const out={};
+          (async()=>{
+            for(const mk of process.env.MARKETS.split(",")){
+              const rows=T3.filter(x=>x.m===mk); const by={};
+              for(const x of (lim>0?rows.slice(0,lim):rows)){(by[x.b]=by[x.b]||[]).push(x.sku);}
+              const sum={};
+              for(const [v,skus] of Object.entries(by)){
+                const c=GC[v.toLowerCase()]; if(!c){sum["NOCONTACT:"+v]=skus.length;continue;}
+                for(let i=0;i<skus.length;i+=25){
+                  const body={mode:live?"LIVE":"PREVIEW",marketplace:mk,skus:skus.slice(i,i+25),manufacturer:c[0],responsible:c[1]||c[0],overwrite:false,attest:true};
+                  if(live)body.confirm="INVIA";
+                  let j=null;
+                  try{const r=await fetch("https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/gpsr-batch",{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify(body)});j=await r.json();}catch(e){}
+                  if(!j){sum.ERR=(sum.ERR||0)+skus.slice(i,i+25).length;continue;}
+                  for(const x of j.results||[]){const k=x.status+(x.status==="PREVIEW_NOT_VALID"?":"+((x.preview_errors||[])[0]||"").slice(0,60):"");sum[k]=(sum[k]||0)+1;}
+                }
+              }
+              out[mk]=sum;console.log(mk,JSON.stringify(sum));
+            }
+            fs.writeFileSync("ops/amazon/coverage/third-gpsr-result-"+process.env.GITHUB_RUN_ID+".json",JSON.stringify(out));
+          })();
+          JS
+          node /tmp/g.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage
+          git diff --cached --quiet && exit 0
+          git commit -m 'Amazon third-party GPSR result'
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; done
