@@ -1,0 +1,73 @@
+name: Amazon County Of Milan brand fix then GPSR
+on:
+  workflow_dispatch:
+    inputs:
+      live: {description: 'true = write', default: 'false'}
+      markets: {description: 'comma list', default: 'DE'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          LIVE: ${{ inputs.live }}
+          MARKETS: ${{ inputs.markets }}
+        run: |
+          cat > /tmp/f.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const B="https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/";
+          const IDS={DE:["A1PA6795UKMFR9","de_DE"],FR:["A13V1IB3VIYZZH","fr_FR"],ES:["A1RKKUPIHCS9HS","es_ES"]};
+          const T3=JSON.parse(fs.readFileSync("ops/amazon/coverage/third-gpsr-targets-1220.json","utf8"));
+          const live=process.env.LIVE==="true";
+          const post=async(p,b)=>{const r=await fetch(B+p,{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify(b)});return r.json();};
+          (async()=>{const out={};
+            for(const mk of process.env.MARKETS.split(",")){
+              const [id,lang]=IDS[mk];const sum={};out[mk]=sum;
+              const skus=T3.filter(x=>x.m===mk&&x.b==="Marcelo Burlon - County Of Milan").map(x=>x.sku);
+              const items=[];
+              for(let i=0;i<skus.length;i+=25){
+                const j=await post("gpsr-batch",{mode:"INSPECT",marketplace:mk,skus:skus.slice(i,i+25)});
+                for(const r of j.results||[]){
+                  const cur=r.attrs&&r.attrs.brand&&r.attrs.brand[0]&&r.attrs.brand[0].value;
+                  if(r.http!==200||cur!=="Marcelo Burlon - County Of Milan"||!r.productType){sum.skipped=(sum.skipped||0)+1;continue;}
+                  const a={};for(const k of["brand","manufacturer"])a[k]=[{value:"County Of Milan",language_tag:lang,marketplace_id:id}];
+                  items.push({sku:r.sku,productType:r.productType,attributes:a});
+                }
+              }
+              sum.items=items.length;
+              for(let i=0;i<items.length;i+=25){
+                const chunk=items.slice(i,i+25);
+                const b={mode:live?"LIVE":"PREVIEW",marketplace:mk,method:"PATCH",requirements:"LISTING",productType:"PRODUCT",items:chunk};
+                if(live)b.confirm="INVIA";
+                const j=await post("create-listing",b);
+                for(const r of j.results||[]){const k=r.status+(r.status==="INVALID"?":"+(r.errors||[]).map(e=>e.split(":")[0]).join("+"):"");sum[k]=(sum[k]||0)+1;}
+              }
+              console.log(mk,JSON.stringify(sum));
+              // GPSR step
+              const g={};
+              const by=T3.filter(x=>x.m===mk).reduce((o,x)=>{(o[x.b]=o[x.b]||[]).push(x.sku);return o;},{});
+              const GC=JSON.parse(fs.readFileSync("ops/amazon/eu/gpsr-contacts.json","utf8"));
+              for(const [v,s] of Object.entries(by)){const c=GC[v.toLowerCase()];if(!c)continue;
+                for(let i=0;i<s.length;i+=25){const b={mode:live?"LIVE":"PREVIEW",marketplace:mk,skus:s.slice(i,i+25),manufacturer:c[0],responsible:c[1]||c[0],overwrite:false,attest:true};if(live)b.confirm="INVIA";
+                  const j=await post("gpsr-batch",b);for(const r of j.results||[]){g[r.status]=(g[r.status]||0)+1;}}}
+              console.log(mk,"GPSR",JSON.stringify(g));out[mk].gpsr=g;
+            }
+            fs.writeFileSync("ops/amazon/coverage/com-brandfix-"+process.env.GITHUB_RUN_ID+".json",JSON.stringify(out));
+          })();
+          JS
+          node /tmp/f.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage; git diff --cached --quiet && exit 0
+          git commit -qm 'Amazon COM brandfix result'; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
