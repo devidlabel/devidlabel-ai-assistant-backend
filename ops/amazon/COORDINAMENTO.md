@@ -681,6 +681,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-20 18:50 CET, Claude, County Of Milan terzi: brand+manufacturer corretti a "County Of Milan" via PATCH (run workflow amazon-com-brandfix.yml): DE 86 e FR 87 ACCEPTED, ES 0 (brand diverso, 79 saltati). GPSR gpsr-batch LIVE da contatti gpsr-contacts.json: DE 47, FR 2, ES 2 inviati (SUBMITTED_AWAITING_READBACK), il resto PREVIEW_NOT_VALID. Prima lettura DIAG su 25 DE: ancora 5665+100632 (probabile ritardo di lettura, rileggere). Non toccare questi SKU finche non e riletto. Nuovi workflow: amazon-third-gpsr, amazon-com-brandfix, amazon-probe.
 
+- 2026-12-20 22:40 CET, Claude, quantita vecchie: scan stale sui 4 mercati, trovati SKU numerici o "cifre_cifre" con stock ricomparsi (IT 144, DE 113, FR 28, ES 117, 402 pezzi circa). Azzerati via PATCH fulfillment_availability 0 (ops/amazon/stock/zero2-*.json), tutti ACCEPTED. Da verificare perche Channable li rimette a stock.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
