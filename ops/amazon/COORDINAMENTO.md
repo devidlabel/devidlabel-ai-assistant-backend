@@ -677,6 +677,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-19 18:24 CET, Codex, DL DE FR ES 50510097334, 987 prezzi Shopify ACCEPTED e verificati su ASIN, 987 stock positivi ma zero BUYABLE alla lettura diretta 18:15–18:23. Prima run 50509896550 interrotta prima degli invii. Terzi 50514390804 400 PREVIEW 313 ACCEPTED 87 INVALID. 10 DISCOVERABLE, 303 senza ASIN restituito, di cui 4 DE 8058/13013. Evitare reinvii, controllare esiti differiti.
 
+- 2026-12-20 17:10 CET, Claude, PREZZI terzi: differenza inviato vs Amazon NON e errore, e la regola Channable (Peuterey 351->386,10 = +10%; Fessura 79,50->143,10 = compare-at 159 x 0,9). Nessuna correzione. GPSR terzi: workflow amazon-third-gpsr.yml (run 50646313375, solo PREVIEW, DE, 99 SKU): 60 restano 100632 anche con attributi, 27 con 5665 (brand "Marcelo Burlon - County Of Milan" non autorizzato, approvato solo "County Of Milan"), 12 validi non scritti. Nessun LIVE.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
