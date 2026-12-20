@@ -679,6 +679,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-20 17:10 CET, Claude, PREZZI terzi: differenza inviato vs Amazon NON e errore, e la regola Channable (Peuterey 351->386,10 = +10%; Fessura 79,50->143,10 = compare-at 159 x 0,9). Nessuna correzione. GPSR terzi: workflow amazon-third-gpsr.yml (run 50646313375, solo PREVIEW, DE, 99 SKU): 60 restano 100632 anche con attributi, 27 con 5665 (brand "Marcelo Burlon - County Of Milan" non autorizzato, approvato solo "County Of Milan"), 12 validi non scritti. Nessun LIVE.
 
+- 2026-12-20 18:50 CET, Claude, County Of Milan terzi: brand+manufacturer corretti a "County Of Milan" via PATCH (run workflow amazon-com-brandfix.yml): DE 86 e FR 87 ACCEPTED, ES 0 (brand diverso, 79 saltati). GPSR gpsr-batch LIVE da contatti gpsr-contacts.json: DE 47, FR 2, ES 2 inviati (SUBMITTED_AWAITING_READBACK), il resto PREVIEW_NOT_VALID. Prima lettura DIAG su 25 DE: ancora 5665+100632 (probabile ritardo di lettura, rileggere). Non toccare questi SKU finche non e riletto. Nuovi workflow: amazon-third-gpsr, amazon-com-brandfix, amazon-probe.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
