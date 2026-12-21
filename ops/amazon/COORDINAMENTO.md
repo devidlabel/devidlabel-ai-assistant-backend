@@ -687,6 +687,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-21 10:55 CET, Claude, GPSR terzi: Davide ha dato OK e fatture. Ko Samui: fattura 540/IT/2026 24/09/2026 di Apache Srl, Viale del Lavoro 7, 35010 Vigonza (PD), info@apachefactory.com, P.IVA IT05745630284, made in Italy, 282 pz FW26. Red Sox: fattura 002159 13/10/2026 di CDP S.r.l., Via Santa Maria 60, 20015 Parabiago (MI), info@rede.it, P.IVA 13422940968, calze. Ipotesi GPSR 100632 sui terzi: produttore e responsabile UE vanno registrati in Seller Central per marchio prima che gli attributi API valgano (docs SP-API); per DL funziona perche gia registrato. Non esiste un modulo da scaricare, la registrazione e nella conformita per marchio.
 
+- 2026-12-21 11:25 CET, Claude, image fix + GPSR (workflow amazon-mc2-imagefix.yml, immagine dal sito pubblico): inviati LIVE IT MC2 329 su 342 inattivi, MC2 FR 8, ES 8, DE 0 (5995/8541/100632), Replay IT 5, Sprayground IT 14, Distretto 12 IT 8. Stato SUBMITTED_AWAITING_READBACK: rileggere con coverage prima di toccarli. Restano non validi 8541 (nome catalogo), 100632, 5995 (DE).
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
