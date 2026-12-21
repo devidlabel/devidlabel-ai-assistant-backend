@@ -1,0 +1,73 @@
+name: Amazon MC2 IT image fix (18320) + GPSR
+on:
+  workflow_dispatch:
+    inputs:
+      live: {description: 'true = write', default: 'false'}
+      markets: {description: 'IT or IT,DE,FR,ES', default: 'IT'}
+      vendor: {description: 'Shopify vendor', default: 'MC2 Saint Barth'}
+permissions:
+  contents: write
+concurrency:
+  group: amazon-create-listing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix
+        env:
+          T0: ${{ secrets.DAILY_PULSE_ACCESS_TOKEN }}
+          LIVE: ${{ inputs.live }}
+          MARKETS: ${{ inputs.markets }}
+          VENDOR: ${{ inputs.vendor }}
+        run: |
+          cat > /tmp/m.cjs <<'JS'
+          const fs=require("fs");
+          const T=(process.env.T0||"").replace(/[\r\n\t ]/g,"");
+          const B="https://devidlabel-ai-assistant-backend.devidlabel.workers.dev/internal/amazon/";
+          const live=process.env.LIVE==="true", V=process.env.VENDOR;
+          const GC=JSON.parse(fs.readFileSync("ops/amazon/eu/gpsr-contacts.json","utf8"));
+          const c=GC[V.toLowerCase()];
+          const post=async(p,b)=>{const r=await fetch(B+p,{method:"POST",headers:{Authorization:"Bearer "+T,"Content-Type":"application/json"},body:JSON.stringify(b)});return r.json().catch(()=>({}));};
+          const hdr={Authorization:"Bearer "+T};
+          (async()=>{
+            // sku -> image from public storefront
+            const img={};
+            for(let p=1;p<40;p++){
+              const r=await fetch("https://devidlabel.com/products.json?limit=250&page="+p);
+              if(!r.ok){console.log("storefront",r.status);break;}
+              const j=await r.json(); if(!j.products||!j.products.length)break;
+              for(const pr of j.products){ if(pr.vendor!==V)continue; const src=(pr.images&&pr.images[0]&&pr.images[0].src)||null; if(!src)continue; for(const v of pr.variants)if(v.sku)img[v.sku]=src; }
+            }
+            console.log("images",Object.keys(img).length);
+            const out={};
+            for(const mk of process.env.MARKETS.split(",")){
+              // inactive/non-buyable SKUs from latest coverage snapshot
+              const cov=JSON.parse(fs.readFileSync("ops/amazon/coverage/"+mk+".json","utf8"));
+              const skus=cov.listings.filter(x=>img[x[0]]&&x[2]!=="Active").map(x=>x[0]);
+              const groups={}; for(const s of skus)(groups[img[s]]=groups[img[s]]||[]).push(s);
+              const sum={skus:skus.length};
+              for(const [im,list] of Object.entries(groups)){
+                for(let i=0;i<list.length;i+=25){
+                  const b={mode:live?"LIVE":"PREVIEW",marketplace:mk,skus:list.slice(i,i+25),manufacturer:c[0],responsible:c[1]||c[0],overwrite:false,attest:true,image:im};
+                  if(live)b.confirm="INVIA";
+                  const j=await post("gpsr-batch",b);
+                  for(const x of j.results||[]){const k=x.status+(x.status==="PREVIEW_NOT_VALID"?":"+String((x.preview_errors||[])[0]||"").split(":")[0]:"");sum[k]=(sum[k]||0)+1;}
+                  if(!j.results)sum.ERR=(sum.ERR||0)+1;
+                }
+              }
+              out[mk]=sum;console.log(mk,JSON.stringify(sum));
+            }
+            fs.mkdirSync("ops/amazon/coverage",{recursive:true});
+            fs.writeFileSync("ops/amazon/coverage/mc2-imagefix-"+process.env.GITHUB_RUN_ID+".json",JSON.stringify(out));
+          })();
+          JS
+          node /tmp/m.cjs
+      - name: Record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ops/amazon/coverage; git diff --cached --quiet && exit 0
+          git commit -qm 'Amazon MC2 imagefix result'; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
