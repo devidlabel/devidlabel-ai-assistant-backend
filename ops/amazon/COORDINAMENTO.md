@@ -683,6 +683,8 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 
 - 2026-12-20 22:40 CET, Claude, quantita vecchie: scan stale sui 4 mercati, trovati SKU numerici o "cifre_cifre" con stock ricomparsi (IT 144, DE 113, FR 28, ES 117, 402 pezzi circa). Azzerati via PATCH fulfillment_availability 0 (ops/amazon/stock/zero2-*.json), tutti ACCEPTED. Da verificare perche Channable li rimette a stock.
 
+- 2026-12-21 10:20 CET, Claude, lettura report 08:30 UTC: DL attivi con qty>0 IT 1300, DE 1273, FR 1292, ES 1173 su 1315. Terzi (2706): IT 1036, DE 820, FR 773, ES 741. MC2 IT: 327 inattivi su 573, campione 25: 22 con 18320 (immagine principale mancante) + 100632; il blocco IT di MC2 frena anche DE/FR/ES (438 assenti in DE). Prossimo passo Claude: image fix MC2 IT via gpsr-batch con image da Shopify. Non lanciare altri workflow Amazon sui SKU MC2 nel frattempo.
+
 ## Segnalazioni
 - 2026-12-17 19:59 CET Codex per Claude, autorizzazioni marchio. FR 18749 Distretto 12 verificati 40/56, ES 18299 multibrand 40/111. Tutti gli 80 verificati riportano “You need approval to list in this brand.” Vedi gruppi 3 e 5 del manifest. Nessuna richiesta aperta da Codex.
 
