@@ -83,6 +83,17 @@ equal(s.explainSpartooCode("maj_stock_batch", -18), "stock_identical");
 equal(s.explainSpartooCode("maj_orders", -999), "code_-999");
 throwsMsg(() => s.parseSpartooOrders("<other/>"), "spartoo_xml_unexpected_root");
 
+// Live-verified success shape: no <statut> block at all, empty root <errors/>.
+const noStatutOk = s.parseSpartooOrders(`<root><errors/><orders><order><orders_id>5</orders_id><orders_status_id>3</orders_status_id><products><product><products_reference>11</products_reference><products_qty>1</products_qty><products_size_reference>22</products_size_reference></product></products></order></orders></root>`);
+equal([noStatutOk.code, noStatutOk.orders.length, s.explainSpartooCode("export_orders", noStatutOk.code)], [1, 1, "ok"]);
+const noStatutEmpty = s.parseSpartooOrders(`<root><errors/><orders/></root>`);
+equal([noStatutEmpty.code, noStatutEmpty.orders.length], [1, 0]);
+const noStatutRootError = s.parseSpartooOrders(`<root><errors><error><id>9</id></error></errors><orders/></root>`);
+equal(noStatutRootError.code, null, "root-level errors without statut are never read as ok");
+const noStatutNoOrders = s.parseSpartooOrders(`<root><errors/></root>`);
+equal(noStatutNoOrders.code, null, "no statut and no orders container stays unparsed");
+equal(s.parseSpartooOrders(`<root><statut><id>-2</id></statut><errors/><orders/></root>`).code, -2, "an explicit statut always wins");
+
 const summary = s.summarizeSpartooOrders(parsed.orders);
 equal(summary.orders, 2);
 equal(summary.lines, 2);
@@ -275,7 +286,7 @@ equal([failedDetail.error, failedDetail.error_detail], ["spartoo_request_failed"
 const redirected = await (await handler(get("/internal/marketplace/spartoo?probe=orders"), env, {fetchImpl: async () => new Response("", {status: 301}), now: () => 1_800_000_400_000})).json();
 equal(redirected.error, "spartoo_redirect_301");
 const noStatut = await (await handler(get("/internal/marketplace/spartoo?probe=orders"), env, {fetchImpl: mockFetch(`<root><orders><order><orders_id>9001</orders_id><orders_status_id>2</orders_status_id><shipping_name>Mario Rossi</shipping_name></order></orders></root>`), now: () => 1_800_000_500_000})).json();
-equal([noStatut.spartoo_code, noStatut.summary?.orders, noStatut.response_shape.statut, noStatut.response_shape.order_count], [null, 1, null, 1]);
+equal([noStatut.spartoo_code, noStatut.spartoo_code_text, noStatut.summary?.orders, noStatut.response_shape.statut, noStatut.response_shape.order_count], [1, "ok", 1, null, 1]);
 check(!JSON.stringify(noStatut).includes("Mario"), "probe without status block still returns no customer data");
 
 // ---- Amazon restricted-data probe (mocked: no real Amazon call, no real secret) -------------------------------------
