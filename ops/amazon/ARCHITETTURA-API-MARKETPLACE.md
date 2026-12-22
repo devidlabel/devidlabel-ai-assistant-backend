@@ -79,12 +79,32 @@ Shopify (Admin GraphQL + webhook)           Amazon SP-API (IT/DE/FR/ES)        S
 - Amazon annulla (stato `Canceled`) → annulla l'ordine Shopify se non spedito e rimette a stock; se già spedito, coda manuale.
 - Resi: import come oggi (Channable ha l'import resi attivo, accettazione automatica disabilitata): registrare il reso in Shopify **senza rimborso** finché non c'è esito certo di A-to-z / SAFE-T (regola di Davide). Nessun rimborso automatico.
 
-### 4.6 Spartoo — decisione di Davide (22/12): API nostra, l'app solo se impeccabile
-Servizi web Spartoo (un indirizzo per servizio, campi form + codice partner, risposte XML; codice partner e host nel back office → Informazioni / Documentazione → Webservices): ordini in stato 11 (verificato) → accetta (2, in preparazione; da lì non cambiano nome/indirizzo/corriere) → spedisci (3) con tracking; resi; stato prodotto online; stock per taglia.
-- **Scelta**: adapter nostro sugli stessi web service, nello stesso ledger degli altri flussi (idempotenza, kill-switch, riconciliazione). L'app Shopify "Spartoo" (Common-Services/Feed.Biz, 29,99 $/mese, 1 sola recensione da 1,0 sullo store) resta piano B solo se l'adapter incontra un limite; il rischio è gestire feed prodotti (prezzi, varianti) e ordini fuori dal nostro controllo.
-- **Flussi**: (1) catalogo: creazione/aggiornamento prodotti con mappatura categorie/taglie/colori Shopify→Spartoo; (2) stock per taglia e prezzi da Shopify con le stesse regole; (3) ordini: lettura stato 11, accettazione, creazione ordine Shopify (tag "Spartoo", attributo `Spartoo Order ID`, riga spedizione "Shipment Spartoo"), tracking → stato 3; (4) resi in sola registrazione.
-- **Prerequisito**: Davide autentica il browser integrato sul back office Spartoo; da lì si leggono codice partner, host e specifiche di ogni servizio in sola lettura. Il codice partner va nei secret del Worker, mai in chiaro nel repo.
-- **Stato**: accesso non ancora eseguito.
+### 4.6 Spartoo — verificato nel back office il 22/12/2026 (sola lettura)
+**Stato reale dell'account** (https://www.spartoo.it/mp/, venditore Devid Label, conto "In linea"): 1.073 prodotti online (1.177 integrati, 2.252 taglie, circa 1.106 prodotti validi), paesi attivi FR/ES/DE/IT, 6 ordini spediti negli ultimi 30 giorni, cancellazioni 0%, ordini in tempo 100%, fatturato circa 15.000 € in 8 settimane. Ci sono altri 16 paesi attivabili: non toccati.
+
+**Come funziona oggi.** Integratore = Channable, modalità overwrite attiva. Il catalogo arriva con un **file XML ospitato da Channable** che il robot Spartoo scarica circa ogni ora (cronologia integrazioni: una al giorno ogni ~1 h). `reference_partenaire` = ID prodotto Shopify (un prodotto = modello+colore, "Parent"), le taglie sono i "Child" con `size_reference`. Corrieri: BRT (spedisce il venditore) e UPS (etichetta Spartoo). I prodotti hanno commenti di errore sulle foto (sfondo non bianco, foto non coerenti): vanno lette in `errors.php`.
+
+**Web service** (host `sws.spartoo.it/mp/`, HTTP POST, risposta XML con codice 1 = ok, negativi = errore, -429 = troppe chiamate, -428 = conto non attivo; l'identificativo partner sta nel back office → Informazioni e NON va nel repo, solo nei secret del Worker):
+| Servizio | Uso |
+|---|---|
+| `xml_export_orders.php` (partenaire, date o oID, statut) | ordini con cliente, consegna (anche punto di ritiro), prodotti (`products_reference`, taglia, quantità, prezzi) |
+| `xml_maj_orders.php` (oID, statut, tracking_number o xml multicollo) | 2 = accettato (solo da 11, poi indirizzo/corriere bloccati), 3 = spedito con tracking (solo da 2; invia mail al cliente), 41 = annullato, 45/47 = perso/non consegnato |
+| `xml_export_bl.php` | bolla di consegna PDF da mettere nel pacco |
+| `xml_export_returns.php` / `xml_maj_returns.php` | resi (1 prodotto per reso); stato 3 rifiuta, 4 accetta; etichetta di reso via link o file |
+| `xml_maj_stock_batch.php` | stock per taglia + prezzo per lingua + sconti, in blocco, senza limite di prodotti per chiamata; stock 0 = prodotto offline |
+| `xml_import_products.php` / `_async.php` | creazione/modifica catalogo (mono o multi paese, ZIP ammesso), richiede codici di categoria, colore, composizione, stile |
+| `xml_check_status_products.php`, `xml_export_products.php` | stato online e motivo se non online; esportazione catalogo |
+| `xml_provisionning.php` / `csv_provisionning.php` | tabelle codici (generi, colori, composizioni, categorie, taglie, stati ordini/resi, lingue, valute, paesi) |
+
+**Limiti di chiamata (ora mobile)**: import+stock batch = prodotti/100 (min 10) → con 1.177 prodotti circa 10/ora; export+stato prodotti = prodotti×2; stock unitario = taglie/10 (1.000–20.000); ordini+resi = ordini ultimo mese ×10 (min 100). Le chiamate di gestione prodotto vanno solo all'host del paese d'origine (IT), altrimenti errore -32. Regola Spartoo: raggruppare stock/prezzi in `xml_maj_stock_batch`.
+
+**Scelta (Davide, 22/12): API nostra, app Common-Services solo se impeccabile (e oggi non lo sembra).** Disegno consigliato, in due pezzi che sostituiscono Channable uno a uno:
+1. **Catalogo + stock + prezzi = nostro feed XML** generato dal Worker da Shopify (il formato non è imposto da Spartoo, deve avere i campi obbligatori e i codici di provisioning), servito su un URL nostro e letto dal robot ogni ora, più `xml_maj_stock_batch` per le variazioni di stock tra un polling e l'altro (anti-sovravendita). Si mantengono gli stessi `reference_partenaire` per non creare duplicati. **Un solo scrittore alla volta**: con modalità overwrite, il giorno del cutover si cambia l'URL del flusso in Informazioni (da Channable al nostro) e si spegne il lato catalogo di Channable.
+2. **Ordini e tracking = web service**: `xml_export_orders` ogni 5–10 min (stato 11), creazione ordine Shopify (tag "Spartoo", attributo `Spartoo Order ID`, riga "Shipment Spartoo"), `xml_maj_orders` 2 appena importato e 3 con tracking dopo la spedizione (multicollo con parametro xml), 41 per annullamenti; resi in sola registrazione; bolla di consegna scaricabile.
+
+**Dati personali**: l'export ordini contiene nome, indirizzo, email, telefono: stesse regole del ledger (transito verso Shopify, mai nei log).
+**Da non toccare nel back office**: i pulsanti "Disattivare il conto" e la modalità vacanze.
+**Non ancora verificato**: formato esatto del file XML che oggi genera Channable (l'indirizzo è nel back office ma il browser non ha potuto aprirlo: serve che lo alleghi tu, oppure lo ricostruiamo dalla documentazione), tabella `errors.php`, tabelle di provisioning per mappare categorie/colori/composizioni dei 1.177 prodotti.
 
 ### 4.7 Nuove schede per mercato (lezione del 22/12)
 Un ASIN creato su IT **non esiste automaticamente** nei cataloghi DE/FR/ES (campione 60 EAN: DE 0, FR 32, ES 14 presenti). Offrire sull'ASIN italiano restituisce 13013/8058. Quindi il catalogo è **per mercato**: match per EAN nel catalogo locale; se assente, creazione scheda completa con testi localizzati (fonte: traduzioni Shopify, non da Channable/OptiFeed). Il generatore di schede deve essere parametrico per mercato/lingua.
