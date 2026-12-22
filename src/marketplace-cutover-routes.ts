@@ -5,10 +5,14 @@ import { readSpartooOrders, spartooConfigured, spartooHourlyLimits, summarizeSpa
  * Internal, authenticated, READ-ONLY endpoints:
  *   GET /internal/marketplace/cutover
  *   GET /internal/marketplace/spartoo[?probe=orders&hours=1..168[&status=NN]]
+ *   GET /internal/marketplace/amazon[?probe=rdt]
  * No endpoint here writes to Shopify, Amazon or Spartoo. Responses never include
  * credentials or customer data; the Spartoo probe returns counts and shapes only.
  */
-export type CutoverRoutesEnv = CutoverEnv & SpartooEnv & { MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string };
+export type CutoverRoutesEnv = CutoverEnv & SpartooEnv & {
+  MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
+  AMAZON_SP_API_CLIENT_ID?: string; AMAZON_SP_API_CLIENT_SECRET?: string; AMAZON_SP_API_REFRESH_TOKEN?: string;
+};
 export type CutoverRoutesDeps = {
   /** Returns the shadow status row (as marketplace-shadow does) or throws. */
   readShadowStatus?: (env: CutoverRoutesEnv) => Promise<Record<string, unknown>>;
@@ -36,8 +40,47 @@ async function bearerOk(request: Request, tokens: Array<string | undefined>): Pr
   return ok;
 }
 
+const SP_API_HOST = "https://sellingpartnerapi-eu.amazon.com";
+const amazonConfigured = (env: CutoverRoutesEnv) =>
+  [env.AMAZON_SP_API_CLIENT_ID, env.AMAZON_SP_API_CLIENT_SECRET, env.AMAZON_SP_API_REFRESH_TOKEN]
+    .every(value => typeof value === "string" && value.trim().length >= 8);
+
+type RdtAttempt = { elements: string[]; http: number; granted: boolean; error_code: string | null };
+
+/**
+ * Asks Amazon whether this app may obtain a Restricted Data Token for buyer data of the Orders API.
+ * Only the yes/no and Amazon's error code are returned: the token itself and any buyer data are
+ * never read out, stored or returned. Creating the short-lived token changes nothing at Amazon.
+ */
+async function probeAmazonRestrictedData(env: CutoverRoutesEnv, fetchImpl: typeof fetch): Promise<Record<string, unknown>> {
+  const lwa = await fetchImpl("https://api.amazon.com/auth/o2/token", {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "refresh_token", refresh_token: String(env.AMAZON_SP_API_REFRESH_TOKEN),
+      client_id: String(env.AMAZON_SP_API_CLIENT_ID), client_secret: String(env.AMAZON_SP_API_CLIENT_SECRET),
+    }),
+  });
+  if (!lwa.ok) return { lwa_http: lwa.status, error: "amazon_lwa_failed" };
+  const access = (await lwa.json().catch(() => null) as { access_token?: string } | null)?.access_token;
+  if (!access) return { lwa_http: lwa.status, error: "amazon_access_token_missing" };
+  const attempt = async (elements: string[]): Promise<RdtAttempt> => {
+    const response = await fetchImpl(`${SP_API_HOST}/tokens/2021-03-01/restrictedDataToken`, {
+      method: "POST", headers: { "x-amz-access-token": access, "Content-Type": "application/json" },
+      body: JSON.stringify({ restrictedResources: [{ method: "GET", path: "/orders/v0/orders", dataElements: elements }] }),
+    });
+    const body = await response.json().catch(() => null) as { restrictedDataToken?: unknown; errors?: Array<{ code?: unknown }> } | null;
+    const code = typeof body?.errors?.[0]?.code === "string" && /^[A-Za-z0-9_]{1,40}$/.test(body.errors[0].code) ? body.errors[0].code : null;
+    return { elements, http: response.status, granted: response.ok && typeof body?.restrictedDataToken === "string", error_code: response.ok ? null : code };
+  };
+  const both = await attempt(["buyerInfo", "shippingAddress"]);
+  const attempts = [both];
+  if (!both.granted) for (const element of ["buyerInfo", "shippingAddress"]) attempts.push(await attempt([element]));
+  return { lwa_http: lwa.status, orders_buyer_data_role_granted: both.granted, attempts };
+}
+
 // Best-effort per-isolate throttle: the provider limits are per rolling hour.
 let lastProbeAt = 0;
+let lastAmazonProbeAt = 0;
 const PROBE_MIN_GAP_MS = 20_000;
 
 export async function handleMarketplaceCutoverRequest(
@@ -46,7 +89,8 @@ export async function handleMarketplaceCutoverRequest(
   const url = new URL(request.url);
   const isCutover = url.pathname === "/internal/marketplace/cutover";
   const isSpartoo = url.pathname === "/internal/marketplace/spartoo";
-  if (!isCutover && !isSpartoo) return null;
+  const isAmazon = url.pathname === "/internal/marketplace/amazon";
+  if (!isCutover && !isSpartoo && !isAmazon) return null;
   if (!await bearerOk(request, [env.MARE_BUSINESS_ACCESS_TOKEN, env.DAILY_PULSE_ACCESS_TOKEN])) return json({ error: "unauthorized" }, 401);
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const now = deps.now ?? Date.now;
@@ -58,6 +102,26 @@ export async function handleMarketplaceCutoverRequest(
       shadowHealthy = status ? status.healthy === true : null;
     } catch { shadowHealthy = null; }
     return json({ ...cutoverReport(env, readSignals(env, shadowHealthy)), generated_at: new Date(now()).toISOString() });
+  }
+
+  if (isAmazon) {
+    const amazonBase: Record<string, unknown> = {
+      ok: true, read_only: true, provider_writes: 0, sp_api_credentials_configured: amazonConfigured(env),
+      generated_at: new Date(now()).toISOString(),
+    };
+    const amazonProbe = url.searchParams.get("probe");
+    if (amazonProbe === null) return json(amazonBase);
+    if (amazonProbe !== "rdt") return json({ ...amazonBase, ok: false, error: "probe_unknown" }, 400);
+    if (!amazonConfigured(env)) return json({ ...amazonBase, ok: false, error: "amazon_credentials_missing" }, 503);
+    if (now() - lastAmazonProbeAt < PROBE_MIN_GAP_MS) return json({ ...amazonBase, ok: false, error: "probe_throttled" }, 429);
+    lastAmazonProbeAt = now();
+    try {
+      const result = await probeAmazonRestrictedData(env, deps.fetchImpl ?? fetch);
+      const failedAuth = typeof result.error === "string";
+      return json({ ...amazonBase, ok: !failedAuth, probe: "rdt", ...result }, failedAuth ? 502 : 200);
+    } catch {
+      return json({ ...amazonBase, ok: false, probe: "rdt", error: "amazon_probe_failed" }, 502);
+    }
   }
 
   const configured = spartooConfigured(env);
