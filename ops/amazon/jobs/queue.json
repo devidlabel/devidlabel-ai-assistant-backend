@@ -16605,6 +16605,18 @@
         "DL_CULEBRA ESS 2528 SABBIA_52"
       ],
       "err_len": 200
+    },
+    {
+      "id": "2026-12-22-it-prokeds-create",
+      "kind": "put",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/prokeds-1222.json",
+      "allow_codes": [
+        "100632"
+      ],
+      "err_len": 330
     }
   ]
 }
