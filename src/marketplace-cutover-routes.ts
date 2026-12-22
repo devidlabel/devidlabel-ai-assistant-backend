@@ -45,7 +45,14 @@ const amazonConfigured = (env: CutoverRoutesEnv) =>
   [env.AMAZON_SP_API_CLIENT_ID, env.AMAZON_SP_API_CLIENT_SECRET, env.AMAZON_SP_API_REFRESH_TOKEN]
     .every(value => typeof value === "string" && value.trim().length >= 8);
 
-type RdtAttempt = { elements: string[]; http: number; granted: boolean; error_code: string | null };
+/** Amazon's own error text for a token request, trimmed; anything that looks like an address, URL or id is dropped. */
+function safeAmazonMessage(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const text = value.replace(/\s+/g, " ").trim().slice(0, 240);
+  return /[@:/\\]|\d{6,}/.test(text) ? null : text || null;
+}
+
+type RdtAttempt = { elements: string[]; http: number; granted: boolean; error_code: string | null; error_message: string | null };
 
 /**
  * Asks Amazon whether this app may obtain a Restricted Data Token for buyer data of the Orders API.
@@ -68,9 +75,12 @@ async function probeAmazonRestrictedData(env: CutoverRoutesEnv, fetchImpl: typeo
       method: "POST", headers: { "x-amz-access-token": access, "Content-Type": "application/json" },
       body: JSON.stringify({ restrictedResources: [{ method: "GET", path: "/orders/v0/orders", dataElements: elements }] }),
     });
-    const body = await response.json().catch(() => null) as { restrictedDataToken?: unknown; errors?: Array<{ code?: unknown }> } | null;
+    const body = await response.json().catch(() => null) as { restrictedDataToken?: unknown; errors?: Array<{ code?: unknown; message?: unknown }> } | null;
     const code = typeof body?.errors?.[0]?.code === "string" && /^[A-Za-z0-9_]{1,40}$/.test(body.errors[0].code) ? body.errors[0].code : null;
-    return { elements, http: response.status, granted: response.ok && typeof body?.restrictedDataToken === "string", error_code: response.ok ? null : code };
+    return {
+      elements, http: response.status, granted: response.ok && typeof body?.restrictedDataToken === "string",
+      error_code: response.ok ? null : code, error_message: response.ok ? null : safeAmazonMessage(body?.errors?.[0]?.message),
+    };
   };
   const both = await attempt(["buyerInfo", "shippingAddress"]);
   const attempts = [both];
