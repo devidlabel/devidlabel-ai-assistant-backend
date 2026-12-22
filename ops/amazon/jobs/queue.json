@@ -16954,6 +16954,33 @@
         "ECO_MCMGAKNBAYON0666W26_161_XL",
         "RNS_RA14160_BLU"
       ]
+    },
+    {
+      "id": "2026-12-22-it-inactive-gpsr-live",
+      "kind": "patch",
+      "mode": "LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/it-inactive-1222.json"
+    },
+    {
+      "id": "2026-12-22-it-inspect-unk-pt",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MTR_FW47549 993+790 1_38",
+        "MTR_FW47549 993+790 1_40",
+        "MTR_FW47550 993 DOUBLE 38_40",
+        "RFR_G92708_NY0185_F03700_M",
+        "RLU_714950620003_BLACK_XXL",
+        "RLU_714P01951001_BLACK_XL",
+        "RSX_62484G_V4763_-_GENZIANA",
+        "RSX_64226G_V1311_-_COBALTO",
+        "RSX_64558G_V0590",
+        "RSX_67167G2_903B4_-_ASSNERO",
+        "RSX_67167G2_903D6_-_ASSLATTE",
+        "RSX_RF30055_V5266_-_ITS_YOU_NERO",
+        "RSX_RF30055_V5267_-_ITS_YOU_BURRO"
+      ]
     }
   ]
 }
