@@ -92,3 +92,13 @@ Stock: esclusione se `stock` < 1; esclusione se `published_at` vuoto; esclusione
 Altro: SKU > 39 caratteri -> SKU = barcode (EAN); marca "Back70" -> "Back70 streetwear"; marca County Of Milan -> "County of Milan"; GPSR Flower Mountain/Falc: gpsr@falc.biz; catalog matching "PRODUCT".
 
 Per la sostituzione: replicare 1-8 nel calcolo prezzo del modulo stock/prezzo, con `stock` = quantita Shopify (>0), e scrivere anche min/max price; le esclusioni a calendario sono in pausa quindi non vanno replicate.
+
+## Connessione ordini Amazon IT (letta in sola lettura il 22/12/2026)
+
+Canale Amazon IT -> Connessioni ordini: una connessione "Shopify <- Amazon IT" (collegata, stato "Attivo - programmato"), paese Italia, evasione MFN (non EasyShip/SellerFlex), ID alternativi non usati.
+Impostazioni avanzate:
+- Aggiornamenti sugli ordini: aggiornamenti cancellazioni = ABILITATO; aggiornamenti spedizioni = ABILITATO con attesa 180 minuti prima dell'invio ad Amazon; URL allegati ordine = disabilitato.
+- Ordini: inventario Shopify (location) scelto in Channable; comportamento giacenza Shopify `decrement_obeying_policy` (l'ordine scala lo stock rispettando la policy); tag ordine "Amazon IT"; "usa tasse per calcolare i prezzi" e "usa tasse ricevute dal marketplace" = disabilitati; sostituzione email cliente = disabilitata; channel_id come nome ordine = disabilitato.
+- Resi: importazione resi dal marketplace ABILITATA; accettazione automatica del reso su Shopify = disabilitata.
+- Aggiornamenti stock: sincronizzazione stock in tempo reale DISABILITATA (stock via feed periodico); location inventario per gli aggiornamenti stock impostata.
+Da replicare nella sostituzione: import ordini SP-API (Orders) -> Shopify con tag "Amazon IT/DE/FR/ES", scalare stock, conferma spedizione con tracking (BRT/Packlink) dopo 180 min, cancellazioni, import resi, stock/prezzo ad ogni ciclo. Verificare ancora: connessioni di DE/FR/ES e il Repricer di Amazon IT.
