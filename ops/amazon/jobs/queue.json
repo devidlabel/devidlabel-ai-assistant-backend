@@ -16929,6 +16929,31 @@
         "VTD_SCF-RPL-R2",
         "VTD_SCF-RPL-R5"
       ]
+    },
+    {
+      "id": "2026-12-22-it-inspect-gpsr-sample",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "MC2_ALI0002_02842I",
+        "MC2_ALI0002_04147M",
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "RPY_M1075_0TQ_795_26E_C009_29_L32",
+        "RPY_UK00AS_000_7246IG_C00H_XL",
+        "S3148NW***AML41****",
+        "S3148NW***AML42****",
+        "S3148NW***AML43****",
+        "FWM_2020101-70-4D53_38_EU",
+        "FWM_2020101-70-4D53_39_EU",
+        "FWM_2020101-70-4D53_40_EU",
+        "SPR_910B8026NSZ",
+        "SPR_910CL290NSZ",
+        "SPR_910CL305NSZ",
+        "ECO_MCMGAKNBAYON0666W26_161_L",
+        "ECO_MCMGAKNBAYON0666W26_161_XL",
+        "RNS_RA14160_BLU"
+      ]
     }
   ]
 }
