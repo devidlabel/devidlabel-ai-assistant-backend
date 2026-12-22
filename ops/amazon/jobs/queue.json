@@ -9987,6 +9987,67 @@
     {
       "id": "2026-12-22-eligible-dump2",
       "kind": "eligible_dump"
+    },
+    {
+      "id": "2026-12-22-gap-IT",
+      "kind": "match_offers",
+      "marketplace": "IT",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/IT.json",
+        "exclude_vendors": [
+          "Devid Label",
+          "Sprayground"
+        ],
+        "require_contact": true
+      },
+      "err_len": 160
+    },
+    {
+      "id": "2026-12-22-gap-DE",
+      "kind": "match_offers",
+      "marketplace": "DE",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/DE.json",
+        "exclude_vendors": [
+          "Devid Label"
+        ],
+        "require_contact": true
+      },
+      "err_len": 160
+    },
+    {
+      "id": "2026-12-22-gap-FR",
+      "kind": "match_offers",
+      "marketplace": "FR",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/FR.json",
+        "exclude_vendors": [
+          "Devid Label"
+        ],
+        "require_contact": true
+      },
+      "err_len": 160
+    },
+    {
+      "id": "2026-12-22-gap-ES",
+      "kind": "match_offers",
+      "marketplace": "ES",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/ES.json",
+        "exclude_vendors": [
+          "Devid Label"
+        ],
+        "require_contact": true
+      },
+      "err_len": 160
     }
   ]
 }
