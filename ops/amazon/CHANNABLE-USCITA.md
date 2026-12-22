@@ -71,3 +71,24 @@ Progetto **DL-Shopify** (ID 328207), 17 canali:
 2. A cosa servono Custom (CSV) e OptiFeed_FULL?
 3. Credenziali Spartoo (codice partner) e ok a concedere `write_orders` all'app M.A.R.E.
 (TikTok e contratto: chiariti da Davide il 22/12.)
+
+## Regole prezzo/stock Amazon IT lette da Channable (22/12/2026, sola lettura, nulla modificato)
+
+Canale "Amazon IT" (API 147664), regole nell'ordine mostrato. Livello requisito: "Aggiungi offerte agli annunci Amazon" (solo offerte, catalog matching). Campi: SKU univoco = `sku`.
+
+Prezzo (`amazon_price`), regole attive in ordine:
+1. Stagione (`meta_features_season` ~ `.*(Primavera / Estate|Autunno / Inverno).*`): `amazon_price = compare_at_price x 0,90`.
+2. Se `meta_features_season_autunnoinverno20262027_title` non vuoto (collezione FW26): `amazon_price = compare_at_price x 0,99` (sovrascrive la 1).
+3. Vendor ~ Sprayground | MC2 Saint Barth | Ralph Lauren | Goorin: `amazon_price = compare_at_price` (listino pieno).
+4. Se `compare_at_price` < `price`, oppure vuoto, oppure uguale: `amazon_price = price`.
+5. Arrotonda a 1 centesimo.
+6. "Maggiorazione del prezzo": se `amazon_price` < 50 allora `amazon_price x 1,08`; poi arrotonda a 1 centesimo.
+7. Vendor Goorin: prezzo Business = `amazon_price` (campo `amazon_goorin_business_price`).
+8. "Limiti finali" (regola condivisa, creata 14/12): prezzo Business = `amazon_price` dove gia presente; `amazon_min_price = amazon_price x 0,80`; `max_price_amazon = amazon_price x 1,30` (arrotondati a 1 cent). Serve a evitare disattivazioni per prezzo sotto minimo / Business fuori range.
+In pausa (non applicate): "Price" (compare_at -> price), "FW26 -7% da Compare At_copy", "Fallback categoria completa", "Escludi K-Way/Sprayground/Mc2/Ralph Lauren" (le esclusioni a data/weekend), "Sprayground MC2 FW26 solo weekend". Attive ma specifiche: "Sprayground MC2 compare_at_price +10%" e "massimo allineato al prezzo +10%" (vendor Sprayground o MC2 Saint Barth: `max_price_amazon` copiato da `amazon_price`, con +10% su compare_at).
+
+Stock: esclusione se `stock` < 1; esclusione se `published_at` vuoto; esclusione vendor P448; SKU interamente numerici (`^[0-9]+$`) = stock 0; `SPR_SP15052` stock 0 (ASIN errato); "TEST MARE - ESCLUDI STOCK REPLAY 31" (regola di test); K-Way Emee duplicato (id 52635763081557) escluso.
+
+Altro: SKU > 39 caratteri -> SKU = barcode (EAN); marca "Back70" -> "Back70 streetwear"; marca County Of Milan -> "County of Milan"; GPSR Flower Mountain/Falc: gpsr@falc.biz; catalog matching "PRODUCT".
+
+Per la sostituzione: replicare 1-8 nel calcolo prezzo del modulo stock/prezzo, con `stock` = quantita Shopify (>0), e scrivere anche min/max price; le esclusioni a calendario sono in pausa quindi non vanno replicate.
