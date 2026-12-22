@@ -17051,6 +17051,21 @@
         "RSX_RF30055_V5266_-_ITS_YOU_NERO",
         "RSX_RF30055_V5267_-_ITS_YOU_BURRO"
       ]
+    },
+    {
+      "id": "2026-12-22-it-inspect-gpsr-patched-17h",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "ECO_MCMGAKNBAYON0666W26_161_L",
+        "FWM_2020101-70-4D53_38_EU",
+        "GST_D26999-D776_H465_34",
+        "RNS_RA14160_BLU",
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "S3148NW***AML41****",
+        "S3148NW***AML42****",
+        "S3148NW***AML43****"
+      ]
     }
   ]
 }
