@@ -311,7 +311,8 @@ for (const job of q.jobs || []) {
   if (job.wait_minutes) { console.log("wait", job.wait_minutes, "min before", job.id); await sleep(job.wait_minutes * 60000); }
   console.log("run", job.id, job.kind, job.mode || "", job.marketplace || "IT");
   const t0 = Date.now();
-  const out = job.kind === "schema" ? { sum: {}, res: [await post("/internal/amazon/create-listing", { mode: "SCHEMA", productType: job.product_type, filter: job.filter || "." })] }
+  const out = job.kind === "get" && /^\/internal\/(shopify\/scopes|marketplace\/status|amazon\/marketplaces)$/.test(job.path || "") ? { sum: {}, res: [await (async () => { const r = await fetch(BASE + job.path, { headers: { Authorization: "Bearer " + T } }); return { http: r.status, body: await r.json().catch(() => null) }; })()] }
+    : job.kind === "schema" ? { sum: {}, res: [await post("/internal/amazon/create-listing", { mode: "SCHEMA", productType: job.product_type, filter: job.filter || "." })] }
     : job.kind === "patch" || job.kind === "put" ? await runListing(job)
     : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : job.kind === "eligible_dump" ? await runEligibleDump() : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
