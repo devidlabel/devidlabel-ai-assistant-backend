@@ -79,11 +79,12 @@ Shopify (Admin GraphQL + webhook)           Amazon SP-API (IT/DE/FR/ES)        S
 - Amazon annulla (stato `Canceled`) → annulla l'ordine Shopify se non spedito e rimette a stock; se già spedito, coda manuale.
 - Resi: import come oggi (Channable ha l'import resi attivo, accettazione automatica disabilitata): registrare il reso in Shopify **senza rimborso** finché non c'è esito certo di A-to-z / SAFE-T (regola di Davide). Nessun rimborso automatico.
 
-### 4.6 Spartoo (decisione aperta)
-Servizi web Spartoo (XML, codice partner e host da back office → Documentazione → Webservices): ordini in stato 11 (verificato) → accetta (2, in preparazione; da lì non cambiano nome/indirizzo/corriere) → spedisci (3) con tracking; resi; stato prodotto online; stock per taglia.
-- **Opzione A — app Shopify "Spartoo" (Common-Services), circa 29,99 $/mese**: crea/aggiorna prodotti, importa ordini, aggiorna con il tracking, sincronizza stock e prezzi. Copre ~2 ordini/giorno senza sviluppo; limite: regole prezzo e mappature fuori dal nostro controllo.
-- **Opzione B — adapter nostro** sugli stessi web service: pieno controllo e stesso ledger, ma serve catalogo con mappatura categorie/taglie, quindi è il lavoro più lungo.
-- **Raccomandazione per gennaio**: A per spegnere Channable senza rischio, B solo se emerge un limite; la decisione resta a Davide. Servono in ogni caso codice partner/host (opzione B) o accesso all'app (opzione A).
+### 4.6 Spartoo — decisione di Davide (22/12): API nostra, l'app solo se impeccabile
+Servizi web Spartoo (un indirizzo per servizio, campi form + codice partner, risposte XML; codice partner e host nel back office → Informazioni / Documentazione → Webservices): ordini in stato 11 (verificato) → accetta (2, in preparazione; da lì non cambiano nome/indirizzo/corriere) → spedisci (3) con tracking; resi; stato prodotto online; stock per taglia.
+- **Scelta**: adapter nostro sugli stessi web service, nello stesso ledger degli altri flussi (idempotenza, kill-switch, riconciliazione). L'app Shopify "Spartoo" (Common-Services/Feed.Biz, 29,99 $/mese, 1 sola recensione da 1,0 sullo store) resta piano B solo se l'adapter incontra un limite; il rischio è gestire feed prodotti (prezzi, varianti) e ordini fuori dal nostro controllo.
+- **Flussi**: (1) catalogo: creazione/aggiornamento prodotti con mappatura categorie/taglie/colori Shopify→Spartoo; (2) stock per taglia e prezzi da Shopify con le stesse regole; (3) ordini: lettura stato 11, accettazione, creazione ordine Shopify (tag "Spartoo", attributo `Spartoo Order ID`, riga spedizione "Shipment Spartoo"), tracking → stato 3; (4) resi in sola registrazione.
+- **Prerequisito**: Davide autentica il browser integrato sul back office Spartoo; da lì si leggono codice partner, host e specifiche di ogni servizio in sola lettura. Il codice partner va nei secret del Worker, mai in chiaro nel repo.
+- **Stato**: accesso non ancora eseguito.
 
 ### 4.7 Nuove schede per mercato (lezione del 22/12)
 Un ASIN creato su IT **non esiste automaticamente** nei cataloghi DE/FR/ES (campione 60 EAN: DE 0, FR 32, ES 14 presenti). Offrire sull'ASIN italiano restituisce 13013/8058. Quindi il catalogo è **per mercato**: match per EAN nel catalogo locale; se assente, creazione scheda completa con testi localizzati (fonte: traduzioni Shopify, non da Channable/OptiFeed). Il generatore di schede deve essere parametrico per mercato/lingua.
@@ -104,7 +105,7 @@ Un ASIN creato su IT **non esiste automaticamente** nei cataloghi DE/FR/ES (camp
 Ogni `execute` richiede `command_id`, `dry_run=true` di default, e scrive l'esito nel ledger.
 
 ## 6. Sicurezza e permessi
-- Shopify: scope `write_orders` (da verificare con `marketplace-shopify-scope-readiness`), `write_inventory` solo se servirà, token nel Worker.
+- Shopify (verificato il 22/12 con `/internal/shopify/scopes`): l'app M.A.R.E. ha già `write_orders`, `write_inventory`, `read_orders`, `read_all_orders`, `read_customers`, `read_returns`, `write_products`. Mancano `write_returns` (serve solo per registrare resi in Shopify) e gli scope dei fulfillment order (non servono finché il tracking lo crea Packlink/BRT in Shopify e noi lo leggiamo). Token nel Worker.
 - SP-API: ruoli per ordini, PII (RDT), listing/feeds, notifications; credenziali LWA nei secret del Worker; nessun token nei log.
 - Account Amazon "A rischio": nessuna azione che aumenti reclami; ogni cutover ha rollback (riaccendere l'importazione Channable per quel mercato).
 - Nessun accesso a Channable in scrittura; tutto ciò che si legge da lì è per replicare regole.
@@ -113,11 +114,11 @@ Ogni `execute` richiede `command_id`, `dry_run=true` di default, e scrive l'esit
 
 | Quando | Cosa | Uscita |
 |---|---|---|
-| 22–26/12 | Export parametri regole Channable; verifica scope `write_orders` e ruoli SP-API; scelta Spartoo A/B | decisioni + credenziali |
+| 22–26/12 | Export parametri regole Channable; verifica ruoli SP-API (PII); lettura web service Spartoo dal back office | credenziali + specifiche |
 | 23–28/12 | Stock e prezzi in shadow su Devid Label IT (poi DE/FR/ES e terzi): piano giornaliero confrontato con Channable | report scarti |
 | 26–31/12 | Ordini e tracking in shadow (osservazione + creazione simulata in ledger, nessun orderCreate) | tasso di match 100% su ordini reali |
 | 1–10/1 | Cutover **ES** (ordini+tracking+stock+prezzi), 7 giorni senza errori | go/no-go |
-| 10–20/1 | Cutover **FR/DE**, poi **IT** per ultimo; Spartoo secondo A/B | per mercato |
+| 10–20/1 | Cutover **FR/DE**, poi **IT** per ultimo; Spartoo con adapter nostro | per mercato |
 | fine gennaio | Spegnimento Channable solo con 14 giorni senza errori su ordini+tracking, Spartoo e feed Custom/OptiFeed chiariti, rollback documentato | chiusura contratto (decide Davide) |
 
 Criterio di fermata: qualunque ordine non riconciliato, stock negativo o tracking rifiutato sospende il flusso su quel mercato.
@@ -128,4 +129,4 @@ Criterio di fermata: qualunque ordine non riconciliato, stock negativo o trackin
 3. Stock condiviso su 4 mercati → serve il guard prima di accendere la scrittura.
 4. Feed "Custom (CSV)" e "OptiFeed_FULL": chi li legge? Spegnere Channable li ferma.
 5. Testi DE/FR/ES per nuove schede: fonte traduzioni Shopify da definire.
-6. Decisioni per Davide: Spartoo A o B; `write_orders` all'app M.A.R.E.; codice partner Spartoo; a cosa servono Custom/OptiFeed.
+6. Decisioni per Davide: Spartoo = API nostra (deciso); `write_orders` già concesso (verificato); accesso al back office Spartoo da autenticare; a cosa servono Custom/OptiFeed.
