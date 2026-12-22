@@ -9320,6 +9320,13 @@
    "mode": "LIVE",
    "marketplace": "ES",
    "spec": "ops/amazon/gpsr-fix/es-leak-1222.json"
+  },
+  {
+   "id": "2026-12-22-es-leak-rpy-live",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "ES",
+   "spec": "ops/amazon/gpsr-fix/es-leak-rpy-1222.json"
   }
  ]
 }
