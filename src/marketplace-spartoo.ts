@@ -300,9 +300,15 @@ export function spartooResponseShape(xml: string): { root: string; children: str
 export function parseSpartooOrders(xml: string): { code: number | null; orders: SpartooOrder[] } {
   const root = parseXml(xml);
   if (root.name !== "root") throw new Error("spartoo_xml_unexpected_root");
-  const code = intValue(textOf(child(root, "statut"), "id"));
+  // The service documents a <statut> block, but a successful export (verified live on 2026-12-22) answers
+  // `<root><errors/><orders>...</orders></root>` with NO <statut>. Success = orders container present and
+  // no <error> children at root level. Anything else without a statut stays null (= unparsed, never ok).
+  const statutCode = intValue(textOf(child(root, "statut"), "id"));
+  const ordersNode = child(root, "orders");
+  const rootErrors = childrenOf(child(root, "errors"), "error").length;
+  const code = statutCode !== null ? statutCode : (ordersNode !== undefined && rootErrors === 0 ? 1 : null);
   const orders: SpartooOrder[] = [];
-  for (const o of childrenOf(child(root, "orders"), "order")) {
+  for (const o of childrenOf(ordersNode, "order")) {
     const delivery = child(o, "delivery"), relay = child(delivery, "relay_info");
     const lines: SpartooOrderLine[] = [], lineErrors: string[] = [];
     for (const p of childrenOf(child(o, "products"), "product")) {
