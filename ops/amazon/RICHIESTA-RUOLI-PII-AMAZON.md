@@ -1,0 +1,22 @@
+# Richiesta ruoli SP-API per dati personali degli ordini (bozza)
+
+Stato verificato il 2026-12-22 (sola lettura, Solution Provider Portal, account Fashion Global e-commerce):
+
+- App privata "MARE Marketplace OS", stato **Bozza**. Il refresh token funziona (token LWA ok) perche' un'app in bozza puo' essere autorizzata dal proprietario dell'account.
+- Profilo sviluppatore SP-API **approvato il 17 ottobre 2026** (caso 22654812311) per i ruoli richiesti allora.
+- Ruoli spuntati oggi sull'app: Informazioni sui partner di vendita, Comunicazione con gli acquirenti, Assegnazione del prezzo, Monitoraggio di ordini e inventario, Brand Analytics, Logistica di Amazon, Sollecitazione degli acquirenti, Offerte di prodotti, Amazon Logistics. Nessun ruolo per dati personali (PII).
+- Amazon conferma: "Application does not have access to one or more requested data elements: [buyerInfo, shippingAddress]". Senza questi dati non possiamo creare gli ordini FBM in Shopify ne' confermare la spedizione con la stessa logica di Channable.
+
+## Cosa serve
+Il ruolo che Amazon associa a indirizzo di spedizione e dati dell'acquirente per gli ordini che spediamo noi (di solito "Direct-to-Consumer Delivery", ruolo ristretto). Si chiede nel **profilo sviluppatore** (https://sellercentral.amazon.com/developer/register, sezione "ruoli" / richiesta ruoli ristretti), poi si spunta il ruolo nell'app e si ripresenta l'app. Il modulo e' in inglese e Amazon puo' impiegare diversi giorni lavorativi. Non va compilato senza che Davide rivedi le risposte: contiene impegni sulla protezione dei dati a nome di M.A.R.E. SRL.
+
+## Bozza delle risposte (inglese, da rivedere)
+**Use case.** Private (self-use) application for our own Seller Central account (Fashion Global e-commerce, M.A.R.E. SRL, Italy). We sell on Amazon IT/DE/FR/ES and fulfil orders ourselves (FBM). The app imports our own open orders, creates the matching order in our own Shopify store so that we can pick, pack and ship them, and confirms shipment (carrier and tracking) back to Amazon. It is not offered to third parties.
+
+**Data needed.** Shipping address, buyer name and contact details strictly required to ship the parcel and to issue the shipping documents. No payment data. No use for marketing.
+
+**Storage and retention.** Buyer data is written only to our Shopify store (order record) and is not copied into logs, analytics or any other database; our internal ledger stores order identifiers, status and totals only. [DA CONFERMARE DA DAVIDE: durata di conservazione in Shopify; indicare i termini di legge per fatture e resi.]
+
+**Security.** Encryption in transit (TLS) and at rest (Shopify and Cloudflare); secrets held in Cloudflare Workers secrets, never in source code; access limited to the owner and one operator [DA CONFERMARE: elenco persone con accesso]; request logs do not contain buyer data; incidents notified to Amazon within 72 hours at [DA CONFERMARE: contatto sicurezza].
+
+Nota: ogni frase sopra deve essere vera prima dell'invio. Le affermazioni su Shopify e Cloudflare sono quelle del nostro disegno attuale (il Worker non registra dati cliente, il ledger non li salva), ma vanno verificate sull'implementazione finale del flusso ordini (gradino S2) prima di dichiararle ad Amazon.
