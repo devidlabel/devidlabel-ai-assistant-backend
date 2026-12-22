@@ -49,10 +49,10 @@ const amazonConfigured = (env: CutoverRoutesEnv) =>
 function safeAmazonMessage(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const text = value.replace(/\s+/g, " ").trim().slice(0, 240);
-  return /[@:/\\]|\d{6,}/.test(text) ? null : text || null;
+  return /@|https?:|www\.|\d{6,}|[0-9a-f]{16}/i.test(text) ? null : text || null;
 }
 
-type RdtAttempt = { elements: string[]; http: number; granted: boolean; error_code: string | null; error_message: string | null };
+type RdtAttempt = { elements: string[]; http: number; granted: boolean; error_code: string | null; error_message: string | null; body_keys: string[] };
 
 /**
  * Asks Amazon whether this app may obtain a Restricted Data Token for buyer data of the Orders API.
@@ -80,6 +80,7 @@ async function probeAmazonRestrictedData(env: CutoverRoutesEnv, fetchImpl: typeo
     return {
       elements, http: response.status, granted: response.ok && typeof body?.restrictedDataToken === "string",
       error_code: response.ok ? null : code, error_message: response.ok ? null : safeAmazonMessage(body?.errors?.[0]?.message),
+      body_keys: body && typeof body === "object" ? Object.keys(body).slice(0, 8).filter(k => /^[A-Za-z]{1,30}$/.test(k)) : [],
     };
   };
   const both = await attempt(["buyerInfo", "shippingAddress"]);
@@ -159,7 +160,8 @@ export async function handleMarketplaceCutoverRequest(
     return json({
       ...base, probe: "orders", window_hours: hours, http: result.http,
       spartoo_code: result.code, spartoo_code_text: result.code_text,
-      summary: result.code === 1 ? summarizeSpartooOrders(result.orders) : null,
+      summary: result.code === 1 || (result.code === null && result.orders.length > 0) ? summarizeSpartooOrders(result.orders) : null,
+      response_shape: result.shape,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
