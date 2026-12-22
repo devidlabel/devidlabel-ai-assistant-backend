@@ -265,6 +265,13 @@ async function runCatalogBrand(job) {
   return { sum, res };
 }
 
+async function runEligibleDump() {
+  const sh = await shopifyEligible();
+  const rows = [...sh.values()].map((v) => ({ s: v.sku, v: v.vendor, t: v.product_type, b: v.barcode, p: v.price, q: v.inventory_quantity }));
+  fs.writeFileSync(OUT + "/eligible-dump.json", JSON.stringify(rows));
+  return { sum: { eligible: rows.length }, res: [] };
+}
+
 const q = JSON.parse(fs.readFileSync(QUEUE, "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
 for (const job of q.jobs || []) {
@@ -275,7 +282,7 @@ for (const job of q.jobs || []) {
   const t0 = Date.now();
   const out = job.kind === "schema" ? { sum: {}, res: [await post("/internal/amazon/create-listing", { mode: "SCHEMA", productType: job.product_type, filter: job.filter || "." })] }
     : job.kind === "patch" || job.kind === "put" ? await runListing(job)
-    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : await runRead(job);
+    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : job.kind === "eligible_dump" ? await runEligibleDump() : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
   console.log(job.id, JSON.stringify(out.sum, null, 1));
   if (process.env.PUSH_EACH === "1") {

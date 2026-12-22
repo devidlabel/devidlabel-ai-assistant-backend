@@ -9946,6 +9946,10 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/fx-redsox-red.json",
       "err_len": 200
+    },
+    {
+      "id": "2026-12-22-eligible-dump",
+      "kind": "eligible_dump"
     }
   ]
 }
