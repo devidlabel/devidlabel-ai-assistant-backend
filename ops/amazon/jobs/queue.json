@@ -16993,6 +16993,16 @@
       "id": "2026-12-22-get-shopify-scopes",
       "kind": "get",
       "path": "/internal/shopify/scopes"
+    },
+    {
+      "id": "2026-12-22-get-cutover-live",
+      "kind": "get",
+      "path": "/internal/marketplace/cutover"
+    },
+    {
+      "id": "2026-12-22-get-spartoo-status",
+      "kind": "get",
+      "path": "/internal/marketplace/spartoo"
     }
   ]
 }
