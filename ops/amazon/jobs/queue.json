@@ -10048,6 +10048,772 @@
         "require_contact": true
       },
       "err_len": 160
+    },
+    {
+      "id": "2026-12-22-dl-eu-DE",
+      "kind": "match_offers",
+      "marketplace": "DE",
+      "mode": "LIVE",
+      "pairs": [
+        {
+          "sku": "DL_CROPPED BULL NERO_46",
+          "asin": "B0HTVNXR2D"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_XS",
+          "asin": "B0HTTYYBF9"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_S",
+          "asin": "B0HTTYMY57"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_M",
+          "asin": "B0HTV28KXS"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_L",
+          "asin": "B0HTVCZW1Y"
+        },
+        {
+          "sku": "DL_DL021_22815_OTTANIO_SCURO_S",
+          "asin": "B0HTWMSK2G"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_S",
+          "asin": "B0HTVBYM66"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_M",
+          "asin": "B0HTV86BZY"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_L",
+          "asin": "B0HTV1PB7L"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_XL",
+          "asin": "B0HTV13DPX"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_XXL",
+          "asin": "B0HTVCKKVS"
+        },
+        {
+          "sku": "DL_MIRTOS CALCE_42",
+          "asin": "B0HTWQ5NS4"
+        },
+        {
+          "sku": "DL_MIRTOS CALCE_50",
+          "asin": "B0HTWSSZB1"
+        },
+        {
+          "sku": "DL_CHINO_IMP_ESS1030-BLU_46",
+          "asin": "B0HTVTB6WM"
+        },
+        {
+          "sku": "DL_MIRTOS_14004-CARTADAZUCCHERO_42",
+          "asin": "B0HTWJSMVP"
+        },
+        {
+          "sku": "DL_CARPENTER_ESS1081_MILITARY_48",
+          "asin": "B0HTWSHQF1"
+        },
+        {
+          "sku": "DL_TIMO PATCH MILITARY_48",
+          "asin": "B0HTVSZXL7"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 TABACCO_52",
+          "asin": "B0HTWYFZH3"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 TABACCO_54",
+          "asin": "B0HTWK5BWY"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 CIPRIA_48",
+          "asin": "B0HTW91B4Z"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 CIPRIA_50",
+          "asin": "B0HTX9ZYNH"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 CDZ_44",
+          "asin": "B0HTWK42XZ"
+        },
+        {
+          "sku": "DL_DL020_22815_OTTANIO_SCURO_S",
+          "asin": "B0HTWT2P2B"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-MILITARY_50",
+          "asin": "B0HTWZF49W"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-NEWTABACCO_52",
+          "asin": "B0HTWWZLF8"
+        },
+        {
+          "sku": "DL_CHINO_IMP_ESS1030-CARTADAZUCCHERO_46",
+          "asin": "B0HTX7639S"
+        },
+        {
+          "sku": "DL_CORNIGLIA MT25122 BEGONIA_S",
+          "asin": "B0HTX3PBDC"
+        },
+        {
+          "sku": "DL_CORNIGLIA MT25122 BEGONIA_M",
+          "asin": "B0HTX5QBLL"
+        },
+        {
+          "sku": "DL_ML913_DENIM_L",
+          "asin": "B0HTX6PW15"
+        },
+        {
+          "sku": "DL_ML913_DENIM_XL",
+          "asin": "B0HTWZY11Z"
+        },
+        {
+          "sku": "DL_ML921_NOCCIOLA_M",
+          "asin": "B0HTXDD7NX"
+        },
+        {
+          "sku": "DL_ML922_NOCCIOLA_L",
+          "asin": "B0HTWMK9YD"
+        },
+        {
+          "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_54",
+          "asin": "B0HTZS7WXB"
+        }
+      ],
+      "err_len": 160
+    },
+    {
+      "id": "2026-12-22-dl-eu-FR",
+      "kind": "match_offers",
+      "marketplace": "FR",
+      "mode": "LIVE",
+      "pairs": [
+        {
+          "sku": "DL_DL020_22834_MORO_XS",
+          "asin": "B0HTTYYBF9"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_S",
+          "asin": "B0HTTYMY57"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_M",
+          "asin": "B0HTV28KXS"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_L",
+          "asin": "B0HTVCZW1Y"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_S",
+          "asin": "B0HTVBYM66"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_M",
+          "asin": "B0HTV86BZY"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_L",
+          "asin": "B0HTV1PB7L"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_XL",
+          "asin": "B0HTV13DPX"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_XXL",
+          "asin": "B0HTVCKKVS"
+        },
+        {
+          "sku": "DL_MIRTOS CALCE_50",
+          "asin": "B0HTWSSZB1"
+        },
+        {
+          "sku": "DL_MIRTOS_14004-NEWTABACCO_46",
+          "asin": "B0HTM9Z7JS"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-MILITARY_50",
+          "asin": "B0HTWZF49W"
+        },
+        {
+          "sku": "DL_CHINO_IMP_ESS1030-CARTADAZUCCHERO_46",
+          "asin": "B0HTX7639S"
+        },
+        {
+          "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_54",
+          "asin": "B0HTZS7WXB"
+        }
+      ],
+      "err_len": 160
+    },
+    {
+      "id": "2026-12-22-dl-eu-ES",
+      "kind": "match_offers",
+      "marketplace": "ES",
+      "mode": "LIVE",
+      "pairs": [
+        {
+          "sku": "DL_DL020_22834_MORO_XS",
+          "asin": "B0HTTYYBF9"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_S",
+          "asin": "B0HTTYMY57"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_M",
+          "asin": "B0HTV28KXS"
+        },
+        {
+          "sku": "DL_DL020_22834_MORO_L",
+          "asin": "B0HTVCZW1Y"
+        },
+        {
+          "sku": "DL_DL021_22815_OTTANIO_SCURO_S",
+          "asin": "B0HTWMSK2G"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_M",
+          "asin": "B0HTV86BZY"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_L",
+          "asin": "B0HTV1PB7L"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_XL",
+          "asin": "B0HTV13DPX"
+        },
+        {
+          "sku": "DL_DL011_22817_GRIGIO_BLU_XXL",
+          "asin": "B0HTVCKKVS"
+        },
+        {
+          "sku": "DL_MIRTOS CALCE_42",
+          "asin": "B0HTWQ5NS4"
+        },
+        {
+          "sku": "DL_MIRTOS CALCE_50",
+          "asin": "B0HTWSSZB1"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 SABBIA_46",
+          "asin": "B0HTVG3N4K"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 SABBIA_48",
+          "asin": "B0HTVFZ6WG"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 SABBIA_50",
+          "asin": "B0HTVLLMGL"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 SABBIA_52",
+          "asin": "B0HTW3YRWM"
+        },
+        {
+          "sku": "DL_MIRTOS_14004-CARTADAZUCCHERO_54",
+          "asin": "B0HTX2MXLK"
+        },
+        {
+          "sku": "DL_CARPENTER_ESS1081_MILITARY_48",
+          "asin": "B0HTWSHQF1"
+        },
+        {
+          "sku": "DL_DSQ 13092 SABBIA_42",
+          "asin": "B0HTVDYYKH"
+        },
+        {
+          "sku": "DL_DSQ 13092 SABBIA_50",
+          "asin": "B0HTVLSQ2Q"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 BLU_46",
+          "asin": "B0HTVFKCCQ"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 BLU_48",
+          "asin": "B0HTVBC4GT"
+        },
+        {
+          "sku": "DL_DSQ 13092 ARMY_44",
+          "asin": "B0HTVJCLS9"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 CALCE_44",
+          "asin": "B0HTVSMHYX"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 CALCE_46",
+          "asin": "B0HTVJR4LF"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 CALCE_48",
+          "asin": "B0HTVKHWQH"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 CALCE_50",
+          "asin": "B0HTVLTJ34"
+        },
+        {
+          "sku": "DL_DSQ 13092 CAMEL_42",
+          "asin": "B0HTVRCYZM"
+        },
+        {
+          "sku": "DL_DSQ 13092 CAMEL_48",
+          "asin": "B0HTVM9VCK"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 VERDE_44",
+          "asin": "B0HTVQNWLP"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 VERDE_46",
+          "asin": "B0HTVGBNQS"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 VERDE_50",
+          "asin": "B0HTVM3DV6"
+        },
+        {
+          "sku": "DL_DSQ 13092 NERO_46",
+          "asin": "B0HTVP3H29"
+        },
+        {
+          "sku": "DL_DSQ 13092 NERO_50",
+          "asin": "B0HTVR93GF"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 NERO_44",
+          "asin": "B0HTVLVLT7"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 NERO_46",
+          "asin": "B0HTVCXL4T"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 NERO_48",
+          "asin": "B0HTVK958Y"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 NERO_50",
+          "asin": "B0HTVS4XTP"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 NERO_52",
+          "asin": "B0HTVK6BM3"
+        },
+        {
+          "sku": "DL_MTR 16031 ARMY_44",
+          "asin": "B0HTVJ9T1T"
+        },
+        {
+          "sku": "DL_MTR 16031 ARMY_46",
+          "asin": "B0HTVG3Q3W"
+        },
+        {
+          "sku": "DL_MTR 16031 ARMY_48",
+          "asin": "B0HTVKGHTK"
+        },
+        {
+          "sku": "DL_MTR 16031 ARMY_50",
+          "asin": "B0HTVK6VD5"
+        },
+        {
+          "sku": "DL_TIGER B6018 MILITARY_46",
+          "asin": "B0HTVGN5YN"
+        },
+        {
+          "sku": "DL_TIGER B6018 MILITARY_48",
+          "asin": "B0HTVY25J7"
+        },
+        {
+          "sku": "DL_TIGER B6018 MILITARY_52",
+          "asin": "B0HTV9FVSJ"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 SABBIA_44",
+          "asin": "B0HTVR8WQ8"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 SABBIA_46",
+          "asin": "B0HTVG37MX"
+        },
+        {
+          "sku": "DL_WORKWEAR ESS09 SABBIA_52",
+          "asin": "B0HTVNBT1C"
+        },
+        {
+          "sku": "DL_DAV J 9041_44",
+          "asin": "B0HTW24PQG"
+        },
+        {
+          "sku": "DL_DAV J 9041_50",
+          "asin": "B0HTVKKKMW"
+        },
+        {
+          "sku": "DL_DAV J 9041_52",
+          "asin": "B0HTVSP6H3"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 TABACCO_52",
+          "asin": "B0HTWYFZH3"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 TABACCO_54",
+          "asin": "B0HTWK5BWY"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 VERDE_44",
+          "asin": "B0HTVJ6T79"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 VERDE_46",
+          "asin": "B0HTVNWT7K"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 VERDE_50",
+          "asin": "B0HTVNK6H4"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 CIPRIA_50",
+          "asin": "B0HTX9ZYNH"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 CIPRIA_52",
+          "asin": "B0HTX3HMNV"
+        },
+        {
+          "sku": "DL_CHINO ESS1030 CDZ_44",
+          "asin": "B0HTWK42XZ"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NEW TABACCO_44",
+          "asin": "B0HTVKBSPV"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NEW TABACCO_48",
+          "asin": "B0HTVG8L11"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NEW TABACCO_50",
+          "asin": "B0HTV7BN73"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NEW TABACCO_52",
+          "asin": "B0HTV7KNJX"
+        },
+        {
+          "sku": "DL_TIGER B6018 ANTRACITE_46",
+          "asin": "B0HTVBW15B"
+        },
+        {
+          "sku": "DL_TIGER B6018 ANTRACITE_50",
+          "asin": "B0HTVL2H4L"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NERO_46",
+          "asin": "B0HTVVF52H"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NERO_48",
+          "asin": "B0HTVXK5CZ"
+        },
+        {
+          "sku": "DL_CULEBRA ESS 2528 NERO_52",
+          "asin": "B0HTVGG5YQ"
+        },
+        {
+          "sku": "DL_MTR 16031 SABBIA_48",
+          "asin": "B0HTVLTJ56"
+        },
+        {
+          "sku": "DL_MTR 16031 SABBIA_50",
+          "asin": "B0HTVJWLNH"
+        },
+        {
+          "sku": "DL_MTR 16031 BLU_44",
+          "asin": "B0HTVGJY33"
+        },
+        {
+          "sku": "DL_MTR 16031 BLU_46",
+          "asin": "B0HTVKS3MW"
+        },
+        {
+          "sku": "DL_MTR 16031 BLU_50",
+          "asin": "B0HTVKJWNP"
+        },
+        {
+          "sku": "DL_MTR 16031 BLU_52",
+          "asin": "B0HTVDV7QG"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-MILITARY_48",
+          "asin": "B0HTX36D4X"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-MILITARY_50",
+          "asin": "B0HTWZF49W"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-NEWTABACCO_52",
+          "asin": "B0HTWWZLF8"
+        },
+        {
+          "sku": "DL_COURMAYER_19304-NEWTABACCO_54",
+          "asin": "B0HTX6NVMR"
+        },
+        {
+          "sku": "DL_DAV J 13010_46",
+          "asin": "B0HTVFXPYX"
+        },
+        {
+          "sku": "DL_DAV J 13010_48",
+          "asin": "B0HTVVLSK4"
+        },
+        {
+          "sku": "DL_DAV J 13010_50",
+          "asin": "B0HTVXLN8V"
+        },
+        {
+          "sku": "DL_DAV J 13010_52",
+          "asin": "B0HTVNMWHZ"
+        },
+        {
+          "sku": "DL_DAV J 13011_44",
+          "asin": "B0HTVSGKSC"
+        },
+        {
+          "sku": "DL_DAV J 13011_46",
+          "asin": "B0HTVNVD7X"
+        },
+        {
+          "sku": "DL_DAV J 13011_48",
+          "asin": "B0HTVRL2N4"
+        },
+        {
+          "sku": "DL_DAV J 13011_50",
+          "asin": "B0HTVRSJLL"
+        },
+        {
+          "sku": "DL_CORNIGLIA MT25122 BEGONIA_S",
+          "asin": "B0HTX3PBDC"
+        },
+        {
+          "sku": "DL_CORNIGLIA MT25122 BEGONIA_M",
+          "asin": "B0HTX5QBLL"
+        },
+        {
+          "sku": "DL_JSE5BR000351_ARMY_50",
+          "asin": "B0HTVCSPPD"
+        },
+        {
+          "sku": "DL_JSE5BR000351_ARMY_52",
+          "asin": "B0HTVP3NV7"
+        },
+        {
+          "sku": "DL_JSE5BR000351_TABACCO_44",
+          "asin": "B0HTVLNJ5R"
+        },
+        {
+          "sku": "DL_JSE5BR000351_SAND_54",
+          "asin": "B0HTVT9DS5"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_BIANCO_46",
+          "asin": "B0HTVBC4K6"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_BIANCO_48",
+          "asin": "B0HTVVGKKX"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_NERO_44",
+          "asin": "B0HTVHWH9G"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_NERO_46",
+          "asin": "B0HTVPK7K7"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_NERO_48",
+          "asin": "B0HTVNSGF5"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_NERO_50",
+          "asin": "B0HTVLDFT2"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_SABBIA_44",
+          "asin": "B0HTVKQ6Q7"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_SABBIA_46",
+          "asin": "B0HTVLMBK2"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_SABBIA_48",
+          "asin": "B0HTVFX76H"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_SABBIA_50",
+          "asin": "B0HTVSNDLP"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_VERDE_44",
+          "asin": "B0HTVG7SF3"
+        },
+        {
+          "sku": "DL_BERMUDA_CROPPED_BULL_VERDE_46",
+          "asin": "B0HTVK16KL"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C5_BLUNAVY_48",
+          "asin": "B0HTV99PK7"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C5_BLUNAVY_52",
+          "asin": "B0HTVCW6G1"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C13_SABBIA_44",
+          "asin": "B0HTVCSPQ6"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C13_SABBIA_46",
+          "asin": "B0HTVK7XZY"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C13_SABBIA_48",
+          "asin": "B0HTVKVPFH"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C13_SABBIA_50",
+          "asin": "B0HTVGJ5F4"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C13_SABBIA_52",
+          "asin": "B0HTVLBC27"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C22_SALVIA_44",
+          "asin": "B0HTVDFD2Y"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C22_SALVIA_46",
+          "asin": "B0HTVGBZ97"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C22_SALVIA_48",
+          "asin": "B0HTVHRNQG"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C22_SALVIA_50",
+          "asin": "B0HTVDLGPB"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C22_SALVIA_52",
+          "asin": "B0HTVN81W2"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C19_LIGHTROSE_46",
+          "asin": "B0HTVN3VCQ"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C19_LIGHTROSE_48",
+          "asin": "B0HTVT849F"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C19_LIGHTROSE_50",
+          "asin": "B0HTVM82GS"
+        },
+        {
+          "sku": "DL_AMALFIESS2020_C19_LIGHTROSE_52",
+          "asin": "B0HTVJ4K25"
+        },
+        {
+          "sku": "DL_MARSIGLIA_GRIGIO_S",
+          "asin": "B0HTVQF8BW"
+        },
+        {
+          "sku": "DL_MARSIGLIA_GRIGIO_M",
+          "asin": "B0HTVGSBYK"
+        },
+        {
+          "sku": "DL_MARSIGLIA_GRIGIO_L",
+          "asin": "B0HTVGQDKS"
+        },
+        {
+          "sku": "DL_MARSIGLIA_GRIGIO_XL",
+          "asin": "B0HTVWXMLN"
+        },
+        {
+          "sku": "DL_MARSIGLIA_BEIGE_L",
+          "asin": "B0HTVSMF7L"
+        },
+        {
+          "sku": "DL_MARSIGLIA_BEIGE_XL",
+          "asin": "B0HTVJTFR6"
+        },
+        {
+          "sku": "DL_ML913_DENIM_L",
+          "asin": "B0HTX6PW15"
+        },
+        {
+          "sku": "DL_ML913_DENIM_XL",
+          "asin": "B0HTWZY11Z"
+        },
+        {
+          "sku": "DL_ML921_NOCCIOLA_S",
+          "asin": "B0HTWRRMG6"
+        },
+        {
+          "sku": "DL_ML921_NOCCIOLA_M",
+          "asin": "B0HTXDD7NX"
+        },
+        {
+          "sku": "DL_ML921_NOCCIOLA_XL",
+          "asin": "B0HTX6TZYF"
+        },
+        {
+          "sku": "DL_ML922_NOCCIOLA_L",
+          "asin": "B0HTWMK9YD"
+        },
+        {
+          "sku": "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_54",
+          "asin": "B0HTZS7WXB"
+        }
+      ],
+      "err_len": 160
+    },
+    {
+      "id": "2026-12-22-it-dl-diag-missing",
+      "kind": "diag",
+      "marketplace": "IT",
+      "skus": [
+        "DL_PC1_OR",
+        "DL_PC5_BL",
+        "DL_DENIM_GLOBE_MARBLE_46",
+        "DL_DL020_22834_MORO_L",
+        "DL_DL011_22817_GRIGIO_BLU_M",
+        "DL_DL011_22817_GRIGIO_BLU_L",
+        "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_46",
+        "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_48",
+        "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_50",
+        "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_52",
+        "DL_CARPENTER_ESS1081_CARTA_DA_ZUCCHERO_42",
+        "DL_COURMAYEUR_VEL_GRIGIO_ANTRACITE_54"
+      ]
     }
   ]
 }
