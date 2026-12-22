@@ -6937,6 +6937,15 @@
     "S6144RW***G0839****",
     "S6144RW***G0840****"
    ]
+  },
+  {
+   "id": "2026-12-22-it-fx-probe-5461",
+   "kind": "put",
+   "mode": "PREVIEW",
+   "marketplace": "IT",
+   "requirements": "LISTING",
+   "err_len": 1200,
+   "spec": "ops/amazon/create/fx-probe-5461.json"
   }
  ]
 }
