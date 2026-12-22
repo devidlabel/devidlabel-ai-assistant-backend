@@ -214,6 +214,9 @@ equal((await handler(get("/internal/marketplace/cutover", "wrong"))).status, 401
 equal((await handler(get("/internal/marketplace/cutover", "x", "POST"))).status, 401, "auth is checked before method");
 equal((await handler(get("/internal/marketplace/cutover", "test-bearer-token", "POST"))).status, 405);
 equal((await handler(get("/internal/marketplace/cutover"), {...env, MARE_BUSINESS_ACCESS_TOKEN: undefined})).status, 401);
+equal((await handler(get("/internal/marketplace/cutover", "job-runner-token"), {...env, MARE_BUSINESS_ACCESS_TOKEN: undefined, DAILY_PULSE_ACCESS_TOKEN: "job-runner-token"})).status, 200);
+equal((await handler(get("/internal/marketplace/cutover", "wrong"), {...env, DAILY_PULSE_ACCESS_TOKEN: "job-runner-token"})).status, 401);
+equal((await handler(get("/internal/marketplace/spartoo", "job-runner-token"), {...env, DAILY_PULSE_ACCESS_TOKEN: "job-runner-token"})).status, 200);
 const cutover = await (await handler(get("/internal/marketplace/cutover"), env, {readShadowStatus: async () => ({healthy: true}), now: () => 1_000})).json();
 equal([cutover.ok, cutover.provider_writes, cutover.signals.shopify_shadow_healthy, cutover.signals.spartoo_partner_id_configured], [true, 0, true, true]);
 equal(cutover.channels.length, 30);
@@ -247,5 +250,48 @@ const failed = await handler(get("/internal/marketplace/spartoo?probe=orders"), 
 equal(failed.status, 502);
 const failedText = await failed.text();
 check(!failedText.includes(SECRET) && failedText.includes("spartoo_request_failed"));
+
+// ---- Amazon restricted-data probe (mocked: no real Amazon call, no real secret) -------------------------------------
+const AMZ = {AMAZON_SP_API_CLIENT_ID: "amzn1.application-oa2-client.TESTCLIENT", AMAZON_SP_API_CLIENT_SECRET: "TESTSECRET0123456789", AMAZON_SP_API_REFRESH_TOKEN: "Atzr|TESTREFRESH0123456789"};
+const AMZ_ENV = {...env, ...AMZ};
+const RDT_SECRET = "RDT-TOKEN-MUST-NEVER-LEAK";
+const amazonCalls = [];
+const amazonFetch = ({grantAll = true, onlyShipping = false} = {}) => async (url, init) => {
+  amazonCalls.push({url: String(url), body: String(init?.body ?? "")});
+  if (String(url).includes("/auth/o2/token")) return new Response(JSON.stringify({access_token: "LWA-ACCESS"}), {status: 200});
+  const elements = JSON.parse(String(init.body)).restrictedResources[0].dataElements;
+  const allowed = grantAll || (onlyShipping && elements.length === 1 && elements[0] === "shippingAddress");
+  return allowed
+    ? new Response(JSON.stringify({restrictedDataToken: RDT_SECRET, expiresIn: 3600}), {status: 200})
+    : new Response(JSON.stringify({errors: [{code: "Unauthorized", message: "Access to requested resource is denied. buyer@example.test"}]}), {status: 403});
+};
+equal((await handler(get("/internal/marketplace/amazon", null))).status, 401);
+equal((await handler(get("/internal/marketplace/amazon"), env)).status, 200);
+equal((await (await handler(get("/internal/marketplace/amazon"), env)).json()).sp_api_credentials_configured, false);
+equal((await (await handler(get("/internal/marketplace/amazon"), AMZ_ENV)).json()).sp_api_credentials_configured, true);
+equal((await handler(get("/internal/marketplace/amazon?probe=x"), AMZ_ENV)).status, 400);
+equal((await handler(get("/internal/marketplace/amazon?probe=rdt"), env, {now: () => 1_800_001_000_000})).status, 503, "no credentials: nothing is called");
+const granted = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: amazonFetch(), now: () => 1_800_002_000_000});
+const grantedBody = await granted.json();
+equal([granted.status, grantedBody.orders_buyer_data_role_granted, grantedBody.attempts.length, grantedBody.provider_writes], [200, true, 1, 0]);
+const grantedText = JSON.stringify(grantedBody);
+for (const hidden of [RDT_SECRET, "LWA-ACCESS", AMZ.AMAZON_SP_API_CLIENT_SECRET, AMZ.AMAZON_SP_API_REFRESH_TOKEN])
+  check(!grantedText.includes(hidden), "amazon probe must not leak tokens or secrets");
+equal(amazonCalls.length, 2, "one LWA call and one restricted-data call");
+equal(JSON.parse(amazonCalls[1].body).restrictedResources[0], {method: "GET", path: "/orders/v0/orders", dataElements: ["buyerInfo", "shippingAddress"]});
+equal((await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: amazonFetch(), now: () => 1_800_002_005_000})).status, 429, "amazon probe is throttled");
+amazonCalls.length = 0;
+const denied = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: amazonFetch({grantAll: false}), now: () => 1_800_003_000_000});
+const deniedBody = await denied.json();
+equal([deniedBody.orders_buyer_data_role_granted, deniedBody.attempts.map(a => [a.elements.join("+"), a.http, a.granted, a.error_code])],
+  [false, [["buyerInfo+shippingAddress", 403, false, "Unauthorized"], ["buyerInfo", 403, false, "Unauthorized"], ["shippingAddress", 403, false, "Unauthorized"]]]);
+check(!JSON.stringify(deniedBody).includes("buyer@example.test"), "amazon error text (may hold buyer data) is not returned");
+const partial = await (await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: amazonFetch({grantAll: false, onlyShipping: true}), now: () => 1_800_004_000_000})).json();
+equal([partial.orders_buyer_data_role_granted, partial.attempts.map(a => a.granted)], [false, [false, false, true]]);
+const lwaDown = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: async () => new Response("{}", {status: 400}), now: () => 1_800_005_000_000});
+equal([lwaDown.status, (await lwaDown.json()).error], [502, "amazon_lwa_failed"]);
+const boom = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: async () => {throw new Error(AMZ.AMAZON_SP_API_CLIENT_SECRET);}, now: () => 1_800_006_000_000});
+equal(boom.status, 502);
+check(!(await boom.text()).includes(AMZ.AMAZON_SP_API_CLIENT_SECRET), "failure must not echo secrets");
 
 console.log(`marketplace spartoo adapter: ${checks} checks passed`);
