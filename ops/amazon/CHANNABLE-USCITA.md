@@ -11,7 +11,7 @@ Progetto **DL-Shopify** (ID 328207), 17 canali:
 **Connessioni ordini** (Configura > Connessioni ordini), tutte verso Shopify:
 - Amazon DE, ES, FR, IT.
 - Spartoo, Spartoo DE, ES, FR.
-- TikTok, TikTok EI, ES, DE, FR. **Gli ordini TikTok Shop passano da Channable**: staccandolo si perdono anche quelli (la documentazione del repo diceva il contrario).
+- TikTok, TikTok EI, ES, DE, FR: connessioni presenti in Channable, ma **TikTok Shop oggi e gia diretto con l'app Shopify/TikTok** (conferma di Davide, 22/12): le connessioni Channable sono residue, da verificare con controllo approfondito del canale dentro TikTok Shop.
 
 **Forma degli ordini creati in Shopify** (campione 21/12, senza dati personali):
 - `sourceName` amazon o spartoo, app Channable, tag "Amazon IT"/"Amazon DE" (solo i recenti), nota "Amazon order id: …", attributo `Amazon Order ID` o `Spartoo Order ID`.
@@ -51,7 +51,7 @@ Progetto **DL-Shopify** (ID 328207), 17 canali:
 | 5 | Annullamenti, resi, rimborsi | Oggi gestiti a mano (Seller Central + Shopify). Channable ha "Restituzioni di prodotti": verificare se lo usi | nessuno | basso |
 | 6 | Spartoo | Nessun adapter. Servono: codice partner e host dei web service (back office, Documentazione > Webservices), import prodotti con mappatura categorie/taglie, stock per taglia, ordini (esporta/aggiorna con tracking), resi, 4 paesi | credenziali e documentazione Spartoo | alto, o alternativa (punto 7) |
 | 7 | Alternativa Spartoo | Esiste un'app Shopify Spartoo (importa ordini, stock e tracking) e connettori terzi (Koongo, ChannelEngine): da valutare costo e copertura rispetto a un adapter nostro, visto il volume (~2 ordini/giorno) | decisione tua | basso |
-| 8 | TikTok Shop | 5 connessioni ordini oggi su Channable: servono alternativa o app TikTok nativa | decisione tua | medio |
+| 8 | TikTok Shop | Gia diretto con l'app Shopify/TikTok. Da fare: check approfondito del canale (accesso TikTok Shop di Davide) e verifica che le 5 connessioni Channable siano inattive | accesso TikTok Shop | basso |
 | 9 | Feed "Custom (CSV)" e "OptiFeed_FULL" | Capire chi li legge (Google, Meta, Miinto?). Spegnere Channable li ferma | da chiarire con te | da stimare |
 | 10 | Testi localizzati DE/FR/ES | Oggi da OptiFeed via Channable; serve fonte (traduzioni Shopify) per le nuove schede | nessuno | medio |
 | 11 | Packlink | Etichette e tag lavorano sugli ordini Shopify, non su Channable; da confermare che il tracking scritto da Packlink arrivi su Amazon dal nostro writer | test | basso |
@@ -63,12 +63,11 @@ Progetto **DL-Shopify** (ID 328207), 17 canali:
 - **C. Gennaio, settimane 2–4**: ordini e tracking Amazon in shadow, poi cutover per mercato (prima ES, poi FR/DE, IT per ultimo) spegnendo l'importazione Channable solo su quel mercato; Spartoo secondo la scelta del punto 6/7.
 - **D. Spegnimento Channable** solo con: ordini+tracking Amazon attivi da 2 settimane senza errori, Spartoo e TikTok sostituiti, feed Custom/OptiFeed chiariti, rollback documentato.
 
-Rischio data: se il contratto Channable scade a gennaio, A–C non fanno in tempo. Serve verificare preavviso e possibilità di proroga mensile.
+**Obiettivo fissato da Davide (22/12)**: sviluppo entro circa 10 giorni (entro ~1/1) per provare il passaggio; gennaio 2027 sara l'ultimo mese di Channable sia per Amazon sia per Spartoo. Il contratto non scade a gennaio: lo chiude lui. Quindi le tappe B e C partono subito, con shadow gia a fine dicembre.
 
 ## 5. Decisioni richieste a Davide
 
 1. Spartoo: adapter nostro oppure app/connettore esistente?
-2. TikTok Shop: dove devono arrivare gli ordini dopo Channable?
-3. A cosa servono Custom (CSV) e OptiFeed_FULL?
-4. Scadenza e preavviso del contratto Channable.
-5. Credenziali Spartoo (codice partner) e ok a concedere `write_orders` all'app M.A.R.E.
+2. A cosa servono Custom (CSV) e OptiFeed_FULL?
+3. Credenziali Spartoo (codice partner) e ok a concedere `write_orders` all'app M.A.R.E.
+(TikTok e contratto: chiariti da Davide il 22/12.)
