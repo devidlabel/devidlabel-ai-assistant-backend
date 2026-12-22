@@ -9919,6 +9919,33 @@
         }
       ],
       "err_len": 160
+    },
+    {
+      "id": "2026-12-22-it-redsox-brand-appeal",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/fx-redsox-appeal.json",
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-it-redsox-brand-upper",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/fx-redsox-upper.json",
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-it-redsox-brand-red",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/fx-redsox-red.json",
+      "err_len": 200
     }
   ]
 }
