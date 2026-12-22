@@ -6028,6 +6028,25 @@
     "100632"
    ],
    "spec": "ops/amazon/create/fx1222.json"
+  },
+  {
+   "id": "2026-12-22-it-small-inspect",
+   "kind": "inspect",
+   "marketplace": "IT",
+   "skus": [
+    "KWAY_K8144NW_A10_XL",
+    "KWAY_K5122SW_USY_XXXL",
+    "RFR_G92708_NY0185_F03700_XL",
+    "RFR_W99218_XT3790_G06000_XS",
+    "RFR_W99218_XT3790_G06000_S",
+    "RFR_W99218_XT3790_G06000_M",
+    "RNS_15580_COAL",
+    "RNS_RA14160_BLU",
+    "RNS_14200_NVY",
+    "RNS_14200_GRN",
+    "KANGOL_K0875FA_DB410_S",
+    "4B12_PLAYNEWSKY_D2041_40_EU"
+   ]
   }
  ]
 }
