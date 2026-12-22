@@ -16112,6 +16112,18 @@
         }
       ],
       "err_len": 160
+    },
+    {
+      "id": "2026-12-22-it-mc2-absent-create",
+      "kind": "put",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/mc2-absent-1222.json",
+      "allow_codes": [
+        "100632"
+      ],
+      "err_len": 200
     }
   ]
 }
