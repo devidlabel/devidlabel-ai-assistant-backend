@@ -128,6 +128,14 @@ await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0, status: 5000}, {fet
 await assert.rejects(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async () => {throw new Error("boom " + SECRET);}}),
   e => e.message === "spartoo_request_failed" && !e.message.includes(SECRET)); checks++;
 await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: mockFetch("<html>not xml")}), "spartoo_xml_invalid");
+// Reply shape: names and counts only, never order content.
+const shapeXml = `<root><orders><order><orders_id>9001</orders_id><shipping_name>${"Mario Rossi"}</shipping_name></order></orders></root>`;
+const shapeNoStatut = s.spartooResponseShape(shapeXml);
+equal(shapeNoStatut, {root: "root", children: ["orders"], order_count: 1, statut: null});
+check(!JSON.stringify(shapeNoStatut).includes("Mario"), "shape never carries order content");
+equal(s.spartooResponseShape("<root><statut><id>-428</id><description>inactive</description></statut></root>"),
+  {root: "root", children: ["statut"], order_count: 0, statut: {id: "-428", description: "inactive"}});
+equal(s.spartooResponseShape("not xml"), null);
 // Transport failures are classified without leaking the id; redirects are never followed.
 const redirectCalls = [];
 await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async (url, init) => {redirectCalls.push(init.redirect); return new Response("", {status: 302, headers: {Location: "https://other.example/x"}});}}), "spartoo_redirect_302");
@@ -266,6 +274,9 @@ const failedDetail = await (await handler(get("/internal/marketplace/spartoo?pro
 equal([failedDetail.error, failedDetail.error_detail], ["spartoo_request_failed", "Network connection lost."]);
 const redirected = await (await handler(get("/internal/marketplace/spartoo?probe=orders"), env, {fetchImpl: async () => new Response("", {status: 301}), now: () => 1_800_000_400_000})).json();
 equal(redirected.error, "spartoo_redirect_301");
+const noStatut = await (await handler(get("/internal/marketplace/spartoo?probe=orders"), env, {fetchImpl: mockFetch(`<root><orders><order><orders_id>9001</orders_id><orders_status_id>2</orders_status_id><shipping_name>Mario Rossi</shipping_name></order></orders></root>`), now: () => 1_800_000_500_000})).json();
+equal([noStatut.spartoo_code, noStatut.summary?.orders, noStatut.response_shape.statut, noStatut.response_shape.order_count], [null, 1, null, 1]);
+check(!JSON.stringify(noStatut).includes("Mario"), "probe without status block still returns no customer data");
 
 // ---- Amazon restricted-data probe (mocked: no real Amazon call, no real secret) -------------------------------------
 const AMZ = {AMAZON_SP_API_CLIENT_ID: "amzn1.application-oa2-client.TESTCLIENT", AMAZON_SP_API_CLIENT_SECRET: "TESTSECRET0123456789", AMAZON_SP_API_REFRESH_TOKEN: "Atzr|TESTREFRESH0123456789"};
@@ -308,6 +319,7 @@ const plainMsg = await (await handler(get("/internal/marketplace/amazon?probe=rd
     : new Response(JSON.stringify({errors: [{code: "InvalidInput", message: "Request has missing or invalid parameters"}]}), {status: 400}),
   now: () => 1_800_003_500_000})).json();
 equal(plainMsg.attempts[0].error_message, "Request has missing or invalid parameters");
+equal(plainMsg.attempts[0].body_keys, ["errors"]);
 const partial = await (await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: amazonFetch({grantAll: false, onlyShipping: true}), now: () => 1_800_004_000_000})).json();
 equal([partial.orders_buyer_data_role_granted, partial.attempts.map(a => a.granted)], [false, [false, false, true]]);
 const lwaDown = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: async () => new Response("{}", {status: 400}), now: () => 1_800_005_000_000});

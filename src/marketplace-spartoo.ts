@@ -243,7 +243,7 @@ async function post(env: SpartooEnv, service: SpartooService, params: Record<str
 /** Read-only export of orders since `sinceMs` (optionally one status). */
 export async function readSpartooOrders(
   env: SpartooEnv, options: { sinceMs: number; status?: number }, deps: SpartooDeps = {},
-): Promise<{ http: number; code: number | null; code_text: string; orders: SpartooOrder[] }> {
+): Promise<{ http: number; code: number | null; code_text: string; orders: SpartooOrder[]; shape: ReturnType<typeof spartooResponseShape> }> {
   const params: Record<string, string> = { date: toSpartooDate(options.sinceMs) };
   if (options.status !== undefined) {
     if (!Number.isSafeInteger(options.status) || options.status < 0 || options.status > 999) throw new Error("spartoo_status_invalid");
@@ -251,7 +251,7 @@ export async function readSpartooOrders(
   }
   const raw = await post(env, "export_orders", params, deps);
   const parsed = parseSpartooOrders(raw.body);
-  return { http: raw.http, code: parsed.code, code_text: explainSpartooCode("export_orders", parsed.code), orders: parsed.orders };
+  return { http: raw.http, code: parsed.code, code_text: explainSpartooCode("export_orders", parsed.code), orders: parsed.orders, shape: spartooResponseShape(raw.body) };
 }
 
 /**
@@ -281,6 +281,21 @@ export type SpartooOrder = {
   shipping_name: string; payment_method: string; order_total: number | null; shipping_price: number | null;
   delivery_country: string; relay_delivery: boolean; lines: SpartooOrderLine[]; line_errors: string[];
 };
+
+/** Structure of an orders reply, without any order content: element names, counts and the status block only. */
+export function spartooResponseShape(xml: string): { root: string; children: string[]; order_count: number; statut: { id: string; description: string } | null } | null {
+  try {
+    const root = parseXml(xml);
+    const statut = child(root, "statut");
+    const safe = (value: string) => value.replace(/\s+/g, " ").trim().slice(0, 80);
+    return {
+      root: root.name,
+      children: [...new Set(root.children.map(c => c.name))].slice(0, 12),
+      order_count: childrenOf(child(root, "orders"), "order").length,
+      statut: statut ? { id: safe(textOf(statut, "id")), description: safe(textOf(statut, "description")) } : null,
+    };
+  } catch { return null; }
+}
 
 export function parseSpartooOrders(xml: string): { code: number | null; orders: SpartooOrder[] } {
   const root = parseXml(xml);
