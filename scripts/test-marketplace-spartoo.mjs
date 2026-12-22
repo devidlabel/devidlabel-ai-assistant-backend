@@ -285,7 +285,13 @@ const denied = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_
 const deniedBody = await denied.json();
 equal([deniedBody.orders_buyer_data_role_granted, deniedBody.attempts.map(a => [a.elements.join("+"), a.http, a.granted, a.error_code])],
   [false, [["buyerInfo+shippingAddress", 403, false, "Unauthorized"], ["buyerInfo", 403, false, "Unauthorized"], ["shippingAddress", 403, false, "Unauthorized"]]]);
-check(!JSON.stringify(deniedBody).includes("buyer@example.test"), "amazon error text (may hold buyer data) is not returned");
+check(!JSON.stringify(deniedBody).includes("buyer@example.test"), "error text with an address is dropped");
+equal(deniedBody.attempts.map(a => a.error_message), [null, null, null]);
+const plainMsg = await (await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {
+  fetchImpl: async url => String(url).includes("/auth/o2/token") ? new Response(JSON.stringify({access_token: "x"}), {status: 200})
+    : new Response(JSON.stringify({errors: [{code: "InvalidInput", message: "Request has missing or invalid parameters"}]}), {status: 400}),
+  now: () => 1_800_003_500_000})).json();
+equal(plainMsg.attempts[0].error_message, "Request has missing or invalid parameters");
 const partial = await (await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: amazonFetch({grantAll: false, onlyShipping: true}), now: () => 1_800_004_000_000})).json();
 equal([partial.orders_buyer_data_role_granted, partial.attempts.map(a => a.granted)], [false, [false, false, true]]);
 const lwaDown = await handler(get("/internal/marketplace/amazon?probe=rdt"), AMZ_ENV, {fetchImpl: async () => new Response("{}", {status: 400}), now: () => 1_800_005_000_000});
