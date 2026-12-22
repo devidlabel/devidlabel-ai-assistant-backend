@@ -17066,6 +17066,21 @@
         "S3148NW***AML42****",
         "S3148NW***AML43****"
       ]
+    },
+    {
+      "id": "2026-12-22-get-cutover-live2",
+      "kind": "get",
+      "path": "/internal/marketplace/cutover"
+    },
+    {
+      "id": "2026-12-22-get-spartoo-status2",
+      "kind": "get",
+      "path": "/internal/marketplace/spartoo"
+    },
+    {
+      "id": "2026-12-22-get-amazon-rdt",
+      "kind": "get",
+      "path": "/internal/marketplace/amazon?probe=rdt"
     }
   ]
 }
