@@ -1,6 +1,7 @@
 import { handleAmazonReadonlyRequest } from "./amazon-readonly-handler";
 import { MareMarketplaceOrderJournal } from "./marketplace-order-journal";
-import { MareMarketplaceShadow, handleMarketplaceShadowStatus, scheduleMarketplaceShadow } from "./marketplace-shadow";
+import { MareMarketplaceShadow, handleMarketplaceShadowStatus, readMarketplaceShadowStatus, scheduleMarketplaceShadow } from "./marketplace-shadow";
+import { handleMarketplaceCutoverRequest } from "./marketplace-cutover-routes";
 import { handlePaidMediaSnapshotRequest, schedulePaidMediaSnapshot } from "./paid-media-snapshot";
 import { handleDailyReportRequest, scheduleDailyReport } from "./daily-report-snapshot";
 import workerV3, { MarePlanCoordinator } from "./worker-v3";
@@ -64,6 +65,9 @@ export default {
 
     const shadowStatus = await handleMarketplaceShadowStatus(request, env as any);
     if (shadowStatus) return shadowStatus;
+
+    const cutoverResponse = await handleMarketplaceCutoverRequest(request, env as any, { readShadowStatus: readMarketplaceShadowStatus as any });
+    if (cutoverResponse) return cutoverResponse;
 
     const klaviyoCrmResponse = await handleMareKlaviyoCrmMcpRequest(request, env as any);
     if (klaviyoCrmResponse) return klaviyoCrmResponse;

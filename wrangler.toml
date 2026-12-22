@@ -11,6 +11,13 @@ AMAZON_OFFER_PREVIEW_ENABLED = "true"
 # accepted Amazon carrier code; map only observed Shopify label spellings.
 # Revalidate seller/account eligibility and shipment ownership before any future live writer.
 AMAZON_SHIPMENT_CARRIER_MAP_JSON = '{"brt":{"carrier_code":"BRT"},"BRT":{"carrier_code":"BRT"}}'
+# Marketplace cutover registry (non-secret, reviewed in git). Channable owns every channel
+# unless a mode is listed. Kill switch stops OUR writes. See ops/amazon/PIANO-SOSTITUZIONE-CHANNABLE.md.
+# SPARTOO_PARTNER_ID is a Cloudflare secret (Workers > Settings > Variables and Secrets), never a var.
+MARKETPLACE_KILL_SWITCH = "false"
+MARKETPLACE_CUTOVER_MODES = '{}'
+MARKETPLACE_CHANNABLE_DISABLED = '[]'
+MARKETPLACE_CANARY_KEYS = '{}'
 ASSISTANT_MODEL = "gpt-4o-mini"
 # Comma-separated list. The Worker also derives the exact *.myshopify.com preview origin from SHOPIFY_SHOP_DOMAIN.
 ASSISTANT_ALLOWED_ORIGINS = "https://devidlabel.com,https://www.devidlabel.com"
