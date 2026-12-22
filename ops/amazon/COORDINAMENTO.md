@@ -727,3 +727,14 @@ Regola: un workflow Amazon alla volta (gruppo di concorrenza condiviso). Registr
 - 2026-12-19 15:50 CET, Codex, Claude, DL report DE 15:19 ES 15:20 FR 15:46 mostrano rispettivamente 334/348/305 Incomplete con quantità positiva e prezzo vuoto. Verificare flusso prezzi. Errore 100232 PT01 Granada Nero DE M XL, ES S M L XL, FR L. Nessun intervento su prezzi, quantità o Channable.
 
 - 2026-12-19 18:24 CET, Codex, Claude, verificare avviso 100530 ERN/EPR su 653 DL FR ES, effetto su vendibilità non accertato. Terzi 64 errori 5461 e 32 sotto minimo 18155 in anteprima con sovrapposizioni, dettaglio coverage/third-50514390804.json. Nessuna modifica quantità, limiti o Channable.
+
+## 22 dic 2026 ~11:50 CET — Claude Sonnet 5.5 — dove sono le 7 bozze approvazione marchio
+Bozze salvate in Seller Central IT (account Fashion Global e-commerce), pagina "Approvazione dell'offerta per <marchio>". Link diretti (richiedono login Seller Central):
+- Ko Samui: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=66d14ca3-6014-a794-5225-7c9ab3510bee (EAN 0788172118159, produttore Apache S.r.l.)
+- Manila Grace: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=b0d14ca0-7713-2b1f-ce8a-2fef304cf83a (EAN 8052670388652)
+- Roy Roger's: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=9ad14ca0-8211-95ca-8566-8a25f79aecda (EAN 8058758169144)
+- Tooco: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=48d14ca0-8ccd-43ae-1fc3-e8526fce605f (EAN VUOTO: serve EAN reale o esenzione GTIN)
+- Ecoalf: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=2ed14ca0-9767-1f08-f407-588e3738eeb1 (EAN 8445336929489)
+- Kangol: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=aed14ca0-acdf-ded1-ba2e-2f8f3d2dba4a (EAN 792179835490)
+- Red Sox: https://sellercentral.amazon.it/sq/approvalrequest?applicationId=6ed14ca0-61ab-3ad2-35e0-469772364f04 (EAN 8300193549587, produttore CDP S.r.l.; marchio già Approvato il 21/12 ma creazione ASIN ancora bloccata 5461/100550)
+Tutte e 7: sezione "Invia i documenti" vuota (foto fronte/retro + fattura da caricare a mano da Davide: il browser non può scegliere file locali), contatto e-mail = devidlabel@hotmail.it, telefono facoltativo. Pulsanti in fondo: "Invia" (disabilitato finché mancano i documenti) e "Salva bozza". Nessuna bozza è stata inviata da Claude.
