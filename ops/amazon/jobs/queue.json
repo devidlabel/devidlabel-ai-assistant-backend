@@ -16131,6 +16131,215 @@
       "mode": "LIVE",
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/it-dl-1222.json"
+    },
+    {
+      "id": "2026-12-22-it-mc2-8541-offers",
+      "kind": "match_offers",
+      "marketplace": "IT",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "pairs": [
+        {
+          "sku": "MC2_SHBM0001_00510I",
+          "asin": "B0GVH9N1XL"
+        },
+        {
+          "sku": "MC2_WENG027_00039I",
+          "asin": "B0GVXQZKQR"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_S",
+          "asin": "B0FX9QPXX6"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_L",
+          "asin": "B0FX9RWNY6"
+        },
+        {
+          "sku": "MC2_HER0024_03447I_M",
+          "asin": "B0FX38FKLP"
+        },
+        {
+          "sku": "MC2_CB0003_00250L",
+          "asin": "B0GVH5F1BH"
+        },
+        {
+          "sku": "MC2_ALI0003_08395L",
+          "asin": "B0H8QSHWF2"
+        },
+        {
+          "sku": "MC2_BASB0007_08421L",
+          "asin": "B0HFSYHGYC"
+        },
+        {
+          "sku": "MC2_COL0001_00937L",
+          "asin": "B0GX158DGQ"
+        },
+        {
+          "sku": "MC2_COL0047_00462M",
+          "asin": "B0HM3X3MFT"
+        }
+      ],
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-de-mc2-8541-offers",
+      "kind": "match_offers",
+      "marketplace": "DE",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "pairs": [
+        {
+          "sku": "MC2_SHBM0001_00510I",
+          "asin": "B0GVH9N1XL"
+        },
+        {
+          "sku": "MC2_WENG027_00039I",
+          "asin": "B0GVXQZKQR"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_S",
+          "asin": "B0FX9QPXX6"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_L",
+          "asin": "B0FX9RWNY6"
+        },
+        {
+          "sku": "MC2_HER0024_03447I_M",
+          "asin": "B0FX38FKLP"
+        },
+        {
+          "sku": "MC2_CB0003_00250L",
+          "asin": "B0GVH5F1BH"
+        },
+        {
+          "sku": "MC2_ALI0003_08395L",
+          "asin": "B0H8QSHWF2"
+        },
+        {
+          "sku": "MC2_BASB0007_08421L",
+          "asin": "B0HFSYHGYC"
+        },
+        {
+          "sku": "MC2_COL0001_00937L",
+          "asin": "B0GX158DGQ"
+        },
+        {
+          "sku": "MC2_COL0047_00462M",
+          "asin": "B0HM3X3MFT"
+        }
+      ],
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-fr-mc2-8541-offers",
+      "kind": "match_offers",
+      "marketplace": "FR",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "pairs": [
+        {
+          "sku": "MC2_SHBM0001_00510I",
+          "asin": "B0GVH9N1XL"
+        },
+        {
+          "sku": "MC2_WENG027_00039I",
+          "asin": "B0GVXQZKQR"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_S",
+          "asin": "B0FX9QPXX6"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_L",
+          "asin": "B0FX9RWNY6"
+        },
+        {
+          "sku": "MC2_HER0024_03447I_M",
+          "asin": "B0FX38FKLP"
+        },
+        {
+          "sku": "MC2_CB0003_00250L",
+          "asin": "B0GVH5F1BH"
+        },
+        {
+          "sku": "MC2_ALI0003_08395L",
+          "asin": "B0H8QSHWF2"
+        },
+        {
+          "sku": "MC2_BASB0007_08421L",
+          "asin": "B0HFSYHGYC"
+        },
+        {
+          "sku": "MC2_COL0001_00937L",
+          "asin": "B0GX158DGQ"
+        },
+        {
+          "sku": "MC2_COL0047_00462M",
+          "asin": "B0HM3X3MFT"
+        }
+      ],
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-es-mc2-8541-offers",
+      "kind": "match_offers",
+      "marketplace": "ES",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "pairs": [
+        {
+          "sku": "MC2_SHBM0001_00510I",
+          "asin": "B0GVH9N1XL"
+        },
+        {
+          "sku": "MC2_WENG027_00039I",
+          "asin": "B0GVXQZKQR"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_S",
+          "asin": "B0FX9QPXX6"
+        },
+        {
+          "sku": "MC2_REGE008_00023I_L",
+          "asin": "B0FX9RWNY6"
+        },
+        {
+          "sku": "MC2_HER0024_03447I_M",
+          "asin": "B0FX38FKLP"
+        },
+        {
+          "sku": "MC2_CB0003_00250L",
+          "asin": "B0GVH5F1BH"
+        },
+        {
+          "sku": "MC2_ALI0003_08395L",
+          "asin": "B0H8QSHWF2"
+        },
+        {
+          "sku": "MC2_BASB0007_08421L",
+          "asin": "B0HFSYHGYC"
+        },
+        {
+          "sku": "MC2_COL0001_00937L",
+          "asin": "B0GX158DGQ"
+        },
+        {
+          "sku": "MC2_COL0047_00462M",
+          "asin": "B0HM3X3MFT"
+        }
+      ],
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-it-probe-absent",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/probe-absent-it-1222.json",
+      "err_len": 330
     }
   ]
 }
