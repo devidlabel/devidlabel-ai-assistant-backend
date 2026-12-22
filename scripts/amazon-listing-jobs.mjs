@@ -298,7 +298,7 @@ async function runCatalogBrand(job) {
 
 async function runEligibleDump() {
   const sh = await shopifyEligible();
-  const rows = [...sh.values()].map((v) => ({ s: v.sku, v: v.vendor, t: v.product_type, b: v.barcode, p: v.price, q: v.inventory_quantity }));
+  const rows = [...sh.values()].map((v) => ({ s: v.sku, v: v.vendor, t: v.product_type, b: v.barcode, p: v.price, c: v.compare_at_price, sh: v.season_handle, sn: v.season_name, q: v.inventory_quantity, ap: amazonPrice(v) }));
   fs.writeFileSync(OUT + "/eligible-dump.json", JSON.stringify(rows));
   return { sum: { eligible: rows.length }, res: [] };
 }

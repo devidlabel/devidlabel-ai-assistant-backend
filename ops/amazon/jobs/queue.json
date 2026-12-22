@@ -9950,6 +9950,43 @@
     {
       "id": "2026-12-22-eligible-dump",
       "kind": "eligible_dump"
+    },
+    {
+      "id": "2026-12-22-it-mc2-diag-13h",
+      "kind": "diag",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "MC2_ALI0002_02842I",
+        "MC2_ALI0002_04147M",
+        "MC2_BLUN001_00027M_L",
+        "MC2_BLUN001_00027M_XL",
+        "MC2_BRIG001_01365L_S",
+        "MC2_CBMID003_00405M",
+        "MC2_CBMIN001_01015M",
+        "MC2_CHARF01_01797I",
+        "MC2_CYS0001_07842L_XS",
+        "MC2_EMI0001_08579L_S",
+        "MC2_EMI0001_09769L_S",
+        "MC2_HER0024_03349M_L",
+        "MC2_HER0024_03349M_M",
+        "MC2_HER0024_03349M_XL",
+        "MC2_KNN0001_00431M_L",
+        "MC2_LIG0004_01660L_XL",
+        "MC2_LIG0004_01670L_S",
+        "MC2_QUE0032_00648M_M",
+        "MC2_QUE0032_00648M_S",
+        "MC2_QUE0032_00648M_XS",
+        "MC2_QUE0032_00673I_M",
+        "MC2_REGE008_00031I_L",
+        "MC2_SLO0018_00095L_XL",
+        "MC2_SYR0001_04060L_S",
+        "MC2_VRG0001_03822M_M"
+      ]
+    },
+    {
+      "id": "2026-12-22-eligible-dump2",
+      "kind": "eligible_dump"
     }
   ]
 }
