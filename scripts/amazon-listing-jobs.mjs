@@ -147,6 +147,35 @@ function validEan13(s) {
   return (10 - (t % 10)) % 10 === Number(s[12]);
 }
 
+// Amazon price = Channable rules documented in ops/amazon/CHANNABLE-USCITA.md (compare-at based).
+function amazonPrice(v) {
+  const p = Number(v.price);
+  const cmp = Number(v.compare_at_price);
+  const full = /sprayground|mc2 saint barth|ralph lauren|goorin/i.test(v.vendor || "");
+  let a = p;
+  if (v.season_handle === "autunno-inverno-2026-2027") a = cmp * 0.99;
+  else if (/(Primavera \/ Estate|Autunno \/ Inverno)/.test(v.season_name || "")) a = cmp * 0.9;
+  if (full) a = cmp;
+  if (!(cmp > p) || !(a > 0)) a = p;
+  if (a < 50) a = a * 1.08;
+  return Math.round(a * 100) / 100;
+}
+// SKUs in stock on Shopify that are absent from the market's listing report, minus excluded vendors.
+function gapSkus(sh, job, contacts) {
+  const cov = JSON.parse(fs.readFileSync(job.gap.coverage, "utf8"));
+  const have = new Set((cov.listings || []).map((l) => l[0]));
+  const ex = new Set((job.gap.exclude_vendors || []).map((x) => x.toLowerCase()));
+  const only = job.gap.only_vendors ? new Set(job.gap.only_vendors.map((x) => x.toLowerCase())) : null;
+  const out = [];
+  for (const v of sh.values()) {
+    const vn = (v.vendor || "").toLowerCase();
+    if (ex.has(vn) || (only && !only.has(vn))) continue;
+    if (job.gap.require_contact && !(contacts[vn] && contacts[vn].mfr && !contacts[vn].mfr.startsWith("__"))) continue;
+    if (!have.has(v.sku)) out.push(v.sku);
+  }
+  return out;
+}
+
 // Offer-only on existing catalog ASINs found by exact EAN (one ASIN only).
 // Price and quantity come from live Shopify; GPSR contacts from the registered library map.
 async function runMatchOffers(job) {
@@ -158,7 +187,9 @@ async function runMatchOffers(job) {
   const cand = [];
   const notes = { not_eligible: 0, bad_ean: 0, skipped_vendor: 0 };
   const known = new Map((job.pairs || []).map((p) => [p.sku, p.asin]));
-  for (const sku of job.pairs ? [...known.keys()] : job.skus) {
+  const skuList = job.pairs ? [...known.keys()] : job.gap ? gapSkus(sh, job, contacts) : job.skus;
+  console.log("candidate skus", skuList.length);
+  for (const sku of skuList) {
     const v = sh.get(sku);
     if (!v) { notes.not_eligible++; continue; }
     if (skip.has((v.vendor || "").toLowerCase())) { notes.skipped_vendor++; continue; }
@@ -206,7 +237,7 @@ async function runMatchOffers(job) {
     states[st] = (states[st] || 0) + 1;
     if (!m || m.state !== "EXACT_ONE" || byEan.get(c.ean).length > 1) continue;
     const pp = (job.pairs || []).find((x) => x.sku === c.sku && x.price);
-    const price = pp ? Number(pp.price) : Number(c.v.price);
+    const price = pp ? Number(pp.price) : job.price_rule === "channable" ? amazonPrice(c.v) : Number(c.v.price);
     if (!(price > 0)) continue;
     const a = {
       merchant_suggested_asin: [{ value: m.asins[0], marketplace_id: mid }],

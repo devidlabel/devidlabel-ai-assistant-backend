@@ -1,10 +1,11 @@
 import { shopifyGraphQL, type Env as ShopifyEnv } from "./index.js";
 
-type Variant = { id: string; sku: string | null; barcode?: string | null; price?: string | null; inventoryQuantity: number | null };
+type Variant = { id: string; sku: string | null; barcode?: string | null; price?: string | null; compareAtPrice?: string | null; inventoryQuantity: number | null };
 type PageInfo = { hasNextPage: boolean; endCursor: string | null };
 type VariantConnection = { nodes: Variant[]; pageInfo: PageInfo };
 type Product = {
   id: string; status: string; vendor: string; productType: string;
+  season?: { reference?: { handle?: string; displayName?: string } | null } | null;
   variants: VariantConnection;
 };
 type ProductPage = { products: { nodes: Product[]; pageInfo: PageInfo } };
@@ -20,9 +21,10 @@ query AmazonShopifyEligiblePage($after: String) {
     pageInfo { hasNextPage endCursor }
     nodes {
       id status vendor productType
+      season: metafield(namespace: "features", key: "season") { reference { ... on Metaobject { handle displayName } } }
       variants(first: 20) {
         pageInfo { hasNextPage endCursor }
-        nodes { id sku barcode price inventoryQuantity }
+        nodes { id sku barcode price compareAtPrice inventoryQuantity }
       }
     }
   }
@@ -32,7 +34,7 @@ query AmazonShopifyExtraVariants($id: ID!, $after: String) {
   product(id: $id) {
     variants(first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
-      nodes { id sku barcode price inventoryQuantity }
+      nodes { id sku barcode price compareAtPrice inventoryQuantity }
     }
   }
 }`;
@@ -80,6 +82,7 @@ export async function readAmazonShopifyEligiblePage(
   const eligible: Array<{
     sku: string; vendor: string; product_type: string; inventory_quantity: number;
     product_id: string; variant_id: string; barcode: string | null; price: string | null;
+    compare_at_price: string | null; season_handle: string | null; season_name: string | null;
   }> = [];
   const excluded = { p448: 0, not_active: 0, no_stock: 0, blank_sku: 0 };
   let variantCount = 0;
@@ -97,7 +100,9 @@ export async function readAmazonShopifyEligiblePage(
       eligible.push({
         sku: variant.sku, vendor: product.vendor || "", product_type: product.productType || "",
         inventory_quantity: variant.inventoryQuantity,
-        product_id: product.id, variant_id: variant.id, barcode: variant.barcode || null, price: variant.price || null
+        product_id: product.id, variant_id: variant.id, barcode: variant.barcode || null, price: variant.price || null,
+        compare_at_price: variant.compareAtPrice || null,
+        season_handle: product.season?.reference?.handle || null, season_name: product.season?.reference?.displayName || null
       });
     }
   }
