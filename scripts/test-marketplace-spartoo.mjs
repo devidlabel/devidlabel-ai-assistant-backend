@@ -128,6 +128,18 @@ await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0, status: 5000}, {fet
 await assert.rejects(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async () => {throw new Error("boom " + SECRET);}}),
   e => e.message === "spartoo_request_failed" && !e.message.includes(SECRET)); checks++;
 await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: mockFetch("<html>not xml")}), "spartoo_xml_invalid");
+// Transport failures are classified without leaking the id; redirects are never followed.
+const redirectCalls = [];
+await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async (url, init) => {redirectCalls.push(init.redirect); return new Response("", {status: 302, headers: {Location: "https://other.example/x"}});}}), "spartoo_redirect_302");
+equal(redirectCalls, ["manual"]);
+await rejectsMsg(() => s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async () => {const e = new Error("t"); e.name = "TimeoutError"; throw e;}}), "spartoo_timeout");
+const netErr = await s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async () => {throw new Error("Network connection lost.");}}).catch(e => e);
+equal([netErr.message, netErr.detail], ["spartoo_request_failed", "Network connection lost."]);
+const leakErr = await s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async () => {throw new Error("bad " + SECRET.toLowerCase());}}).catch(e => e);
+equal([leakErr.message, leakErr.detail], ["spartoo_request_failed", undefined], "detail holding the id is dropped");
+const urlErr = await s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async () => {throw new Error("failed https://sws.spartoo.it/mp/x?partenaire=1");}}).catch(e => e);
+equal(urlErr.detail, undefined, "detail with URL characters is dropped");
+
 
 // ---- Writes are refused by the registry (no Spartoo writer exists yet) ---------------------
 const before = calls.length;
@@ -250,6 +262,10 @@ const failed = await handler(get("/internal/marketplace/spartoo?probe=orders"), 
 equal(failed.status, 502);
 const failedText = await failed.text();
 check(!failedText.includes(SECRET) && failedText.includes("spartoo_request_failed"));
+const failedDetail = await (await handler(get("/internal/marketplace/spartoo?probe=orders"), env, {fetchImpl: async () => {throw new Error("Network connection lost.");}, now: () => 1_800_000_300_000})).json();
+equal([failedDetail.error, failedDetail.error_detail], ["spartoo_request_failed", "Network connection lost."]);
+const redirected = await (await handler(get("/internal/marketplace/spartoo?probe=orders"), env, {fetchImpl: async () => new Response("", {status: 301}), now: () => 1_800_000_400_000})).json();
+equal(redirected.error, "spartoo_redirect_301");
 
 // ---- Amazon restricted-data probe (mocked: no real Amazon call, no real secret) -------------------------------------
 const AMZ = {AMAZON_SP_API_CLIENT_ID: "amzn1.application-oa2-client.TESTCLIENT", AMAZON_SP_API_CLIENT_SECRET: "TESTSECRET0123456789", AMAZON_SP_API_REFRESH_TOKEN: "Atzr|TESTREFRESH0123456789"};

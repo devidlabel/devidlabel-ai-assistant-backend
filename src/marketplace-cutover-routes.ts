@@ -154,7 +154,8 @@ export async function handleMarketplaceCutoverRequest(
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     // Only our own coded messages are returned; anything else is generic.
-    const code = /^spartoo_[a-z_]+$/.test(message) ? message : "spartoo_probe_failed";
-    return json({ ...base, ok: false, probe: "orders", error: code }, 502);
+    const code = /^spartoo_[a-z_0-9]+$/.test(message) ? message : "spartoo_probe_failed";
+    const detail = (error as { detail?: unknown }).detail;
+    return json({ ...base, ok: false, probe: "orders", error: code, ...(typeof detail === "string" ? { error_detail: detail } : {}) }, 502);
   }
 }

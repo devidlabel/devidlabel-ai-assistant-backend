@@ -207,18 +207,34 @@ export function spartooConfigured(env: SpartooEnv): boolean {
   return typeof env.SPARTOO_PARTNER_ID === "string" && env.SPARTOO_PARTNER_ID.trim().length >= 8;
 }
 
+/** Short, plain description of a transport failure. Dropped if it could hold the partner id or any long identifier. */
+function safeFailureDetail(cause: unknown, secret: string | undefined): string | null {
+  const text = (cause instanceof Error ? cause.message : "").replace(/\s+/g, " ").trim().slice(0, 80);
+  if (!text || /[^A-Za-z0-9 .,'()-]/.test(text) || /[0-9a-f]{12,}/i.test(text)) return null;
+  const key = (secret ?? "").trim();
+  return key && text.toLowerCase().includes(key.toLowerCase()) ? null : text;
+}
+
 async function post(env: SpartooEnv, service: SpartooService, params: Record<string, string>, deps: SpartooDeps): Promise<SpartooRawResponse> {
   if (!spartooConfigured(env)) throw new Error("spartoo_partner_id_missing");
   const def = SERVICES[service];
   const body = new URLSearchParams({ ...params, [def.partnerParam]: (env.SPARTOO_PARTNER_ID as string).trim() });
   let response: Response;
   try {
+    // Redirects are never followed: the POST body carries the partner id and must only go to the documented host.
     response = await (deps.fetchImpl ?? fetch)(SPARTOO_WS_BASE + def.file, {
-      method: "POST", redirect: "error",
+      method: "POST", redirect: "manual",
       headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/xml,text/xml" },
       body, signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-  } catch { throw new Error("spartoo_request_failed"); }
+  } catch (cause) {
+    const name = cause instanceof Error ? cause.name : "";
+    if (name === "TimeoutError" || name === "AbortError") throw new Error("spartoo_timeout");
+    const failure = new Error("spartoo_request_failed") as Error & { detail?: string };
+    failure.detail = safeFailureDetail(cause, env.SPARTOO_PARTNER_ID) ?? undefined;
+    throw failure;
+  }
+  if (response.status >= 300 && response.status < 400) throw new Error(`spartoo_redirect_${response.status}`);
   const text = await response.text();
   if (text.length > MAX_XML_CHARS) throw new Error("spartoo_response_too_large");
   return { http: response.status, body: text };
