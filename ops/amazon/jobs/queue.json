@@ -6953,6 +6953,13 @@
    "mode": "LIVE",
    "marketplace": "IT",
    "spec": "ops/amazon/gpsr-fix/it-small-1222.json"
+  },
+  {
+   "id": "2026-12-22-it-leak-gpsr-live",
+   "kind": "patch",
+   "mode": "LIVE",
+   "marketplace": "IT",
+   "spec": "ops/amazon/gpsr-fix/it-leak-1222.json"
   }
  ]
 }
