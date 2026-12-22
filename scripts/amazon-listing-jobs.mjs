@@ -233,6 +233,38 @@ async function runMatchOffers(job) {
   return { sum: { notes, states, offers: items.length, submit: submit && submit.sum, live: live && live.sum }, res: submit ? submit.res : [], live: live ? live.res : [] };
 }
 
+// Read-only: brand name(s) held by the Amazon catalog for EANs (grouped per marketplace) and/or keyword searches.
+// job.eans: ["8300..."], job.markets: ["IT","DE"], job.keywords: ["red sox calze"]
+async function getJson(path, params) {
+  const u = new URL(BASE + path);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  for (let k = 0; k < 4; k++) {
+    try { const r = await fetch(u, { headers: { Authorization: "Bearer " + T } }); const x = await r.json(); if (x.ok) return x.result; if (k === 3) return { error: x.error || "fail" }; } catch (e) { /* retry */ }
+    await sleep(2500 * (k + 1));
+  }
+  return { error: "no_response" };
+}
+async function runCatalogBrand(job) {
+  const res = [];
+  const sum = {};
+  for (const mk of job.markets || ["IT"]) {
+    const eans = [...new Set(job.eans || [])];
+    for (let i = 0; i < eans.length; i += 20) {
+      const r = await getJson("/internal/amazon/catalog-brand", { marketplace: mk, eans: eans.slice(i, i + 20).join(",") });
+      res.push({ mk, q: "eans:" + eans.slice(i, i + 20).length, ...r });
+      for (const it of r.items || []) { const k = mk + ":" + (it.brand || "(vuoto)"); sum[k] = (sum[k] || 0) + 1; }
+      await sleep(700);
+    }
+    for (const kw of job.keywords || []) {
+      const r = await getJson("/internal/amazon/catalog-brand", { marketplace: mk, keywords: kw });
+      res.push({ mk, q: "kw:" + kw, ...r });
+      for (const it of r.items || []) { const k = mk + ":" + (it.brand || "(vuoto)"); sum[k] = (sum[k] || 0) + 1; }
+      await sleep(700);
+    }
+  }
+  return { sum, res };
+}
+
 const q = JSON.parse(fs.readFileSync(QUEUE, "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
 for (const job of q.jobs || []) {
@@ -243,7 +275,7 @@ for (const job of q.jobs || []) {
   const t0 = Date.now();
   const out = job.kind === "schema" ? { sum: {}, res: [await post("/internal/amazon/create-listing", { mode: "SCHEMA", productType: job.product_type, filter: job.filter || "." })] }
     : job.kind === "patch" || job.kind === "put" ? await runListing(job)
-    : job.kind === "match_offers" ? await runMatchOffers(job) : await runRead(job);
+    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
   console.log(job.id, JSON.stringify(out.sum, null, 1));
   if (process.env.PUSH_EACH === "1") {
