@@ -214,6 +214,9 @@ equal((await handler(get("/internal/marketplace/cutover", "wrong"))).status, 401
 equal((await handler(get("/internal/marketplace/cutover", "x", "POST"))).status, 401, "auth is checked before method");
 equal((await handler(get("/internal/marketplace/cutover", "test-bearer-token", "POST"))).status, 405);
 equal((await handler(get("/internal/marketplace/cutover"), {...env, MARE_BUSINESS_ACCESS_TOKEN: undefined})).status, 401);
+equal((await handler(get("/internal/marketplace/cutover", "job-runner-token"), {...env, MARE_BUSINESS_ACCESS_TOKEN: undefined, DAILY_PULSE_ACCESS_TOKEN: "job-runner-token"})).status, 200);
+equal((await handler(get("/internal/marketplace/cutover", "wrong"), {...env, DAILY_PULSE_ACCESS_TOKEN: "job-runner-token"})).status, 401);
+equal((await handler(get("/internal/marketplace/spartoo", "job-runner-token"), {...env, DAILY_PULSE_ACCESS_TOKEN: "job-runner-token"})).status, 200);
 const cutover = await (await handler(get("/internal/marketplace/cutover"), env, {readShadowStatus: async () => ({healthy: true}), now: () => 1_000})).json();
 equal([cutover.ok, cutover.provider_writes, cutover.signals.shopify_shadow_healthy, cutover.signals.spartoo_partner_id_configured], [true, 0, true, true]);
 equal(cutover.channels.length, 30);

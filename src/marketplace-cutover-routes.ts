@@ -8,7 +8,7 @@ import { readSpartooOrders, spartooConfigured, spartooHourlyLimits, summarizeSpa
  * No endpoint here writes to Shopify, Amazon or Spartoo. Responses never include
  * credentials or customer data; the Spartoo probe returns counts and shapes only.
  */
-export type CutoverRoutesEnv = CutoverEnv & SpartooEnv & { MARE_BUSINESS_ACCESS_TOKEN?: string };
+export type CutoverRoutesEnv = CutoverEnv & SpartooEnv & { MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string };
 export type CutoverRoutesDeps = {
   /** Returns the shadow status row (as marketplace-shadow does) or throws. */
   readShadowStatus?: (env: CutoverRoutesEnv) => Promise<Record<string, unknown>>;
@@ -20,13 +20,20 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
   status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
 
-async function bearerOk(request: Request, token: string | undefined): Promise<boolean> {
-  if (!token) return false;
+async function bearerOk(request: Request, tokens: Array<string | undefined>): Promise<boolean> {
+  // Same two read-only operator tokens the other internal endpoints use: the business token and the
+  // token the repository job runner sends. Every candidate is compared in constant time.
   const digest = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
-  const [a, b] = await Promise.all([digest(request.headers.get("Authorization") ?? ""), digest(`Bearer ${token}`)]);
-  let different = 0;
-  for (let i = 0; i < a.length; i++) different |= a[i] ^ b[i];
-  return different === 0;
+  const given = await digest(request.headers.get("Authorization") ?? "");
+  let ok = false;
+  for (const token of tokens) {
+    if (!token) continue;
+    const expected = await digest(`Bearer ${token}`);
+    let different = 0;
+    for (let i = 0; i < given.length; i++) different |= given[i] ^ expected[i];
+    if (different === 0) ok = true;
+  }
+  return ok;
 }
 
 // Best-effort per-isolate throttle: the provider limits are per rolling hour.
@@ -40,7 +47,7 @@ export async function handleMarketplaceCutoverRequest(
   const isCutover = url.pathname === "/internal/marketplace/cutover";
   const isSpartoo = url.pathname === "/internal/marketplace/spartoo";
   if (!isCutover && !isSpartoo) return null;
-  if (!await bearerOk(request, env.MARE_BUSINESS_ACCESS_TOKEN)) return json({ error: "unauthorized" }, 401);
+  if (!await bearerOk(request, [env.MARE_BUSINESS_ACCESS_TOKEN, env.DAILY_PULSE_ACCESS_TOKEN])) return json({ error: "unauthorized" }, 401);
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const now = deps.now ?? Date.now;
 
