@@ -96,7 +96,8 @@ function applyOverrides(items, ov) {
 async function runListing(job) {
   if (job.mode === "PREVIEW_THEN_LIVE") {
     const pre = await runListing({ ...job, mode: "PREVIEW" });
-    const ok = pre.res.filter((r) => r.http === 200 && !(r.e || []).length).map((r) => r.sku);
+    const allow = job.allow_codes || [];
+    const ok = pre.res.filter((r) => r.http === 200 && (r.e || []).every((e) => allow.some((c) => String(e).startsWith(c + ":")))).map((r) => r.sku);
     const live = ok.length ? await runListing({ ...job, mode: "LIVE", only: ok, refresh: job.refresh }) : { sum: {}, res: [] };
     return { sum: { preview: pre.sum, live: live.sum }, res: pre.res, live: live.res };
   }

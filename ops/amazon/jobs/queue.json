@@ -6016,6 +6016,18 @@
     "MC2_HER0024_03620M_XXL",
     "MC2_JHN0002_00029M_XXL"
    ]
+  },
+  {
+   "id": "2026-12-22-it-create-fx",
+   "kind": "put",
+   "mode": "PREVIEW_THEN_LIVE",
+   "marketplace": "IT",
+   "requirements": "LISTING",
+   "refresh": true,
+   "allow_codes": [
+    "100632"
+   ],
+   "spec": "ops/amazon/create/fx1222.json"
   }
  ]
 }
