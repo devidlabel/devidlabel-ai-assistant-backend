@@ -1,127 +1,142 @@
 {
-  "mc2 saint barth": {
-    "mfr": "info@mc2saintbarth.com",
-    "rp": "http://www.mc2saintbarth.com",
-    "entity": "ST. BARTH SRL / St. Barth Srl"
-  },
-  "grace & mila": {
-    "mfr": "eshop@graceandmila.com",
-    "rp": "eshop@graceandmila.com",
-    "entity": "GRACE & MILA SARL"
-  },
-  "replay": {
-    "mfr": "replayjeans.com",
-    "rp": "info@replay.it",
-    "entity": "Fashion Box S.P.A."
-  },
-  "ecoalf": {
-    "mfr": "contacto@ecoalf.com",
-    "rp": null,
-    "entity": "Ecoalf Recycled Fabrics, S.L."
-  },
-  "4b12": {
-    "mfr": "amministrazione@medusashoes.com",
-    "rp": "amministrazione@medusashoes.com",
-    "entity": "MEDUSA SRL"
-  },
-  "refrigiwear": {
-    "mfr": "info@refrigiwear.com",
-    "rp": "info@refrigiwear.com",
-    "entity": "REFRIGIWEAR DISTRIBUTION SRL"
-  },
-  "k-way": {
-    "mfr": "info@basicnet.it",
-    "rp": "info@basicnet.it",
-    "entity": "K-Way Spa"
-  },
-  "colmar originals": {
-    "mfr": "infoedatabreach@mmcol.it",
-    "rp": "amministrazionemmc@legalmail.it",
-    "entity": "Manifattura Mario Colombo & C. Spa"
-  },
-  "rains": {
-    "mfr": "www.rains.com",
-    "rp": "mail@rains.com",
-    "entity": "RAINS ApS"
-  },
-  "g-star": {
-    "mfr": "support@g-star.com",
-    "rp": null,
-    "entity": "G-Star Raw C.V."
-  },
-  "sprayground": {
-    "mfr": "https://www.sprayground.com",
-    "rp": null,
-    "entity": "Spray Moret, LLC"
-  },
-  "fessura": {
-    "mfr": "https://www.fessura.com",
-    "rp": "https://www.fessura.com",
-    "entity": "FESSURA ITALIA S.r.l."
-  },
-  "flower mountain": {
-    "mfr": "gspr@falc.biz",
-    "rp": "http://www.falc.biz",
-    "entity": "FALC S.p.A."
-  },
-  "puraai": {
-    "mfr": "info@puraai.it",
-    "rp": "info@puraai.it",
-    "entity": "STUDIO S.R.L."
-  },
-  "back70": {
-    "mfr": "office@back70.it",
-    "rp": "office@back70.it",
-    "entity": "Back70 SRL"
-  },
-  "peuterey": {
-    "mfr": "https://www.peuterey.com/it",
-    "rp": "http://www.peuterey.it",
-    "entity": "Peuterey S.r.l."
-  },
-  "devid label": {
-    "mfr": "__DL__",
-    "rp": "devidlabel@hotmail.it",
-    "entity": "M.A.R.E. Srl / Devid Label"
-  },
-  "distretto 12": {
-    "mfr": "cs@distretto12.com",
-    "rp": "cs@distretto12.com",
-    "entity": "Voxi Group S.r.l. (Firenze) - registrata 2026-12-10, in revisione"
-  },
-  "marcelo burlon - county of milan": {
-    "mfr": "https://www.marceloburlon.eu",
-    "rp": "https://www.marceloburlon.eu",
-    "entity": "Marcelo Burlon S.r.l. (Milano) - registrata 2026-12-10, in revisione"
-  },
-  "superga": {
-    "mfr": "https://www.superga.com",
-    "rp": null,
-    "entity": "BasicNet S.p.A. (Torino) - registrata 2026-12-10, in revisione"
-  },
-  "manila grace": {
-    "mfr": "customer@manilagrace.com",
-    "rp": "https://www.manilagrace.com",
-    "entity": "AC Creativity S.r.l. (fonte: sito ufficiale manilagrace.com)"
-  },
-  "roy roger's workwear": {
-    "mfr": "info@royrogers.it",
-    "rp": "https://www.royrogers.it",
-    "entity": "Manifatture 7 Bell S.p.A. (fonte pubblica: elenco imprese, Via Maestri del Lavoro 41/43 Campi Bisenzio)"
-  },
-  "palm angels": {
-    "mfr": "https://www.palmangels.com",
-    "rp": "https://www.palmangels.com",
-    "entity": "Palm Angels (sito ufficiale)"
-  },
-  "red sox": {
-    "mfr": "https://www.red-sox.it",
-    "rp": "https://www.red-sox.it",
-    "entity": "Calzificio di Parabiago Mario Re Depaolini S.p.A."
-  },
-  "polo ralph lauren": {
-    "mfr": "https://www.ralphlauren.it",
-    "rp": "https://www.ralphlauren.it",
-    "entity": "Ralph Lauren (sito ufficiale IT)"
-  }
+ "mc2 saint barth": {
+  "mfr": "info@mc2saintbarth.com",
+  "rp": "http://www.mc2saintbarth.com",
+  "entity": "ST. BARTH SRL / St. Barth Srl"
+ },
+ "grace & mila": {
+  "mfr": "eshop@graceandmila.com",
+  "rp": "eshop@graceandmila.com",
+  "entity": "GRACE & MILA SARL"
+ },
+ "replay": {
+  "mfr": "replayjeans.com",
+  "rp": "info@replay.it",
+  "entity": "Fashion Box S.P.A."
+ },
+ "ecoalf": {
+  "mfr": "contacto@ecoalf.com",
+  "rp": null,
+  "entity": "Ecoalf Recycled Fabrics, S.L."
+ },
+ "4b12": {
+  "mfr": "amministrazione@medusashoes.com",
+  "rp": "amministrazione@medusashoes.com",
+  "entity": "MEDUSA SRL"
+ },
+ "refrigiwear": {
+  "mfr": "info@refrigiwear.com",
+  "rp": "info@refrigiwear.com",
+  "entity": "REFRIGIWEAR DISTRIBUTION SRL"
+ },
+ "k-way": {
+  "mfr": "info@basicnet.it",
+  "rp": "info@basicnet.it",
+  "entity": "K-Way Spa"
+ },
+ "colmar originals": {
+  "mfr": "infoedatabreach@mmcol.it",
+  "rp": "amministrazionemmc@legalmail.it",
+  "entity": "Manifattura Mario Colombo & C. Spa"
+ },
+ "rains": {
+  "mfr": "www.rains.com",
+  "rp": "mail@rains.com",
+  "entity": "RAINS ApS"
+ },
+ "g-star": {
+  "mfr": "support@g-star.com",
+  "rp": null,
+  "entity": "G-Star Raw C.V."
+ },
+ "sprayground": {
+  "mfr": "https://www.sprayground.com",
+  "rp": null,
+  "entity": "Spray Moret, LLC"
+ },
+ "fessura": {
+  "mfr": "https://www.fessura.com",
+  "rp": "https://www.fessura.com",
+  "entity": "FESSURA ITALIA S.r.l."
+ },
+ "flower mountain": {
+  "mfr": "gspr@falc.biz",
+  "rp": "http://www.falc.biz",
+  "entity": "FALC S.p.A."
+ },
+ "puraai": {
+  "mfr": "info@puraai.it",
+  "rp": "info@puraai.it",
+  "entity": "STUDIO S.R.L."
+ },
+ "back70": {
+  "mfr": "office@back70.it",
+  "rp": "office@back70.it",
+  "entity": "Back70 SRL"
+ },
+ "peuterey": {
+  "mfr": "https://www.peuterey.com/it",
+  "rp": "http://www.peuterey.it",
+  "entity": "Peuterey S.r.l."
+ },
+ "devid label": {
+  "mfr": "__DL__",
+  "rp": "devidlabel@hotmail.it",
+  "entity": "M.A.R.E. Srl / Devid Label"
+ },
+ "distretto 12": {
+  "mfr": "cs@distretto12.com",
+  "rp": "cs@distretto12.com",
+  "entity": "Voxi Group S.r.l. (Firenze) - registrata 2026-12-10, in revisione"
+ },
+ "marcelo burlon - county of milan": {
+  "mfr": "https://www.marceloburlon.eu",
+  "rp": "https://www.marceloburlon.eu",
+  "entity": "Marcelo Burlon S.r.l. (Milano) - registrata 2026-12-10, in revisione"
+ },
+ "superga": {
+  "mfr": "https://www.superga.com",
+  "rp": null,
+  "entity": "BasicNet S.p.A. (Torino) - registrata 2026-12-10, in revisione"
+ },
+ "manila grace": {
+  "mfr": "customer@manilagrace.com",
+  "rp": "https://www.manilagrace.com",
+  "entity": "AC Creativity S.r.l. (fonte: sito ufficiale manilagrace.com)"
+ },
+ "roy roger's workwear": {
+  "mfr": "info@royrogers.it",
+  "rp": "https://www.royrogers.it",
+  "entity": "Manifatture 7 Bell S.p.A. (fonte pubblica: elenco imprese, Via Maestri del Lavoro 41/43 Campi Bisenzio)"
+ },
+ "palm angels": {
+  "mfr": "https://www.palmangels.com",
+  "rp": "https://www.palmangels.com",
+  "entity": "Palm Angels (sito ufficiale)"
+ },
+ "red sox": {
+  "mfr": "https://www.red-sox.it",
+  "rp": "https://www.red-sox.it",
+  "entity": "Calzificio di Parabiago Mario Re Depaolini S.p.A."
+ },
+ "polo ralph lauren": {
+  "mfr": "https://www.ralphlauren.it",
+  "rp": "https://www.ralphlauren.it",
+  "entity": "Ralph Lauren (sito ufficiale IT)"
+ },
+ "pro-keds": {
+  "mfr": "customercare@prokeds1949.com",
+  "rp": "https://www.prokeds1949.com",
+  "entity": "Pro-keds International S.r.l., Via Enrico Caviglia 3/A, 20139 Milano (fonte: prokeds1949.com/contacts)"
+ },
+ "montereggi": {
+  "mfr": "orfatti@orfatti.it",
+  "rp": "https://shop.orfatti.it",
+  "entity": "Confezioni Orfatti S.r.l., Via Salani 24, 50050 Limite sull'Arno (FI), P.IVA 00439970484 (fonte: shop.orfatti.it/dati-societari)"
+ },
+ "ko samui": {
+  "mfr": "https://kosamuitailors.com",
+  "rp": "https://kosamuitailors.com",
+  "entity": "Apache S.r.l., Viale del Lavoro 7, 35010 Vigonza (PD), P.IVA 05745630284 (fonte: kosamuitailors.com privacy policy)"
+ }
 }

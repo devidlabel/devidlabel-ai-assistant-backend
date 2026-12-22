@@ -16340,6 +16340,83 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/probe-absent-it-1222.json",
       "err_len": 330
+    },
+    {
+      "id": "2026-12-22-gap3-IT",
+      "kind": "match_offers",
+      "marketplace": "IT",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/IT.json",
+        "only_vendors": [
+          "Ko Samui",
+          "Montereggi",
+          "Pro-Keds"
+        ],
+        "require_contact": true
+      },
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-gap3-DE",
+      "kind": "match_offers",
+      "marketplace": "DE",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/DE.json",
+        "only_vendors": [
+          "Ko Samui",
+          "Montereggi",
+          "Pro-Keds"
+        ],
+        "require_contact": true
+      },
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-gap3-FR",
+      "kind": "match_offers",
+      "marketplace": "FR",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/FR.json",
+        "only_vendors": [
+          "Ko Samui",
+          "Montereggi",
+          "Pro-Keds"
+        ],
+        "require_contact": true
+      },
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-gap3-ES",
+      "kind": "match_offers",
+      "marketplace": "ES",
+      "mode": "LIVE",
+      "price_rule": "channable",
+      "gap": {
+        "coverage": "ops/amazon/coverage/ES.json",
+        "only_vendors": [
+          "Ko Samui",
+          "Montereggi",
+          "Pro-Keds"
+        ],
+        "require_contact": true
+      },
+      "err_len": 200
+    },
+    {
+      "id": "2026-12-22-it-probe-3brands",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/probe-3brands-1222.json",
+      "err_len": 330
     }
   ]
 }
