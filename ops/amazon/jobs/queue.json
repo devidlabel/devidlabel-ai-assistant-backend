@@ -17136,6 +17136,11 @@
       "id": "2026-12-23-get-spartoo-feed-report-2",
       "kind": "get",
       "path": "/internal/marketplace/spartoo-feed?limit=2000"
+    },
+    {
+      "id": "2026-12-23-get-spartoo-feed-compare-300",
+      "kind": "get",
+      "path": "/internal/marketplace/spartoo-feed?limit=300&compare=1"
     }
   ]
 }
