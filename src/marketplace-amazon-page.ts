@@ -3,7 +3,7 @@ import type { AmazonBrand } from "./marketplace-amazon-brands.js";
 import type { AmazonMarket, OfferPrice } from "./marketplace-amazon-rules.js";
 import {
   BLEND, BUTTONS, CLASP, COLOURS, COLOUR_TAIL, DETAILS, DRAWSTRING, ELASTIC, GENDER, ITALIAN_WORDS, KINDS, KIND_RULES, LACES, LOCALES, MAGNET, MATERIALS, NOT_SAID, PLAIN_FABRIC, PULL_ON, SEE_IMAGES, SEE_LABEL, SHOP_COLOURS, SLIP_ON, TECHNICAL_FABRIC, TEXTS, TIES, VELCRO, WRAP, ZIP,
-  colourSaid, firstColour, isColourWord, say, type ColourName, type Gender, type Kind, type KindName, type Words,
+  colourSaid, colourStated, firstColour, isColourWord, say, type ColourName, type Gender, type Kind, type KindName, type Words,
 } from "./marketplace-amazon-page-words.js";
 
 /**
@@ -36,9 +36,9 @@ export function kindOf(product: Pick<PageProduct, "title" | "productType" | "des
 
 /** Title first, then "Colore: ..." in the description, then the colour its first lines give it, then the shop's own field: for many products that one is only a default. */
 export function colourOf(product: Pick<PageProduct, "title" | "descriptionHtml" | "colour">): ColourName | null {
-  const text = plain(product.descriptionHtml), stated = /\bcolore\s*:\s*([^\n.;]{3,60})/i.exec(text)?.[1] ?? /(?<!\b(?:dettagli|profili|bordi|manici|inserti|logo)\s)\b(?:ne[il] ton[io] del(?:la)?|color)\s+([^\n.;,]{3,30})/i.exec(text)?.[1] ?? "";
+  const text = plain(product.descriptionHtml);
   const shop = SHOP_COLOURS[(product.colour ?? "").trim().toLowerCase()] as ColourName | undefined;
-  return firstColour(product.title) ?? firstColour(stated) ?? colourSaid(text.slice(0, 260)) ?? shop ?? (/jeans|denim/i.test(product.title) ? "blue" : null);
+  return firstColour(product.title) ?? colourStated(text) ?? colourSaid(text.slice(0, 340)) ?? shop ?? (/jeans|denim/i.test(product.title) ? "blue" : null);
 }
 
 export type Composition = Array<{ percent: number; material: Words }>;
@@ -178,7 +178,7 @@ export function modelName(product: PageProduct, brand: AmazonBrand, kind: Kind, 
     return /\p{L}{2}/u.test(name) || /\p{L}?\d{3}/u.test(name) ? cut(name, 70) : "";
   };
   // Our own titles read "Name - what it is - style": name and style are the model.
-  const parts = OWN_BRAND.test(product.vendor) ? product.title.split(/\s+-\s+/) : [], own = parts.length > 1 ? clean(parts.length > 2 ? `${parts[0]} ${parts.at(-1)}` : parts[0], false) : "";
+  const parts = OWN_BRAND.test(product.vendor) ? product.title.split(/\s+-\s+/) : [], own = parts.length > 1 ? clean((parts.length > 2 ? `${parts[0]} ${parts.at(-1)}` : parts[0]).split(" ").filter(x => !MATERIALS.some(([re]) => re.test(x))).join(" "), false) : ""; // "Cashmere" in a title says more than 5% of it
   if (parts.length > 1) return own || clean(product.title, true);
   const model = product.model && !brand.namedByTitle && !/^[A-Z]{0,3}\d{3,}$/.test(product.model) ? clean(product.model, false) : "";
   return model || clean(product.title, true);
@@ -192,8 +192,9 @@ export type PageOptions = { parentSku?: string | null; sizeShift?: number | null
 export function buildPage(product: PageProduct, variants: readonly PageVariant[], brand: AmazonBrand, market: AmazonMarket, options: PageOptions = {}): Page | { refused: PageRefusal } {
   const name = kindOf(product);
   if (!name) return { refused: "kind_unknown" };
-  // Our own SKUs carry the colour in words ("..._SABBIA_44").
-  const kind: Kind = KINDS[name], colour = colourOf(product) ?? firstColour((variants[0]?.sku ?? "").replace(/[_-]/g, " "));
+  // Our own SKUs carry the colour in words ("..._SABBIA_44"): surer than a text that also speaks of linings and prints.
+  const inSku = firstColour((variants[0]?.sku ?? "").replace(/[_-]/g, " ")), kind: Kind = KINDS[name];
+  const colour = OWN_BRAND.test(product.vendor) ? firstColour(product.title) ?? inSku ?? colourOf(product) : colourOf(product) ?? inSku;
   if (!colour) return { refused: "colour_unknown" };
   if (product.images.length === 0) return { refused: "no_image" };
   if (ANIMAL_FUR.test(plain(product.descriptionHtml))) return { refused: "animal_fur" };
