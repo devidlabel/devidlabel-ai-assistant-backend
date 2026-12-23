@@ -4,8 +4,8 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
-  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts';
-  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-tracking-links.ts';
+  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
@@ -185,4 +185,54 @@ equal([offers.stopped, offers.messages, amazonCalls.length], ["too_many_price_ch
 equal((await m.syncAmazonOffers(db, {...amazonOpen, MARKETPLACE_AMAZON_BULK_RELEASE: "ES"}, "ES", adeps)).messages, 20, "released for that market");
 db.raw.exec("DELETE FROM variants WHERE CAST(substr(sku, 2) AS INTEGER) < 10");
 equal((await m.syncAmazonOffers(db, amazonOpen, "ES", adeps)).stopped, "too_many_offers_to_zero");
+
+// ======== Why an offer is not on sale (read-only) ======================================================================================
+db = await newDb();
+const blocked = (sku, qty, price, over = {}) => db.prepare("INSERT INTO amazon_listings (market, sku, status, channel, qty, want_qty, want_price, problem, seen_at) VALUES (?1, ?2, 'Inactive', 'DEFAULT', 1, ?3, ?4, ?5, 0)").bind(over.market ?? "DE", sku, qty, price, "problem" in over ? over.problem : "not_active").run();
+await blocked("CHEAP", 1, 10); await blocked("DEAR", 2, 300); await blocked("GOOD", 1, 50, {problem: null}); await blocked("LOST", 1, 40);
+const issue = {code: "18181", severity: "ERROR", message: "Informazioni  sul produttore\nmancanti", attributeNames: ["gpsr_manufacturer_reference"], categories: ["MISSING_ATTRIBUTE"], enforcements: {actions: [{action: "LISTING_SUPPRESSED"}], exemption: {status: "NOT_EXEMPT"}}};
+const reads = []; let answerStatus = 200;
+const issueFetch = async (url, init) => {
+  reads.push([init?.method ?? "GET", new URL(url).pathname.split("/").pop(), new URL(url).searchParams.get("marketplaceIds"), new URL(url).searchParams.get("includedData")]);
+  if (answerStatus !== 200) return Response.json({errors: []}, {status: answerStatus});
+  if (url.includes("LOST")) return Response.json({errors: []}, {status: 404});
+  return Response.json({summaries: [{marketplaceId: "A1PA6795UKMFR9", status: ["DISCOVERABLE"]}], issues: [{code: "1", severity: "WARNING", message: "poco importante"}, issue]});
+};
+const ddeps = {token: async () => "t", fetchImpl: issueFetch, now: () => NOW, sleep: async () => {}, deadline: NOW + 1e6};
+equal(await m.diagnoseAmazonOffers(db, flows({}), ddeps), {read: 3, left: 0, failed: 0, stopped: null});
+equal(reads.map(r => r[1]), ["DEAR", "LOST", "CHEAP"], "the most valuable goods first, only blocked offers");
+check(reads.every(r => r[0] === "GET" && r[2] === "A1PA6795UKMFR9" && r[3] === "summaries,issues"));
+equal({...db.raw.prepare("SELECT statuses, codes, actions, issues FROM amazon_diagnosis WHERE sku = 'DEAR'").get()}, {statuses: "DISCOVERABLE", codes: "18181", actions: "LISTING_SUPPRESSED", issues: JSON.stringify([{code: "18181", severity: "ERROR", message: "Informazioni sul produttore mancanti", attributes: ["gpsr_manufacturer_reference"], categories: ["MISSING_ATTRIBUTE"], actions: ["LISTING_SUPPRESSED"]}])}, "a warning without consequences is left out");
+equal(db.raw.prepare("SELECT statuses FROM amazon_diagnosis WHERE sku = 'LOST'").get().statuses, "NOT_FOUND");
+reads.length = 0;
+equal([await m.diagnoseAmazonOffers(db, flows({}), ddeps), reads.length], [{read: 0, left: 0, failed: 0, stopped: null}, 0], "not asked again for three days");
+db.raw.exec("UPDATE amazon_listings SET problem = NULL WHERE sku = 'DEAR'");
+await m.diagnoseAmazonOffers(db, flows({}), ddeps);
+equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_diagnosis").get().n, 2, "back on sale: forgotten");
+db.raw.exec("DELETE FROM amazon_diagnosis"); answerStatus = 429;
+equal(await m.diagnoseAmazonOffers(db, flows({}), ddeps), {read: 0, left: 2, failed: 0, stopped: "amazon_busy"});
+
+// ======== Carrier address on the shipments of site orders ===============================================================================
+const shipment = (id, over = {}) => ({id: "gid://shopify/Fulfillment/" + id, status: "SUCCESS", createdAt: "2026-12-23T10:00:00Z", deliveredAt: null, trackingInfo: [{company: "brt", number: "179283134389745", url: "https://services.brt.it/it/tracking?CD=%5Btracking%5D"}], ...over});
+const siteOrders = [
+  {name: "#1", sourceName: "web", cancelledAt: null, fulfillments: [shipment(1)]},
+  {name: "#2", sourceName: "amazon", cancelledAt: null, fulfillments: [shipment(2)]},
+  {name: "#3", sourceName: "web", cancelledAt: null, fulfillments: [shipment(3, {trackingInfo: [{company: "BRT", number: "1", url: "https://www.shippypro.com/tracking.html?tracking=1"}]})]},
+  {name: "#4", sourceName: "web", cancelledAt: null, fulfillments: [shipment(4, {createdAt: "2026-12-18T10:00:00Z"})]},
+  {name: "#5", sourceName: "web", cancelledAt: "2026-12-20T10:00:00Z", fulfillments: [shipment(5)]},
+  {name: "#6", sourceName: "web", cancelledAt: null, fulfillments: [shipment(6, {status: "CANCELLED"}), shipment(7, {trackingInfo: [{company: "Poste", number: "AB12345678", url: "https://x.example/[tracking]"}]})]},
+];
+const updates = [], linkDeps = {query: async (document, variables) => { check(/^\s*query/.test(document) && variables.query.includes("source_name:web")); return {orders: {pageInfo: {hasNextPage: false, endCursor: null}, nodes: siteOrders}}; }, update: async fix => { updates.push(fix); }, now: () => NOW, sinceMs: NOW - 86_400_000, deadline: NOW + 1e6};
+equal(await m.repairTrackingLinks({}, linkDeps), {mode: "off", broken: 0, fixed: 0, emailed: 0, failed: 0, error: null});
+equal([await m.repairTrackingLinks({MARKETPLACE_TRACKING_LINKS: "plan"}, linkDeps), updates.length], [{mode: "plan", broken: 2, fixed: 0, emailed: 0, failed: 0, error: null}, 0], "only counts");
+equal((await m.repairTrackingLinks({MARKETPLACE_TRACKING_LINKS: "links", MARKETPLACE_KILL_SWITCH: "true"}, linkDeps)).mode, "plan", "the general switch stops this too");
+equal([await m.repairTrackingLinks({MARKETPLACE_TRACKING_LINKS: "links"}, linkDeps), updates.map(u => [u.order, u.company, u.url, u.email])], [{mode: "links", broken: 2, fixed: 2, emailed: 0, failed: 0, error: null}, [["#1", "BRT", "https://services.brt.it/it/tracking?CD=179283134389745", false], ["#4", "BRT", "https://services.brt.it/it/tracking?CD=179283134389745", false]]], "site orders only, and nobody is written to");
+updates.length = 0;
+equal([(await m.repairTrackingLinks({MARKETPLACE_TRACKING_LINKS: "links_and_email"}, linkDeps)).emailed, updates.map(u => u.email)], [1, [true, false]], "email only for a parcel that has just left");
+equal((await m.repairTrackingLinks({MARKETPLACE_TRACKING_LINKS: "links"}, {...linkDeps, update: async () => { throw new Error("shopify_tracking_refused:permission_missing"); }})).error, "shopify_tracking_refused:permission_missing");
+shopifyCalls.length = 0; shopifyAnswer = {data: {fulfillmentTrackingInfoUpdate: {fulfillment: {id: "x"}, userErrors: []}}};
+await m.updateShopifyTracking({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, {fulfillmentId: "gid://shopify/Fulfillment/1", company: "BRT", number: "179283134389745", url: "https://services.brt.it/it/tracking?CD=179283134389745", email: false}, shop);
+equal(shopifyCalls[0][1].variables, {fulfillmentId: "gid://shopify/Fulfillment/1", trackingInfoInput: {company: "BRT", number: "179283134389745", url: "https://services.brt.it/it/tracking?CD=179283134389745"}, notifyCustomer: false});
+shopifyAnswer = {data: null, errors: [{message: "Access denied for fulfillmentTrackingInfoUpdate field.", extensions: {code: "ACCESS_DENIED"}}]};
+await assert.rejects(m.updateShopifyTracking({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, {fulfillmentId: "1", company: "BRT", number: "1", url: "https://x", email: false}, shop), /shopify_tracking_refused:permission_missing/); checks++;
 console.log(`marketplace writers: ${checks} checks passed`);

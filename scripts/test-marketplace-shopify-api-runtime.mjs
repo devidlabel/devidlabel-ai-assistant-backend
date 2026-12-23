@@ -22,7 +22,7 @@ const existingScopes=["read_all_orders","read_customers","read_discounts","write
   "read_returns","read_shopify_payments_payouts","read_content","write_content","read_metaobject_definitions",
   "write_metaobject_definitions","read_metaobjects","write_metaobjects","read_translations","write_translations","write_publications"];
 const configuredScopes=config.SHOPIFY_OAUTH_SCOPES.split(",");
-deep(configuredScopes.filter(x=>!existingScopes.includes(x)),["write_orders"],"Only the planned order scope is added");
+deep(configuredScopes.filter(x=>!existingScopes.includes(x)).sort(),["write_merchant_managed_fulfillment_orders","write_orders"],"Only the order and shipment scopes are added");
 deep(existingScopes.filter(x=>!configuredScopes.includes(x)),[],"Existing operational scopes are preserved");
 equal(new Set(configuredScopes).size,configuredScopes.length);
 equal(config.DEFAULT_SHOPIFY_API_VERSION,"2026-01");

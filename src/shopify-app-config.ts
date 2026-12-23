@@ -13,6 +13,8 @@ export const SHOPIFY_OAUTH_SCOPES = [
   "write_inventory",
   "read_locales",
   "read_locations",
+  // Only to put right the carrier address of a shipment (MARKETPLACE_TRACKING_LINKS); granted when the app is authorised again.
+  "write_merchant_managed_fulfillment_orders",
   "read_markets",
   "read_online_store_navigation",
   "write_online_store_navigation",
