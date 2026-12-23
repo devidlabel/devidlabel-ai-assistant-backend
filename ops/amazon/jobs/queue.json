@@ -17467,6 +17467,30 @@
         "RLU_714P03152001_BLACK_XL",
         "AMN_SMU674A-USA NAVY_Taglia unica"
       ]
+    },
+    {
+      "id": "2026-12-23-schema-pants-size",
+      "kind": "schema",
+      "product_type": "PANTS",
+      "filter": "^(bottoms_size|fabric_wash|leg)$"
+    },
+    {
+      "id": "2026-12-23-x-de-conflict-2",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-de-conflict.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-x-fr-conflict-2",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-fr-conflict.json",
+      "err_len": 1500
     }
   ]
 }
