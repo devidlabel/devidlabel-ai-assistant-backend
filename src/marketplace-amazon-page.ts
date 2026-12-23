@@ -43,19 +43,23 @@ export function colourOf(product: Pick<PageProduct, "title" | "descriptionHtml" 
 
 export type Composition = Array<{ percent: number; material: Words }>;
 const PART = "foder|imbottitur|intern|retina|cappucci|collett|colletto|polsin|suol|sottopied"; // what follows is about a part, not about the product
-/** Percentages of the first complete list (outer fabric): stops at 100. Feathers are the filling, never the fabric. */
+/** Percentages of the first complete list (outer fabric), written "95% cotone" or "cotton 95%": stops at 100. Feathers are the filling, never the fabric. */
 export function compositionOf(text: string): Composition {
-  const found: Composition = [];
-  let total = 0;
-  for (const m of text.matchAll(/(\d{1,3})(?:[.,]\d+)?\s*%\s*(?:di\s+)?([a-zàèéìòù' ]{3,40})/gi)) {
-    const percent = Number(m[1]), material = MATERIALS.find(([re]) => re.test(m[2].trim().split(/\s+/).slice(0, 2).join(" ")))?.[1];
-    if (!material || material[0] === "Piuma" || percent < 1 || percent > 100 || total + percent > 100) continue;
-    const label = text.slice(Math.max(0, m.index - 40), m.index).split(/[.,;%\n]/).pop() ?? "";
-    if (total === 0 && new RegExp(PART, "i").test(label) && !/(?:estern[oa]|guscio|tomaia)\s+e\s/i.test(label)) continue; // "Esterno e fodera: 100% nylon" is the outside too
-    found.push({ percent, material });
-    if ((total += percent) === 100) return found.sort((a, b) => b.percent - a.percent); // Amazon wants the largest first
-  }
-  return []; // an incomplete list would be a wrong statement
+  const read = (parts: Array<{ at: number; percent: number; words: string }>): Composition => {
+    const found: Composition = [];
+    let total = 0;
+    for (const { at, percent, words } of parts) {
+      const material = MATERIALS.find(([re]) => re.test(words.trim().split(/\s+/).slice(0, 2).join(" ")))?.[1];
+      if (!material || material[0] === "Piuma" || percent < 1 || percent > 100 || total + percent > 100) continue;
+      const label = text.slice(Math.max(0, at - 40), at).split(/[.,;%\n]/).pop() ?? "";
+      if (total === 0 && new RegExp(PART, "i").test(label) && !/(?:estern[oa]|guscio|tomaia)\s+e\s/i.test(label)) continue; // "Esterno e fodera: 100% nylon" is the outside too
+      found.push({ percent, material });
+      if ((total += percent) === 100) return found.sort((a, b) => b.percent - a.percent); // Amazon wants the largest first
+    }
+    return []; // an incomplete list would be a wrong statement
+  };
+  const before = read([...text.matchAll(/(\d{1,3})(?:[.,]\d+)?\s*%\s*(?:di\s+)?([a-zàèéìòù' ]{3,40})/gi)].map(m => ({ at: m.index, percent: Number(m[1]), words: m[2] })));
+  return before.length ? before : read([...text.matchAll(/([a-zàèéìòù']{3,20}(?: [a-zàèéìòù']{3,20})?)\s*:?\s*(\d{1,3})(?:[.,]\d+)?\s*%/gi)].map(m => ({ at: m.index + m[1].length, percent: Number(m[2]), words: m[1] })));
 }
 const TRIM = new RegExp(`(?:${PART}|manic[oi]|bord[oi]|dettagli|insert[oi]|tracolla|finitur|profil[oi]|etichett|patch|toppa|\\blogo\\b|\\bzip\\b|ricam|abbina|indoss|\\bcon (?:pantalon|jeans|gonn|camici|short|stival|sandal|top)|effetto|sensazione)[^.\\n]{0,28}$`, "i");
 const materialIn = (words: string): Words | null => {
