@@ -62,7 +62,7 @@ for (const broken of ["{", "[]", "null", "\"x\""]) {
 // 4. Clamping rules.
 const live = JSON.stringify({"spartoo:*:*": "LIVE", "amazon:*:*": "LIVE"});
 const attested = JSON.stringify(["amazon:IT:catalog", "amazon:IT:stock", "spartoo:IT:order_import"]);
-let e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(["amazon:IT:order_import"])}, ch("amazon", "IT", "order_import"));
+let e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(["amazon:IT:cancellation_return"])}, ch("amazon", "IT", "cancellation_return"));
 equal([e.configured_mode, e.effective_mode, e.clamp_reason], ["LIVE", "SHADOW", "writer_not_implemented"]);
 e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: attested}, ch("amazon", "IT", "stock"));
 equal([e.effective_mode, e.clamp_reason], ["LIVE", null]);
@@ -88,8 +88,8 @@ equal(m.decideWrite(canaryEnv, ch("amazon", "ES", "stock"), "SKU-9").allowed, fa
 equal(m.decideWrite(canaryEnv, ch("amazon", "ES", "stock")).allowed, false, "no item -> no canary write");
 equal(m.decideWrite(canaryEnv, ch("amazon", "FR", "stock"), "SKU-1").allowed, false, "canary list is per channel");
 equal(m.decideWrite(canaryEnv, ch("spartoo", "IT", "order_import"), "1234"), {allowed: true, mode: "LIVE", reason: "live_owner"}, "handed over and Channable attested off");
-equal(m.decideWrite({...canaryEnv, MARKETPLACE_CUTOVER_MODES: JSON.stringify({"amazon:IT:order_import": "CANARY"}), MARKETPLACE_CANARY_KEYS: JSON.stringify({"amazon:IT:order_import": ["1234"]})}, ch("amazon", "IT", "order_import"), "1234"),
-  {allowed: false, mode: "SHADOW", reason: "writer_not_implemented"}, "Amazon orders have no writer yet");
+equal(m.decideWrite({...canaryEnv, MARKETPLACE_CUTOVER_MODES: JSON.stringify({"amazon:IT:cancellation_return": "CANARY"}), MARKETPLACE_CANARY_KEYS: JSON.stringify({"amazon:IT:cancellation_return": ["1234"]})}, ch("amazon", "IT", "cancellation_return"), "1234"),
+  {allowed: false, mode: "SHADOW", reason: "writer_not_implemented"}, "returns and cancellations stay with a person");
 
 // The configuration in the repository hands over nothing: every write to a marketplace is refused until a person changes it.
 const {readFileSync} = await import("node:fs");

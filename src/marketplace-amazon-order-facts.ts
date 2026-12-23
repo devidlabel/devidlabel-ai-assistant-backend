@@ -36,6 +36,7 @@ export function orderFacts(raw: unknown): OrderFacts | null {
       proceeds: amounts(order.proceeds),
       items: list(order.orderItems).slice(0, 20).map(i => ({ id: text(i.orderItemId, 40), sku: text(dict(i.product).sellerSku, 120), qty: typeof i.quantityOrdered === "number" ? i.quantityOrdered : null, price: amounts(dict(i.product).price), proceeds: amounts(i.proceeds) })),
       parcels: list(order.packages).slice(0, 10).map(p => ({ carrier: text(p.carrier, 40), tracking: text(p.trackingNumber, 60), status: text(dict(p.packageStatus).status) ?? text(p.packageStatus), shipped: text(p.shipTime, 40) })),
+      programs: (Array.isArray(order.programs) ? order.programs : []).map(p => text(p, 40)).filter(Boolean),
       // Which blocks Amazon sent, to know what the account may read.
       keys: Object.keys(order).sort().slice(0, 40),
     }),

@@ -72,13 +72,27 @@ export function orderAlerts(shop: readonly WatchedShopOrder[], channel: readonly
   return alerts;
 }
 
+export type BusinessOrder = { order_id: string; market: string; name: string | null; total: number | null; shipped_at: number | null; created_at: number | null };
+/** Amazon expects the invoice of every Amazon Business customer; it cannot be read back, so the reminder stays for ten days. */
+export function businessInvoiceAlerts(orders: readonly BusinessOrder[], now: number): Alert[] {
+  return orders.filter(o => now - (o.shipped_at ?? o.created_at ?? 0) < 10 * 24 * HOUR).map(o => ({
+    key: `business_invoice:${o.order_id}`, kind: "business_invoice", severity: "medium" as const,
+    title: `${o.name ?? o.order_id}: cliente Amazon Business, serve la fattura su Seller Central`, detail: { ...o },
+  }));
+}
+
 export async function watchOrders(db: D1Like, now: number, channelsRead: { amazon: boolean; spartoo: boolean }): Promise<Record<string, unknown>> {
   const shop = (await db.prepare("SELECT * FROM shop_orders WHERE created_at > ?1").bind(now - 60 * 24 * HOUR).all<WatchedShopOrder>()).results ?? [];
   const channel = ((await db.prepare("SELECT provider, market, order_id, status, created_at, total, first_seen FROM channel_orders WHERE created_at > ?1").bind(now - 45 * 24 * HOUR).all<WatchedChannelOrder>()).results ?? [])
     .filter(c => (c.provider === "amazon" ? channelsRead.amazon : channelsRead.spartoo));
   const alerts = orderAlerts(shop, channel, now);
   const kinds = ORDER_ALERT_KINDS.filter(k => (k !== "order_not_in_shopify" && k !== "tracking_not_on_channel") || (channelsRead.amazon && channelsRead.spartoo));
-  const saved = await syncAlerts(db, kinds, alerts, now);
+  const business = (await db.prepare(
+    `SELECT f.order_id, f.market, s.name, s.total, s.shipped_at, f.created_at FROM amazon_order_facts f LEFT JOIN shop_orders s ON s.source = 'amazon' AND s.channel_order_id = f.order_id
+     WHERE f.status IN ('UNSHIPPED', 'PARTIALLY_SHIPPED', 'SHIPPED') AND (f.facts LIKE '%"AMAZON_BUSINESS"%' OR f.facts LIKE '%"BUSINESS_PRICE"%') AND f.created_at > ?1`,
+  ).bind(now - 20 * 24 * HOUR).all<BusinessOrder>()).results ?? [];
+  alerts.push(...businessInvoiceAlerts(business, now));
+  const saved = await syncAlerts(db, [...kinds, "business_invoice"], alerts, now);
   const counts: Record<string, number> = {};
   for (const a of alerts) counts[a.kind] = (counts[a.kind] ?? 0) + 1;
   return { shop_orders: shop.length, channel_orders: channel.length, alerts: counts, ...saved };

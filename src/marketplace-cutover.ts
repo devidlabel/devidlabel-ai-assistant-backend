@@ -43,7 +43,7 @@ export const CUTOVER_MARKETS: Readonly<Record<CutoverProvider, readonly string[]
 export const WRITER_LEVEL: Readonly<Record<CutoverProvider, Readonly<Record<CutoverFlow, WriterLevel>>>> = {
   amazon: {
     catalog: "BULK", stock: "BULK", price: "BULK",
-    order_import: "NONE", tracking: "NONE", cancellation_return: "NONE",
+    order_import: "BULK", tracking: "BULK", cancellation_return: "NONE",
   },
   spartoo: {
     catalog: "BULK", stock: "BULK", price: "BULK",
