@@ -17336,6 +17336,47 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/pages-1223-it.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-23-schema-bra",
+      "kind": "schema",
+      "product_type": "BRA"
+    },
+    {
+      "id": "2026-12-23-it2-pages-preview1",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-it2.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-23-de-pages-preview1",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-de.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-23-fr-pages-preview1",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-fr.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-23-es-pages-preview1",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-es.json",
+      "err_len": 300
     }
   ]
 }
