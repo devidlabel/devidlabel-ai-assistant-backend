@@ -17181,6 +17181,91 @@
       "id": "2026-12-23-get-spartoo-feed-compare-r6",
       "kind": "get",
       "path": "/internal/marketplace/spartoo-feed?limit=300&after=eyJsYXN0X2lkIjoxMTcwODEyOTM0NTg3NywibGFzdF92YWx1ZSI6MTE3MDgxMjkzNDU4Nzd9&compare=1"
+    },
+    {
+      "id": "2026-12-23-schema-skirt",
+      "kind": "schema",
+      "product_type": "SKIRT"
+    },
+    {
+      "id": "2026-12-23-schema-dress",
+      "kind": "schema",
+      "product_type": "DRESS"
+    },
+    {
+      "id": "2026-12-23-schema-underpants",
+      "kind": "schema",
+      "product_type": "UNDERPANTS"
+    },
+    {
+      "id": "2026-12-23-schema-socks",
+      "kind": "schema",
+      "product_type": "SOCKS"
+    },
+    {
+      "id": "2026-12-23-schema-scarf",
+      "kind": "schema",
+      "product_type": "SCARF"
+    },
+    {
+      "id": "2026-12-23-schema-boot",
+      "kind": "schema",
+      "product_type": "BOOT"
+    },
+    {
+      "id": "2026-12-23-schema-sandal",
+      "kind": "schema",
+      "product_type": "SANDAL"
+    },
+    {
+      "id": "2026-12-23-schema-towel",
+      "kind": "schema",
+      "product_type": "TOWEL"
+    },
+    {
+      "id": "2026-12-23-schema-shoes",
+      "kind": "schema",
+      "product_type": "SHOES"
+    },
+    {
+      "id": "2026-12-23-schema-coat",
+      "kind": "schema",
+      "product_type": "COAT"
+    },
+    {
+      "id": "2026-12-23-schema-vest",
+      "kind": "schema",
+      "product_type": "VEST"
+    },
+    {
+      "id": "2026-12-23-schema-pants",
+      "kind": "schema",
+      "product_type": "PANTS"
+    },
+    {
+      "id": "2026-12-23-schema-shirt",
+      "kind": "schema",
+      "product_type": "SHIRT"
+    },
+    {
+      "id": "2026-12-23-schema-sweater",
+      "kind": "schema",
+      "product_type": "SWEATER"
+    },
+    {
+      "id": "2026-12-23-schema-sweatshirt",
+      "kind": "schema",
+      "product_type": "SWEATSHIRT"
+    },
+    {
+      "id": "2026-12-23-schema-swimwear",
+      "kind": "schema",
+      "product_type": "SWIMWEAR"
+    },
+    {
+      "id": "2026-12-23-schema-hat",
+      "kind": "schema",
+      "product_type": "HAT"
     }
   ]
 }
