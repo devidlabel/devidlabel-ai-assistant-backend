@@ -1,5 +1,6 @@
 import { shopifyGraphQL, resolveShopifyAdminAccessToken, type Env as ShopifyBaseEnv } from "./index.js";
 import { DEFAULT_SHOPIFY_API_VERSION } from "./shopify-app-config.js";
+import { fetchRepositoryFile } from "./mare-repository-file.js";
 
 type JsonObject = Record<string, unknown>;
 
@@ -9,6 +10,7 @@ type KVNamespaceLike = {
 };
 
 export type ShopifyMediaSeoEnv = ShopifyBaseEnv & {
+  GITHUB_OPERATIONS_TOKEN?: string;
   SHOPIFY_TOKENS_KV?: KVNamespaceLike;
   [key: string]: unknown;
 };
@@ -67,7 +69,6 @@ type MediaSeoRequest = {
 
 const BRIDGE_PATH = "/internal/shopify-media-seo-bridge";
 const REQUEST_PATH_PATTERN = /^ops\/shopify-media-seo-requests\/[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.json$/;
-const RAW_REPOSITORY_BASE = "https://raw.githubusercontent.com/devidlabel/devidlabel-ai-assistant-backend/main/";
 const MAX_REQUEST_BYTES = 32 * 1024;
 const PRODUCT_PAGE_SIZE = 250;
 const FILE_UPDATE_BATCH_SIZE = 10;
@@ -287,13 +288,10 @@ async function shopifyMediaWriteGraphQL<T>(env: ShopifyMediaSeoEnv, query: strin
   throw new Error(lastError);
 }
 
-async function fetchRequestText(requestPath: string): Promise<string> {
+async function fetchRequestText(env: { GITHUB_OPERATIONS_TOKEN?: string }, requestPath: string): Promise<string> {
   let lastStatus = 0;
   for (let attempt = 1; attempt <= 8; attempt += 1) {
-    const response = await fetch(`${RAW_REPOSITORY_BASE}${requestPath}`, {
-      headers: { Accept: "application/json", "User-Agent": "devid-shopify-media-seo/1.0" },
-      cf: { cacheTtl: 0, cacheEverything: false },
-    } as RequestInit);
+    const response = await fetchRepositoryFile(env, requestPath, "devid-shopify-media-seo/1.0");
     lastStatus = response.status;
     if (response.ok) return response.text();
     if (!RETRYABLE_FETCH_STATUSES.has(response.status) || attempt === 8) break;
@@ -302,9 +300,9 @@ async function fetchRequestText(requestPath: string): Promise<string> {
   throw new Error(`media_seo_request_fetch_failed_${lastStatus || "unknown"}`);
 }
 
-async function loadAuthorizedRequest(requestPath: string): Promise<{ request: MediaSeoRequest; request_hash: string }> {
+async function loadAuthorizedRequest(env: { GITHUB_OPERATIONS_TOKEN?: string }, requestPath: string): Promise<{ request: MediaSeoRequest; request_hash: string }> {
   if (!REQUEST_PATH_PATTERN.test(requestPath)) throw new Error("invalid_media_seo_request_path");
-  const text = await fetchRequestText(requestPath);
+  const text = await fetchRequestText(env, requestPath);
   if (new TextEncoder().encode(text).byteLength > MAX_REQUEST_BYTES) throw new Error("media_seo_request_too_large");
   let parsed: JsonObject;
   try { parsed = object(JSON.parse(text)); } catch { throw new Error("media_seo_request_invalid_json"); }
@@ -509,7 +507,7 @@ async function applyUpdates(updates: DesiredMediaUpdate[], env: ShopifyMediaSeoE
 }
 
 async function runAuthorizedRequest(requestPath: string, env: ShopifyMediaSeoEnv): Promise<JsonObject> {
-  const authorized = await loadAuthorizedRequest(requestPath);
+  const authorized = await loadAuthorizedRequest(env, requestPath);
   const request = authorized.request;
   const configured = Boolean(normalize(env.SHOPIFY_SHOP_DOMAIN) && env.SHOPIFY_TOKENS_KV);
   if (!configured) throw new Error("shopify_media_seo_not_configured");
