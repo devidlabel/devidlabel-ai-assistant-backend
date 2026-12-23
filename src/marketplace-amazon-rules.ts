@@ -1,6 +1,7 @@
 /**
  * What an Amazon offer should say, from Shopify data only: price, limits and quantity. Pure functions.
- * They reproduce the rules read from the Channable channels on 2026-12-22 (CHANNABLE-REGOLE-AMAZON-EU.md, points 1-12).
+ * They reproduce the rules read from the Channable channels on 2026-12-22 (CHANNABLE-REGOLE-AMAZON-EU.md, points 1-12),
+ * checked on 2026-12-23 against all live offers: every offer Channable manages has exactly this price.
  */
 export const AMAZON_MARKETS = ["IT", "DE", "FR", "ES"] as const;
 export type AmazonMarket = typeof AMAZON_MARKETS[number];
@@ -20,6 +21,8 @@ const amount = (v: string | null): number => {
 const CURRENT_SEASON = "autunno-inverno-2026-2027";
 const LIST_PRICE_VENDORS = /sprayground|mc2 saint barth|ralph lauren|goorin/i;
 const PLUS_TEN_VENDORS = /^(sprayground|mc2 saint barth)$/i;
+/** Own products have no season reduction: when the shop sells at list price, so does Amazon. */
+const OWN_BRAND = /^devid label$/i;
 
 export function amazonPrice(source: Pick<OfferSource, "price" | "compareAt" | "vendor" | "seasonHandle" | "seasonName">): OfferPrice | null {
   const price = amount(source.price), list = amount(source.compareAt);
@@ -28,7 +31,7 @@ export function amazonPrice(source: Pick<OfferSource, "price" | "compareAt" | "v
   if (/(Primavera \/ Estate|Autunno \/ Inverno)/.test(source.seasonName ?? "")) value = list * 0.9;
   if (source.seasonHandle === CURRENT_SEASON) value = list * 0.99;
   if (LIST_PRICE_VENDORS.test(source.vendor)) value = list;
-  if (price > 0 && !(list > price)) value = price;
+  if (price > 0 && (list < price || (list === price && OWN_BRAND.test(source.vendor.trim())))) value = price;
   if (!(value > 0)) value = price || list;
   value = round2(value);
   if (value < 50) value = round2(value * 1.08);

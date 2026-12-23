@@ -53,6 +53,7 @@ export type CutoverEnv = {
   MARKETPLACE_KILL_SWITCH?: string;
   MARKETPLACE_CHANNABLE_DISABLED?: string;
   MARKETPLACE_CANARY_KEYS?: string;
+  MARKETPLACE_AMAZON_ZERO_GUARD?: string;
   [key: string]: unknown;
 };
 
@@ -173,6 +174,16 @@ export function effectiveMode(config: CutoverConfig, channel: CutoverChannel): E
     configured_mode: configured, effective_mode: effective, writer_level: writer, clamp_reason: reason,
     channable_disabled_attested: attested, canary_items: config.canary_keys.get(key)?.size ?? 0,
   };
+}
+
+/**
+ * The one write allowed while Channable still owns a channel: setting to zero an Amazon quantity that does not exist in
+ * Shopify (src/marketplace-amazon-zero-guard.ts). "plan" only records what it would do. The kill switch stops it too.
+ */
+export function zeroGuardMode(env: CutoverEnv): "off" | "plan" | "on" {
+  const value = String(env.MARKETPLACE_AMAZON_ZERO_GUARD ?? "").trim().toLowerCase();
+  if (value !== "plan" && value !== "on") return "off";
+  return value === "on" && parseCutoverConfig(env).kill_switch ? "plan" : value;
 }
 
 export type WriteDecision = { allowed: boolean; mode: CutoverMode; reason: string };
@@ -353,7 +364,7 @@ export function cutoverReport(env: CutoverEnv, signals: CutoverSignals): Record<
   const count = (mode: CutoverMode) => channels.filter(c => c.effective_mode === mode).length;
   return {
     ok: true, read_only: true, provider_writes: 0,
-    kill_switch: config.kill_switch, config_errors: config.errors,
+    kill_switch: config.kill_switch, amazon_zero_guard: zeroGuardMode(env), config_errors: config.errors,
     summary: {
       channels: channels.length, channable: count("CHANNABLE"), shadow: count("SHADOW"),
       canary: count("CANARY"), live: count("LIVE"),

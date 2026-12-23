@@ -66,7 +66,7 @@ const channable = () => {
   const items = [...shop.products.keys()].map(n => {
     const v = [...shop.variants.values()].filter(x => x.n === n && x.inventoryQuantity > 0);
     if (!v.length) return "";
-    const lang = code => `<language><code>${code}</code><product_name><![CDATA[MODELLO ${n}]]></product_name><product_description><![CDATA[${code === "FR" && n === 101 ? "Description française" : `Descrizione ${n}`}]]></product_description><product_color><![CDATA[Nero]]></product_color><product_price>200.00</product_price><discount><startdate></startdate><stopdate></stopdate><price_discount>184.00</price_discount><rate></rate></discount></language>`;
+    const lang = code => `<language><code>${code}</code><product_name><![CDATA[MODELLO ${n}]]></product_name><product_description><![CDATA[${code === "FR" && n === 101 ? "Description française" : `Descrizione ${n}`}]]></product_description><product_color><![CDATA[]]></product_color><product_price>200.00</product_price><discount><startdate></startdate><stopdate></stopdate><price_discount>184.00</price_discount><rate></rate></discount></language>`;
     return `<product><color_id>38</color_id><product_name><![CDATA[MODELLO ${n}]]></product_name><product_sex>H</product_sex><product_style>9999</product_style><reference_partenaire>${n}</reference_partenaire><manufacturers_name><![CDATA[K-Way]]></manufacturers_name><languages>${["IT", "FR", "DE", "ES"].map(lang).join("")}</languages><size_list>${v.map(x => `<size><size_name>${x.title}</size_name><size_quantity>${x.inventoryQuantity}</size_quantity><size_reference>${x.id.split("/").pop()}</size_reference><ean>${x.barcode}</ean></size>`).join("")}</size_list><photos><url1>https://cdn.shopify.com/${n}-1.jpg</url1><url2>https://cdn.shopify.com/${n}-2.jpg</url2></photos></product>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<root><products>${items.join("\n")}</products></root>`;
@@ -187,6 +187,7 @@ add(140, ["M"], {updatedAt: "2026-12-23T16:40:00Z", psc1: {value: "Unisex"}, tag
 t = await tick(10);
 now = m.parseSpartooFeedXml(await (await m.handleSpartooFeedRequest(new Request(address), env)).text());
 equal([now.size, now.get("140").sex, now.get("140").style, now.get("140").name], [31, "M", "9999", "Aurora"], "gender, model name and category filled in");
+equal([now.get("140").languages.FR.color, now.get("102").languages.FR.color], ["Noir", ""], "the new product has its colour in French; the ones already online do not change");
 
 // ---- shrinking catalogue -------------------------------------------------------------------------------------------
 const hidden = [...shop.products.keys()].slice(0, 9);
@@ -253,7 +254,10 @@ const FW = {seasonHandle: "autunno-inverno-2026-2027", seasonName: "Autunno / In
 equal(price("180.00", "200.00", FW), {price: 198, min: 158.4, max: 257.4}, "current winter: list price -1%, limits 80% and 130%");
 equal(price("120.00", "200.00", {seasonHandle: "primavera-estate-2026", seasonName: "Primavera / Estate 2026"}).price, 180, "older seasons: list price -10%");
 equal(price("120.00", "200.00").price, 120, "no season: shop price");
-equal(price("200.00", "200.00", FW).price, 200, "no reduction on the shop: shop price");
+equal(price("200.00", "200.00", FW).price, 198, "season reduction also when the shop sells at list price (live parity)");
+equal(price("200.00", "200.00", {vendor: "Devid Label", ...FW}).price, 200, "own brand: shop price");
+equal(price("49.90", "49.90", {vendor: "Devid Label"}).price, 53.89, "own brand under 50: +8%");
+equal(price("200.00", "150.00", FW).price, 200, "a list price below the shop price is ignored");
 equal(price("200.00", null, FW).price, 200);
 equal(price("30.00", "40.00", FW).price, 42.77, "39.60 is under 50: +8%");
 equal(price("29.90", null).price, 32.29);

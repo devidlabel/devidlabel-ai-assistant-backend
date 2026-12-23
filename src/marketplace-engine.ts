@@ -1,6 +1,8 @@
 import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
+import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
+import { zeroGuardMode } from "./marketplace-cutover.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
 import { createEngineShopify, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
 import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
@@ -13,7 +15,8 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  * The marketplace engine: keeps a private copy of the sellable catalogue, builds the Spartoo feed from it, compares the
  * Amazon offers with it, and records everything in its own database. It runs on the five-minute heartbeat.
  *
- * It writes to its own storage only. Nothing here changes Shopify, Amazon, Spartoo or Channable.
+ * It writes to its own storage. The only thing it can change outside is taking to zero an Amazon quantity that does not
+ * exist in Shopify, and only when MARKETPLACE_AMAZON_ZERO_GUARD is "on".
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   AMAZON_SP_API_SELLER_ID?: string;
@@ -125,6 +128,14 @@ export const ENGINE_STEPS: readonly Step[] = [
     ready: c => catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
     run: async c => checkAmazonMarket(c.db, market, await (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchOf(c), c.now),
   })),
+  {
+    name: "amazon_zero_guard", everyMs: 15 * MINUTE, heavy: false, maxBackoffMs: 30 * MINUTE,
+    ready: c => zeroGuardMode(c.env) !== "off" && c.catalog !== null && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
+    run: c => runZeroGuard(c.db, c.env, {
+      query: createEngineShopify(c.env, c.deps).query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now,
+      sleep: c.deps.sleep ?? ((ms: number) => new Promise<void>(r => setTimeout(r, ms))), deadline: c.deadline, sweptAt: c.catalog!.swept_at,
+    }),
+  },
   {
     name: "shop_orders", everyMs: 10 * MINUTE, heavy: false, maxBackoffMs: 30 * MINUTE,
     run: c => syncShopOrders(c.db, createEngineShopify(c.env, c.deps).query, c.now, c.deadline),
