@@ -17377,6 +17377,60 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/pages-1223-es.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-23-x-de-as6",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-de-as6.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-x-de-as3",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-de-as3.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-x-fr-as6",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-fr-as6.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-x-fr-as4",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-fr-as4.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-x-de-conflict",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-de-conflict.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-x-fr-conflict",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-x-fr-conflict.json",
+      "err_len": 1500
     }
   ]
 }
