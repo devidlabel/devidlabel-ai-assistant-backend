@@ -66,6 +66,7 @@ const jeans = p("Jeans Grover Blu", "Jeans", "Jeans dritti in denim", {vendor: "
 equal([w32.attributes.bottoms_size[0], g(w32, "item_name").split(", ").pop(), w32.attributes.leg[0].style[0].value, g(w32, "fabric_wash")], [{size_system: "as4", size_class: "waist", waist_size: "numeric_32", marketplace_id: "A1RKKUPIHCS9HS"}, "W32", "Pierna recta", "Ver las fotos"], "inches are the same everywhere");
 const w32l34 = m.buildPage(jeans, [v("32", {origin: "TN", sku: "KWAY_X_32_L34"})], kway, "FR").items[0];
 equal([w32l34.attributes.bottoms_size[0].waist_size, w32l34.attributes.bottoms_size[0].inseam_size, g(w32l34, "item_name").split(", ").pop()], ["numeric_32", "numeric_34", "W32 L34"]);
+equal(g(w32l34, "fit_type"), "Regular", "Amazon wants a fit on every pair of trousers");
 // what is missing is never invented
 const plain = m.buildPage(p("Sneaker Cloud Latte", "Sneakers", "Sneaker da donna con suola in gomma"), [v("38 EU")], brand, "DE").items[0];
 equal([g(plain, "fabric_type"), g(plain, "leather_type"), g(plain, "sole_material"), g(plain, "lining_description"), plain.attributes.bullet_point.some(b => /MATERIAL/.test(b.value))], ["Siehe Etikett", "Nicht angegeben", "Gummi", "Siehe Etikett", false], "what our text does not say, the page does not say either");

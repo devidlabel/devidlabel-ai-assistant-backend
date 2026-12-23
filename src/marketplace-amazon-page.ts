@@ -243,7 +243,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   // From here on only what our text says or what the kind of product implies. Amazon insists on a few (tried on 2026-12-23
   // with one page per type): for those the page points to the pictures or gives the ordinary value, the others are left out.
   if (waterproof !== "not_water_resistant" || /^(?:BACKPACK|COAT|DRESS|PANTS|SCARF|SHIRT|SHOES|SANDAL|SWEATER|SWIMWEAR)$/.test(type)) common.water_resistance_level = v(waterproof);
-  const fit = /slim fit|vestibilità slim/i.test(all) ? "Slim" : /oversize|fit (?:leggermente )?over\b/i.test(all) ? "Oversize" : type === "SHIRT" || /vestibilità regolare|regular fit/i.test(all) ? w(TEXTS.regular) : null;
+  const fit = /slim fit|vestibilità slim/i.test(all) ? "Slim" : /oversize|fit (?:leggermente )?over\b/i.test(all) ? "Oversize" : /^(?:SHIRT|PANTS)$/.test(type) || /vestibilità regolar[ei]?|regular fit/i.test(all) ? w(TEXTS.regular) : null;
   if (fit && /COAT|SWEATSHIRT|SWEATER|SHIRT|PANTS|SHORTS|SKIRT|DRESS/.test(type)) common.fit_type = t(fit);
   if (/PANTS|SHORTS|SKIRT/.test(type) && type !== "UNDERPANTS") common.rise = nested("style", [/vita alta/i.test(all) ? ["Vita alta", "Hoher Bund", "Taille haute", "Talle alto"] : ["Vita media", "Mittlere Bundhöhe", "Taille normale", "Talle medio"]]);
   const HIGH: Words = ["Collo alto", "Stehkragen", "Col montant", "Cuello alto"], CREW: Words = ["Girocollo", "Rundhals", "Col rond", "Cuello redondo"];
