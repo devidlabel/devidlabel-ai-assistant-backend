@@ -135,7 +135,14 @@ export function firstColour(text: string): ColourName | null {
 }
 export const isColourWord = (word: string): boolean => COLOUR_WORDS.slice(0, PATTERN_AT).some(([re]) => re.test(word));
 /** Words that say a colour belongs to a part, or to what the product is worn with: "con profili panna", "scritta rossa". */
-const A_PART = /(?:profil|dettagl|bord|scritt|ricam|stamp|logo|insert|foder|intern|suol|manic|tracoll|cucitur|impuntur|\bzip|cernier|botton|lacc|pois|patch|accent|contrast|\bfilo\b|fiocc|cintur|collett|polsin|etichett|grafic|frasi?\b|abbina|indoss|\bcon (?:un |i |il |la |le )?(?:jeans|denim|pantalon|gonn|camici|stival|sandal|top|capi))[^.\n]{0,28}$/i;
+const A_PART = /(?:profil|dettagl|bord|scritt|ricam|stamp|logo|insert|foder|intern|suol|manic|tracoll|cucitur|impuntur|finitur|\bzip|cernier|botton|lacc|pois|patch|accent|contrast|\bfilo\b|fiocc|cintur|collett|polsin|etichett|grafic|frasi?\b|abbina|indoss|\bcon (?:un |i |il |la |le )?(?:jeans|denim|pantalon|gonn|camici|stival|sandal|top|capi))[^.\n]{0,28}$/i;
+/** "Colore: panna", "nei toni del marrone", "color bianco panna": what the text states about the product, not about a trim. */
+export function colourStated(text: string): ColourName | null {
+  const label = firstColour(/\bcolore\s*:\s*([^\n.;]{3,60})/i.exec(text)?.[1] ?? "");
+  if (label) return label;
+  for (const m of text.matchAll(/\b(?:ne[il] ton[io] del(?:la)?|color)\s+([^\n.;,]{3,30})/gi)) if (!A_PART.test(text.slice(Math.max(0, m.index - 45), m.index))) { const said = firstColour(m[1]); if (said) return said; }
+  return null;
+}
 /** The colour the first lines of the text give the product itself; two joined ("bianco e blu") are a mix. */
 export function colourSaid(text: string): ColourName | null {
   const found = COLOUR_WORDS.slice(0, PATTERN_AT).flatMap(([re, name]) => [...text.matchAll(new RegExp(re.source, "gi"))].map(m => ({ at: m.index, end: m.index + m[0].length, name })))
