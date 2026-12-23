@@ -1,7 +1,7 @@
 import { cutoverReport, readSignals, type CutoverEnv } from "./marketplace-cutover.js";
 import { readSpartooOrders, spartooConfigured, spartooHourlyLimits, summarizeSpartooOrders, type SpartooEnv } from "./marketplace-spartoo.js";
 import {
-  buildSpartooFeed, compareSpartooFeeds, parseSpartooFeedXml, parsedFromItems, renderSpartooFeedXml, styleMapFromParsed,
+  buildSpartooFeed, compareSpartooFeeds, gidNumber, parseSpartooFeedXml, parsedFromItems, referenceInIdRange, renderSpartooFeedXml, styleMapFromParsed,
   type ParsedProduct, type SourceProduct,
 } from "./marketplace-spartoo-feed.js";
 
@@ -155,17 +155,25 @@ async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverR
   try {
     const fetchImpl = deps.fetchImpl ?? fetch;
     const reference = compare ? await readChannableFeed(env, fetchImpl) : null;
-    const read = await deps.readFeedProducts(env, { limit, after, budgetMs: 240_000 });
+    const read = await deps.readFeedProducts(env, { limit, after, budgetMs: 120_000 });
     const built = buildSpartooFeed(read.products, { styleByReference: reference ? styleMapFromParsed(reference) : undefined });
     if (format === "xml") {
       return new Response(renderSpartooFeedXml(built.items), { status: 200, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "no-store" } });
     }
     const sizes = built.items.reduce((sum, item) => sum + item.sizes.length, 0);
+    // A truncated read covers a contiguous range of product ids (ordered by id): compare only the reference products in that range.
+    let partial: { comparison: ReturnType<typeof compareSpartooFeeds>; scope: Record<string, unknown> } | null = null;
+    if (reference && read.truncated && read.products.length > 0) {
+      const ids = read.products.map(p => Number(gidNumber(p.id))).filter(Number.isSafeInteger);
+      const minId = after === null ? 0 : Math.min(...ids), maxId = Math.max(...ids);
+      const inRange = referenceInIdRange(reference, minId, maxId);
+      partial = { comparison: compareSpartooFeeds(parsedFromItems(built.items), inRange), scope: { partial: true, product_id_min: minId, product_id_max: maxId, reference_products_in_range: inRange.size } };
+    }
     return json({
       ...base, products_read: read.products.length, pages: read.pages, truncated: read.truncated, next_cursor: read.nextCursor,
       feed: { products: built.items.length, sizes, excluded: built.excluded, issues: built.issues },
-      comparison: reference && !read.truncated ? compareSpartooFeeds(parsedFromItems(built.items), reference) : null,
-      comparison_note: reference && read.truncated ? "partial_read_comparison_skipped" : undefined,
+      comparison: reference && !read.truncated ? compareSpartooFeeds(parsedFromItems(built.items), reference) : partial?.comparison ?? null,
+      comparison_scope: partial?.scope,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "";

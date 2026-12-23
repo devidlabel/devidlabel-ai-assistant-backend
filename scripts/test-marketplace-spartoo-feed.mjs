@@ -189,7 +189,7 @@ equal((await routes.handleMarketplaceCutoverRequest(request("/internal/marketpla
 const plain = await (await call("/internal/marketplace/spartoo-feed")).json();
 equal([plain.ok, plain.read_only, plain.provider_writes, plain.shopify_writes, plain.channable_feed_configured], [true, true, 0, 0, false]);
 equal([plain.products_read, plain.feed.products, plain.feed.sizes, plain.comparison], [2, 2, 3, null]);
-equal(readFeedProducts.last, {limit: 2000, after: null, budgetMs: 240_000});
+equal(readFeedProducts.last, {limit: 2000, after: null, budgetMs: 120_000});
 equal((await call("/internal/marketplace/spartoo-feed", env, {readFeedProducts: undefined})).status, 503);
 for (const bad of ["?limit=0", "?limit=2001", "?limit=x", "?after=" + encodeURIComponent("<script>"), "?format=csv", "?format=xml&limit=51"])
   equal((await call("/internal/marketplace/spartoo-feed" + bad)).status, 400, bad);
@@ -211,7 +211,32 @@ equal(channableFetch.urls, [SECRET_URL]);
 const partial = await (await call("/internal/marketplace/spartoo-feed?compare=1", withSecret, {
   readFeedProducts: async () => ({products: [product()], pages: 1, truncated: true, nextCursor: "abc"}),
 })).json();
-equal([partial.truncated, partial.next_cursor, partial.comparison, partial.comparison_note], [true, "abc", null, "partial_read_comparison_skipped"]);
+equal([partial.truncated, partial.next_cursor, partial.comparison_scope], [true, "abc", {partial: true, product_id_min: 0, product_id_max: 10426189119829, reference_products_in_range: 2}]);
+equal([partial.comparison.ours, partial.comparison.reference_feed, partial.comparison.both, partial.comparison.only_reference.count], [1, 2, 1, 1], "a partial read compares only the reference products in the read id range");
+const partialLater = await (await call("/internal/marketplace/spartoo-feed?compare=1&after=abc", withSecret, {
+  readFeedProducts: async () => ({products: [product()], pages: 1, truncated: true, nextCursor: "def"}),
+})).json();
+equal([partialLater.comparison_scope.product_id_min, partialLater.comparison_scope.product_id_max, partialLater.comparison_scope.reference_products_in_range], [10426189119829, 10426189119829, 1], "with a cursor the range starts at the first product read");
+
+// ---- throttle retry and id range ------------------------------------------------
+{
+  let clockMs = 0; const slept = [];
+  const opts = (extra = {}) => ({sleep: async ms => {slept.push(ms); clockMs += ms;}, now: () => clockMs, deadline: 60_000, ...extra});
+  let n = 0;
+  equal(await f.withThrottleRetry(async () => { if (++n < 3) throw new Error("shopify_lookup_query_error:Throttled"); return "ok"; }, opts()), "ok");
+  equal([n, slept], [3, [2500, 2500]], "waits and retries while Shopify says Throttled");
+  n = 0; slept.length = 0;
+  await assert.rejects(f.withThrottleRetry(async () => { n++; throw new Error("shopify_lookup_query_error:Field 'x' doesn't exist"); }, opts())); checks++;
+  equal([n, slept], [1, []], "other query errors are never retried");
+  n = 0;
+  await assert.rejects(f.withThrottleRetry(async () => { n++; throw new Error("Throttled"); }, opts({maxRetries: 2}))); checks++;
+  equal(n, 3, "gives up after the retry limit");
+  n = 0; clockMs = 59_000;
+  await assert.rejects(f.withThrottleRetry(async () => { n++; throw new Error("Throttled"); }, opts())); checks++;
+  equal(n, 1, "does not wait past the deadline");
+  const ref = new Map([["5", {}], ["10", {}], ["20", {}], ["abc", {}], ["99999999999999999999", {}]]);
+  equal([...f.referenceInIdRange(ref, 6, 20).keys()], ["10", "20"]);
+}
 
 const fail = await call("/internal/marketplace/spartoo-feed?compare=1", withSecret, {fetchImpl: async () => {throw new Error(SECRET_URL);}});
 const failText = await fail.text();
