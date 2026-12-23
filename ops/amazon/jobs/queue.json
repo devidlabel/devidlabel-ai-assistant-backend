@@ -17121,6 +17121,11 @@
       "id": "2026-12-22-get-spartoo-orders-probe-after460",
       "kind": "get",
       "path": "/internal/marketplace/spartoo?probe=orders&hours=48"
+    },
+    {
+      "id": "2026-12-23-get-spartoo-feed-compare",
+      "kind": "get",
+      "path": "/internal/marketplace/spartoo-feed?limit=2000&compare=1"
     }
   ]
 }
