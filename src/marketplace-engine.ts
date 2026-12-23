@@ -2,6 +2,7 @@ import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
+import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
 import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
@@ -59,7 +60,9 @@ type Step = {
   run: (context: StepContext) => Promise<unknown>;
 };
 
-const fetchOf = (c: StepContext) => c.deps.fetchImpl ?? fetch;
+// A plain function, not the global itself: Workers refuse fetch when it is called as a property of another object.
+const workerFetch: typeof fetch = (input, init) => fetch(input, init);
+const fetchOf = (c: StepContext) => c.deps.fetchImpl ?? workerFetch;
 const sleepOf = (c: StepContext) => c.deps.sleep ?? ((ms: number) => new Promise<void>(r => setTimeout(r, ms)));
 /** A picture is good enough to raise or close alerts only if it was refreshed recently. */
 async function freshStep(c: StepContext, name: string, withinMs: number): Promise<boolean> {
@@ -190,6 +193,11 @@ export const ENGINE_STEPS: readonly Step[] = [
   {
     name: "amazon_orders", everyMs: HOUR, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => syncAmazonOrders(c.db, c.env, c.now, 5, c.deps.readAmazonOrders),
+  },
+  {
+    // Amounts and parcels of the same orders, still without any buyer data: the base for creating them ourselves.
+    name: "amazon_order_facts", everyMs: HOUR, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => syncAmazonOrderFacts(c.db, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now }),
   },
   {
     name: "watch_orders", everyMs: 30 * MINUTE, heavy: false, ready: c => freshStep(c, "shop_orders", HOUR),

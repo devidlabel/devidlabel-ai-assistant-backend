@@ -4,7 +4,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
-  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-tracking-links.ts';
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-tracking-links.ts';
   export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
@@ -13,6 +13,8 @@ let checks = 0;
 const equal = (actual, expected, message) => {assert.deepEqual(actual, expected, message); checks++;};
 const check = (value, message) => {assert(value, message); checks++;};
 const NOW = Date.parse("2026-12-23T15:00:00Z");
+// Cloudflare refuses fetch when it is called as a property of another object: every network double checks it.
+const strict = f => function (...args) { if (this !== undefined) throw new TypeError("Illegal invocation"); return f(...args); };
 const newDb = async () => { const db = memoryD1(); await m.ensureEngineSchema(db); return db; };
 const flows = (modes, off = [], canary = {}) => ({SPARTOO_PARTNER_ID: "partner-fixture-1234", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", MARKETPLACE_CUTOVER_MODES: JSON.stringify(modes), MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(off), MARKETPLACE_CANARY_KEYS: JSON.stringify(canary)});
 
@@ -66,7 +68,7 @@ const spartoo = async (input, init) => {
   if (url.pathname.endsWith("xml_export_orders.php")) return new Response(answer(orders.filter(o => o[0] === body.oID).map(o => order(o[0], o[1]))));
   return new Response("<root><statut><id>1</id><description>ok</description></statut></root>");
 };
-const deps = {fetchImpl: spartoo, now: () => NOW, createOrder: async input => { if (failCreate) throw new Error(failCreate); created.push(input); return {id: "gid://shopify/Order/" + created.length, name: "#" + (97000 + created.length)}; }, findOrder: async id => existing[id] ?? null};
+const deps = {fetchImpl: strict(spartoo), now: () => NOW, createOrder: async input => { if (failCreate) throw new Error(failCreate); created.push(input); return {id: "gid://shopify/Order/" + created.length, name: "#" + (97000 + created.length)}; }, findOrder: async id => existing[id] ?? null};
 const reset = () => { calls = []; created = []; existing = {}; failCreate = null; };
 reset(); orders = [["2000A", {}], ["2000B", {status: 2}]];
 let db = await newDb(); await seed(db, [["2000A", "FR", "11"], ["2000B", "IT", "2"], ["2000C", "FR", "3"]]);
@@ -104,7 +106,7 @@ equal((await m.importSpartooOrders(db, open, deps)).waiting, 0, "already in Shop
 
 // ---- creating in Shopify ---------------------------------------------------------------------------------------------------
 let shopifyAnswer; const shopifyCalls = [];
-const shop = {fetchImpl: async (url, init) => { shopifyCalls.push([String(url), JSON.parse(init.body)]); return Response.json(shopifyAnswer); }, token: async () => "t"};
+const shop = {fetchImpl: strict(async (url, init) => { shopifyCalls.push([String(url), JSON.parse(init.body)]); return Response.json(shopifyAnswer); }), token: async () => "t"};
 shopifyAnswer = {data: {orderCreate: {order: {id: "gid://shopify/Order/9", name: "#9"}, userErrors: []}}};
 equal(await m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, plan.input, shop), {id: "gid://shopify/Order/9", name: "#9"});
 check(shopifyCalls[0][1].query.includes("orderCreate(") && !/(orderUpdate|Delete|Cancel)/.test(shopifyCalls[0][1].query));
@@ -133,7 +135,7 @@ await m.rememberFeedSizes(db, [{reference: "1", sizes: [{reference: "11", quanti
 equal((await m.stockChanges(db)).map(c => ({...c})), [{variant_id: "12", product_id: "1", qty: 0}, {variant_id: "13", product_id: "1", qty: 5}], "sold out and restocked; the unchanged one is not sent");
 const stockCalls = [];
 let stockReply = code => `<catalogue><products><product><reference_partenaire>1</reference_partenaire><size_list><size><size_reference>12</size_reference><errors>${code}</errors></size><size><size_reference>13</size_reference><errors>-31</errors></size></size_list></product></products></catalogue>`;
-const stockFetch = async (input, init) => { stockCalls.push([String(input), new URLSearchParams(String(init.body)).get("xml")]); return new Response(stockReply(1)); };
+const stockFetch = strict(async (input, init) => { stockCalls.push([String(input), new URLSearchParams(String(init.body)).get("xml")]); return new Response(stockReply(1)); });
 let pushed = await m.pushSpartooStock(db, flows({}), stockFetch, () => NOW);
 equal([pushed.changes, pushed.would_send, stockCalls.length], [2, 2, 0]);
 pushed = await m.pushSpartooStock(db, open, stockFetch, () => NOW);
@@ -156,7 +158,7 @@ const amazonFetch = async (input, init = {}) => {
   if (url.hostname.endsWith("amazonaws.com")) return new Response("");
   return Response.json({feedId: "feed-1"}, {status: 202});
 };
-const adeps = {token: async () => "amz-token", fetchImpl: amazonFetch, now: () => NOW};
+const adeps = {token: async () => "amz-token", fetchImpl: strict(amazonFetch), now: () => NOW};
 let offers = await m.syncAmazonOffers(db, flows({}), "ES", adeps);
 equal([offers.differences, offers.would_send, offers.feed, amazonCalls.length], [{qty: 2, price: 1}, 3, null, 0], "closed: differences counted, nothing sent");
 offers = await m.syncAmazonOffers(db, flows({"amazon:ES:stock": "CANARY"}, [], {"amazon:ES:stock": ["C"]}), "ES", adeps);
@@ -198,7 +200,7 @@ const issueFetch = async (url, init) => {
   if (url.includes("LOST")) return Response.json({errors: []}, {status: 404});
   return Response.json({summaries: [{marketplaceId: "A1PA6795UKMFR9", status: ["DISCOVERABLE"]}], issues: [{code: "1", severity: "WARNING", message: "poco importante"}, issue]});
 };
-const ddeps = {token: async () => "t", fetchImpl: issueFetch, now: () => NOW, sleep: async () => {}, deadline: NOW + 1e6};
+const ddeps = {token: async () => "t", fetchImpl: strict(issueFetch), now: () => NOW, sleep: async () => {}, deadline: NOW + 1e6};
 equal(await m.diagnoseAmazonOffers(db, flows({}), ddeps), {read: 3, left: 0, failed: 0, stopped: null});
 equal(reads.map(r => r[1]), ["DEAR", "LOST", "CHEAP"], "the most valuable goods first, only blocked offers");
 check(reads.every(r => r[0] === "GET" && r[2] === "A1PA6795UKMFR9" && r[3] === "summaries,issues"));
@@ -235,4 +237,24 @@ await m.updateShopifyTracking({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, {f
 equal(shopifyCalls[0][1].variables, {fulfillmentId: "gid://shopify/Fulfillment/1", trackingInfoInput: {company: "BRT", number: "179283134389745", url: "https://services.brt.it/it/tracking?CD=179283134389745"}, notifyCustomer: false});
 shopifyAnswer = {data: null, errors: [{message: "Access denied for fulfillmentTrackingInfoUpdate field.", extensions: {code: "ACCESS_DENIED"}}]};
 await assert.rejects(m.updateShopifyTracking({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, {fulfillmentId: "1", company: "BRT", number: "1", url: "https://x", email: false}, shop), /shopify_tracking_refused:permission_missing/); checks++;
+
+// ======== Amazon orders without personal data ============================================================================================
+const amazonOrder = {orderId: "408-1", createdTime: "2026-12-22T10:00:00Z", salesChannel: {marketplaceId: "APJ6JRA9NG5V4", channelName: "AMAZON"}, fulfillment: {fulfillmentStatus: "SHIPPED"},
+  buyer: {buyerName: "Zoé PERSONA", buyerEmail: "zoe@example.test"}, recipient: {deliveryAddress: {name: "Zoé PERSONA", addressLine1: "1 rue Finta", postalCode: "69001"}},
+  proceeds: {grandTotal: {amount: "97.90", currencyCode: "EUR"}, note: "Zoé PERSONA"}, packages: [{carrier: "BRT", trackingNumber: "179283134389745", packageStatus: {status: "IN_TRANSIT"}, shipTime: "2026-12-22T15:00:00Z"}],
+  orderItems: [{orderItemId: "1", quantityOrdered: 1, product: {sellerSku: "SPR_1", title: "Zaino", price: {unitPrice: {amount: "97.90", currencyCode: "EUR"}}}, proceeds: {breakdowns: [{type: "SHIPPING", subtotal: {amount: 0, currencyCode: "EUR"}}]}}]};
+const facts = m.orderFacts(amazonOrder);
+equal([facts.order_id, facts.market, facts.status], ["408-1", "IT", "SHIPPED"]);
+check(!/PERSONA|example\.test|Finta|69001/.test(facts.facts), "buyer and address are left out even if Amazon sent them");
+equal(JSON.parse(facts.facts).proceeds, {grandTotal: {amount: "97.90", currencyCode: "EUR"}, note: null});
+equal(JSON.parse(facts.facts).items, [{id: "1", sku: "SPR_1", qty: 1, price: {unitPrice: {amount: "97.90", currencyCode: "EUR"}}, proceeds: {breakdowns: [{type: "SHIPPING", subtotal: {amount: 0, currencyCode: "EUR"}}]}}]);
+equal(JSON.parse(facts.facts).parcels, [{carrier: "BRT", tracking: "179283134389745", status: "IN_TRANSIT", shipped: "2026-12-22T15:00:00Z"}]);
+db = await newDb();
+const asked = []; let ordersStatus = 200;
+const ordersFetch = async url => { asked.push(new URL(url).searchParams); return ordersStatus === 200 ? Response.json({orders: [amazonOrder], pagination: asked.length === 1 ? {nextToken: "n1"} : {}}) : Response.json({errors: [{code: "Unauthorized", message: "Zoé"}]}, {status: ordersStatus}); };
+const fdeps = {token: async () => "t", fetchImpl: strict(ordersFetch), now: () => NOW};
+equal(await m.syncAmazonOrderFacts(db, fdeps), {orders: 2, complete: true, with_proceeds: 2, with_parcels: 2});
+equal([asked[0].get("includedData"), asked[1].get("paginationToken"), db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_order_facts").get().n], ["FULFILLMENT,PROCEEDS,PACKAGES", "n1", 1], "buyer and recipient are never asked for");
+ordersStatus = 403;
+await assert.rejects(m.syncAmazonOrderFacts(db, fdeps), /amazon_order_facts_http_403_Unauthorized$/); checks++;
 console.log(`marketplace writers: ${checks} checks passed`);

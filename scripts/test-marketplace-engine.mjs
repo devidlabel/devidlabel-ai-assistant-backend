@@ -112,7 +112,7 @@ const log = [];
 const deps = {fetchImpl, now: () => clock, sleep: async ms => {clock += ms;}, amazonToken: async () => "amz-fixture", log: e => log.push(e)};
 const db = env.MARE_MARKETPLACE_DB;
 const tick = async (minutes = 5) => { clock += minutes * 60_000; return m.runMarketplaceEngine(env, deps); };
-const WATCHERS = new Set(["shop_orders", "spartoo_orders", "amazon_orders", "watch_orders", "watch_engine"]);
+const WATCHERS = new Set(["shop_orders", "spartoo_orders", "amazon_orders", "amazon_order_facts", "amazon_diagnosis", "tracking_links", "watch_orders", "watch_engine"]);
 const names = t => t.steps.filter(s => !WATCHERS.has(s.name)).map(s => s.name + (s.ok ? "" : "!"));
 const watchers = t => t.steps.filter(s => WATCHERS.has(s.name)).map(s => s.name + (s.ok ? "" : "!"));
 const row = (sql, ...v) => db.prepare(sql).bind(...v).first();

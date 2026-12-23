@@ -43,13 +43,13 @@ export async function diagnoseAmazonOffers(
   if (todo.length === 0) return run;
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
   if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
-  const token = await deps.token(), until = Math.min(deps.deadline, started + RUN_MS);
+  const token = await deps.token(), until = Math.min(deps.deadline, started + RUN_MS), { fetchImpl } = deps;
   for (const item of todo.slice(0, PER_RUN)) {
     if (deps.now() >= until) { run.stopped = "time_over"; break; }
     const id = AMAZON_EU_MARKETPLACES[item.market];
     let status = 0, body: Record<string, unknown> = {};
     try {
-      const response = await deps.fetchImpl(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${id}&includedData=summaries,issues&issueLocale=it_IT`, {
+      const response = await fetchImpl(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${id}&includedData=summaries,issues&issueLocale=it_IT`, {
         headers: { "x-amz-access-token": token, Accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(20_000),
       });
       status = response.status;
