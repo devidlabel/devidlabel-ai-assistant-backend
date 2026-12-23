@@ -17572,6 +17572,42 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/pages-1223-y-de-words.json",
       "err_len": 900
+    },
+    {
+      "id": "2026-12-23-z-it",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-z-it.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-z-de",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-z-de.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-z-fr",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-z-fr.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-z-es",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-z-es.json",
+      "err_len": 700
     }
   ]
 }
