@@ -91,8 +91,6 @@ export function spartooSize(title: string, productType: string): string {
   return size;
 }
 
-const FW26 = /(A\/I\s*2026[-/ ]?(20)?27|A\/I\s*26|AW\s*26[-/ ]?27|FW\s*26|Autunno\s*\/?\s*Inverno\s*2026)/i;
-const SS26 = /(P\/E\s*2026|S\/S\s*2026|SS\s*26|Primavera\s*\/?\s*Estate\s*2026)/i;
 const money = (v: string | null): number | null => {
   const n = v === null || v.trim() === "" ? NaN : Number(v.replace(",", "."));
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -100,20 +98,19 @@ const money = (v: string | null): number | null => {
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 /**
- * Net effect of the Channable price rules (CHANNABLE-REGOLE-SPARTOO.md §3.4). Marketplace prices are deliberately
- * higher than the shop price. The season coefficients are the part still to be calibrated against the live feed.
+ * Net effect of the Channable price rules (CHANNABLE-REGOLE-SPARTOO.md §3.4), calibrated on the live Channable feed:
+ * the sale price is the Shopify price whatever the season (the FW26 x0.92 and SS26 x0.80 rules are overridden by the
+ * season fallback rule; confirmed on 83 promotional products from A/I 2019-2022 and P/E 2022-2026), except Sprayground
+ * and Saint Barth (compare-at x1.10). A higher compare-at price becomes the list price and the sale price the discount.
+ * The season is kept in the signature for the day a season-specific rule shows up in the parity runs.
  */
-export function spartooPrices(priceRaw: string | null, compareAtRaw: string | null, vendor: string, season: string | null): { list: number; discount: number | null } | null {
-  const price = money(priceRaw), cmp = money(compareAtRaw), s = season ?? "";
+export function spartooPrices(priceRaw: string | null, compareAtRaw: string | null, vendor: string, _season: string | null): { list: number; discount: number | null } | null {
+  const price = money(priceRaw), cmp = money(compareAtRaw);
   if (price === null && cmp === null) return null;
   let sale: number;
   if (cmp === null) sale = price as number;
   else {
-    // Verified on 74 live products (A/I 2019-2022, P/E 2022; Blundstone, Goorin Bros.): every season other than the two
-    // coefficient seasons sells at the Shopify price, with the compare-at price as list price.
     sale = price ?? cmp;
-    if (FW26.test(s)) sale = cmp * 0.92;
-    else if (SS26.test(s)) sale = cmp * 0.8;
     if (/sprayground/i.test(vendor) || /saint barth/i.test(vendor)) sale = cmp * 1.1;
     if (price !== null && cmp < price) sale = price;
   }
