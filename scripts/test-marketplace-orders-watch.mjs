@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import {build} from "esbuild";
+import {memoryD1} from "./lib/d1-memory.mjs";
+
+// Synthetic orders only: no network, no customer, no secret.
+const built = await build({stdin: {contents: `
+  export * from './src/marketplace-orders-sync.ts'; export * from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-working-time.ts';
+  export {ensureEngineSchema, readState} from './src/marketplace-engine-store.ts'; export {SPARTOO_WS_HOSTS} from './src/marketplace-spartoo.ts';`, resolveDir: process.cwd(), loader: "ts"},
+  bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
+const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
+let checks = 0;
+const equal = (actual, expected, message) => {assert.deepEqual(actual, expected, message); checks++;};
+const check = (value, message) => {assert(value, message); checks++;};
+const rejects = async (promise, pattern, message) => {await assert.rejects(promise, pattern, message); checks++;};
+const at = iso => Date.parse(iso);
+
+// ---- working time -------------------------------------------------------------------------------------
+equal([m.isWorkingDay(at("2026-12-23T12:00:00+01:00")), m.isWorkingDay(at("2026-12-25T12:00:00+01:00")), m.isWorkingDay(at("2026-12-26T12:00:00+01:00")), m.isWorkingDay(at("2026-12-27T12:00:00+01:00")), m.isWorkingDay(at("2026-12-28T12:00:00+01:00"))], [true, false, false, false, true]);
+equal(m.workingHours(at("2026-12-23T10:00:00+01:00"), at("2026-12-24T10:00:00+01:00")), 24);
+equal(m.workingHours(at("2026-12-24T12:00:00+01:00"), at("2026-12-28T12:00:00+01:00")), 24, "Christmas and the weekend do not count");
+equal(m.workingHours(at("2026-12-28T12:00:00+01:00"), at("2026-12-24T12:00:00+01:00")), 0);
+
+// ---- Shopify order -> stored row -------------------------------------------------------------------------
+const NOW = at("2026-12-23T15:00:00Z");
+const node = (n, over = {}) => ({
+  id: `gid://shopify/Order/${n}`, name: `#${n}`, createdAt: "2026-12-21T09:00:00Z", updatedAt: "2026-12-21T10:00:00Z", cancelledAt: null, sourceName: "amazon", tags: ["Amazon IT", "packlink_pending"],
+  displayFinancialStatus: "PAID", displayFulfillmentStatus: "FULFILLED", customAttributes: [{key: "Amazon Order ID", value: `403-${n}`}], totalPriceSet: {shopMoney: {amount: "97.9"}},
+  totalRefundedSet: {shopMoney: {amount: "0.0"}}, shippingAddress: {countryCodeV2: "IT"}, refunds: [], lineItems: {nodes: [{sku: "AB_1", quantity: 1, variant: {id: "gid://shopify/ProductVariant/1"}}]},
+  fulfillments: [{status: "SUCCESS", createdAt: "2026-12-21T11:00:00Z", displayStatus: "IN_TRANSIT", inTransitAt: "2026-12-21T20:00:00Z", deliveredAt: null, trackingInfo: [{company: "brt", number: "179000"}]}], ...over,
+});
+const stored = m.shopOrderRow(node(1));
+equal([stored.market, stored.channel_order_id, stored.carrier, stored.tracking, stored.parcel, stored.units, stored.unlinked_lines, stored.total], ["IT", "403-1", "brt", "179000", "IN_TRANSIT", 1, 0, 97.9]);
+equal(m.shopOrderRow(node(2, {sourceName: "spartoo", tags: ["packlink_pending"], customAttributes: [{key: "Spartoo Order ID", value: "2000"}], shippingAddress: {countryCodeV2: "FR"}})).market, "FR", "Spartoo has no market tag: the country");
+equal(m.shopOrderRow(node(3, {fulfillments: [{status: "CANCELLED", createdAt: "2026-12-22T00:00:00Z", displayStatus: "CANCELED", inTransitAt: null, deliveredAt: null, trackingInfo: [{company: "x", number: "1"}]}, ...node(3).fulfillments]})).tracking, "179000", "a cancelled parcel does not hide the good one");
+equal(m.shopOrderRow(node(4, {fulfillments: [], lineItems: {nodes: [{sku: null, quantity: 1, variant: null}]}})).unlinked_lines, 1);
+check(!/name|address|email|phone/i.test(Object.keys(stored).filter(k => k !== "name").join()), "no personal fields");
+
+// ---- incremental read ---------------------------------------------------------------------------------------
+const db = memoryD1();
+await m.ensureEngineSchema(db);
+let shop = [node(10), node(11), node(12, {updatedAt: "2026-12-22T10:00:00Z"}), node(13, {sourceName: "web"})];
+const asked = [];
+const query = async (_document, variables) => {
+  asked.push(variables.query);
+  const from = variables.after ? Number(variables.after) : 0, page = shop.slice(from, from + 2);
+  return {orders: {pageInfo: {hasNextPage: from + 2 < shop.length, endCursor: String(from + 2)}, nodes: page}};
+};
+equal(await m.syncShopOrders(db, query, () => NOW, NOW + 60_000), {read: 3, complete: true}, "web orders are ignored");
+check(asked[0].includes("2026-11-08") && asked[0].includes("source_name:spartoo"), "first read: 45 days");
+equal((await m.readState(db, "shop_orders")).updated_at, at("2026-12-22T10:00:00Z"));
+shop = [node(12, {updatedAt: "2026-12-23T09:00:00Z", fulfillments: [{...node(12).fulfillments[0], displayStatus: "DELIVERED", deliveredAt: "2026-12-23T09:00:00Z"}]})];
+await m.syncShopOrders(db, query, () => NOW, NOW + 60_000);
+check(asked.at(-1).includes("2026-12-22T09:50:00.000Z"), "then only what changed, with ten minutes of overlap");
+equal(db.raw.prepare("SELECT parcel, delivered_at FROM shop_orders WHERE name = '#12'").get().parcel, "DELIVERED");
+
+// ---- Spartoo: four hosts ---------------------------------------------------------------------------------------
+const PARTNER = "partner-fixture-1234";
+const order = (id, status) => `<order><orders_id>${id}</orders_id><orders_status_id>${status}</orders_status_id><orders_status_name>stato</orders_status_name><date_purchased>2026-12-20 10:00:00</date_purchased><last_modified>2026-12-21 10:00:00</last_modified><order_total>99.5</order_total><customers><name>MAI</name></customers><delivery><delivery_name>MAI LEGGERE</delivery_name><delivery_country>FR</delivery_country></delivery><products><product><products_reference>101</products_reference><products_size_reference>1010</products_size_reference><products_size>M</products_size><products_qty>1</products_qty><products_price_unit>99.5</products_price_unit></product></products></order>`;
+const calls = [];
+let down = new Set(["sws.spartoo.es"]);
+const fetchImpl = async (input, init) => {
+  const url = new URL(String(input)), body = new URLSearchParams(String(init.body));
+  calls.push({host: url.hostname, path: url.pathname, body: Object.fromEntries(body), redirect: init.redirect});
+  if (down.has(url.hostname)) return new Response("no", {status: 500});
+  const own = {"sws.spartoo.it": [["900", 3]], "sws.spartoo.com": [["901", 2], ["902", 3]], "sws.spartoo.de": []}[url.hostname];
+  return new Response(`<?xml version="1.0"?><root><errors/><orders>${own.map(o => order(...o)).join("")}</orders></root>`);
+};
+const env = {SPARTOO_PARTNER_ID: PARTNER};
+let result = await m.syncSpartooOrders(db, env, fetchImpl, () => NOW);
+equal([result.IT.orders, result.FR.orders, result.DE.orders, result.ES.error], [1, 2, 0, "spartoo_orders_unparsed"].map((v, i) => i === 3 ? result.ES.error : v));
+check(typeof result.ES.error === "string", "one country down does not hide the others");
+equal(calls.map(c => c.host), ["sws.spartoo.it", "sws.spartoo.com", "sws.spartoo.es", "sws.spartoo.de"]);
+equal([calls[0].body.partenaire, calls[0].body.partner], [PARTNER, undefined], "Italy: as verified live");
+equal([calls[1].body.partenaire, calls[1].body.partner], [PARTNER, PARTNER], "abroad: both spellings");
+check(calls.every(c => c.path === "/mp/xml_export_orders.php" && c.redirect === "manual"), "read service only");
+const saved = db.raw.prepare("SELECT order_id, market, status, total, country, units, lines FROM channel_orders ORDER BY order_id").all().map(r => ({...r}));
+equal(saved.map(r => [r.order_id, r.market, r.status]), [["900", "IT", "3"], ["901", "FR", "2"], ["902", "FR", "3"]]);
+check(!JSON.stringify(saved).includes("MAI") && !JSON.stringify(db.raw.prepare("SELECT * FROM channel_orders").all()).includes(PARTNER), "no customer, no credential stored");
+down = new Set(["sws.spartoo.it", "sws.spartoo.com", "sws.spartoo.es", "sws.spartoo.de"]);
+await rejects(m.syncSpartooOrders(db, env, fetchImpl, () => NOW), /spartoo_orders_all_hosts_failed/);
+await rejects(m.syncSpartooOrders(db, {}, fetchImpl, () => NOW), /spartoo_partner_id_missing/);
+
+// ---- Amazon -------------------------------------------------------------------------------------------------------
+let asked2;
+const amazonRead = async input => { asked2 = input; return {orders: [{order_id: "403-10", marketplace_id: "APJ6JRA9NG5V4", created_at: "2026-12-21T09:00:00Z", last_updated_at: "2026-12-21T12:00:00Z", fulfillment_status: "SHIPPED", items: [{seller_sku: "AB_1", asin: "B0", quantity_ordered: 1}]}, {order_id: "403-99", marketplace_id: "A13V1IB3VIYZZH", created_at: "2026-12-22T09:00:00Z", last_updated_at: "2026-12-22T09:00:00Z", fulfillment_status: "UNSHIPPED", items: []}]}; };
+result = await m.syncAmazonOrders(db, {}, () => NOW, 5, amazonRead);
+equal(result, {orders: 2, statuses: {"IT SHIPPED": 1, "FR UNSHIPPED": 1}});
+equal([asked2.last_updated_after, asked2.last_updated_before], ["2026-12-18T14:56:00.000Z", "2026-12-23T14:56:00.000Z"]);
+
+// ---- rules ----------------------------------------------------------------------------------------------------------
+const row = (n, over = {}) => ({...m.shopOrderRow(node(n)), ...over});
+const kinds = (shopRows, channelRows = [], now = NOW) => m.orderAlerts(shopRows, channelRows, now).map(a => `${a.kind}/${a.severity}`);
+equal(kinds([row(1)]), [], "a normal order is silent");
+equal(kinds([row(1, {shipped_at: null, created_at: at("2026-12-22T09:00:00Z")})]), ["order_not_shipped/medium"]);
+equal(kinds([row(1, {shipped_at: null, created_at: at("2026-12-21T09:00:00Z")})]), ["order_not_shipped/high"]);
+equal(kinds([row(1, {shipped_at: null, created_at: at("2026-12-21T09:00:00Z"), cancelled_at: 1})]).filter(k => !k.startsWith("cancellations")), []);
+equal(kinds([row(1, {shipped_at: null, created_at: NOW - 3_600_000, unlinked_lines: 1})]), ["order_not_linked/high"], "sold on Amazon without a Shopify product: at once");
+equal(kinds([row(1, {parcel: "READY_FOR_PICKUP", in_transit_at: null, shipped_at: at("2026-12-18T11:00:00Z")})]), ["parcel_never_taken/high"]);
+equal(kinds([row(1, {parcel: "READY_FOR_PICKUP", in_transit_at: null, shipped_at: at("2026-12-22T17:00:00Z")})]), [], "yesterday's label is normal");
+equal(kinds([row(1, {parcel: "FULFILLED", in_transit_at: null, shipped_at: at("2026-12-10T11:00:00Z")})]), [], "a carrier Shopify does not follow is not an alarm");
+equal(kinds([row(1, {in_transit_at: at("2026-12-15T20:00:00Z")})]), ["parcel_late/medium"]);
+equal(kinds([row(1, {in_transit_at: at("2026-12-15T20:00:00Z"), country: "FR"})]), [], "abroad takes longer");
+equal(kinds([row(1, {in_transit_at: at("2026-12-01T20:00:00Z"), country: "FR"})]), ["parcel_late/high"]);
+equal(kinds([row(1, {in_transit_at: at("2026-12-01T20:00:00Z"), refunded: 97.9, refunded_at: at("2026-12-20T00:00:00Z")})]), [], "already refunded: nothing to chase");
+equal(kinds([row(1, {parcel: "NOT_DELIVERED"})]), ["parcel_problem/medium"]);
+equal(kinds([row(1, {parcel: "DELIVERED", delivered_at: at("2026-12-22T14:32:00Z"), refunded: 50, refunded_at: at("2026-12-22T10:29:00Z")})]), ["refunded_then_delivered/medium"]);
+equal(kinds([row(1, {parcel: "DELIVERED", delivered_at: at("2026-12-20T14:32:00Z"), refunded: 50, refunded_at: at("2026-12-22T10:29:00Z")})]), [], "refund after delivery is a return");
+const chan = (over = {}) => ({provider: "amazon", market: "IT", order_id: "403-1", status: "SHIPPED", created_at: at("2026-12-21T09:00:00Z"), total: null, first_seen: 0, ...over});
+equal(kinds([row(1)], [chan()]), []);
+equal(kinds([], [chan()]), ["order_not_in_shopify/high"]);
+equal(kinds([], [chan({status: "PENDING"}), chan({status: "CANCELLED"}), chan({created_at: NOW - 3_600_000}), chan({provider: "spartoo", status: "41"})]), [], "not paid yet, cancelled or just born");
+equal(kinds([row(1)], [chan({status: "UNSHIPPED"})]), ["tracking_not_on_channel/high"]);
+equal(kinds([row(1, {shipped_at: NOW - 3 * 3_600_000, in_transit_at: null})], [chan({status: "UNSHIPPED"})]), [], "the writer sends tracking after some hours");
+equal(kinds([row(1, {source: "spartoo", channel_order_id: "901"})], [chan({provider: "spartoo", order_id: "901", status: "2", market: "FR"})]), ["tracking_not_on_channel/high"]);
+const week = Array.from({length: 30}, (_, i) => row(100 + i));
+equal(kinds([...week, row(200, {cancelled_at: 1})]), ["cancellations_high/high"], "1 of 31 is over 2.5%");
+equal(kinds(week), []);
+
+// ---- saved, reopened, closed ----------------------------------------------------------------------------------------------
+db.raw.exec("DELETE FROM shop_orders; DELETE FROM channel_orders");
+shop = [node(20, {fulfillments: [{...node(20).fulfillments[0], displayStatus: "READY_FOR_PICKUP", inTransitAt: null, createdAt: "2026-12-17T10:00:00Z"}]})];
+db.raw.exec("DELETE FROM engine_state");
+await m.syncShopOrders(db, query, () => NOW, NOW + 60_000);
+result = await m.watchOrders(db, NOW, {amazon: true, spartoo: true});
+equal([result.alerts, result.open, result.opened], [{parcel_never_taken: 1}, 1, 1]);
+const alert = {...db.raw.prepare("SELECT kind, severity, title, detail FROM alerts").get()};
+equal([alert.kind, alert.severity, JSON.parse(alert.detail).order, JSON.parse(alert.detail).tracking], ["parcel_never_taken", "high", "#20", "179000"]);
+shop = [node(20, {updatedAt: "2026-12-23T14:00:00Z"})];
+await m.syncShopOrders(db, query, () => NOW, NOW + 60_000);
+await m.watchOrders(db, NOW + 1000, {amazon: true, spartoo: true});
+equal(db.raw.prepare("SELECT COUNT(*) AS n FROM alerts WHERE resolved_at IS NULL").get().n, 0, "closed by itself when the parcel moves");
+await m.syncAmazonOrders(db, {}, () => NOW, 5, amazonRead);
+equal((await m.watchOrders(db, NOW + 2000, {amazon: false, spartoo: true})).alerts, {}, "without a fresh list from Amazon nothing is said about Amazon");
+equal((await m.watchOrders(db, NOW + 3000, {amazon: true, spartoo: true})).alerts, {order_not_in_shopify: 2});
+
+console.log(`marketplace orders watch: ${checks} checks passed`);
