@@ -48,7 +48,7 @@ export function orderAlerts(shop: readonly WatchedShopOrder[], channel: readonly
     if (o.parcel !== null && ALARM_STATES.has(o.parcel)) add("parcel_problem", "medium", o.id, `${o.name}: consegna non riuscita secondo il corriere`, { ...base(o), parcel: o.parcel });
     const sinceLabel = workingHours(o.shipped_at, now);
     if (o.in_transit_at === null && o.parcel !== null && NOT_TAKEN.has(o.parcel)) {
-      if (sinceLabel > 48) add("parcel_never_taken", "high", o.id, `${o.name}: etichetta fatta da ${Math.round(sinceLabel / 24)} giorni lavorativi, il corriere non ha mai preso il pacco`, { ...base(o), working_hours: sinceLabel });
+      if (sinceLabel > 48) add("parcel_never_taken", "high", o.id, `${o.name}: etichetta fatta da ${Math.round(sinceLabel / 24)} giorni lavorativi, Shopify non ha visto nessun movimento del corriere`, { ...base(o), working_hours: sinceLabel });
     } else if (o.in_transit_at !== null) {
       const days = workingHours(o.in_transit_at, now) / 24, limit = o.country === "IT" ? 4 : 7;
       if (days > limit) add("parcel_late", days > limit * 2 ? "high" : "medium", o.id, `${o.name}: in viaggio da ${Math.round(days)} giorni lavorativi (${o.country ?? "?"})`, { ...base(o), working_days: Math.round(days * 10) / 10 });

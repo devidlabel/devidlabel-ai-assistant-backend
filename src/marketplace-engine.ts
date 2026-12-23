@@ -2,16 +2,18 @@ import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
+import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
 import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
 import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
 import { pushSpartooStock } from "./marketplace-spartoo-stock.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
-import { createEngineShopify, createShopifyOrder, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
+import { createEngineShopify, createShopifyOrder, updateShopifyTracking, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
 import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
 import { syncAmazonOrders, syncShopOrders, syncSpartooOrders } from "./marketplace-orders-sync.js";
 import { watchOrders } from "./marketplace-orders-watch.js";
 import { spartooConfigured, type SpartooEnv } from "./marketplace-spartoo.js";
+import { repairTrackingLinks, trackingLinksMode } from "./marketplace-tracking-links.js";
 import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type FeedState, type KvLike } from "./marketplace-feed-publisher.js";
 
 /**
@@ -20,7 +22,8 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *
  * It writes to its own storage. Outside, it can change something only where a person has said so in the configuration:
  *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": takes to zero an Amazon quantity that does not exist in Shopify;
- *  - MARKETPLACE_CUTOVER_MODES: Amazon prices and quantities, Spartoo stock, orders and tracking, flow by flow.
+ *  - MARKETPLACE_CUTOVER_MODES: Amazon prices and quantities, Spartoo stock, orders and tracking, flow by flow;
+ *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   AMAZON_SP_API_SELLER_ID?: string;
@@ -33,6 +36,8 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   SPARTOO_FEED_TOKEN?: string;
   /** "number" (default) or "url": what Spartoo expects as tracking, by the mode active on the account. */
   SPARTOO_TRACKING_MODE?: string;
+  /** off | plan | links | links_and_email: puts right the carrier address Packlink leaves broken on site orders. */
+  MARKETPLACE_TRACKING_LINKS?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
 export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
@@ -55,6 +60,7 @@ type Step = {
 };
 
 const fetchOf = (c: StepContext) => c.deps.fetchImpl ?? fetch;
+const sleepOf = (c: StepContext) => c.deps.sleep ?? ((ms: number) => new Promise<void>(r => setTimeout(r, ms)));
 /** A picture is good enough to raise or close alerts only if it was refreshed recently. */
 async function freshStep(c: StepContext, name: string, withinMs: number): Promise<boolean> {
   const state = await readState<StepState>(c.db, `step:${name}`);
@@ -117,8 +123,7 @@ export const ENGINE_STEPS: readonly Step[] = [
     name: "catalog", everyMs: 0, heavy: false, maxBackoffMs: 10 * MINUTE,
     run: async c => {
       const shopify = createEngineShopify(c.env, c.deps);
-      const sleep = c.deps.sleep ?? ((ms: number) => new Promise<void>(r => setTimeout(r, ms)));
-      c.catalog = await syncCatalog(c.db, { query: shopify.query, now: c.now, sleep, deadline: c.deadline }, SWEEP_EVERY_MS);
+      c.catalog = await syncCatalog(c.db, { query: shopify.query, now: c.now, sleep: sleepOf(c), deadline: c.deadline }, SWEEP_EVERY_MS);
       return { ...c.catalog, shopify: shopify.stats() };
     },
   },
@@ -152,7 +157,7 @@ export const ENGINE_STEPS: readonly Step[] = [
     ready: c => zeroGuardMode(c.env) !== "off" && c.catalog !== null && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
     run: c => runZeroGuard(c.db, c.env, {
       query: createEngineShopify(c.env, c.deps).query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now,
-      sleep: c.deps.sleep ?? ((ms: number) => new Promise<void>(r => setTimeout(r, ms))), deadline: c.deadline, sweptAt: c.catalog!.swept_at,
+      sleep: sleepOf(c), deadline: c.deadline, sweptAt: c.catalog!.swept_at,
     }),
   },
   {
@@ -191,6 +196,19 @@ export const ENGINE_STEPS: readonly Step[] = [
     run: async c => watchOrders(c.db, c.now(), { amazon: await freshStep(c, "amazon_orders", 3 * HOUR), spartoo: await freshStep(c, "spartoo_orders", 2 * HOUR) }),
   },
   { name: "watch_engine", everyMs: 30 * MINUTE, heavy: false, run: watchEngine },
+  {
+    name: "tracking_links", everyMs: 30 * MINUTE, heavy: false, ready: c => trackingLinksMode(c.env) !== "off",
+    run: c => repairTrackingLinks(c.env, {
+      query: createEngineShopify(c.env, c.deps).query, update: fix => updateShopifyTracking(c.env, fix, c.deps), now: c.now, deadline: c.deadline,
+      // Ten days back at every round: parcels still travelling keep being updated, and a missed round is made up for.
+      sinceMs: c.now() - 10 * 24 * HOUR,
+    }),
+  },
+  {
+    // Last, because it uses the time that is left: why offers with stock are not on sale.
+    name: "amazon_diagnosis", everyMs: 5 * MINUTE, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => diagnoseAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
 ];
 
 const backoff = (failures: number, max = 2 * HOUR) => Math.min(max, 5 * MINUTE * 2 ** Math.max(0, failures - 1));
