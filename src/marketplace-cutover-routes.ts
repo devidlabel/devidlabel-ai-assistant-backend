@@ -1,23 +1,33 @@
 import { cutoverReport, readSignals, type CutoverEnv } from "./marketplace-cutover.js";
 import { readSpartooOrders, spartooConfigured, spartooHourlyLimits, summarizeSpartooOrders, type SpartooEnv } from "./marketplace-spartoo.js";
+import {
+  buildSpartooFeed, compareSpartooFeeds, parseSpartooFeedXml, parsedFromItems, renderSpartooFeedXml, styleMapFromParsed,
+  type ParsedProduct, type SourceProduct,
+} from "./marketplace-spartoo-feed.js";
 
 /**
  * Internal, authenticated, READ-ONLY endpoints:
  *   GET /internal/marketplace/cutover
  *   GET /internal/marketplace/spartoo[?probe=orders&hours=1..168[&status=NN]]
  *   GET /internal/marketplace/amazon[?probe=rdt]
+ *   GET /internal/marketplace/spartoo-feed[?limit=1..2000&after=CURSOR&compare=1&format=xml]
  * No endpoint here writes to Shopify, Amazon or Spartoo. Responses never include
  * credentials or customer data; the Spartoo probe returns counts and shapes only.
  */
 export type CutoverRoutesEnv = CutoverEnv & SpartooEnv & {
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
   AMAZON_SP_API_CLIENT_ID?: string; AMAZON_SP_API_CLIENT_SECRET?: string; AMAZON_SP_API_REFRESH_TOKEN?: string;
+  /** Secret: the Channable "Spartoo" feed link. Only used to read the live feed for the parity check, never returned. */
+  CHANNABLE_SPARTOO_FEED_URL?: string;
 };
 export type CutoverRoutesDeps = {
   /** Returns the shadow status row (as marketplace-shadow does) or throws. */
   readShadowStatus?: (env: CutoverRoutesEnv) => Promise<Record<string, unknown>>;
   fetchImpl?: typeof fetch;
   now?: () => number;
+  /** Read-only Shopify reader for the Spartoo feed generator (wired in worker-v4). */
+  readFeedProducts?: (env: CutoverRoutesEnv, options: { limit: number; after: string | null; budgetMs: number }) =>
+    Promise<{ products: SourceProduct[]; pages: number; truncated: boolean; nextCursor: string | null }>;
 };
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
@@ -94,6 +104,67 @@ let lastProbeAt = 0;
 let lastAmazonProbeAt = 0;
 const PROBE_MIN_GAP_MS = 20_000;
 
+
+let lastFeedAt = 0;
+const FEED_MIN_GAP_MS = 20_000;
+const CHANNABLE_FEED_MAX_BYTES = 60_000_000;
+
+/** The Channable feed link is a secret: accept only the Channable file host and never echo it. */
+function channableFeedUrl(env: CutoverRoutesEnv): string | null {
+  const raw = typeof env.CHANNABLE_SPARTOO_FEED_URL === "string" ? env.CHANNABLE_SPARTOO_FEED_URL.trim() : "";
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" && u.hostname === "files.channable.com" ? u.toString() : null;
+  } catch { return null; }
+}
+
+async function readChannableFeed(env: CutoverRoutesEnv, fetchImpl: typeof fetch): Promise<Map<string, ParsedProduct>> {
+  const link = channableFeedUrl(env);
+  if (!link) throw new Error("channable_feed_not_configured");
+  const response = await fetchImpl(link, { headers: { Accept: "application/xml" } });
+  if (!response.ok) throw new Error("channable_feed_http_" + response.status);
+  const text = await response.text();
+  if (text.length > CHANNABLE_FEED_MAX_BYTES) throw new Error("channable_feed_too_large");
+  return parseSpartooFeedXml(text);
+}
+
+async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverRoutesDeps, now: () => number): Promise<Response> {
+  const base: Record<string, unknown> = {
+    ok: true, read_only: true, provider_writes: 0, shopify_writes: 0, channable_feed_configured: channableFeedUrl(env) !== null,
+    generated_at: new Date(now()).toISOString(),
+  };
+  if (!deps.readFeedProducts) return json({ ...base, ok: false, error: "feed_reader_not_available" }, 503);
+  const limit = Number(url.searchParams.get("limit") ?? "2000");
+  const after = url.searchParams.get("after");
+  const compare = url.searchParams.get("compare") === "1";
+  const format = url.searchParams.get("format") ?? "report";
+  if (!Number.isInteger(limit) || limit < 1 || limit > 2000 || (after !== null && !/^[A-Za-z0-9+/=_-]{1,400}$/.test(after)) || !["report", "xml"].includes(format))
+    return json({ ...base, ok: false, error: "feed_parameters_invalid" }, 400);
+  if (format === "xml" && limit > 50) return json({ ...base, ok: false, error: "xml_limit_is_50" }, 400);
+  if (now() - lastFeedAt < FEED_MIN_GAP_MS) return json({ ...base, ok: false, error: "feed_throttled" }, 429);
+  lastFeedAt = now();
+  try {
+    const fetchImpl = deps.fetchImpl ?? fetch;
+    const reference = compare ? await readChannableFeed(env, fetchImpl) : null;
+    const read = await deps.readFeedProducts(env, { limit, after, budgetMs: 240_000 });
+    const built = buildSpartooFeed(read.products, { styleByReference: reference ? styleMapFromParsed(reference) : undefined });
+    if (format === "xml") {
+      return new Response(renderSpartooFeedXml(built.items), { status: 200, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+    const sizes = built.items.reduce((sum, item) => sum + item.sizes.length, 0);
+    return json({
+      ...base, products_read: read.products.length, pages: read.pages, truncated: read.truncated, next_cursor: read.nextCursor,
+      feed: { products: built.items.length, sizes, excluded: built.excluded, issues: built.issues },
+      comparison: reference && !read.truncated ? compareSpartooFeeds(parsedFromItems(built.items), reference) : null,
+      comparison_note: reference && read.truncated ? "partial_read_comparison_skipped" : undefined,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    const code = /^(channable_feed_[a-z_0-9]+|spartoo_feed_[a-z_]+|spartoo_xml_invalid|shopify_[a-z_0-9]+)$/.test(message.split(":")[0]) ? message.split(":")[0] : "spartoo_feed_failed";
+    return json({ ...base, ok: false, error: code }, 502);
+  }
+}
+
 export async function handleMarketplaceCutoverRequest(
   request: Request, env: CutoverRoutesEnv, deps: CutoverRoutesDeps = {},
 ): Promise<Response | null> {
@@ -101,7 +172,8 @@ export async function handleMarketplaceCutoverRequest(
   const isCutover = url.pathname === "/internal/marketplace/cutover";
   const isSpartoo = url.pathname === "/internal/marketplace/spartoo";
   const isAmazon = url.pathname === "/internal/marketplace/amazon";
-  if (!isCutover && !isSpartoo && !isAmazon) return null;
+  const isFeed = url.pathname === "/internal/marketplace/spartoo-feed";
+  if (!isCutover && !isSpartoo && !isAmazon && !isFeed) return null;
   if (!await bearerOk(request, [env.MARE_BUSINESS_ACCESS_TOKEN, env.DAILY_PULSE_ACCESS_TOKEN])) return json({ error: "unauthorized" }, 401);
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const now = deps.now ?? Date.now;
@@ -114,6 +186,8 @@ export async function handleMarketplaceCutoverRequest(
     } catch { shadowHealthy = null; }
     return json({ ...cutoverReport(env, readSignals(env, shadowHealthy)), generated_at: new Date(now()).toISOString() });
   }
+
+  if (isFeed) return handleSpartooFeed(url, env, deps, now);
 
   if (isAmazon) {
     const amazonBase: Record<string, unknown> = {

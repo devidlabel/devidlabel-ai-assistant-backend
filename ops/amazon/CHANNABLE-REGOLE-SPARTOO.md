@@ -124,3 +124,9 @@ H (uomo), F (donna), M (adulti unisex), B (ragazzi), G (ragazze), K (bambini). L
 2. Correggere alla fonte i 283 errori che Spartoo riporta oggi su `errors.php`: 176 nome prodotto mancante (`title_spartoo_it` vuoto), 68 genere non valido, 36 taglia inesistente, 3 categoria inesistente.
 3. Confrontare l'elenco delle 1073 schede online su Spartoo con quello che il nuovo generatore produce: nessuna scheda deve sparire e nessuna deve comparire senza che lo decidiamo.
 4. Scrittura dello stock in tempo reale col servizio `xml_maj_stock_batch.php` solo dopo lo switch, con un solo scrittore alla volta (Channable in sovrascrittura).
+
+## 8. Aggiornamento 23/12/2026: generatore nostro e cose emerse
+
+- Il generatore (`src/marketplace-spartoo-feed.ts`) applica queste regole; la parita' col feed vivo si misura con l'endpoint `spartoo-feed?compare=1`. Calibrazioni attese dal confronto: prezzi per stagione (coefficienti 0.92/0.80/1.10), taglie dei Cappelli/Intimo, genere con valori misti.
+- Dati Shopify reali (campione di 16 prodotti MC2 Saint Barth e Devid Label): `custom.marketplace_model_name` esiste ed e' il nome modello senza colore (candidato a `title_spartoo_it`); colore da `features.color` (metaobject, campo `name`), stagione da `features.season` (campi `name` + `year`, es. "Autunno / Inverno 2026"); i prodotti Devid Label spesso non hanno `features.color` (colore 534 "Vari"); traduzioni FR/DE/ES assenti in Shopify.
+- Attenzione allo sconto: Alice (Spartoo) il 27/11/2026 non vedeva `price_discount` nel feed. Dopo quella data Davide ha rivisto le regole di prezzo; il campione di dicembre prevede il blocco `<discount>` quando c'e' un prezzo promozionale. Da riverificare nel confronto prima di dire a Spartoo che manca.
