@@ -16,6 +16,8 @@ import { validateOrderSnapshot, type MarketplaceCoreLedger, type OrderSnapshot }
 export const SPARTOO_WS_BASE = "https://sws.spartoo.it/mp/";
 export const SPARTOO_ACCOUNT = "devid-label";
 const MAX_XML_CHARS = 5_000_000;
+/** Product feeds are far larger than web-service replies; callers that parse a feed pass this bound explicitly. */
+export const MAX_FEED_XML_CHARS = 80_000_000;
 const MAX_DEPTH = 40;
 const TIMEOUT_MS = 25_000;
 
@@ -38,8 +40,8 @@ function decodeEntities(value: string): string {
   });
 }
 
-export function parseXml(input: string): XmlNode {
-  if (typeof input !== "string" || input.length === 0 || input.length > MAX_XML_CHARS) throw new Error("spartoo_xml_invalid");
+export function parseXml(input: string, maxChars: number = MAX_XML_CHARS): XmlNode {
+  if (typeof input !== "string" || input.length === 0 || input.length > maxChars) throw new Error("spartoo_xml_invalid");
   const stack: XmlNode[] = [];
   let root: XmlNode | null = null;
   let pos = 0;

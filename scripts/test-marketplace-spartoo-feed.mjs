@@ -153,6 +153,15 @@ equal([diff.both, diff.only_ours.sample, diff.only_reference.sample, diff.refere
 equal(Object.fromEntries(Object.entries(diff.mismatches).map(([k, v]) => [k, v.count])), {style: 1, size_quantity: 1, size_references: 1});
 check(f.compareSpartooFeeds(parsedBuilt, new Map()).only_ours.count === 3, "empty reference feed");
 
+// ---- a real feed is far bigger than a web-service reply ----------------------------
+const bigProducts = Array.from({length: 1500}, (_, i) => product({
+  id: gid("Product", 5000 + i), descriptionHtml: "<p>" + "Descrizione molto lunga ".repeat(120) + "</p>",
+  variants: [variant(9000 + i, "M", 2, "8051781930859")],
+}));
+const bigXml = f.renderSpartooFeedXml(f.buildSpartooFeed(bigProducts, {styleByReference: new Map()}).items);
+check(bigXml.length > 5_000_000, "synthetic feed is larger than the web-service limit");
+equal(f.parseSpartooFeedXml(bigXml).size, 1500, "feeds above 5 million characters are read");
+
 // ---- route ------------------------------------------------------------------------
 const SECRET_URL = "https://files.channable.com/SECRETTOKEN123.xml";
 const env = {MARE_BUSINESS_ACCESS_TOKEN: "test-bearer-token"};
@@ -211,6 +220,10 @@ check(!failText.includes("SECRETTOKEN123"), "failure does not echo the feed link
 equal(JSON.parse(failText).error, "spartoo_feed_failed");
 const http500 = await call("/internal/marketplace/spartoo-feed?compare=1", withSecret, {fetchImpl: async () => new Response("no", {status: 500})});
 equal((await http500.json()).error, "channable_feed_http_500");
+const garbage = await call("/internal/marketplace/spartoo-feed?compare=1", withSecret, {fetchImpl: async () => new Response("<html><body>Forbidden SECRETTOKEN123</body></html>", {status: 200})});
+const garbageBody = await garbage.json();
+equal([garbage.status, garbageBody.error, garbageBody.error_detail], [502, "channable_feed_not_parseable", "chars=50;head=html"]);
+check(!JSON.stringify(garbageBody).includes("SECRETTOKEN123"), "diagnostics never echo the downloaded content");
 const shopifyDown = await call("/internal/marketplace/spartoo-feed", env, {readFeedProducts: async () => {throw new Error("shopify_lookup_rate_limited");}});
 equal((await shopifyDown.json()).error, "shopify_lookup_rate_limited");
 

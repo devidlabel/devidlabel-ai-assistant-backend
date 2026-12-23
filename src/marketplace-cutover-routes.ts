@@ -125,7 +125,16 @@ async function readChannableFeed(env: CutoverRoutesEnv, fetchImpl: typeof fetch)
   if (!response.ok) throw new Error("channable_feed_http_" + response.status);
   const text = await response.text();
   if (text.length > CHANNABLE_FEED_MAX_BYTES) throw new Error("channable_feed_too_large");
-  return parseSpartooFeedXml(text);
+  const shape = () => {
+    // Shape only, never content: size and what kind of document came back.
+    const head = text.trimStart().slice(0, 40).toLowerCase();
+    const kind = head.startsWith("<?xml") || head.startsWith("<root") ? "xml" : head.startsWith("<!doctype") || head.startsWith("<html") ? "html" : "other";
+    return Object.assign(new Error("channable_feed_not_parseable"), { detail: `chars=${text.length};head=${kind}` });
+  };
+  let parsed: Map<string, ParsedProduct>;
+  try { parsed = parseSpartooFeedXml(text); } catch { throw shape(); }
+  if (parsed.size === 0) throw shape(); // a feed with no products is not a feed we can compare against
+  return parsed;
 }
 
 async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverRoutesDeps, now: () => number): Promise<Response> {
@@ -161,7 +170,8 @@ async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverR
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     const code = /^(channable_feed_[a-z_0-9]+|spartoo_feed_[a-z_]+|spartoo_xml_invalid|shopify_[a-z_0-9]+)$/.test(message.split(":")[0]) ? message.split(":")[0] : "spartoo_feed_failed";
-    return json({ ...base, ok: false, error: code }, 502);
+    const detail = (error as { detail?: unknown }).detail;
+    return json({ ...base, ok: false, error: code, ...(typeof detail === "string" && /^[a-z0-9_=;.,-]{1,80}$/.test(detail) ? { error_detail: detail } : {}) }, 502);
   }
 }
 
