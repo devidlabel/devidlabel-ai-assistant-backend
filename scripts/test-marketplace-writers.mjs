@@ -4,7 +4,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
-  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-tracking-links.ts';
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
   export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
@@ -257,4 +257,47 @@ equal(await m.syncAmazonOrderFacts(db, fdeps), {orders: 2, complete: true, with_
 equal([asked[0].get("includedData"), asked[1].get("paginationToken"), db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_order_facts").get().n], ["FULFILLMENT,PROCEEDS,PACKAGES", "n1", 1], "buyer and recipient are never asked for");
 ordersStatus = 403;
 await assert.rejects(m.syncAmazonOrderFacts(db, fdeps), /amazon_order_facts_http_403_Unauthorized$/); checks++;
+
+// ======== Amazon orders into Shopify, without an address ================================================================================
+const eur = amount => ({amount, currencyCode: "EUR"});
+const afacts = (over = {}) => ({proceeds: {grandTotal: eur("105.4"), breakdowns: [{type: "ITEM", subtotal: eur("97.9")}, {type: "SHIPPING", subtotal: eur("7.5")}]},
+  items: [{id: "72933670561122", sku: "SPR_1", qty: 1, price: {unitPrice: eur("97.9")}, proceeds: null}], parcels: [], programs: [], ...over});
+const bySku = new Map([["SPR_1", "gid://shopify/ProductVariant/1"], ["MBU_2", "gid://shopify/ProductVariant/2"]]);
+let aplan = m.planAmazonOrder("408-1", "IT", afacts(), bySku);
+equal(aplan, {ok: true, input: {order: {
+  currency: "EUR", sourceName: "amazon", sourceIdentifier: "408-1", taxesIncluded: true, financialStatus: "PAID", tags: ["Amazon IT"], customAttributes: [{key: "Amazon Order ID", value: "408-1"}],
+  note: "Amazon order id: 408-1", buyerAcceptsMarketing: false, lineItems: [{variantId: "gid://shopify/ProductVariant/1", quantity: 1, priceSet: {shopMoney: {amount: "97.90", currencyCode: "EUR"}}, requiresShipping: true}],
+  shippingLines: [{title: "Standard - STANDARD", code: "Shipment Amazon", source: "amazon", priceSet: {shopMoney: {amount: "7.50", currencyCode: "EUR"}}}],
+  transactions: [{kind: "SALE", status: "SUCCESS", gateway: "amazon", amountSet: {shopMoney: {amount: "105.40", currencyCode: "EUR"}}}]}, options: {inventoryBehaviour: "DECREMENT_OBEYING_POLICY", sendReceipt: false, sendFulfillmentReceipt: false}}});
+const two = m.planAmazonOrder("402-1", "IT", afacts({proceeds: {grandTotal: eur("207.01"), breakdowns: [{type: "ITEM", subtotal: eur("207.01")}]}, items: [{id: "1", sku: "SPR_1", qty: 1, price: {unitPrice: eur("78.21")}}, {id: "2", sku: "MBU_2", qty: 2, price: {unitPrice: eur("64.4")}}, {id: "3", sku: "MBU_2", qty: 0, price: {unitPrice: eur("9")}}]}), bySku);
+equal([two.ok, two.input?.order.lineItems.length], [true, 2], "a line cancelled by the customer is not sold");
+const why = over => m.planAmazonOrder("X", "IT", afacts(over), bySku).reason;
+equal([why({proceeds: {grandTotal: eur("99"), breakdowns: []}}), why({items: []}), why({items: [{id: "1", sku: "GHOST", qty: 1, price: {unitPrice: eur("1")}}]}), why({items: [{id: "1", sku: "SPR_1", qty: 1, price: null}]}), why({proceeds: {grandTotal: eur("100"), breakdowns: [{type: "DISCOUNT", subtotal: eur("-5")}]}}), why({proceeds: null})],
+  ["total_does_not_add_up", "no_lines", "variant_unknown", "line_price_invalid", "unusual_amounts", "total_does_not_add_up"], "in doubt a person looks");
+equal([...(await m.variantsBySku(async (document, v) => { check(v.query === "sku:'A' OR sku:'B' OR sku:'C'"); return {productVariants: {nodes: [{id: "1", sku: "A"}, {id: "2", sku: "B"}, {id: "3", sku: "B"}, {id: "4", sku: "A-LONG"}]}}; }, ["A", "B", "C"]))], [["A", "1"]], "a SKU on two variants is not chosen");
+
+const afact = (id, status, over = {}) => db.prepare("INSERT INTO amazon_order_facts (order_id, market, status, created_at, facts, read_at) VALUES (?1, ?2, ?3, ?4, ?5, 0)").bind(id, over.market ?? "IT", status, over.created ?? NOW - 3_600_000, JSON.stringify(afacts(over))).run();
+db = await newDb(); await afact("408-1", "UNSHIPPED"); await afact("408-2", "PENDING"); await afact("408-3", "CANCELLED"); await afact("408-4", "UNSHIPPED", {market: "FR"}); await afact("408-5", "SHIPPED", {created: NOW - 9 * 86_400_000});
+const posts = []; let confirmStatus = 204;
+const wdeps = {fetchImpl: strict(async (url, init) => { posts.push([init.method, new URL(url).pathname, JSON.parse(init.body)]); return new Response(null, {status: confirmStatus}); }), now: () => NOW, token: async () => "t",
+  query: async () => ({productVariants: {nodes: [{id: "gid://shopify/ProductVariant/1", sku: "SPR_1"}]}}), createOrder: async input => { created.push(input); return {id: "gid://shopify/Order/" + created.length, name: "#A" + created.length}; }, findOrder: async id => existing[id] ?? null};
+reset();
+equal(await m.importAmazonOrders(db, flows({}), wdeps), {waiting: 2, would_import: 2, imported: [], adopted: [], refused: {}}, "closed: paid orders only, just counted");
+const amazonIt = flows({"amazon:IT:order_import": "LIVE", "amazon:IT:tracking": "LIVE"}, ["amazon:IT:order_import", "amazon:IT:tracking"]);
+let arun = await m.importAmazonOrders(db, amazonIt, wdeps);
+equal([arun.imported, arun.would_import, created.length], [["#A1"], 1, 1], "one country at a time");
+equal((await m.importAmazonOrders(db, amazonIt, wdeps)).refused, {"408-1": "already_claimed_or_given_up"}, "never twice");
+db.raw.exec("DELETE FROM order_imports"); existing = {"408-1": {id: "gid://shopify/Order/9", name: "#9"}};
+equal([(await m.importAmazonOrders(db, amazonIt, wdeps)).adopted, created.length], [["#9"], 1]);
+
+// ---- tracking back to Amazon ----
+await db.prepare("INSERT INTO shop_orders (id, name, source, channel_order_id, created_at, updated_at, shipped_at, tracking, carrier, read_at) VALUES ('s1', '#S1', 'amazon', '408-1', 1, 1, ?1, '179283134389745', 'brt', 1)").bind(NOW).run();
+equal([await m.sendAmazonTracking(db, flows({}), wdeps), posts.length], [{waiting: 1, would_send: 1, sent: [], failed: []}, 0]);
+equal((await m.sendAmazonTracking(db, amazonIt, wdeps)).sent, ["#S1"]);
+equal(posts[0], ["POST", "/orders/v0/orders/408-1/shipmentConfirmation", {marketplaceId: "APJ6JRA9NG5V4", packageDetail: {packageReferenceId: "1", carrierCode: "BRT", trackingNumber: "179283134389745", shipDate: new Date(NOW - 60_000).toISOString(), orderItems: [{orderItemId: "72933670561122", quantity: 1}]}}], "a shipping time in the future would be refused");
+equal((await m.sendAmazonTracking(db, amazonIt, wdeps)).waiting, 0, "told once");
+db.raw.exec("UPDATE amazon_order_facts SET status = 'UNSHIPPED' WHERE order_id = '408-1'"); confirmStatus = 400;
+equal([(await m.sendAmazonTracking(db, amazonIt, wdeps)).failed, db.raw.prepare("SELECT status FROM channel_writes ORDER BY id DESC LIMIT 1").get().status], [["#S1"], "http_400"]);
+equal([m.amazonCarrier("FedExv2", "386262738331"), m.amazonCarrier("Altro", "179042134710473"), m.amazonCarrier(null, "1Z2AVALI0012345678"), m.amazonCarrier("Poste Italiane", "AB1")], [{carrierCode: "FedEx"}, {carrierCode: "BRT"}, {carrierCode: "UPS"}, {carrierCode: "Other", carrierName: "Poste Italiane"}]);
+equal(m.businessInvoiceAlerts([{order_id: "1", market: "IT", name: "#96995", total: 99, shipped_at: NOW - 86_400_000, created_at: 0}, {order_id: "2", market: "IT", name: "#1", total: 9, shipped_at: NOW - 11 * 86_400_000, created_at: 0}], NOW).map(a => a.title), ["#96995: cliente Amazon Business, serve la fattura su Seller Central"]);
 console.log(`marketplace writers: ${checks} checks passed`);

@@ -1,5 +1,6 @@
 import { decideWrite } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
+import { claimOrder, closeClaim, safeReason } from "./marketplace-order-claims.js";
 import {
   child, childrenOf, parseSpartooOrders, parseXml, planOrderUpdate, readSpartooOrderXml, textOf, writeSpartoo, explainSpartooCode,
   type SpartooEnv, type SpartooMarket, type SpartooOrder, type XmlNode,
@@ -86,7 +87,7 @@ export type SpartooWriteDeps = {
   findOrder: (orderId: string) => Promise<{ id: string; name: string } | null>;
 };
 const GATE = { provider: "spartoo", market: "IT" } as const;
-const MAX_ATTEMPTS = 4, MAX_PER_RUN = 25;
+const MAX_PER_RUN = 25;
 
 async function record(db: D1Like, now: number, market: string, orderId: string, action: string, status: string): Promise<void> {
   await db.prepare("INSERT INTO channel_writes (at, provider, market, order_id, action, status) VALUES (?1, 'spartoo', ?2, ?3, ?4, ?5)").bind(now, market, orderId, action, status).run();
@@ -120,15 +121,8 @@ export async function importSpartooOrders(db: D1Like, env: SpartooEnv, deps: Spa
   for (const w of waiting) {
     if (!decideWrite(env, { ...GATE, flow: "order_import" }, w.order_id).allowed) { run.would_import++; continue; }
     const at = deps.now();
-    // The row is the lock: only who creates it, or finds a finished failed attempt, may create the order.
-    const claim = await db.prepare(
-      `INSERT INTO order_imports (provider, order_id, state, attempts, updated_at) VALUES ('spartoo', ?1, 'creating', 1, ?2)
-       ON CONFLICT (provider, order_id) DO UPDATE SET state = 'creating', attempts = order_imports.attempts + 1, updated_at = excluded.updated_at
-       WHERE order_imports.attempts < ?3 AND (order_imports.state = 'failed' OR (order_imports.state = 'creating' AND order_imports.updated_at < ?4)) RETURNING attempts`,
-    ).bind(w.order_id, at, MAX_ATTEMPTS, at - 15 * 60_000).first<{ attempts: number }>();
-    if (!claim) { run.refused[w.order_id] = "already_claimed_or_given_up"; continue; }
-    const finish = (state: string, detail: string | null, shopOrder?: { id: string; name: string }) =>
-      db.prepare("UPDATE order_imports SET state = ?2, detail = ?3, shop_order_id = ?4, updated_at = ?5 WHERE provider = 'spartoo' AND order_id = ?1").bind(w.order_id, state, detail, shopOrder?.id ?? null, deps.now()).run();
+    if (!await claimOrder(db, "spartoo", w.order_id, at)) { run.refused[w.order_id] = "already_claimed_or_given_up"; continue; }
+    const finish = (state: "created" | "failed", detail: string | null, shopOrder?: { id: string; name: string }) => closeClaim(db, "spartoo", w.order_id, state, detail, shopOrder?.id ?? null, deps.now());
     try {
       let created = await deps.findOrder(w.order_id), adopted = created !== null;
       if (!created) {
@@ -145,8 +139,7 @@ export async function importSpartooOrders(db: D1Like, env: SpartooEnv, deps: Spa
         await db.prepare("UPDATE channel_orders SET status = '2' WHERE provider = 'spartoo' AND order_id = ?1").bind(w.order_id).run();
       }
     } catch (error) {
-      // Only our own coded messages: a provider text could quote the customer.
-      const message = error instanceof Error && /^[a-z][a-z_0-9:]{2,60}$/.test(error.message) ? error.message : "order_import_failed";
+      const message = safeReason(error);
       run.refused[w.order_id] = message;
       await finish("failed", message);
     }

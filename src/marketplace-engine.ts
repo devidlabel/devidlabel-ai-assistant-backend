@@ -2,6 +2,7 @@ import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
+import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
@@ -73,17 +74,17 @@ async function freshStep(c: StepContext, name: string, withinMs: number): Promis
 /** True once a person has given us the flow, for all items or for a few of them. */
 const ours = (env: EngineEnv, channel: CutoverChannel) => ["CANARY", "LIVE"].includes(effectiveMode(parseCutoverConfig(env), channel).effective_mode);
 
-function spartooWriteDeps(c: StepContext): SpartooWriteDeps {
+function writeDeps(c: StepContext): SpartooWriteDeps & AmazonWriteDeps {
   const { query } = createEngineShopify(c.env, c.deps);
   return {
-    fetchImpl: fetchOf(c), now: c.now, createOrder: input => createShopifyOrder(c.env, input, c.deps),
+    fetchImpl: fetchOf(c), now: c.now, query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), createOrder: input => createShopifyOrder(c.env, input, c.deps),
     findOrder: async id => (await query<{ orders: { nodes: Array<{ id: string; name: string }> } }>("query FindMarketplaceOrder($query: String!) { orders(first: 2, query: $query) { nodes { id name } } }", { query: `source_identifier:'${id.replace(/[^A-Za-z0-9._-]/g, "")}'` })).orders.nodes[0] ?? null,
   };
 }
 
 /** Alerts about the offers and about the engine itself. */
 async function watchEngine(c: StepContext): Promise<Record<string, unknown>> {
-  const alerts: Alert[] = [], kinds = ["engine_step_failing", "feed_on_hold", "feed_not_read"], at = c.now();
+  const alerts: Alert[] = [], kinds = ["engine_step_failing", "feed_on_hold", "feed_not_read", "order_import_refused"], at = c.now();
   for (const market of AMAZON_MARKETS) {
     if (!await freshStep(c, `amazon_${market}`, 3 * HOUR)) continue;
     const kind = `amazon_sells_without_stock_${market}`;
@@ -99,6 +100,9 @@ async function watchEngine(c: StepContext): Promise<Record<string, unknown>> {
   if (feed?.hold) alerts.push({ key: "feed_on_hold", kind: "feed_on_hold", severity: "high", title: `Feed Spartoo trattenuto: ${feed.hold.products} prodotti invece di ${feed.current?.products ?? 0}`, detail: feed.hold });
   // Spartoo reads about once an hour by day and stops at night. Only meaningful once it has started reading ours.
   if (reads && reads.total >= 20 && at - reads.last_at > 14 * HOUR) alerts.push({ key: "feed_not_read", kind: "feed_not_read", severity: "high", title: "Spartoo non legge il nostro feed da oltre 14 ore", detail: { last_read: reads.last_at } });
+  // Orders the importer would not create on its own: a person has to look at them the same day.
+  const refused = (await c.db.prepare("SELECT provider, order_id, detail, attempts, updated_at FROM order_imports WHERE state = 'failed' AND updated_at > ?1").bind(at - 10 * 24 * HOUR).all<{ provider: string; order_id: string; detail: string | null }>()).results ?? [];
+  for (const r of refused) alerts.push({ key: `order_import_refused:${r.provider}:${r.order_id}`, kind: "order_import_refused", severity: "high", title: `Ordine ${r.provider === "amazon" ? "Amazon" : "Spartoo"} ${r.order_id} non creato in Shopify (${r.detail ?? "?"})`, detail: r });
   for (const step of ENGINE_STEPS) {
     const state = await readState<StepState>(c.db, `step:${step.name}`);
     if (state && state.failures >= 3) alerts.push({ key: `engine_step_failing:${step.name}`, kind: "engine_step_failing", severity: "medium", title: `Controllo automatico fermo: ${step.name}`, detail: { failures: state.failures, error: state.error, ok_at: state.ok_at } });
@@ -175,11 +179,11 @@ export const ENGINE_STEPS: readonly Step[] = [
   // (MARKETPLACE_CUTOVER_MODES). Until then they count what they would do.
   {
     name: "spartoo_import", everyMs: 10 * MINUTE, heavy: false, ready: async c => spartooConfigured(c.env) && await freshStep(c, "spartoo_orders", 15 * MINUTE) && await freshStep(c, "shop_orders", 15 * MINUTE),
-    run: c => importSpartooOrders(c.db, c.env, spartooWriteDeps(c)),
+    run: c => importSpartooOrders(c.db, c.env, writeDeps(c)),
   },
   {
     name: "spartoo_tracking", everyMs: 10 * MINUTE, heavy: false, ready: async c => spartooConfigured(c.env) && await freshStep(c, "spartoo_orders", 15 * MINUTE),
-    run: c => sendSpartooTracking(c.db, c.env, spartooWriteDeps(c)),
+    run: c => sendSpartooTracking(c.db, c.env, writeDeps(c)),
   },
   {
     name: "spartoo_stock", everyMs: 10 * MINUTE, heavy: false, ready: c => catalogComplete(c) && spartooConfigured(c.env),
@@ -196,8 +200,17 @@ export const ENGINE_STEPS: readonly Step[] = [
   },
   {
     // Amounts and parcels of the same orders, still without any buyer data: the base for creating them ourselves.
-    name: "amazon_order_facts", everyMs: HOUR, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    name: "amazon_order_facts", everyMs: 10 * MINUTE, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => syncAmazonOrderFacts(c.db, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now }),
+  },
+  // Like the Spartoo ones: until the registry hands the flow over they only count.
+  {
+    name: "amazon_import", everyMs: 10 * MINUTE, heavy: false, ready: async c => await freshStep(c, "amazon_order_facts", 15 * MINUTE) && await freshStep(c, "shop_orders", 15 * MINUTE),
+    run: c => importAmazonOrders(c.db, c.env, writeDeps(c)),
+  },
+  {
+    name: "amazon_tracking", everyMs: 10 * MINUTE, heavy: false, ready: async c => await freshStep(c, "amazon_order_facts", 15 * MINUTE) && await freshStep(c, "shop_orders", 15 * MINUTE),
+    run: c => sendAmazonTracking(c.db, c.env, writeDeps(c)),
   },
   {
     name: "watch_orders", everyMs: 30 * MINUTE, heavy: false, ready: c => freshStep(c, "shop_orders", HOUR),
