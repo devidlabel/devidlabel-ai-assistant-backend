@@ -2,8 +2,8 @@ import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import type { AmazonBrand } from "./marketplace-amazon-brands.js";
 import type { AmazonMarket, OfferPrice } from "./marketplace-amazon-rules.js";
 import {
-  BLEND, COLOURS, COLOUR_TAIL, DETAILS, GENDER, ITALIAN_WORDS, KINDS, KIND_RULES, LOCALES, MAGNET, MATERIALS, PLAIN_FABRIC, PULL_ON, SEE_LABEL, SHOP_COLOURS, SLIP_ON, TECHNICAL_FABRIC, TEXTS, ZIP,
-  firstColour, isColourWord, say, type ColourName, type Gender, type Kind, type KindName, type Words,
+  BLEND, BUTTONS, CLASP, COLOURS, COLOUR_TAIL, DETAILS, DRAWSTRING, ELASTIC, GENDER, ITALIAN_WORDS, KINDS, KIND_RULES, LACES, LOCALES, MAGNET, MATERIALS, NOT_SAID, PLAIN_FABRIC, PULL_ON, SEE_IMAGES, SEE_LABEL, SHOP_COLOURS, SLIP_ON, TECHNICAL_FABRIC, TEXTS, TIES, VELCRO, WRAP, ZIP,
+  colourSaid, firstColour, isColourWord, say, type ColourName, type Gender, type Kind, type KindName, type Words,
 } from "./marketplace-amazon-page-words.js";
 
 /**
@@ -16,7 +16,7 @@ export type PageProduct = {
 };
 export type PageVariant = { sku: string; size: string; barcode: string | null; qty: number; price: OfferPrice; list: number; origin: string | null; /** Our page for this very item in another country. */ asin?: string | null };
 export type PageItem = { sku: string; productType: string; attributes: Record<string, unknown> };
-export type PageRefusal = "kind_unknown" | "colour_unknown" | "origin_unknown" | "size_unknown" | "no_image" | "measures_unknown" | "no_barcode";
+export type PageRefusal = "animal_fur" | "kind_unknown" | "colour_unknown" | "origin_unknown" | "size_unknown" | "no_image" | "measures_unknown" | "no_barcode";
 export type Page = { kind: KindName; items: PageItem[]; refused: Array<{ sku: string; reason: PageRefusal }> };
 
 const ENTITIES: Record<string, string | undefined> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: "\"", "#39": "'", rsquo: "'", lsquo: "'", egrave: "è", agrave: "à", ograve: "ò", ugrave: "ù", igrave: "ì", eacute: "é", deg: "°" };
@@ -24,17 +24,21 @@ const decode = (s: string) => s.replace(/&(#?\w{2,6});/g, (_, e: string) => ENTI
 export const plain = (html: string) => decode(html.replace(/<br\s*\/?>|<\/(?:p|li|h\d|div)>/gi, "\n").replace(/<[^>]+>/g, " ")).replace(/[\u2700-\u27BF\u{1F000}-\u{1FAFF}\uFE0F]/gu, "").replace(/[ \t\u00a0]+/g, " ").replace(/ ?\n[\n ]*/g, "\n").trim();
 const cut = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max).replace(/\s+\S*$/, ""));
 
+/** Sentences that speak of our shop (sizes left, cart, shipping, discounts, links) are not about the product: Amazon does not want them, and sizes change. */
+const SHOP_TALK = /disponibil\w*\s+(?:nell[ae]|solo)|taglie disponibili|carrello|selezione devid|opportunit\S+ di acquistare|spedizion|\bscont[oi]\b|\bsaldi\b|€|https?:|www\.|\S@\S/i;
+export const withoutShopTalk = (text: string): string => text.split("\n").map(line => line.split(/(?<=[.!?])\s+/).filter(sentence => !SHOP_TALK.test(sentence)).join(" ")).filter(Boolean).join("\n");
+
 export function kindOf(product: Pick<PageProduct, "title" | "productType" | "descriptionHtml">): KindName | null {
   const first = plain(product.descriptionHtml).slice(0, 220);
   for (const text of [product.title, `${product.title} ${first}`]) for (const [category, words, kind] of KIND_RULES) if (words && category.test(product.productType) && words.test(text)) return kind;
   return KIND_RULES.find(([category, words]) => !words && category.test(product.productType))?.[2] ?? null;
 }
 
-/** Title first, then "Colore: ..." in the description, then the shop's own field, then the first lines of the description. */
+/** Title first, then "Colore: ..." in the description, then the colour its first lines give it, then the shop's own field: for many products that one is only a default. */
 export function colourOf(product: Pick<PageProduct, "title" | "descriptionHtml" | "colour">): ColourName | null {
-  const text = plain(product.descriptionHtml), stated = /\bcolore\s*:\s*([^\n.;]{3,60})/i.exec(text)?.[1] ?? /\b(?:ne[il] ton[io] del(?:la)?|color)\s+([^\n.;,]{3,30})/i.exec(text)?.[1] ?? "";
+  const text = plain(product.descriptionHtml), stated = /\bcolore\s*:\s*([^\n.;]{3,60})/i.exec(text)?.[1] ?? /(?<!\b(?:dettagli|profili|bordi|manici|inserti|logo)\s)\b(?:ne[il] ton[io] del(?:la)?|color)\s+([^\n.;,]{3,30})/i.exec(text)?.[1] ?? "";
   const shop = SHOP_COLOURS[(product.colour ?? "").trim().toLowerCase()] as ColourName | undefined;
-  return firstColour(product.title) ?? firstColour(stated) ?? shop ?? firstColour(text.slice(0, 260)) ?? (/jeans|denim/i.test(product.title) ? "blue" : null);
+  return firstColour(product.title) ?? firstColour(stated) ?? colourSaid(text.slice(0, 260)) ?? shop ?? (/jeans|denim/i.test(product.title) ? "blue" : null);
 }
 
 export type Composition = Array<{ percent: number; material: Words }>;
@@ -84,6 +88,32 @@ export function materialsOf(text: string): { materials: Words[]; blend: boolean 
   return read(outside, text, false) ?? read(made, text, true) ?? (title ? { materials: [title], blend: false } : read(opening, text.slice(0, 260), true));
 }
 
+/**
+ * How it closes: as the text says ("chiusura con zip e patta", "a portafoglio"), or what goes without saying for that kind
+ * of product (a sneaker has laces). Where neither helps the page points to the pictures. A pocket with a zip is not the closure.
+ */
+export function closuresOf(kind: Kind, text: string): Words[] {
+  const type = kind.type, bag = /HANDBAG|WALLET|BACKPACK|DUFFEL_BAG/.test(type), read = (words: string): Words[] => {
+    const found: Words[] = [];
+    for (const [re, name] of [[/magnetic|calamit/i, MAGNET], [/\bzip\b|cernier|lampo/i, ZIP], [/botton|automatic/i, BUTTONS], [/coulisse/i, DRAWSTRING], [/elastic/i, ELASTIC], [/velcro|strappo/i, VELCRO], [/moschetton/i, CLASP], [/lacc(?:i|io|etti|etto)\b/i, type === "SHOES" ? LACES : TIES]] as const) if (re.test(words)) found.push(name);
+    return found.slice(0, 2);
+  };
+  if (/SKIRT|DRESS/.test(type) && /\ba portafoglio\b/i.test(text)) return [WRAP];
+  if (type === "SWIMWEAR" && /laccett|da annodare/i.test(text)) return [TIES];
+  for (const m of text.matchAll(/\b(?:chiusur[ae]|apertura principale|abbottonatura|si chiude)\b([^.;\n]{0,48})/gi)) {
+    if (/(?:\btasc\w*|scompart\w*|taschin\w*)[^.;\n]{0,44}$/i.test(text.slice(Math.max(0, m.index - 60), m.index))) continue;
+    const said = /^abbottonatura/i.test(m[0]) ? [BUTTONS] : read(m[1]);
+    if (said.length) return said;
+  }
+  if (bag && /patta magnetica|bottone magnetico/i.test(text)) return [MAGNET];
+  if (/COAT|SWEATER|SWEATSHIRT/.test(type) && /\b(?:full zip|zip (?:integrale|frontale|centrale|a doppio cursore|intera))\b/i.test(text)) return [ZIP];
+  if (/SHOES|SANDAL/.test(type)) return /slip.?on/i.test(text) ? [SLIP_ON] : /strappo|velcro/i.test(text) ? [VELCRO] : [...kind.closure ?? [SEE_IMAGES]];
+  if (/PANTS|SHORTS|SKIRT/.test(type) && type !== "UNDERPANTS" && /(?:vita|fascia|cintura)(?: \w+)? (?:elastic|elasticizz)/i.test(text)) return [ELASTIC];
+  return [...kind.closure ?? [SEE_IMAGES]];
+}
+/** Real fur is a matter for a person: marketplaces have rules of their own on it, and the label has to say it. */
+export const ANIMAL_FUR = /pellicci\w* (?:naturale|vera|animale)\b(?<!non [^.]{0,20})|vera pelliccia|pelo naturale|\bvulpes\b|murmasky|(?<!effetto |tipo |finta |eco[- ]?|sintetica )pelliccia (?:di|in) (?:volpe|coniglio|visone|procione|marmotta|castoro|lapin)/i;
+
 /** Width, height and depth in centimetres, when the description gives them. */
 export function measuresOf(text: string): number[] | null {
   const flat = text.replace(/,(\d)/g, ".$1").replace(/[×✕]/g, "x");
@@ -132,22 +162,26 @@ export function modelName(product: PageProduct, brand: AmazonBrand, kind: Kind, 
   const brandWords = new Set(`${product.vendor} ${brand.name}`.toLowerCase().split(/[^a-z0-9]+/));
   const kindWords = new Set(`${say(kind.name, "IT")} ${kind.type === "KEYCHAIN" ? "bag" : ""}`.toLowerCase().split(/\s+/));
   const clean = (source: string, isTitle: boolean): string => {
-    const kept = source.replace(/®|™/g, "").replace(/\s+[–-]\s+verb to do$/i, "").split(/\s+/).filter(w => {
+    const kept = source.replace(/®|™/g, "").replace(/\s+[–-]\s+verb to do$/i, "").replace(/\ble vrai\b/i, "Le_Vrai").split(/\s+/).filter(w => {
       const bare = w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-      if (!bare || brandWords.has(bare) || /^(uomo|donna|unisex)$/.test(bare) || kindWords.has(bare) || /^(?:gonna|pantalone|giacca|maglia|felpa|sneakers?|costume|borsa)$/.test(bare)) return false;
+      if (!bare || brandWords.has(bare) || bare === "dsq" || // too close to another maker's name
+         /^(uomo|donna|unisex)$/.test(bare) || kindWords.has(bare) || /^(?:gonna|pantalone|giacca|maglia|felpa|sneakers?|costume|borsa)$/.test(bare)) return false;
       if (isTitle ? COLOUR_TAIL.test(bare) || isColourWord(w) : /^(?:multicolore|ner[oa]|bianc[oa]|blu|grigi[oa]|ross[oa]|verde|marrone|rosa)$/.test(bare)) return false;
       return market === "IT" ? true : !ITALIAN_WORDS.test(bare);
     });
     // A name left with only small words ("con", "in") says nothing.
-    const name = kept.join(" ").replace(/^(?:(?:con|in|a|e|da|di|per)\s+)+/i, "").replace(/(?:\s+(?:con|in|a|e|da|di|per))+$/i, "").trim();
+    const name = kept.join(" ").replace("Le_Vrai", "Le Vrai").replace(/^(?:(?:con|in|a|e|da|di|per)\s+)+/i, "").replace(/(?:\s+(?:con|in|a|e|da|di|per))+$/i, "").trim();
     return /\p{L}{2}/u.test(name) || /\p{L}?\d{3}/u.test(name) ? cut(name, 70) : "";
   };
+  // Our own titles read "Name - what it is - style": name and style are the model.
+  const parts = OWN_BRAND.test(product.vendor) ? product.title.split(/\s+-\s+/) : [], own = parts.length > 1 ? clean(parts.length > 2 ? `${parts[0]} ${parts.at(-1)}` : parts[0], false) : "";
+  if (parts.length > 1) return own || clean(product.title, true);
   const model = product.model && !brand.namedByTitle && !/^[A-Z]{0,3}\d{3,}$/.test(product.model) ? clean(product.model, false) : "";
   return model || clean(product.title, true);
 }
 
 const OWN_BRAND = /^devid label$/i; // our own goods have no GS1 codes: Amazon exempted them
-const styleCode = (sku: string) => sku.replace(/^[A-Z0-9]{2,5}_/, "").replace(/_(?:X{0,4}[SL]|M|\d{2}(?:_EU)?|TAGLIA UNICA|UNICA|UN|TU)$/i, "").slice(0, 40);
+const styleCode = (sku: string) => sku.replace(/^[A-Z0-9]{2,5}_/, "").replace(/[_-](?:X{0,4}[SL]|M|\d{2}(?:_EU)?|TAGLIA UNICA|UNICA|UN|TU)$/i, "").slice(0, 40);
 
 /** `parentSku`: the family the other sizes are in already. `sizeShift`: how much its pages move the Italian number (0: "50" is shown as 50). */
 export type PageOptions = { parentSku?: string | null; sizeShift?: number | null };
@@ -158,6 +192,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   const kind: Kind = KINDS[name], colour = colourOf(product) ?? firstColour((variants[0]?.sku ?? "").replace(/[_-]/g, " "));
   if (!colour) return { refused: "colour_unknown" };
   if (product.images.length === 0) return { refused: "no_image" };
+  if (ANIMAL_FUR.test(plain(product.descriptionHtml))) return { refused: "animal_fur" };
   const id = AMAZON_EU_MARKETPLACES[market], language = LOCALES[market], type = kind.type;
   const text = plain(product.descriptionHtml), all = `${product.title}\n${text}`, w = (words: Words) => say(words, market);
   const t = (value: string) => [{ value, language_tag: language, marketplace_id: id }], v = (value: unknown) => [{ value, marketplace_id: id }], nested = (key: string, words: readonly Words[]) => [{ [key]: words.map(x => ({ value: w(x), language_tag: language })), marketplace_id: id }];
@@ -176,7 +211,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   const kindName = w(kind.name), sized = variants.some(x => !("one" in (sizeOf(x.size, type) ?? { one: true })));
 
   const bullets = [
-    fill(TEXTS.intro, { brand: brand.name, kind: market === "DE" ? kindName : kindName.toLowerCase(), gender: people.toLowerCase() === "unisex" || market !== "DE" ? people.toLowerCase() : people, model: model ? ` ${model}` : "", colour: market === "DE" ? colourName : colourName.toLowerCase() }),
+    fill(TEXTS.intro, { brand: brand.name, kind: market === "DE" ? kindName : kindName.toLowerCase(), gender: market !== "DE" ? people.toLowerCase() : gender === "unisex" ? "Damen und Herren" : people, model: model ? ` ${model}` : "", colour: market === "DE" ? colourName : colourName.toLowerCase() }),
     ...(unknown && !technical ? [] : [fill(composition.length ? TEXTS.made_of : TEXTS.material, { value: fabric })]),
     ...(names.length ? [fill(TEXTS.details, { value: names.join(", ") })] : []),
     ...(measures && !sized ? [fill(TEXTS.measures, { value: `${measures.join(" x ").replace(/\./g, ",")} cm` })] : []),
@@ -184,45 +219,54 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
     fill(TEXTS.original, { brand: brand.name }),
   ].slice(0, 5);
   // At home the page carries the shop's own text; abroad it is made of the same facts, in the buyer's language.
-  const paragraphs = market === "IT" ? cut(text.replace(/\n/g, "</p><p>"), 1800).split("</p><p>") : bullets;
+  const paragraphs = market === "IT" ? cut(withoutShopTalk(text).replace(/\n/g, "</p><p>"), 1800).split("</p><p>") : bullets;
   const description = `<p>${paragraphs.map(p => p.trim()).filter(Boolean).join("</p><p>")}</p>`;
-  const closure = /chiusura magnetica|patta magnetica/i.test(all) && /HANDBAG|WALLET|BACKPACK/.test(type) ? [MAGNET] : /HANDBAG|WALLET|BACKPACK|DUFFEL_BAG/.test(type) ? [ZIP] : /strappo|velcro/i.test(all) && /SHOES|SANDAL/.test(type) ? [SLIP_ON] : name === "sneakers" && /slip.?on/i.test(all) ? [SLIP_ON] : kind.closure ?? [];
-  const waterproof = /impermeabil/i.test(all) ? "waterproof" : /idrorepellent|water.?repell/i.test(all) ? "water_repellent" : "not_water_resistant";
+  const closure = /BACKPACK|BRA|COAT|DRESS|HANDBAG|PANTS|SHOES|SANDAL|SHORTS|SKIRT|SWIMWEAR|WALLET|DUFFEL_BAG/.test(type) || kind.closure ? closuresOf(kind, all) : [];
+  const waterproof = /impermeabil|\ble vrai\b/i.test(all) ? "waterproof" : /idrorepellent|water.?repell/i.test(all) ? "water_repellent" : "not_water_resistant";
 
   const common: Record<string, unknown> = {
     brand: t(brand.name), manufacturer: t(brand.name), model_name: t(model || kindName), model_number: t(styleCode(variants[0]?.sku ?? "")), part_number: t(styleCode(variants[0]?.sku ?? "")),
     fabric_type: t(fabric), material: (/SHOES|BOOT|SANDAL|HANDBAG|BACKPACK|DUFFEL_BAG|WALLET/.test(type) ? [main] : materials).map(m => ({ value: w(m), language_tag: language, marketplace_id: id })), // shoes and bags take one
     bullet_point: bullets.map(value => ({ value, language_tag: language, marketplace_id: id })), product_description: t(description),
-    generic_keyword: t(cut([kindName, people, colourName, w(main)].join(" ").toLowerCase(), 180)),
+    generic_keyword: t(cut([kindName, people, colourName, ...(unknown && !technical ? [] : [w(main)])].join(" ").toLowerCase(), 180)),
     target_gender: v(gender), department: t(people), age_range_description: t(w(TEXTS.adult)), special_size_type: t(w(TEXTS.standard)),
-    item_type_name: t(kindName), style: t(kindName), care_instructions: t(w(TEXTS.care)), water_resistance_level: v(waterproof),
+    item_type_name: t(kindName), style: t(kindName), care_instructions: t(w(TEXTS.care)),
     outer: nested("material", [main]), number_of_items: v(pack), item_package_quantity: v(1), ...(pack > 1 ? { unit_count: [{ value: pack, type: { value: w(["unità", "stück", "unité", "unidad"]), language_tag: language }, marketplace_id: id }] } : {}), batteries_required: v(false), supplier_declared_dg_hz_regulation: v("not_applicable"),
     gpsr_manufacturer_reference: [{ gpsr_manufacturer_email_address: brand.maker, marketplace_id: id }], dsa_responsible_party_address: v(brand.person), gpsr_safety_attestation: v(true),
   };
   if (kind.weave) common.weave_type = t(w(kind.weave));
   if (closure.length) common.closure = nested("type", closure);
-  if (/COAT|SWEATSHIRT|SWEATER|SHIRT|PANTS|SHORTS|SKIRT|DRESS|UNDERPANTS/.test(type)) common.fit_type = t(/slim fit|vestibilità slim/i.test(all) ? "Slim" : /oversize|fit (?:leggermente )?over\b/i.test(all) ? "Oversize" : w(TEXTS.regular));
+  // From here on only what our text says or what the kind of product implies. Amazon insists on a few (tried on 2026-12-23
+  // with one page per type): for those the page points to the pictures or gives the ordinary value, the others are left out.
+  if (waterproof !== "not_water_resistant" || /^(?:BACKPACK|COAT|DRESS|PANTS|SCARF|SHIRT|SHOES|SANDAL|SWEATER|SWIMWEAR)$/.test(type)) common.water_resistance_level = v(waterproof);
+  const fit = /slim fit|vestibilità slim/i.test(all) ? "Slim" : /oversize|fit (?:leggermente )?over\b/i.test(all) ? "Oversize" : type === "SHIRT" || /vestibilità regolare|regular fit/i.test(all) ? w(TEXTS.regular) : null;
+  if (fit && /COAT|SWEATSHIRT|SWEATER|SHIRT|PANTS|SHORTS|SKIRT|DRESS/.test(type)) common.fit_type = t(fit);
   if (/PANTS|SHORTS|SKIRT/.test(type) && type !== "UNDERPANTS") common.rise = nested("style", [/vita alta/i.test(all) ? ["Vita alta", "Hoher Bund", "Taille haute", "Talle alto"] : ["Vita media", "Mittlere Bundhöhe", "Taille normale", "Talle medio"]]);
-  const neck: Words | null = name === "shirt" ? ["Colletto", "Kragen", "Col classique", "Cuello clásico"] : name === "polo" ? ["Polo", "Polokragen", "Col polo", "Cuello polo"] : name === "hoodie" || (type === "COAT" && /cappuccio/i.test(all) && !/senza cappuccio/i.test(all)) ? ["Cappuccio", "Kapuze", "Capuche", "Capucha"]
-    : name === "turtleneck" || name === "zip_knit" ? ["Collo alto", "Stehkragen", "Col montant", "Cuello alto"] : /scollo a v\b/i.test(all) ? ["Scollo a V", "V-Ausschnitt", "Col en V", "Cuello en pico"] : /SHIRT|SWEATER|SWEATSHIRT/.test(type) ? ["Girocollo", "Rundhals", "Col rond", "Cuello redondo"] : type === "COAT" ? ["Collo alto", "Stehkragen", "Col montant", "Cuello alto"] : null;
-  if (neck) { common.neck = nested("neck_style", [neck]); if (type === "SHIRT") common.collar_style = t(w(neck)); }
-  if (/SHIRT|SWEATER|SWEATSHIRT/.test(type)) common.sleeve = nested("type", [(type === "SHIRT" && !/maniche lunghe/i.test(all) && name !== "shirt") || /maniche corte/i.test(all) ? ["Maniche corte", "Kurzarm", "Manches courtes", "Manga corta"] : ["Maniche lunghe", "Langarm", "Manches longues", "Manga larga"]]);
+  const HIGH: Words = ["Collo alto", "Stehkragen", "Col montant", "Cuello alto"], CREW: Words = ["Girocollo", "Rundhals", "Col rond", "Cuello redondo"];
+  const neck: Words | null = name === "shirt" ? ["Colletto", "Kragen", "Col classique", "Cuello clásico"] : name === "polo" ? ["Polo", "Polokragen", "Col polo", "Cuello polo"] : name === "hoodie" ? ["Cappuccio", "Kapuze", "Capuche", "Capucha"] : name === "turtleneck" || /collo alto|lupetto/i.test(all) ? HIGH
+    : /scollo a v\b/i.test(all) ? ["Scollo a V", "V-Ausschnitt", "Col en V", "Cuello en pico"] : name === "tee" || /girocollo|paricollo|(?:collo|scollo) (?:tond|roton)/i.test(all) ? CREW : null;
+  if (neck && /SHIRT|SWEATER/.test(type)) common.neck = nested("neck_style", [neck]);
+  if (type === "SHIRT") common.collar_style = t(w(neck ?? SEE_IMAGES));
+  const sleeve: Words | null = !/SHIRT|SWEATER/.test(type) ? null : /smanicat|senza maniche|canott/i.test(all) ? ["Senza maniche", "Ärmellos", "Sans manches", "Sin mangas"] : /maniche corte/i.test(all) || (name === "tee" && !/maniche lunghe/i.test(all)) ? ["Maniche corte", "Kurzarm", "Manches courtes", "Manga corta"]
+    : /maniche lunghe/i.test(all) || type !== "SHIRT" ? ["Maniche lunghe", "Langarm", "Manches longues", "Manga larga"] : null;
+  if (sleeve) common.sleeve = nested("type", [sleeve]);
   if (/SKIRT|DRESS/.test(type)) common.inner = nested("material", [main]);
-  if (type === "DRESS") common.item_length_description = t(w(/\blung[oa]\b|\bmaxi\b/i.test(all) ? ["Lungo", "Lang", "Long", "Largo"] : /\bcort[oa]\b|\bmini\b/i.test(all) ? ["Corto", "Kurz", "Court", "Corto"] : ["Midi", "Midi", "Midi", "Midi"]));
-  if (type === "BRA") Object.assign(common, { closure: nested("type", [/senza ferretto|bralette|brassi[eè]re|top/i.test(all) ? PULL_ON : ["Gancetti", "Haken und Ösen", "Agrafes", "Corchetes"]]), item_styling: t(kindName), strap_type: t(w(["Spalline", "Träger", "Bretelles", "Tirantes"])), underwire_type: t(w(/con ferretto|underwire/i.test(all) ? ["Con ferretto", "Mit Bügel", "Avec armature", "Con aro"] : ["Senza ferretto", "Bügellos", "Sans armature", "Sin aro"])) });
+  if (type === "DRESS") common.item_length_description = t(w(/\blung[oa]\b|\bmaxi\b/i.test(all) ? ["Lungo", "Lang", "Long", "Largo"] : /\bcort[oa]\b|\bmini\b/i.test(all) ? ["Corto", "Kurz", "Court", "Corto"] : /\bmidi\b/i.test(all) ? ["Midi", "Midi", "Midi", "Midi"] : SEE_IMAGES));
+  if (type === "BRA") Object.assign(common, { closure: nested("type", [/bralette|brassi[eè]re|\btop\b/i.test(all) ? PULL_ON : /gancett/i.test(all) ? ["Gancetti", "Haken und Ösen", "Agrafes", "Corchetes"] : SEE_IMAGES]), item_styling: t(kindName), strap_type: t(w(["Spalline", "Träger", "Bretelles", "Tirantes"])), underwire_type: t(w(/con ferretto|underwire/i.test(all) ? ["Con ferretto", "Mit Bügel", "Avec armature", "Con aro"] : /senza ferretto|bralette|wireless/i.test(all) ? ["Senza ferretto", "Bügellos", "Sans armature", "Sin aro"] : NOT_SAID)) });
   if (type === "SWIMWEAR") common.number_of_pieces = v(1);
-  if (type === "PANTS" && /jeans|denim/i.test(`${product.productType} ${product.title}`)) common.fabric_wash = t(w(/super light|light blue|chiaro|bleach|celeste/i.test(product.title) || /lavaggio chiaro/i.test(all) ? ["Chiaro", "Hell", "Clair", "Claro"] : /dark|deep|scuro|black|nero|blue-black|rinse/i.test(product.title) || /lavaggio scuro/i.test(all) ? ["Scuro", "Dunkel", "Foncé", "Oscuro"] : ["Medio", "Mittel", "Moyen", "Medio"]));
-  if (type === "PANTS") common.leg = nested("style", [/skinny|gamba (?:stretta|aderente)/i.test(all) ? ["Skinny", "Skinny", "Skinny", "Pitillo"] : /wide leg|palazzo|gamba (?:larga|ampia)/i.test(all) ? ["Ampia", "Weites Bein", "Jambe large", "Pierna ancha"] : /jogger|polsin|elastic[oa] (?:al fondo|alla caviglia)|affusolat/i.test(all) ? ["Affusolata", "Schmal zulaufend", "Jambe fuselée", "Pierna cónica"] : ["Dritta", "Gerades Bein", "Coupe droite", "Pierna recta"]]);
+  if (type === "PANTS" && /jeans|denim/i.test(`${product.productType} ${product.title}`)) common.fabric_wash = t(w(/super light|light blue|chiaro|bleach|celeste/i.test(product.title) || /lavaggio chiaro/i.test(all) ? ["Chiaro", "Hell", "Clair", "Claro"] : /dark|deep|scuro|black|nero|blue-black|rinse/i.test(product.title) || /lavaggio scuro/i.test(all) ? ["Scuro", "Dunkel", "Foncé", "Oscuro"] : /medium|lavaggio medio/i.test(all) ? ["Medio", "Mittel", "Moyen", "Medio"] : SEE_IMAGES));
+  const leg: Words | null = type !== "PANTS" ? null : /skinny|gamba (?:stretta|aderente)/i.test(all) ? ["Skinny", "Skinny", "Skinny", "Pitillo"] : /wide leg|palazzo|gamba (?:larga|ampia)/i.test(all) ? ["Ampia", "Weites Bein", "Jambe large", "Pierna ancha"] : /jogger|polsin|elastic[oa] (?:al fondo|alla caviglia)|affusolat/i.test(all) ? ["Affusolata", "Schmal zulaufend", "Jambe fuselée", "Pierna cónica"] : /\bdritt[aoi]\b|straight/i.test(all) ? ["Dritta", "Gerades Bein", "Coupe droite", "Pierna recta"] : null;
+  if (leg) common.leg = nested("style", [leg]);
   if (type === "UNDERPANTS") common.bottom_style = t(kindName);
   if (type === "BOOT") return { refused: "measures_unknown" }; // Amazon wants the shaft measured: the shop does not have it
   if (/SHOES|BOOT|SANDAL/.test(type)) {
-    const leather = materials.find(m => /Pelle|Camoscio/.test(m[0]));
+    const leather = materials.find(m => /Pelle|Camoscio/.test(m[0])), high = /\b(?:mid|high|hi|alt[ae])\b/i.test(product.title) || /alla caviglia|caviglia alta|high.?top/i.test(text);
+    const height: Words = high ? ["Alla caviglia", "Knöchelhoch", "Hauteur cheville", "Hasta el tobillo"] : ["Sotto la caviglia", "Unter dem Knöchel", "Sous la cheville", "Por debajo del tobillo"];
     Object.assign(common, {
       inner: nested("material", [partOf("foder")]), sole_material: t(w(partOf("suol"))),
-      leather_type: t(leather ? w(leather) : w(composition.length || stated ? ["Senza pelle", "Ohne Leder", "Sans cuir", "Sin piel"] : ["Non specificato", "Nicht angegeben", "Non précisé", "No especificado"])), lifestyle: t(w(TEXTS.casual)),
-      strap_type: t(w(["Nessuno", "Ohne", "Sans", "Sin correa"])), toe_style: t(w(/punta affusolata/i.test(all) ? ["Punta affusolata", "Spitze Kappe", "Bout pointu", "Punta fina"] : ["Punta tonda", "Runde Kappe", "Bout rond", "Punta redonda"])),
-      height_map: t(w(type === "BOOT" ? ["Alla caviglia", "Knöchelhoch", "Hauteur cheville", "Hasta el tobillo"] : ["Sotto la caviglia", "Unter dem Knöchel", "Sous la cheville", "Por debajo del tobillo"])),
-      shaft: [{ height: [{ value: w(["Alla caviglia", "Knöchelhoch", "Hauteur cheville", "Hasta el tobillo"]), language_tag: language }], marketplace_id: id }], lining_description: t(w(partOf("foder"))),
+      leather_type: t(leather ? w(leather) : w(composition.length || stated ? ["Senza pelle", "Ohne Leder", "Sans cuir", "Sin piel"] : NOT_SAID)), lifestyle: t(w(TEXTS.casual)),
+      strap_type: t(w(["Nessuno", "Ohne", "Sans", "Sin correa"])), ...(/punta (?:affusolata|sfilata)/i.test(all) ? { toe_style: t(w(["Punta affusolata", "Spitze Kappe", "Bout pointu", "Punta fina"])) } : {}),
+      height_map: t(w(height)), shaft: [{ height: [{ value: w(height), language_tag: language }], marketplace_id: id }], lining_description: t(w(partOf("foder"))),
     });
   }
   if (/HANDBAG|BACKPACK|DUFFEL_BAG|WALLET|KEYCHAIN/.test(type)) {
@@ -283,8 +327,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   if (family && items.length) {
     for (const item of items) Object.assign(item.attributes, { parentage_level: v("child"), variation_theme: [{ name: "SIZE" }], child_parent_sku_relationship: [{ child_relationship_type: "variation", parent_sku: family, marketplace_id: id }] });
     if (!options.parentSku) {
-      const { water_resistance_level: _w, ...shared } = common;
-      items.unshift({ sku: family, productType: type, attributes: { ...shared, water_resistance_level: v(waterproof), ...images, item_name: t(cut(`${title}, ${colourName}`, 190)), country_of_origin: (items[0].attributes as { country_of_origin: unknown }).country_of_origin, parentage_level: v("parent"), variation_theme: [{ name: "SIZE" }] } });
+      items.unshift({ sku: family, productType: type, attributes: { ...common, ...images, item_name: t(cut(`${title}, ${colourName}`, 190)), country_of_origin: (items[0].attributes as { country_of_origin: unknown }).country_of_origin, parentage_level: v("parent"), variation_theme: [{ name: "SIZE" }] } });
     }
   }
   return { kind: name, items, refused };

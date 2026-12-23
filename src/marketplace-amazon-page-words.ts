@@ -19,14 +19,17 @@ const KNIT: Words = ["Maglia", "Strick", "Maille", "Punto"], WOVEN: Words = ["Te
 const SWEAT: Words = ["Felpa", "Sweat", "Molleton", "Felpa"], DENIM: Words = ["Denim", "Denim", "Denim", "Denim"];
 export const ZIP: Words = ["Cerniera", "Reißverschluss", "Fermeture éclair", "Cremallera"], BUTTONS: Words = ["Bottoni", "Knöpfe", "Boutons", "Botones"], ELASTIC: Words = ["Elastico", "Elastisch", "Élastique", "Elástico"];
 export const PULL_ON: Words = ["Senza chiusura", "Ohne Verschluss", "Sans fermeture", "Sin cierre"], LACES: Words = ["Lacci", "Schnürsenkel", "Lacets", "Cordones"], SLIP_ON: Words = ["Senza chiusura", "Schlupf", "Sans fermeture", "Sin cordones"];
-export const MAGNET: Words = ["Magnetica", "Magnetverschluss", "Fermeture magnétique", "Cierre magnético"];
+export const MAGNET: Words = ["Magnetica", "Magnetverschluss", "Fermeture magnétique", "Cierre magnético"], WRAP: Words = ["A portafoglio", "Wickelverschluss", "Portefeuille", "Cruzado"], TIES: Words = ["Laccetti", "Zum Binden", "À nouer", "Lazos"];
+export const CLASP: Words = ["Moschettone", "Karabinerhaken", "Mousqueton", "Mosquetón"], DRAWSTRING: Words = ["Coulisse", "Tunnelzug", "Cordon de serrage", "Cordón ajustable"], VELCRO: Words = ["Strappo", "Klettverschluss", "Scratch", "Velcro"];
+/** Amazon asks for it, our text does not say it, the pictures show it. */
+export const SEE_IMAGES: Words = ["Vedi immagini", "Siehe Abbildungen", "Voir les photos", "Ver las fotos"];
 
 const kind = (type: string, name: Words, weave?: Words, closure?: Words[]): Kind => ({ type, name, weave, closure });
 export const KINDS = {
   down: kind("COAT", ["Piumino", "Daunenjacke", "Doudoune", "Plumífero"], WOVEN, [ZIP]),
   padded: kind("COAT", ["Giacca Imbottita", "Steppjacke", "Veste matelassée", "Chaqueta acolchada"], WOVEN, [ZIP]),
   parka: kind("COAT", ["Parka", "Parka", "Parka", "Parka"], WOVEN, [ZIP]),
-  coat: kind("COAT", ["Cappotto", "Mantel", "Manteau", "Abrigo"], WOVEN, [BUTTONS]),
+  coat: kind("COAT", ["Cappotto", "Mantel", "Manteau", "Abrigo"], WOVEN),
   vest: kind("COAT", ["Gilet", "Weste", "Gilet sans manches", "Chaleco"], WOVEN, [ZIP]),
   bomber: kind("COAT", ["Bomber", "Bomberjacke", "Blouson bomber", "Cazadora bomber"], WOVEN, [ZIP]),
   blazer: kind("COAT", ["Giacca", "Sakko", "Blazer", "Americana"], WOVEN, [BUTTONS]),
@@ -48,8 +51,8 @@ export const KINDS = {
   ski: kind("PANTS", ["Pantaloni da Sci", "Skihose", "Pantalon de ski", "Pantalón de esquí"], WOVEN, [ZIP]),
   trousers: kind("PANTS", ["Pantaloni", "Hose", "Pantalon", "Pantalón"], WOVEN, [BUTTONS, ZIP]),
   shorts: kind("SHORTS", ["Pantaloncini", "Shorts", "Short", "Pantalón corto"], WOVEN, [BUTTONS, ZIP]),
-  skirt: kind("SKIRT", ["Gonna", "Rock", "Jupe", "Falda"], WOVEN, [ELASTIC]),
-  dress: kind("DRESS", ["Abito", "Kleid", "Robe", "Vestido"], WOVEN, [PULL_ON]),
+  skirt: kind("SKIRT", ["Gonna", "Rock", "Jupe", "Falda"], WOVEN),
+  dress: kind("DRESS", ["Abito", "Kleid", "Robe", "Vestido"], WOVEN),
   bikini_top: kind("SWIMWEAR", ["Top Bikini", "Bikinioberteil", "Haut de bikini", "Parte superior de bikini"], KNIT, [PULL_ON]),
   bikini_bottom: kind("SWIMWEAR", ["Slip Bikini", "Bikinihose", "Bas de bikini", "Braguita de bikini"], KNIT, [ELASTIC]),
   swim_shorts: kind("SWIMWEAR", ["Costume da Bagno", "Badeshorts", "Short de bain", "Bañador"], WOVEN, [ELASTIC]),
@@ -115,11 +118,11 @@ export const COLOURS: Record<ColourName, { name: Words; group: Words }> = (() =>
 /** Colour words as they appear in our titles, in Italian and in the brands' English names. Patterns last: a striped blue bag is blue. */
 export const COLOUR_WORDS: ReadonlyArray<readonly [RegExp, ColourName]> = [
   [/multicolor|multicolore|\bmulti\b|total mix/i, "multi"],
-  [/bordeaux|burgundy|prune|aubergine|vinaccia/i, "burgundy"], [/celeste|azzurr|light blue|\bsky\b/i, "light_blue"], [/turches|turquoise|ottanio/i, "turquoise"],
-  [/\bner[oaie]\b|black|noir/i, "black"], [/navy|\bblue?\b|\bavio\b|petrolio|cobalto/i, "blue"], [/militar|military|\bverde\b|\bverdi\b|green|olive|oliva|salvia/i, "green"],
+  [/bordeaux|burgundy|prune|vinaccia/i, "burgundy"], [/celeste|azzurr|light blue|\bsky\b/i, "light_blue"], [/turches|turquoise|ottanio/i, "turquoise"],
+  [/\bner[oaie]\b|black|noir/i, "black"], [/navy|\bblue?\b|\bavio\b|petrolio|cobalto/i, "blue"], [/militar|\barmy\b|\bverde\b|\bverdi\b|green|olive|oliva|salvia/i, "green"],
   [/grigi|grey|gray|mink|melange|antracite/i, "grey"], [/marron|brown|coffee|moka|cuoio|tabacc|\bnut\b|taupe|tortora|cioccol|chocolat|brownie/i, "brown"],
   [/beige|sabbia|\bcream\b|panna|\becru\b|butter|camel|cammello|biscotto|latte|tofu|nude|sand\b|avorio|ivory|khaki|kaki|\bcalce\b/i, "beige"],
-  [/rosa\b|pink|fuxia|fucsia|cipria/i, "pink"], [/aranci|orange/i, "orange"], [/giall|yellow|lime|senape/i, "yellow"], [/viola|purple|lilla|lilac|ametista/i, "purple"],
+  [/rosa\b|pink|fuxia|fucsia|cipria/i, "pink"], [/aranci|orange/i, "orange"], [/giall|yellow|lime|senape/i, "yellow"], [/viola|purple|lilla|lilac|ametista|aubergine|melanzana/i, "purple"],
   [/\brosso\b|\brossa\b|\bred\b/i, "red"], [/\bbianc[oaie]\b|white|\bmilk\b/i, "white"], [/\boro\b|gold/i, "gold"], [/argent|silver/i, "silver"],
   [/stripes|\brighe\b|tartan|check|leopard|\bleo\b|maculat|animalier|fantasia/i, "multi"],
 ];
@@ -131,6 +134,16 @@ export function firstColour(text: string): ColourName | null {
   return found.length >= 3 && text.split("/").length >= 3 ? "multi" : found[0].name;
 }
 export const isColourWord = (word: string): boolean => COLOUR_WORDS.slice(0, PATTERN_AT).some(([re]) => re.test(word));
+/** Words that say a colour belongs to a part, or to what the product is worn with: "con profili panna", "scritta rossa". */
+const A_PART = /(?:profil|dettagl|bord|scritt|ricam|stamp|logo|insert|foder|intern|suol|manic|tracoll|cucitur|impuntur|\bzip|cernier|botton|lacc|pois|patch|accent|contrast|\bfilo\b|fiocc|cintur|collett|polsin|etichett|grafic|frasi?\b|abbina|indoss|\bcon (?:un |i |il |la |le )?(?:jeans|denim|pantalon|gonn|camici|stival|sandal|top|capi))[^.\n]{0,28}$/i;
+/** The colour the first lines of the text give the product itself; two joined ("bianco e blu") are a mix. */
+export function colourSaid(text: string): ColourName | null {
+  const found = COLOUR_WORDS.slice(0, PATTERN_AT).flatMap(([re, name]) => [...text.matchAll(new RegExp(re.source, "gi"))].map(m => ({ at: m.index, end: m.index + m[0].length, name })))
+    .filter(x => !A_PART.test(text.slice(Math.max(0, x.at - 45), x.at))).sort((a, b) => a.at - b.at);
+  if (found.length === 0) return null;
+  const [one] = found, other = found.find(x => x.name !== one.name && x.at >= one.end && /^\s*(?:e|\/)\s*$/.test(text.slice(one.end, x.at)));
+  return other ? "multi" : one.name;
+}
 /** Other words of a colour name ("Black Pure", "Blue Depth", "Dark Brown") that must not end up in the model name. */
 export const COLOUR_TAIL = /^(?:pure|depth|dark|light|blackish|brownish|frost|blue|avio|plaza|mirage|melange|natural|ink|shadow|total|desert|emb|sb|new|flock|gd)$/i;
 /** The shop's own colour field, used when title and description say nothing. */
@@ -155,6 +168,7 @@ export const MATERIALS: ReadonlyArray<readonly [RegExp, Words]> = [
 ];
 /** When our own text does not say what it is made of, the page says so too. */
 export const SEE_LABEL: Words = ["Vedi etichetta", "Siehe Etikett", "Voir l'étiquette", "Ver etiqueta"];
+export const NOT_SAID: Words = ["Non specificato", "Nicht angegeben", "Non précisé", "No especificado"];
 export const PLAIN_FABRIC: Words = ["Tessuto", "Textil", "Textile", "Textil"], TECHNICAL_FABRIC: Words = ["Tessuto tecnico", "Funktionsstoff", "Tissu technique", "Tejido técnico"];
 
 /** "Misto lana" and nothing more: a blend of which only this part is known. */
