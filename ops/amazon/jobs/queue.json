@@ -17431,6 +17431,11 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/pages-1223-x-fr-conflict.json",
       "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-get-shopify-scopes-2",
+      "kind": "get",
+      "path": "/internal/shopify/scopes"
     }
   ]
 }
