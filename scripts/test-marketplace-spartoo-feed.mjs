@@ -224,6 +224,10 @@ const garbage = await call("/internal/marketplace/spartoo-feed?compare=1", withS
 const garbageBody = await garbage.json();
 equal([garbage.status, garbageBody.error, garbageBody.error_detail], [502, "channable_feed_not_parseable", "chars=50;head=html"]);
 check(!JSON.stringify(garbageBody).includes("SECRETTOKEN123"), "diagnostics never echo the downloaded content");
+const shopifyRejected = await call("/internal/marketplace/spartoo-feed", withSecret, {readFeedProducts: async () => { throw new Error("shopify_lookup_query_error:Field 'translations' doesn't exist on type 'Product' <script>x</script>"); }});
+const shopifyRejectedBody = await shopifyRejected.json();
+equal([shopifyRejected.status, shopifyRejectedBody.error], [502, "shopify_lookup_query_error"]);
+check(typeof shopifyRejectedBody.error_detail === "string" && shopifyRejectedBody.error_detail.includes("translations") && shopifyRejectedBody.error_detail.length <= 160 && !/[<>"]/.test(shopifyRejectedBody.error_detail), "Shopify query errors are reported as a short, character-restricted detail");
 const shopifyDown = await call("/internal/marketplace/spartoo-feed", env, {readFeedProducts: async () => {throw new Error("shopify_lookup_rate_limited");}});
 equal((await shopifyDown.json()).error, "shopify_lookup_rate_limited");
 

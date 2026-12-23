@@ -170,8 +170,11 @@ async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverR
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     const code = /^(channable_feed_[a-z_0-9]+|spartoo_feed_[a-z_]+|spartoo_xml_invalid|shopify_[a-z_0-9]+)$/.test(message.split(":")[0]) ? message.split(":")[0] : "spartoo_feed_failed";
-    const detail = (error as { detail?: unknown }).detail;
-    return json({ ...base, ok: false, error: code, ...(typeof detail === "string" && /^[a-z0-9_=;.,-]{1,80}$/.test(detail) ? { error_detail: detail } : {}) }, 502);
+    const rawDetail = (error as { detail?: unknown }).detail;
+    // Shopify schema/access errors name a field or a scope, never a secret: keep a short, character-restricted copy.
+    const shopifyDetail = message.startsWith("shopify_lookup_query_error:") ? message.slice("shopify_lookup_query_error:".length).replace(/[^A-Za-z0-9 _=;:.,'()\[\]-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) : "";
+    const detail = typeof rawDetail === "string" && /^[a-z0-9_=;.,-]{1,80}$/.test(rawDetail) ? rawDetail : shopifyDetail || undefined;
+    return json({ ...base, ok: false, error: code, ...(detail ? { error_detail: detail } : {}) }, 502);
   }
 }
 
