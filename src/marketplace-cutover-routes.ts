@@ -28,6 +28,12 @@ export type CutoverRoutesDeps = {
   /** Read-only Shopify reader for the Spartoo feed generator (wired in worker-v4). */
   readFeedProducts?: (env: CutoverRoutesEnv, options: { limit: number; after: string | null; budgetMs: number }) =>
     Promise<{ products: SourceProduct[]; pages: number; truncated: boolean; nextCursor: string | null }>;
+  /** Whole-catalogue reader through a Shopify Bulk Operation (an export, no store data is changed). */
+  bulk?: {
+    start: (env: CutoverRoutesEnv) => Promise<{ id: string | null; status: string | null }>;
+    status: (env: CutoverRoutesEnv) => Promise<Record<string, unknown> | null>;
+    read: (env: CutoverRoutesEnv, fetchImpl: typeof fetch) => Promise<{ products: SourceProduct[]; bulk: Record<string, unknown>; assembly: Record<string, unknown> }>;
+  };
 };
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
@@ -142,7 +148,9 @@ async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverR
     ok: true, read_only: true, provider_writes: 0, shopify_writes: 0, channable_feed_configured: channableFeedUrl(env) !== null,
     generated_at: new Date(now()).toISOString(),
   };
-  if (!deps.readFeedProducts) return json({ ...base, ok: false, error: "feed_reader_not_available" }, 503);
+  const bulkMode = url.searchParams.get("bulk");
+  if (bulkMode !== null && !["start", "status", "read"].includes(bulkMode)) return json({ ...base, ok: false, error: "feed_parameters_invalid" }, 400);
+  if (bulkMode === null ? !deps.readFeedProducts : !deps.bulk) return json({ ...base, ok: false, error: "feed_reader_not_available" }, 503);
   const limit = Number(url.searchParams.get("limit") ?? "2000");
   const after = url.searchParams.get("after");
   const compare = url.searchParams.get("compare") === "1";
@@ -154,8 +162,16 @@ async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverR
   lastFeedAt = now();
   try {
     const fetchImpl = deps.fetchImpl ?? fetch;
+    if (bulkMode === "start") {
+      const started = await deps.bulk!.start(env);
+      return json({ ...base, bulk_operation_started: true, operation: started });
+    }
+    if (bulkMode === "status") return json({ ...base, bulk_status: await deps.bulk!.status(env) });
     const reference = compare ? await readChannableFeed(env, fetchImpl) : null;
-    const read = await deps.readFeedProducts(env, { limit, after, budgetMs: 120_000 });
+    let bulkInfo: Record<string, unknown> | undefined;
+    const read = bulkMode === "read"
+      ? await deps.bulk!.read(env, fetchImpl).then(r => { bulkInfo = { ...r.bulk, ...r.assembly }; return { products: r.products, pages: 0, truncated: false, nextCursor: null as string | null }; })
+      : await deps.readFeedProducts!(env, { limit, after, budgetMs: 120_000 });
     const built = buildSpartooFeed(read.products, { styleByReference: reference ? styleMapFromParsed(reference) : undefined });
     if (format === "xml") {
       return new Response(renderSpartooFeedXml(built.items), { status: 200, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "no-store" } });
@@ -170,18 +186,18 @@ async function handleSpartooFeed(url: URL, env: CutoverRoutesEnv, deps: CutoverR
       partial = { comparison: compareSpartooFeeds(parsedFromItems(built.items), inRange), scope: { partial: true, product_id_min: minId, product_id_max: maxId, reference_products_in_range: inRange.size } };
     }
     return json({
-      ...base, products_read: read.products.length, pages: read.pages, truncated: read.truncated, next_cursor: read.nextCursor,
+      ...base, ...(bulkInfo ? { bulk: bulkInfo } : {}), products_read: read.products.length, pages: read.pages, truncated: read.truncated, next_cursor: read.nextCursor,
       feed: { products: built.items.length, sizes, excluded: built.excluded, issues: built.issues },
       comparison: reference && !read.truncated ? compareSpartooFeeds(parsedFromItems(built.items), reference) : partial?.comparison ?? null,
       comparison_scope: partial?.scope,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
-    const code = /^(channable_feed_[a-z_0-9]+|spartoo_feed_[a-z_]+|spartoo_xml_invalid|shopify_[a-z_0-9]+)$/.test(message.split(":")[0]) ? message.split(":")[0] : "spartoo_feed_failed";
+    const code = /^(channable_feed_[a-z_0-9]+|spartoo_feed_[a-z_0-9]+|spartoo_xml_invalid|shopify_[a-z_0-9]+)$/.test(message.split(":")[0]) ? message.split(":")[0] : "spartoo_feed_failed";
     const rawDetail = (error as { detail?: unknown }).detail;
     // Shopify schema/access errors name a field or a scope, never a secret: keep a short, character-restricted copy.
     const shopifyDetail = message.startsWith("shopify_lookup_query_error:") ? message.slice("shopify_lookup_query_error:".length).replace(/[^A-Za-z0-9 _=;:.,'()\[\]-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) : "";
-    const detail = typeof rawDetail === "string" && /^[a-z0-9_=;.,-]{1,80}$/.test(rawDetail) ? rawDetail : shopifyDetail || undefined;
+    const detail = typeof rawDetail === "string" && /^[A-Za-z0-9 _=;:.,'()\[\]-]{1,160}$/.test(rawDetail) ? rawDetail : shopifyDetail || undefined;
     return json({ ...base, ok: false, error: code, ...(detail ? { error_detail: detail } : {}) }, 502);
   }
 }
