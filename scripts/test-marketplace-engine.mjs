@@ -331,6 +331,16 @@ await db.prepare("INSERT INTO amazon_listings (market, sku, asin, status, price,
 await m.writeState(db, "step:amazon_IT", {started_at: clock, ok_at: clock, finished_at: clock, failures: 0, error: null, next_at: clock + 3_600_000, detail: null}, clock);
 await m.writeState(db, "step:amazon_DE", {started_at: clock, ok_at: clock - 9 * 3_600_000, finished_at: clock, failures: 4, error: "amazon_report_list_http_403", next_at: clock + 3_600_000, detail: null}, clock);
 await m.writeState(db, "spartoo_feed_reads", {last_at: clock - 20 * 3_600_000, total: 40, agent: "x"}, clock);
+// A step that starts late inside a heartbeat still runs at its own rhythm, even when the heartbeat comes a little early.
+{
+  const runs = {five: 0, ten: 0}, own = {db: memoryD1(), at: Date.parse("2026-12-23T18:00:30Z")};
+  const slow = name => ({name, everyMs: name === "five" ? 300_000 : 600_000, heavy: false, run: async () => { own.at += 40_000; runs[name]++; }});
+  for (let beat = 0; beat < 6; beat++) {
+    own.at = Date.parse("2026-12-23T18:00:30Z") + beat * 300_000 - (beat % 2) * 9_000;
+    await m.runMarketplaceEngine({...env, MARE_MARKETPLACE_DB: own.db}, {...deps, now: () => own.at}, [slow("five"), slow("ten")]);
+  }
+  equal(runs, {five: 6, ten: 3}, "every heartbeat, and every other heartbeat");
+}
 await m.runMarketplaceEngine(env, deps, m.ENGINE_STEPS.filter(s => s.name === "watch_engine"));
 equal(db.raw.prepare("SELECT kind, severity FROM alerts WHERE resolved_at IS NULL ORDER BY kind").all().map(r => ({...r})), [
   {kind: "amazon_sells_without_stock_IT", severity: "high"}, {kind: "engine_step_failing", severity: "medium"}, {kind: "feed_not_read", severity: "high"}]);
