@@ -4,7 +4,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
-  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
   export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
@@ -305,4 +305,53 @@ db.raw.exec("UPDATE amazon_order_facts SET status = 'UNSHIPPED' WHERE order_id =
 equal([(await m.sendAmazonTracking(db, amazonIt, wdeps)).failed, db.raw.prepare("SELECT status FROM channel_writes ORDER BY id DESC LIMIT 1").get().status], [["#S1"], "http_400"]);
 equal([m.amazonCarrier("FedExv2", "386262738331"), m.amazonCarrier("Altro", "179042134710473"), m.amazonCarrier(null, "1Z2AVALI0012345678"), m.amazonCarrier("Poste Italiane", "AB1")], [{carrierCode: "FedEx"}, {carrierCode: "BRT"}, {carrierCode: "UPS"}, {carrierCode: "Other", carrierName: "Poste Italiane"}]);
 equal(m.businessInvoiceAlerts([{order_id: "1", market: "IT", name: "#96995", total: 99, shipped_at: NOW - 86_400_000, created_at: 0}, {order_id: "2", market: "IT", name: "#1", total: 9, shipped_at: NOW - 11 * 86_400_000, created_at: 0}], NOW).map(a => a.title), ["#96995: cliente Amazon Business, serve la fattura su Seller Central"]);
+
+// ======== Amazon: products without an offer ==============================================================================================
+equal([["MC2 Saint Barth", "MC2 SAINT BARTH"], ["Distretto 12", "DISTRETTO12"], ["Puraai", "Pùraai"], ["Colmar Originals", "Colmar"], ["Roy Roger's Workwear", "Roy Roger's"], ["Polo Ralph Lauren", "Ralph Lauren"], ["Marcelo Burlon - County Of Milan", "County of Milan"], ["K-Way", "K-WAY France"], ["Mou", "MOU"], ["G-Star", "G-STAR RAW"],
+  ["Bob", "Bobux"], ["Red Sox", "Sprayground"], ["Mou", "Mountain Peak"], ["Replay", ""], ["Hunter", "Hunt"]].map(([a, b]) => m.sameBrand(a, b)), [...Array(10).fill(true), ...Array(5).fill(false)]);
+equal(["8056326402518", "8056326402517", "7427277370000", "805632640251", null].map(m.validEan13), [true, false, false, false, false], "a code ending in zeros is a placeholder");
+db = await newDb();
+const missing = async (market, sku, vendor, barcode, qty = 1, price = "100.00") => {
+  await db.prepare("INSERT INTO amazon_listings (market, sku, vendor, want_qty, want_price, problem, seen_at) VALUES (?1, ?2, ?3, ?4, 100, 'missing', 0)").bind(market, sku, vendor, qty).run();
+  if (!db.raw.prepare("SELECT 1 FROM variants WHERE sku = ?").get(sku)) {
+    await variant(sku, qty, price, null, vendor);
+    db.raw.prepare("UPDATE variants SET barcode = ? WHERE sku = ?").run(barcode, sku);
+  }
+};
+const ean = n => { const base = "80563264" + String(n).padStart(4, "0"); const sum = [...base].reduce((t, d, i) => t + Number(d) * (i % 2 ? 3 : 1), 0); return base + (10 - sum % 10) % 10; };
+await missing("ES", "SIB", "Devid Label", null, 3, "139.00"); await listed("SIB", 3, 139, {market: "IT"}); db.raw.exec("UPDATE amazon_listings SET asin = 'B0SIBLING1' WHERE sku = 'SIB' AND market = 'IT'");
+await missing("ES", "EANOK", "Colmar Originals", ean(1)); await missing("ES", "OTHER", "Replay", ean(2)); await missing("ES", "TWO", "Replay", ean(3)); await missing("ES", "NONE", "Replay", ean(4)); await missing("ES", "BARE", "Devid Label", null);
+await missing("ES", "ASK", "K-Way", ean(5)); await missing("ES", "NO", "K-Way", ean(6)); await missing("IT", "SPR", "Sprayground", ean(7));
+const pageOf = {[ean(1)]: [["B0COLMAR01", "Colmar"]], [ean(2)]: [["B0WRONG001", "Tommy Hilfiger"]], [ean(3)]: [["B0TWO00001", "Replay"], ["B0TWO00002", "REPLAY"]], [ean(5)]: [["B0KWAY0001", "K-Way"]], [ean(6)]: [["B0KWAY0002", "K-Way"]]};
+const limits = {B0KWAY0001: ["APPROVAL_REQUIRED"], B0KWAY0002: ["NOT_ELIGIBLE"]};
+const seen = []; let previewErrors = [];
+const newFetch = strict(async (url, init = {}) => {
+  const u = new URL(url), q = u.searchParams; seen.push([init.method ?? "GET", u.pathname, Object.fromEntries(q), init.body ? JSON.parse(init.body) : null]);
+  if (u.pathname.endsWith("/catalog/2022-04-01/items")) {
+    const id = q.get("marketplaceIds"), items = q.get("identifiers").split(",").flatMap(e => (pageOf[e] ?? []).map(([asin, brand]) => ({asin, identifiers: [{marketplaceId: id, identifiers: [{identifierType: "EAN", identifier: e}]}], summaries: [{marketplaceId: id, brand, itemClassification: "BASE_PRODUCT"}]})));
+    return Response.json({numberOfResults: items.length, items});
+  }
+  if (u.pathname.endsWith("/restrictions")) return Response.json({restrictions: (limits[q.get("asin")] ?? []).map(reasonCode => ({reasons: [{reasonCode}]}))});
+  if (q.get("mode") === "VALIDATION_PREVIEW") return Response.json({status: previewErrors.length ? "INVALID" : "VALID", issues: previewErrors.map(code => ({code, severity: "ERROR"}))});
+  return Response.json({status: "ACCEPTED", submissionId: "sub-1"});
+});
+const ndeps = {token: async () => "t", fetchImpl: newFetch, now: () => NOW, sleep: async () => {}, deadline: NOW + 1e6};
+let opened = await m.openNewOffers(db, flows({}), ndeps);
+equal(opened, {waiting: 9, checked: 9, left: 0, ready: 2, would_open: 2, sent: 0, refused: 0, stopped: null}, "closed: only finds out");
+equal(Object.fromEntries(db.raw.prepare("SELECT sku, state, asin FROM amazon_new_offers").all().map(r => [r.sku, [r.state, r.asin]])), {SIB: ["ready", "B0SIBLING1"], EANOK: ["ready", "B0COLMAR01"], OTHER: ["other_brand", null], TWO: ["several_pages", null], NONE: ["no_page", null], BARE: ["no_barcode", null], ASK: ["approval", "B0KWAY0001"], NO: ["not_allowed", "B0KWAY0002"], SPR: ["not_opened_here", null]});
+check(seen.every(c => c[0] === "GET") && seen.filter(c => c[1].includes("/catalog/")).length === 1, "one search for all the barcodes of a country");
+seen.length = 0;
+equal([(await m.openNewOffers(db, flows({}), ndeps)).checked, seen.length], [0, 0], "known for two weeks");
+opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "CANARY"}, [], {"amazon:ES:catalog": ["SIB"]}), ndeps);
+equal([opened.sent, opened.would_open, seen.map(c => [c[0], c[2].mode ?? "live"])], [1, 1, [["PUT", "VALIDATION_PREVIEW"], ["PUT", "live"]]], "Amazon checks it first, then it is sent");
+equal(seen[1][3], {productType: "PRODUCT", requirements: "LISTING_OFFER_ONLY", attributes: {merchant_suggested_asin: [{value: "B0SIBLING1", marketplace_id: "A1RKKUPIHCS9HS"}], condition_type: [{value: "new_new", marketplace_id: "A1RKKUPIHCS9HS"}],
+  fulfillment_availability: [{fulfillment_channel_code: "DEFAULT", quantity: 3, marketplace_id: "A1RKKUPIHCS9HS"}],
+  purchasable_offer: [{marketplace_id: "A1RKKUPIHCS9HS", currency: "EUR", audience: "ALL", our_price: [{schedule: [{value_with_tax: 139}]}], minimum_seller_allowed_price: [{schedule: [{value_with_tax: 111.2}]}], maximum_seller_allowed_price: [{schedule: [{value_with_tax: 180.7}]}]}]}});
+equal({...db.raw.prepare("SELECT sku, kind, to_qty, to_price, status FROM amazon_writes ORDER BY id DESC LIMIT 1").get()}, {sku: "SIB", kind: "new_offer", to_qty: 3, to_price: 139, status: "accepted"});
+previewErrors = ["100232"]; seen.length = 0;
+opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]), ndeps);
+equal([opened.refused, opened.sent, seen.length, {...db.raw.prepare("SELECT state, reason FROM amazon_new_offers WHERE sku = 'EANOK'").get()}], [1, 0, 1, {state: "refused", reason: "100232"}], "an error in the check and nothing is sent");
+db.raw.exec("UPDATE amazon_listings SET problem = NULL WHERE sku = 'SIB'");
+await m.openNewOffers(db, flows({}), ndeps);
+equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_new_offers WHERE sku = 'SIB'").get().n, 0, "the offer exists now: forgotten");
 console.log(`marketplace writers: ${checks} checks passed`);
