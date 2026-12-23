@@ -2,6 +2,7 @@ import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import { brandOf, type AmazonBrand } from "./marketplace-amazon-brands.js";
 import { sameBrand } from "./marketplace-amazon-new-offers.js";
 import { buildPage, type PageItem, type PageVariant } from "./marketplace-amazon-page.js";
+import { COLOURS, firstColour, LOCALES, say } from "./marketplace-amazon-page-words.js";
 import { amazonSellerSku, wantedOffers, type AmazonMarket, type WantedOffer } from "./marketplace-amazon-rules.js";
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { pagesMode, type PagesMode } from "./marketplace-amazon-pages-mode.js";
@@ -39,26 +40,44 @@ export type PageState = "valid" | "sent" | "exists" | "brand_closed" | "missing_
 
 const list = (v: unknown): Json[] => (Array.isArray(v) ? v.filter((x): x is Json => x !== null && typeof x === "object") : []);
 type Answer = { status: number; ok: boolean; codes: string[]; detail: string; /** The item Amazon says this is, and what its page says where we say something else. */ page: { asin: string; says: Record<string, string> } | null };
-/** What Amazon says about a page: fine, or which codes and attributes are wrong, or that the page exists already. */
-export function readAnswer(status: number, body: Json): Answer {
-  const errors = list(body.issues).filter(i => i.severity === "ERROR"), codes = [...new Set(errors.map(i => String(i.code)))];
-  const twins = errors.filter(i => String(i.code) === "8541"), text = twins.map(i => String(i.message ?? "")).join("\n"), asin = /\b(B0[A-Z0-9]{8})\b/.exec(text)?.[1];
-  const attributes = [...new Set(errors.flatMap(i => (Array.isArray(i.attributeNames) ? i.attributeNames.map(String) : [])))];
-  // color (Merchant: 'Weiß' / Amazon: 'White'), item_name (Merchant: '...' / Amazon: '...')
-  const says = Object.fromEntries([...text.matchAll(/([a-z_]{3,40})\s*\([^:()]{2,20}:\s*['"](.*?)['"]\s*\/\s*Amazon\s*:\s*['"](.*?)['"]\s*\)/gi)].map(m => [m[1].toLowerCase(), m[3]]));
-  const detail = `${codes.join(",") || `http_${status}`}${attributes.length ? `:${attributes.slice(0, 6).join(",")}` : ""}${Object.keys(says).length ? ` ${JSON.stringify(says)}` : ""}`;
-  return { status, ok: status === 200 && errors.length === 0 && (body.status === "VALID" || body.status === "ACCEPTED"), codes, detail: detail.slice(0, 300), page: asin ? { asin, says } : null };
+/**
+ * What Amazon's page says, out of its message: color (Merchant [it_IT: value "Bianco", de_DE: value "Weiß"] / Amazon
+ * [it_IT: value "Grigio Chiaro", en_GB: value "Bright Grey"]). The word for "merchant" and the quotes change with the language.
+ */
+export function pageSays(message: string, locale: string): Record<string, string> {
+  const says: Record<string, string> = {};
+  for (const m of message.matchAll(/[„«“"'‘]\s*\{?([a-z_]{3,40})(?:\.[a-z_]+)?[^()[\]]*\([^()[\]]{2,24}\[([^\]]*)\]\s*\/\s*Amazon\s*:?\s*\[([^\]]*)\]/g)) {
+    const values = [...m[3].matchAll(/(?:([a-z]{2}_[A-Z]{2})\s*:\s*)?(?:([a-z_]+)\s+)?"([^"]*)"/g)].reduce<Array<{ locale: string; key: string; value: string }>>((all, v) => { all.push({ locale: v[1] ?? all.at(-1)?.locale ?? "", key: v[2] ?? "value", value: v[3] }); return all; }, []).filter(v => v.key === "value" && v.value && v.value !== "undefined");
+    const value = (values.find(v => v.locale === locale) ?? values.find(v => v.locale === "en_GB") ?? values[0])?.value;
+    if (value) says[m[1]] = value;
+  }
+  return says;
 }
-/** The same item in the words Amazon's page uses. Null when what differs cannot be taken over: another brand is another product. */
-export function inAmazonsWords(item: PageItem, vendor: string, says: Readonly<Record<string, string>>): PageItem | null {
+/** What Amazon says about a page: fine, or which codes and attributes are wrong, or that the page exists already. */
+export function readAnswer(status: number, body: Json, locale = "it_IT"): Answer {
+  const errors = list(body.issues).filter(i => i.severity === "ERROR"), codes = [...new Set(errors.map(i => String(i.code)))];
+  const text = errors.filter(i => String(i.code) === "8541").map(i => String(i.message ?? "")).join("\n"), asin = /\b(B0[A-Z0-9]{8})\b/.exec(text)?.[1], says = pageSays(text, locale);
+  const attributes = [...new Set(errors.flatMap(i => (Array.isArray(i.attributeNames) ? i.attributeNames.map(String) : [])))];
+  const detail = `${codes.join(",") || `http_${status}`}${attributes.length ? `:${attributes.slice(0, 6).join(",")}` : ""}${Object.keys(says).length ? ` ${JSON.stringify(says)}` : errors.length && !asin ? ` | ${String(errors[0].message ?? "").slice(0, 200)}` : ""}`;
+  return { status, ok: status === 200 && errors.length === 0 && (body.status === "VALID" || body.status === "ACCEPTED"), codes, detail: detail.slice(0, 400), page: asin ? { asin, says } : null };
+}
+/**
+ * The same item in the words Amazon's page uses. Null when nothing can be taken over: another brand is another product,
+ * and when we say the same already, what differs is our own page in another country.
+ */
+export function inAmazonsWords(item: PageItem, vendor: string, market: AmazonMarket, says: Readonly<Record<string, string>>): PageItem | null {
   const attributes = { ...item.attributes };
-  if (Object.keys(says).length === 0) return null;
+  let changed = false;
   for (const [key, value] of Object.entries(says)) {
     const now = attributes[key], one = Array.isArray(now) ? now[0] as Json | undefined : undefined;
-    if (!value || typeof one?.value !== "string" || (key === "brand" && !sameBrand(vendor, value))) return null;
-    attributes[key] = [{ ...one, value }];
+    if (!one) continue; // not something we send
+    if (typeof one.value !== "string" || (key === "brand" && !sameBrand(vendor, value))) return null;
+    const colour = key === "color" ? firstColour(value) : null, next = colour ? { value: say(COLOURS[colour].name, market), standardized_values: [say(COLOURS[colour].group, market)] } : { value };
+    if (next.value === one.value) continue;
+    attributes[key] = [{ ...one, ...next }];
+    changed = true;
   }
-  return { ...item, attributes };
+  return changed ? { ...item, attributes } : null;
 }
 
 export async function createNewPages(
@@ -158,9 +177,9 @@ export async function createNewPages(
     for (const r of built.refused) { await save(w, r.sku, "missing_fact", r.reason); run.missing_facts++; }
 
     const answers = new Map<string, Answer>(), items = new Map(built.items.map(i => [i.sku, i]));
-    const ask = (skus: string[]) => fewAtATime(skus, 3, async sku => { const { status, body } = await send(w.market, items.get(sku) as PageItem, false); answers.set(sku, readAnswer(status, body)); });
+    const ask = (skus: string[]) => fewAtATime(skus, 3, async sku => { const { status, body } = await send(w.market, items.get(sku) as PageItem, false); answers.set(sku, readAnswer(status, body, LOCALES[w.market])); });
     await ask([...items.keys()]);
-    const inTheirWords = [...answers].flatMap(([sku, answer]) => { const other = answer.page ? inAmazonsWords(items.get(sku) as PageItem, w.vendor, answer.page.says) : null; return other ? [other] : []; });
+    const inTheirWords = [...answers].flatMap(([sku, answer]) => { const other = answer.page ? inAmazonsWords(items.get(sku) as PageItem, w.vendor, w.market, answer.page.says) : null; return other ? [other] : []; });
     for (const item of inTheirWords) items.set(item.sku, item);
     await ask(inTheirWords.map(i => i.sku));
     const busy = [...answers.values()].find(a => a.status === 0 || a.status === 429 || a.status >= 500);
