@@ -1,8 +1,18 @@
 name = "devidlabel-ai-assistant-backend"
 main = "src/worker-v4.ts"
 compatibility_date = "2026-06-25"
+
+# Background marketplace work reads whole feeds; the default (30 s of CPU) is tight for it. Waiting time is never counted.
+[limits]
+cpu_ms = 120000
+
 [vars]
-MARE_MARKETPLACE_SHADOW_ENABLED = "true"
+# Replaced by the marketplace engine below: the old scan read all products (also sold out ones) every half hour and used
+# up the Shopify quota. Its Durable Object stays only because removing it needs a migration.
+MARE_MARKETPLACE_SHADOW_ENABLED = "false"
+# Marketplace engine (src/marketplace-engine.ts): private catalogue, Spartoo feed, Amazon comparison. It writes only to
+# its own storage. SPARTOO_FEED_TOKEN (last part of the feed address) is a Cloudflare secret, never a var.
+MARE_MARKETPLACE_ENGINE_ENABLED = "true"
 # Explicit local evidence capture only; no cron, provider writer, or importer.
 MARE_ORDER_JOURNAL_ENABLED = "true"
 # Amazon remote validation only: fixed preview mode and zero submitted quantity.
@@ -44,6 +54,11 @@ binding = "IMAGES"
 [[kv_namespaces]]
 binding = "SHOPIFY_TOKENS_KV"
 id = "1677a2da44da455fa3b15977ff0099e4"
+
+[[d1_databases]]
+binding = "MARE_MARKETPLACE_DB"
+database_name = "mare-marketplace"
+database_id = "be13ca81-7834-44f1-8e63-2f1b0d78156d"
 
 [[durable_objects.bindings]]
 name = "MARE_PLAN_COORDINATOR"

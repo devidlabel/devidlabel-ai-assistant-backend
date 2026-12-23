@@ -293,9 +293,13 @@ jobs:
             shopify_historical_orders: process.env.SHOPIFY_HISTORY_OUTCOME || 'skipped',
             youtube_read_only: process.env.YOUTUBE_OUTCOME || 'skipped',
           };
-          const ok = Object.values(outcomes).every(value => value === 'success');
+          // YouTube reporting is unrelated to this Worker's job and needs its own sign-in: it warns, it does not fail the
+          // deploy. A gate that is always red hides the real problems.
+          const warnings = Object.keys(outcomes).filter(name => name === 'youtube_read_only' && outcomes[name] !== 'success');
+          const ok = Object.entries(outcomes).every(([name, value]) => value === 'success' || warnings.includes(name));
           const receipt = {
             ok,
+            warnings,
             generated_at: new Date().toISOString(),
             source_commit: process.env.GITHUB_SHA,
             workflow_run_id: Number(process.env.GITHUB_RUN_ID || 0),
@@ -353,7 +357,8 @@ jobs:
             deploy_receipt: process.env.RECEIPT_OUTCOME || 'skipped',
           };
           console.log(JSON.stringify(outcomes, null, 2));
-          if (!Object.values(outcomes).every(value => value === 'success')) process.exit(1);
+          if (outcomes.youtube_read_only !== 'success') console.log('::warning::YouTube read-only analytics is not working (its authorization must be renewed). It does not block the deploy.');
+          if (!Object.entries(outcomes).every(([name, value]) => value === 'success' || name === 'youtube_read_only')) process.exit(1);
           NODE
 
 

@@ -1,0 +1,112 @@
+/**
+ * Private store of the marketplace engine (Cloudflare D1, binding MARE_MARKETPLACE_DB).
+ *
+ * It holds the catalogue the feeds are built from, the parity/health reports and the open alerts. It never holds customer
+ * data, credentials, the partner id or the feed links. It is the private place to read results from: nothing here goes
+ * through the GitHub repository.
+ */
+export type D1Result<T = Record<string, unknown>> = { results?: T[]; success?: boolean; meta?: Record<string, unknown> };
+export type D1Statement = {
+  bind(...values: unknown[]): D1Statement;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
+  run(): Promise<D1Result>;
+};
+export type D1Like = { prepare(sql: string): D1Statement; batch(statements: D1Statement[]): Promise<D1Result[]> };
+export type EngineStoreEnv = { MARE_MARKETPLACE_DB?: D1Like };
+
+export const ENGINE_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS engine_state (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS variants (
+     id TEXT PRIMARY KEY, product_id TEXT NOT NULL, title TEXT NOT NULL, sku TEXT, barcode TEXT, price TEXT, compare_at TEXT,
+     qty INTEGER NOT NULL, product_updated_at TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0, changed_at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS variants_by_product ON variants (product_id)`,
+  `CREATE INDEX IF NOT EXISTS variants_by_sku ON variants (sku)`,
+  `CREATE TABLE IF NOT EXISTS products (
+     id TEXT PRIMARY KEY, shop_updated_at TEXT NOT NULL, fetched_at INTEGER NOT NULL, node TEXT NOT NULL,
+     title TEXT GENERATED ALWAYS AS (json_extract(node, '$.title')) STORED,
+     vendor TEXT GENERATED ALWAYS AS (json_extract(node, '$.vendor')) STORED,
+     product_type TEXT GENERATED ALWAYS AS (json_extract(node, '$.productType')) STORED,
+     published_at TEXT GENERATED ALWAYS AS (json_extract(node, '$.publishedAt')) STORED,
+     season_handle TEXT GENERATED ALWAYS AS (json_extract(node, '$.season.reference.handle')) STORED,
+     season_name TEXT GENERATED ALWAYS AS (json_extract(node, '$.season.reference.displayName')) STORED)`,
+  `CREATE TABLE IF NOT EXISTS spartoo_seeds (reference TEXT PRIMARY KEY, style TEXT, texts TEXT, seen_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, created_at INTEGER NOT NULL, summary TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS reports_by_kind ON reports (kind, created_at)`,
+  `CREATE TABLE IF NOT EXISTS amazon_listings (
+     market TEXT NOT NULL, sku TEXT NOT NULL, asin TEXT, status TEXT, channel TEXT, price REAL, qty INTEGER, want_price REAL, want_qty INTEGER,
+     reason TEXT, vendor TEXT, problem TEXT, problem_since INTEGER, seen_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
+  `CREATE TABLE IF NOT EXISTS spartoo_orders (
+     market TEXT NOT NULL, order_id TEXT NOT NULL, status INTEGER, purchased_at TEXT, modified_at TEXT, total REAL, lines INTEGER,
+     shopify_order TEXT, problem TEXT, seen_at INTEGER NOT NULL, PRIMARY KEY (market, order_id))`,
+  `CREATE TABLE IF NOT EXISTS alerts (
+     key TEXT PRIMARY KEY, kind TEXT NOT NULL, severity TEXT NOT NULL, title TEXT NOT NULL, detail TEXT, first_seen INTEGER NOT NULL,
+     last_seen INTEGER NOT NULL, resolved_at INTEGER)`,
+] as const;
+
+export function engineDb(env: EngineStoreEnv): D1Like {
+  if (!env.MARE_MARKETPLACE_DB) throw new Error("engine_db_missing");
+  return env.MARE_MARKETPLACE_DB;
+}
+
+export async function ensureEngineSchema(db: D1Like): Promise<void> {
+  await db.batch(ENGINE_SCHEMA.map(sql => db.prepare(sql)));
+}
+
+export async function readState<T>(db: D1Like, key: string): Promise<T | null> {
+  const row = await db.prepare("SELECT v FROM engine_state WHERE k = ?1").bind(key).first<{ v: string }>();
+  if (!row) return null;
+  try { return JSON.parse(row.v) as T; } catch { return null; }
+}
+
+export async function writeState(db: D1Like, key: string, value: unknown, now: number): Promise<void> {
+  await db.prepare("INSERT INTO engine_state (k, v, updated_at) VALUES (?1, ?2, ?3) ON CONFLICT (k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at")
+    .bind(key, JSON.stringify(value), now).run();
+}
+
+/** One runner at a time: the row is taken only when free or expired, in a single statement. */
+export async function acquireLease(db: D1Like, name: string, token: string, now: number, ttlMs: number): Promise<boolean> {
+  const taken = await db.prepare(
+    `INSERT INTO engine_state (k, v, updated_at) VALUES (?1, ?2, ?3)
+     ON CONFLICT (k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at
+     WHERE engine_state.v = '""' OR engine_state.updated_at < ?4 RETURNING v`,
+  ).bind(`lease:${name}`, JSON.stringify(token), now + ttlMs, now).first<{ v: string }>();
+  return taken?.v === JSON.stringify(token);
+}
+export async function releaseLease(db: D1Like, name: string, token: string): Promise<void> {
+  await db.prepare(`UPDATE engine_state SET v = '""' WHERE k = ?1 AND v = ?2`).bind(`lease:${name}`, JSON.stringify(token)).run();
+}
+
+const KEEP_REPORTS = 60;
+export async function saveReport(db: D1Like, kind: string, summary: unknown, now: number): Promise<void> {
+  await db.batch([
+    db.prepare("INSERT INTO reports (kind, created_at, summary) VALUES (?1, ?2, ?3)").bind(kind, now, JSON.stringify(summary)),
+    db.prepare("DELETE FROM reports WHERE kind = ?1 AND id NOT IN (SELECT id FROM reports WHERE kind = ?1 ORDER BY id DESC LIMIT ?2)").bind(kind, KEEP_REPORTS),
+  ]);
+}
+export async function lastReport<T>(db: D1Like, kind: string): Promise<{ created_at: number; summary: T } | null> {
+  const row = await db.prepare("SELECT created_at, summary FROM reports WHERE kind = ?1 ORDER BY id DESC LIMIT 1").bind(kind).first<{ created_at: number; summary: string }>();
+  return row ? { created_at: row.created_at, summary: JSON.parse(row.summary) as T } : null;
+}
+
+export type Alert = { key: string; kind: string; severity: "high" | "medium" | "low"; title: string; detail?: unknown };
+/**
+ * Replaces the open alerts of the given kinds: still present = last_seen moves, gone = resolved, back again = reopened.
+ * Only kinds that were really checked are passed, so a failed check never closes its alerts.
+ */
+export async function syncAlerts(db: D1Like, kinds: readonly string[], alerts: readonly Alert[], now: number): Promise<{ open: number; opened: number }> {
+  const before = new Set(((await db.prepare("SELECT key FROM alerts WHERE resolved_at IS NULL").all<{ key: string }>()).results ?? []).map(r => r.key));
+  const rows = alerts.filter(a => kinds.includes(a.kind)).map(a => ({ ...a, detail: a.detail === undefined ? null : JSON.stringify(a.detail) }));
+  await db.batch([
+    db.prepare(
+      `INSERT INTO alerts (key, kind, severity, title, detail, first_seen, last_seen, resolved_at)
+       SELECT json_extract(value, '$.key'), json_extract(value, '$.kind'), json_extract(value, '$.severity'), json_extract(value, '$.title'),
+              json_extract(value, '$.detail'), ?2, ?2, NULL FROM json_each(?1) WHERE true
+       ON CONFLICT (key) DO UPDATE SET severity = excluded.severity, title = excluded.title, detail = excluded.detail, last_seen = excluded.last_seen,
+         first_seen = CASE WHEN alerts.resolved_at IS NULL THEN alerts.first_seen ELSE excluded.first_seen END, resolved_at = NULL`,
+    ).bind(JSON.stringify(rows), now),
+    db.prepare("UPDATE alerts SET resolved_at = ?2 WHERE resolved_at IS NULL AND last_seen < ?2 AND kind IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(kinds), now),
+    db.prepare("DELETE FROM alerts WHERE resolved_at IS NOT NULL AND resolved_at < ?1").bind(now - 60 * 86_400_000),
+  ]);
+  return { open: rows.length, opened: rows.filter(r => !before.has(r.key)).length };
+}
