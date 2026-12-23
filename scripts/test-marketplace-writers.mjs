@@ -4,7 +4,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
-  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {storeListings} from './src/marketplace-amazon-shadow.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
   export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
@@ -354,4 +354,15 @@ equal([opened.refused, opened.sent, seen.length, {...db.raw.prepare("SELECT stat
 db.raw.exec("UPDATE amazon_listings SET problem = NULL WHERE sku = 'SIB'");
 await m.openNewOffers(db, flows({}), ndeps);
 equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_new_offers WHERE sku = 'SIB'").get().n, 0, "the offer exists now: forgotten");
+
+// ======== The picture of a market: only what changed is written =========================================================================
+db = await newDb();
+const row = (sku, over = {}) => ({sku, asin: "B0" + sku, status: "Active", channel: "DEFAULT", price: 10, qty: 1, want_price: 10, want_qty: 1, reason: null, vendor: "K-Way", problem: null, ...over});
+await m.storeListings(db, "IT", [row("A"), row("B", {problem: "price"}), row("C")], 1000);
+await m.storeListings(db, "FR", [row("A")], 1000);
+await m.storeListings(db, "IT", [row("A"), row("B", {problem: "price", price: 11}), row("D", {problem: "missing"})], 2000);
+equal(db.raw.prepare("SELECT market, sku, price, problem, problem_since, seen_at FROM amazon_listings ORDER BY market, sku").all().map(r => Object.values(r)), [["FR", "A", 10, null, null, 1000], ["IT", "A", 10, null, null, 1000], ["IT", "B", 11, "price", 1000, 2000], ["IT", "D", 10, "missing", 2000, 2000]],
+  "unchanged rows are not touched, the age of a problem is kept, what disappeared goes, other countries stay");
+await m.storeListings(db, "IT", [row("A"), row("B", {price: 11}), row("D", {problem: "missing"})], 3000);
+equal(db.raw.prepare("SELECT problem, problem_since FROM amazon_listings WHERE market = 'IT' AND sku = 'B'").all().map(r => Object.values(r)), [[null, null]], "a solved problem is closed");
 console.log(`marketplace writers: ${checks} checks passed`);
