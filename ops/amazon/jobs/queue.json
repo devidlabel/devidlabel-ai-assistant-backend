@@ -17653,6 +17653,11 @@
       "spec": "ops/amazon/create/pages-1223-prokeds-names.json",
       "requirements": "LISTING",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-23-get-shopify-scopes-3",
+      "kind": "get",
+      "path": "/internal/shopify/scopes"
     }
   ]
 }
