@@ -16,6 +16,9 @@ MARE_MARKETPLACE_ENGINE_ENABLED = "true"
 # Safety net: takes live Amazon offers down to the units Shopify has (zero when there are none). off | plan (only says what
 # it would do) | on. It can never raise a quantity or change a price. On since 2026-12-23, asked by Davide.
 MARKETPLACE_AMAZON_ZERO_GUARD = "on"
+# Offers with stock that Amazon keeps off sale: sends the missing safety contacts (GPSR), condition or colour, nothing else.
+# off | plan (only counts) | on. Writing needs Davide's explicit yes.
+MARKETPLACE_AMAZON_REPAIR = "plan"
 # Packlink leaves a broken BRT address on the shipments of site orders and Shopify sends no shipping email for them.
 # off | plan (only counts) | links (puts the address right) | links_and_email. Writing needs Davide's yes and one more app permission.
 MARKETPLACE_TRACKING_LINKS = "plan"

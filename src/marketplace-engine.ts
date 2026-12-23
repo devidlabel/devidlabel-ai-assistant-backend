@@ -1,6 +1,7 @@
 import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
+import { repairAmazonOffers, repairMode } from "./marketplace-amazon-repair.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
 import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
@@ -27,6 +28,7 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": lowers an Amazon quantity to the units Shopify has;
  *  - MARKETPLACE_CUTOVER_MODES: Amazon prices, quantities, new offers, orders and tracking, Spartoo stock, orders and
  *    tracking, flow by flow and country by country;
+ *  - MARKETPLACE_AMAZON_REPAIR "on": missing safety contacts, condition or colour on offers Amazon keeps off sale;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
@@ -42,6 +44,7 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   SPARTOO_TRACKING_MODE?: string;
   /** off | plan | links | links_and_email: puts right the carrier address Packlink leaves broken on site orders. */
   MARKETPLACE_TRACKING_LINKS?: string;
+  MARKETPLACE_AMAZON_REPAIR?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
 export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
@@ -233,6 +236,11 @@ export const ENGINE_STEPS: readonly Step[] = [
     // Last, because it uses the time that is left: why offers with stock are not on sale.
     name: "amazon_diagnosis", everyMs: 5 * MINUTE, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => diagnoseAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // After the diagnosis: puts right what we can answer ourselves on the offers Amazon keeps off sale.
+    name: "amazon_repair", everyMs: 5 * MINUTE, heavy: false, ready: c => repairMode(c.env) !== "off" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => repairAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
   {
     // What each product without an offer needs; opens the offers itself only where the registry gives us the catalogue.
