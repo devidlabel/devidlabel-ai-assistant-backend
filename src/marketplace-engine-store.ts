@@ -36,9 +36,14 @@ export const ENGINE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS amazon_listings (
      market TEXT NOT NULL, sku TEXT NOT NULL, asin TEXT, status TEXT, channel TEXT, price REAL, qty INTEGER, want_price REAL, want_qty INTEGER,
      reason TEXT, vendor TEXT, problem TEXT, problem_since INTEGER, seen_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
-  `CREATE TABLE IF NOT EXISTS spartoo_orders (
-     market TEXT NOT NULL, order_id TEXT NOT NULL, status INTEGER, purchased_at TEXT, modified_at TEXT, total REAL, lines INTEGER,
-     shopify_order TEXT, problem TEXT, seen_at INTEGER NOT NULL, PRIMARY KEY (market, order_id))`,
+  `CREATE TABLE IF NOT EXISTS shop_orders (
+     id TEXT PRIMARY KEY, name TEXT NOT NULL, source TEXT NOT NULL, market TEXT, channel_order_id TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+     cancelled_at INTEGER, country TEXT, total REAL, refunded REAL, refunded_at INTEGER, financial TEXT, fulfillment TEXT, shipped_at INTEGER, carrier TEXT, tracking TEXT,
+     parcel TEXT, in_transit_at INTEGER, delivered_at INTEGER, units INTEGER, unlinked_lines INTEGER NOT NULL DEFAULT 0, lines TEXT, read_at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS shop_orders_by_channel ON shop_orders (channel_order_id)`,
+  `CREATE TABLE IF NOT EXISTS channel_orders (
+     provider TEXT NOT NULL, order_id TEXT NOT NULL, market TEXT NOT NULL, status TEXT NOT NULL, created_at INTEGER, modified_at INTEGER, total REAL, country TEXT,
+     units INTEGER, lines TEXT, first_seen INTEGER NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (provider, order_id))`,
   `CREATE TABLE IF NOT EXISTS alerts (
      key TEXT PRIMARY KEY, kind TEXT NOT NULL, severity TEXT NOT NULL, title TEXT NOT NULL, detail TEXT, first_seen INTEGER NOT NULL,
      last_seen INTEGER NOT NULL, resolved_at INTEGER)`,

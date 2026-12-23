@@ -3,7 +3,10 @@ import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
 import { createEngineShopify, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
-import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, writeState, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
+import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
+import { syncAmazonOrders, syncShopOrders, syncSpartooOrders } from "./marketplace-orders-sync.js";
+import { watchOrders } from "./marketplace-orders-watch.js";
+import { spartooConfigured, type SpartooEnv } from "./marketplace-spartoo.js";
 import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type FeedState, type KvLike } from "./marketplace-feed-publisher.js";
 
 /**
@@ -12,7 +15,8 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *
  * It writes to its own storage only. Nothing here changes Shopify, Amazon, Spartoo or Channable.
  */
-export type EngineEnv = EngineStoreEnv & AmazonCredentials & {
+export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
+  AMAZON_SP_API_SELLER_ID?: string;
   MARE_MARKETPLACE_ENGINE_ENABLED?: string;
   SHOPIFY_TOKENS_KV?: unknown;
   SHOPIFY_SHOP_DOMAIN?: string; SHOPIFY_API_VERSION?: string;
@@ -22,7 +26,7 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & {
   SPARTOO_FEED_TOKEN?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
-export type EngineDeps = EngineShopifyDeps & { amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
+export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
 
 const MINUTE = 60_000, HOUR = 60 * MINUTE;
 const TICK_BUDGET_MS = 4 * MINUTE + 30_000;
@@ -40,6 +44,38 @@ type Step = {
   ready?: (context: StepContext) => boolean | Promise<boolean>;
   run: (context: StepContext) => Promise<unknown>;
 };
+
+const fetchOf = (c: StepContext) => c.deps.fetchImpl ?? fetch;
+/** A picture is good enough to raise or close alerts only if it was refreshed recently. */
+async function freshStep(c: StepContext, name: string, withinMs: number): Promise<boolean> {
+  const state = await readState<StepState>(c.db, `step:${name}`);
+  return state?.ok_at != null && c.now() - state.ok_at <= withinMs;
+}
+
+/** Alerts about the offers and about the engine itself. */
+async function watchEngine(c: StepContext): Promise<Record<string, unknown>> {
+  const alerts: Alert[] = [], kinds = ["engine_step_failing", "feed_on_hold", "feed_not_read"], at = c.now();
+  for (const market of AMAZON_MARKETS) {
+    if (!await freshStep(c, `amazon_${market}`, 3 * HOUR)) continue;
+    const kind = `amazon_sells_without_stock_${market}`;
+    kinds.push(kind);
+    // Two hours: enough for the current writer to catch up after a sale, too long for an offer we cannot deliver.
+    const rows = (await c.db.prepare(
+      `SELECT sku, asin, qty, want_qty, price, reason, vendor, problem, problem_since FROM amazon_listings
+       WHERE market = ?1 AND problem IN ('sells_without_stock', 'too_many') AND LOWER(status) = 'active' AND problem_since < ?2 ORDER BY problem, qty DESC`,
+    ).bind(market, at - 2 * HOUR).all()).results ?? [];
+    if (rows.length) alerts.push({ key: kind, kind, severity: "high", title: `Amazon ${market}: ${rows.length} offerte vendono piu' pezzi di quelli disponibili`, detail: rows.slice(0, 200) });
+  }
+  const feed = await readState<FeedState>(c.db, "spartoo_feed"), reads = await readState<FeedReads>(c.db, "spartoo_feed_reads");
+  if (feed?.hold) alerts.push({ key: "feed_on_hold", kind: "feed_on_hold", severity: "high", title: `Feed Spartoo trattenuto: ${feed.hold.products} prodotti invece di ${feed.current?.products ?? 0}`, detail: feed.hold });
+  // Spartoo reads about once an hour by day and stops at night. Only meaningful once it has started reading ours.
+  if (reads && reads.total >= 20 && at - reads.last_at > 14 * HOUR) alerts.push({ key: "feed_not_read", kind: "feed_not_read", severity: "high", title: "Spartoo non legge il nostro feed da oltre 14 ore", detail: { last_read: reads.last_at } });
+  for (const step of ENGINE_STEPS) {
+    const state = await readState<StepState>(c.db, `step:${step.name}`);
+    if (state && state.failures >= 3) alerts.push({ key: `engine_step_failing:${step.name}`, kind: "engine_step_failing", severity: "medium", title: `Controllo automatico fermo: ${step.name}`, detail: { failures: state.failures, error: state.error, ok_at: state.ok_at } });
+  }
+  return { alerts: alerts.length, ...await syncAlerts(c.db, kinds, alerts, at) };
+}
 
 const errorCode = (error: unknown): string => {
   const text = error instanceof Error ? `${error.name === "Error" ? "" : error.name + ":"}${error.message}` : "unknown_error";
@@ -69,7 +105,7 @@ export const ENGINE_STEPS: readonly Step[] = [
     name: "spartoo_live_feed", everyMs: 6 * HOUR, heavy: true,
     ready: c => catalogComplete(c) && channableFeedUrl(c.env) !== null,
     run: async c => {
-      const response = await (c.deps.fetchImpl ?? fetch)(channableFeedUrl(c.env) as string, { headers: { Accept: "application/xml" }, redirect: "manual", signal: AbortSignal.timeout(120_000) });
+      const response = await fetchOf(c)(channableFeedUrl(c.env) as string, { headers: { Accept: "application/xml" }, redirect: "manual", signal: AbortSignal.timeout(120_000) });
       if (!response.ok || !response.body) throw new Error(`channable_feed_http_${response.status}`);
       return compareWithLiveFeed(c.db, response.body, c.now);
     },
@@ -87,8 +123,25 @@ export const ENGINE_STEPS: readonly Step[] = [
   ...AMAZON_MARKETS.map((market): Step => ({
     name: `amazon_${market}`, everyMs: HOUR, heavy: false,
     ready: c => catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
-    run: async c => checkAmazonMarket(c.db, market, await (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), c.deps.fetchImpl ?? fetch, c.now),
+    run: async c => checkAmazonMarket(c.db, market, await (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchOf(c), c.now),
   })),
+  {
+    name: "shop_orders", everyMs: 10 * MINUTE, heavy: false, maxBackoffMs: 30 * MINUTE,
+    run: c => syncShopOrders(c.db, createEngineShopify(c.env, c.deps).query, c.now, c.deadline),
+  },
+  {
+    name: "spartoo_orders", everyMs: 30 * MINUTE, heavy: false, ready: c => spartooConfigured(c.env),
+    run: c => syncSpartooOrders(c.db, c.env, fetchOf(c), c.now),
+  },
+  {
+    name: "amazon_orders", everyMs: HOUR, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => syncAmazonOrders(c.db, c.env, c.now, 5, c.deps.readAmazonOrders),
+  },
+  {
+    name: "watch_orders", everyMs: 30 * MINUTE, heavy: false, ready: c => freshStep(c, "shop_orders", HOUR),
+    run: async c => watchOrders(c.db, c.now(), { amazon: await freshStep(c, "amazon_orders", 3 * HOUR), spartoo: await freshStep(c, "spartoo_orders", 2 * HOUR) }),
+  },
+  { name: "watch_engine", everyMs: 30 * MINUTE, heavy: false, run: watchEngine },
 ];
 
 const backoff = (failures: number, max = 2 * HOUR) => Math.min(max, 5 * MINUTE * 2 ** Math.max(0, failures - 1));

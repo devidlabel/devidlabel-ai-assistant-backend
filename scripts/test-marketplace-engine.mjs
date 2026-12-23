@@ -57,6 +57,7 @@ const shopify = body => {
     calls.details += variables.ids.length;
     return {data: {nodes: variables.ids.map(id => shop.products.get(Number(id.split("/").pop())) ?? null)}, extensions: cost};
   }
+  if (query.includes("MarketplaceOrders")) return {data: {orders: {pageInfo: {hasNextPage: false, endCursor: null}, nodes: []}}, extensions: cost};
   throw new Error("unexpected query");
 };
 
@@ -111,7 +112,9 @@ const log = [];
 const deps = {fetchImpl, now: () => clock, sleep: async ms => {clock += ms;}, amazonToken: async () => "amz-fixture", log: e => log.push(e)};
 const db = env.MARE_MARKETPLACE_DB;
 const tick = async (minutes = 5) => { clock += minutes * 60_000; return m.runMarketplaceEngine(env, deps); };
-const names = t => t.steps.map(s => s.name + (s.ok ? "" : "!"));
+const WATCHERS = new Set(["shop_orders", "spartoo_orders", "amazon_orders", "watch_orders", "watch_engine"]);
+const names = t => t.steps.filter(s => !WATCHERS.has(s.name)).map(s => s.name + (s.ok ? "" : "!"));
+const watchers = t => t.steps.filter(s => WATCHERS.has(s.name)).map(s => s.name + (s.ok ? "" : "!"));
 const row = (sql, ...v) => db.prepare(sql).bind(...v).first();
 
 // ---- disabled / missing database --------------------------------------------------------------------------------
@@ -122,6 +125,7 @@ await rejects(m.runMarketplaceEngine({...env, MARE_MARKETPLACE_DB: undefined}, d
 costLimit = 700; throttleNext = 1;
 let t = await tick(0);
 equal(names(t), ["catalog", "spartoo_live_feed", "amazon_IT", "amazon_DE", "amazon_FR", "amazon_ES"], "one heavy step per tick: our feed waits for the next one");
+equal(watchers(t), ["shop_orders", "watch_orders", "watch_engine"], "marketplace orders only with their credentials");
 equal((await m.catalogCounts(db)), {products: 30, variants: 60, units: 180, without_details: 0});
 equal(calls.details, 30, "every product read once, in smaller batches after the cost refusal");
 equal((await row("SELECT vendor, season_handle, product_type FROM products WHERE id = ?1", "gid://shopify/Product/101")), {vendor: "K-Way", season_handle: "autunno-inverno-2026-2027", product_type: "Giacche"}, "generated columns");
@@ -316,6 +320,17 @@ equal(await m.syncAlerts(db, ["other"], [], 3000), {open: 0, opened: 0});
 equal((await row("SELECT resolved_at FROM alerts WHERE key = 'b'")).resolved_at, null, "a check that did not run closes nothing");
 equal(await m.syncAlerts(db, ["test"], [alert("a"), alert("b")], 4000), {open: 2, opened: 1});
 equal((await row("SELECT first_seen, resolved_at FROM alerts WHERE key = 'a'")), {first_seen: 4000, resolved_at: null}, "back again: counted from now");
+
+// ---- alerts raised by the engine itself -----------------------------------------------------------------------
+db.raw.exec("DELETE FROM alerts; DELETE FROM amazon_listings WHERE market = 'IT'; DELETE FROM engine_state WHERE k = 'step:watch_engine'");
+await db.prepare("INSERT INTO amazon_listings (market, sku, asin, status, price, qty, want_qty, problem, problem_since, seen_at) VALUES ('IT', 'OLD_1', 'B1', 'Active', 39, 4, 0, 'sells_without_stock', ?1, ?2), ('IT', 'OLD_2', 'B2', 'Active', 39, 4, 0, 'sells_without_stock', ?2, ?2), ('IT', 'OLD_3', 'B3', 'Inactive', 39, 4, 0, 'sells_without_stock', ?1, ?2)").bind(clock - 5 * 3_600_000, clock).run();
+await m.writeState(db, "step:amazon_IT", {started_at: clock, ok_at: clock, finished_at: clock, failures: 0, error: null, next_at: clock + 3_600_000, detail: null}, clock);
+await m.writeState(db, "step:amazon_DE", {started_at: clock, ok_at: clock - 9 * 3_600_000, finished_at: clock, failures: 4, error: "amazon_report_list_http_403", next_at: clock + 3_600_000, detail: null}, clock);
+await m.writeState(db, "spartoo_feed_reads", {last_at: clock - 20 * 3_600_000, total: 40, agent: "x"}, clock);
+await m.runMarketplaceEngine(env, deps, m.ENGINE_STEPS.filter(s => s.name === "watch_engine"));
+equal(db.raw.prepare("SELECT kind, severity FROM alerts WHERE resolved_at IS NULL ORDER BY kind").all().map(r => ({...r})), [
+  {kind: "amazon_sells_without_stock_IT", severity: "high"}, {kind: "engine_step_failing", severity: "medium"}, {kind: "feed_not_read", severity: "high"}]);
+equal(JSON.parse(db.raw.prepare("SELECT detail FROM alerts WHERE kind LIKE 'amazon%'").get().detail).map(r => r.sku), ["OLD_1"], "active, and for more than two hours");
 
 // ---- status -------------------------------------------------------------------------------------------------------------------
 const statusUrl = "https://worker/internal/marketplace/engine";

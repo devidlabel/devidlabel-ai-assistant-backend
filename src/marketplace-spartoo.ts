@@ -14,6 +14,14 @@ import { validateOrderSnapshot, type MarketplaceCoreLedger, type OrderSnapshot }
  * in the POST body, never returned, logged or placed in an error message.
  */
 export const SPARTOO_WS_BASE = "https://sws.spartoo.it/mp/";
+/**
+ * Spartoo runs one web-service host per country and each one only knows its own orders (back-office documentation in the
+ * four languages, read on 2026-12-23). Products are managed once, on the home host.
+ */
+export const SPARTOO_WS_HOSTS = {
+  IT: SPARTOO_WS_BASE, FR: "https://sws.spartoo.com/mp/", ES: "https://sws.spartoo.es/mp/", DE: "https://sws.spartoo.de/mp/",
+} as const;
+export type SpartooMarket = keyof typeof SPARTOO_WS_HOSTS;
 export const SPARTOO_ACCOUNT = "devid-label";
 const MAX_XML_CHARS = 5_000_000;
 /** Product feeds are far larger than web-service replies; callers that parse a feed pass this bound explicitly. */
@@ -217,14 +225,18 @@ function safeFailureDetail(cause: unknown, secret: string | undefined): string |
   return key && text.toLowerCase().includes(key.toLowerCase()) ? null : text;
 }
 
-async function post(env: SpartooEnv, service: SpartooService, params: Record<string, string>, deps: SpartooDeps): Promise<SpartooRawResponse> {
+async function post(env: SpartooEnv, service: SpartooService, params: Record<string, string>, deps: SpartooDeps, market: SpartooMarket = "IT"): Promise<SpartooRawResponse> {
   if (!spartooConfigured(env)) throw new Error("spartoo_partner_id_missing");
-  const def = SERVICES[service];
-  const body = new URLSearchParams({ ...params, [def.partnerParam]: (env.SPARTOO_PARTNER_ID as string).trim() });
+  const def = SERVICES[service], partner = (env.SPARTOO_PARTNER_ID as string).trim();
+  // The Italian pages call the parameters "partenaire"/"statut", the other countries "partner"/"status": abroad both are sent.
+  const body = new URLSearchParams({
+    ...params, [def.partnerParam]: partner,
+    ...(market === "IT" ? {} : { partner, partenaire: partner, ...(params.statut === undefined ? {} : { status: params.statut }) }),
+  });
   let response: Response;
   try {
     // Redirects are never followed: the POST body carries the partner id and must only go to the documented host.
-    response = await (deps.fetchImpl ?? fetch)(SPARTOO_WS_BASE + def.file, {
+    response = await (deps.fetchImpl ?? fetch)(SPARTOO_WS_HOSTS[market] + def.file, {
       method: "POST", redirect: "manual",
       headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/xml,text/xml" },
       body, signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -244,14 +256,14 @@ async function post(env: SpartooEnv, service: SpartooService, params: Record<str
 
 /** Read-only export of orders since `sinceMs` (optionally one status). */
 export async function readSpartooOrders(
-  env: SpartooEnv, options: { sinceMs: number; status?: number }, deps: SpartooDeps = {},
+  env: SpartooEnv, options: { sinceMs: number; status?: number; market?: SpartooMarket }, deps: SpartooDeps = {},
 ): Promise<{ http: number; code: number | null; code_text: string; orders: SpartooOrder[]; shape: ReturnType<typeof spartooResponseShape> }> {
   const params: Record<string, string> = { date: toSpartooDate(options.sinceMs) };
   if (options.status !== undefined) {
     if (!Number.isSafeInteger(options.status) || options.status < 0 || options.status > 999) throw new Error("spartoo_status_invalid");
     params.statut = String(options.status);
   }
-  const raw = await post(env, "export_orders", params, deps);
+  const raw = await post(env, "export_orders", params, deps, options.market ?? "IT");
   const parsed = parseSpartooOrders(raw.body);
   return { http: raw.http, code: parsed.code, code_text: explainSpartooCode("export_orders", parsed.code), orders: parsed.orders, shape: spartooResponseShape(raw.body) };
 }
@@ -279,7 +291,7 @@ export type SpartooOrderLine = {
 };
 export type SpartooOrder = {
   id: string; status_id: number | null; status_name: string;
-  purchased_at_raw: string; modified_at_raw: string; modified_at_iso: string | null;
+  purchased_at_raw: string; purchased_at_iso: string | null; modified_at_raw: string; modified_at_iso: string | null;
   shipping_name: string; payment_method: string; order_total: number | null; shipping_price: number | null;
   delivery_country: string; relay_delivery: boolean; lines: SpartooOrderLine[]; line_errors: string[];
 };
@@ -329,7 +341,7 @@ export function parseSpartooOrders(xml: string): { code: number | null; orders: 
     orders.push({
       id: textOf(o, "orders_id"), status_id: intValue(textOf(o, "orders_status_id")),
       status_name: textOf(o, "orders_status_name"),
-      purchased_at_raw: textOf(o, "date_purchased"), modified_at_raw: modified,
+      purchased_at_raw: textOf(o, "date_purchased"), purchased_at_iso: spartooLocalToIso(textOf(o, "date_purchased")), modified_at_raw: modified,
       modified_at_iso: spartooLocalToIso(modified),
       shipping_name: textOf(o, "shipping_name"), payment_method: textOf(o, "payment_method"),
       order_total: num(textOf(o, "order_total")), shipping_price: num(textOf(o, "shipping_price")),
