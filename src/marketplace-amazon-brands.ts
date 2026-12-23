@@ -26,7 +26,7 @@ const BRANDS: Record<string, AmazonBrand> = {
   "peuterey": brand("Peuterey", "https://www.peuterey.com/it", "http://www.peuterey.it"),
   "distretto 12": brand("Distretto 12", "cs@distretto12.com"),
   "marcelo burlon - county of milan": brand("County Of Milan", "https://www.marceloburlon.eu"),
-  "superga": brand("Superga", "https://www.superga.com"),
+  "superga": brand("Superga", "customer@superga.com"),
   "grace & mila": brand("Grace & Mila", "eshop@graceandmila.com", undefined, "CN"),
   "manila grace": brand("Manila Grace", "customer@manilagrace.com", "https://www.manilagrace.com"),
   "roy roger's workwear": brand("Roy Roger's", "info@royrogers.it", "https://www.royrogers.it"),
