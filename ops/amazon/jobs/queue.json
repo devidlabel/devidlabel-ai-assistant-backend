@@ -17151,6 +17151,11 @@
       "id": "2026-12-23-get-spartoo-feed-compare-300c",
       "kind": "get",
       "path": "/internal/marketplace/spartoo-feed?limit=300&compare=1"
+    },
+    {
+      "id": "2026-12-23-get-spartoo-feed-bulk-start",
+      "kind": "get",
+      "path": "/internal/marketplace/spartoo-feed?bulk=start"
     }
   ]
 }
