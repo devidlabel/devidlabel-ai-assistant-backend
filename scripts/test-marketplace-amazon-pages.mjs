@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Pages are built only from facts the shop has, checked by Amazon first, and created only when switched on. Synthetic data.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export * from './src/marketplace-parallel.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -105,7 +105,7 @@ const fetchImpl = async (input, init = {}) => {
   return Response.json(wrong ? {status: "INVALID", issues: [{severity: "ERROR", ...wrong}]} : {status: preview ? "VALID" : "ACCEPTED", submissionId: "s"});
 };
 const query = async (_q, {ids}) => ({nodes: ids.map(id => ({id, inventoryItem: {countryCodeOfOrigin: null}}))});
-const round = (db, mode) => { calls = []; return m.createNewPages(db, {MARKETPLACE_AMAZON_PAGES: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {query, token: async () => "t", fetchImpl, now: () => NOW, sleep: async () => {}, deadline: NOW + 300_000}); };
+const round = (db, mode) => { calls = []; return m.createNewPages(db, {MARKETPLACE_AMAZON_PAGES: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {query, token: async () => "t", fetchImpl, now: () => NOW, sleep: async () => {}, deadline: NOW + 300_000, workers: 1}); };
 answers = {CLOSED: {code: "5461", message: "x"}, TWIN: {code: "8541", attributeNames: ["model_name"], message: "ASIN B0G2CPZCLS"},
   WORDS: a => (a.color[0].value === "White" ? null : {code: "8541", attributeNames: ["color"], message: "ASIN B0G2CPZCLT: color (Merchant: 'Nero' / Amazon: 'White')"}), BAD: {code: "90220", attributeNames: ["closure"], message: "x"}};
 const rows = [{key: "GOOD"}, {key: "CLOSED", vendor: "Refrigiwear", title: "Maglia Nera"}, {key: "CLOSED2", vendor: "Refrigiwear"}, {key: "TWIN", sizes: ["S"]}, {key: "WORDS", sizes: ["S"]}, {key: "BAD", sizes: ["S"]}, {key: "COMPLAINT", complaint: "100632,18516"}, {key: "SPR", vendor: "Sprayground"}, {key: "COM", vendor: "Marcelo Burlon - County Of Milan", market: "DE"}, {key: "NOBARCODE", state: "no_barcode"}, {key: "NOBRAND", vendor: "Nobody"}];
@@ -131,6 +131,25 @@ answers = {CLOSED: {code: "5461", message: "x"}};
 run = await round(db, "on");
 equal([run.brand_closed, run.created, calls.filter(c => /create/.test(c))], [2, 0, []]);
 equal((await round(db, "on")).waiting, 0);
+// two refusals for the brand are enough: the third product is not asked, unless Amazon knows it from another country
+db = await setup([{key: "CLOSED", sizes: ["S"]}, {key: "CLOSED2", sizes: ["S"]}]);
+answers = {CLOSED: {code: "5461", message: "x"}, CLOSED2: {code: "5461", message: "x"}, CLOSED4: {code: "5461", message: "x"}};
+await round(db, "plan");
+for (const [i, key, asin] of [[3, "CLOSED3", null], [4, "CLOSED4", "B0KNOWN001"]]) {
+  await db.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) SELECT ?1, '', 0, node FROM products LIMIT 1").bind(`p${i}`).run();
+  await db.prepare("INSERT INTO variants (id, product_id, title, sku, barcode, price, compare_at, qty, product_updated_at, position, changed_at) VALUES (?1, ?2, 'S', ?3, '8057338516699', '100', '100', 1, '', 0, 0)").bind(`v${i}`, `p${i}`, `${key}_S`).run();
+  await db.prepare("INSERT INTO amazon_listings (market, sku, status, want_qty, want_price, vendor, problem, seen_at) VALUES ('IT', ?1, NULL, 1, 50, 'MC2 Saint Barth', 'missing', 0)").bind(`${key}_S`).run();
+  await db.prepare("INSERT INTO amazon_new_offers (market, sku, asin, state, reason, checked_at) VALUES ('IT', ?1, ?2, 'no_page', NULL, 0)").bind(`${key}_S`, asin).run();
+}
+run = await round(db, "plan");
+equal([calls, db.raw.prepare("SELECT state, detail FROM amazon_pages WHERE sku = 'CLOSED3_S'").all().map(x => ({...x}))], [["check CLOSED4_S"], [{state: "brand_closed", detail: "like_the_others"}]]);
+// a few at a time, in order, spaced out
+const seen = [];
+await m.fewAtATime([1, 2, 3, 4, 5, 6], 2, async n => { seen.push(n); return n < 4; });
+check(seen.length <= 5 && seen.slice(0, 4).join() === "1,2,3,4", "stops handing out work");
+let clock = 0; const turn = m.turnstile(250, () => clock, async ms => { clock += ms; });
+await turn(); await turn(); await turn();
+equal(clock, 500);
 // a new size joins the family on sale and numbers itself the same way
 db = await setup([{key: "FAM", vendor: "Devid Label", title: "Culebra Sabbia", type: "Bermuda", sizes: ["50", "46"], market: "ES"}]);
 db.raw.prepare("UPDATE amazon_listings SET status = 'Active', problem = NULL, asin = 'B0SIBLING1' WHERE sku = 'FAM_50'").run();

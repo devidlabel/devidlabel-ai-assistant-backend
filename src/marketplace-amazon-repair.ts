@@ -4,6 +4,7 @@ import { colourOf } from "./marketplace-amazon-page.js";
 import { COLOURS, LOCALES, say } from "./marketplace-amazon-page-words.js";
 import type { AmazonMarket } from "./marketplace-amazon-rules.js";
 import type { D1Like } from "./marketplace-engine-store.js";
+import { fewAtATime, turnstile } from "./marketplace-parallel.js";
 
 /**
  * Puts right the offers with stock that Amazon keeps off sale for something we can answer ourselves: who makes the goods
@@ -21,7 +22,7 @@ export function repairMode(env: { MARKETPLACE_AMAZON_REPAIR?: string; MARKETPLAC
 }
 
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items";
-const RUN_MS = 90_000, PER_RUN = 100, DAY = 86_400_000;
+const RUN_MS = 90_000, PER_RUN = 200, WORKERS = 4, CALL_EVERY_MS = 250, DAY = 86_400_000;
 /** Codes this step can answer, and codes that mean "hands off". */
 export const FIXABLE = { gpsr: "100632", condition: "8115", colour: "90220", size: "90248" } as const;
 const TRADEMARK = /\b(?:18516|18146|18669)\b/;
@@ -65,7 +66,7 @@ type Row = { market: AmazonMarket; sku: string; vendor: string | null; codes: st
 
 export async function repairAmazonOffers(
   db: D1Like, env: { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_REPAIR?: string; MARKETPLACE_KILL_SWITCH?: string },
-  deps: { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number },
+  deps: { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number; workers?: number },
 ): Promise<RepairRun> {
   const mode = repairMode(env), started = deps.now(), { fetchImpl } = deps;
   const run: RepairRun = { mode, waiting: 0, read: 0, would_fix: 0, sent: 0, refused: 0, nothing_to_send: 0, stopped: null };
@@ -84,7 +85,9 @@ export async function repairAmazonOffers(
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
   if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
   const token = await deps.token(), until = Math.min(deps.deadline, started + RUN_MS);
+  const turn = turnstile(CALL_EVERY_MS, deps.now, deps.sleep);
   const call = async (url: string, body?: unknown): Promise<{ status: number; body: Json }> => {
+    await turn();
     try {
       const response = await fetchImpl(url, { method: body ? "PATCH" : "GET", redirect: "manual", signal: AbortSignal.timeout(25_000), headers: { "x-amz-access-token": token, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
       let json: Json = {};
@@ -98,26 +101,26 @@ export async function repairAmazonOffers(
       ON CONFLICT (market, sku) DO UPDATE SET state = excluded.state, fixes = excluded.fixes, detail = excluded.detail, at = excluded.at`).bind(r.market, r.sku, state, fixes.join(","), detail, deps.now()).run();
   };
   let failed = 0;
-  for (const r of rows.slice(0, PER_RUN)) {
-    if (deps.now() >= until) { run.stopped = "time_over"; break; }
-    const at = deps.now(), id = AMAZON_EU_MARKETPLACES[r.market], url = `${API}/${encodeURIComponent(seller)}/${encodeURIComponent(r.sku)}?marketplaceIds=${id}`;
+  await fewAtATime(rows.slice(0, PER_RUN), deps.workers ?? WORKERS, async r => {
+    if (deps.now() >= until) { run.stopped ??= "time_over"; return false; }
+    const id = AMAZON_EU_MARKETPLACES[r.market], url = `${API}/${encodeURIComponent(seller)}/${encodeURIComponent(r.sku)}?marketplaceIds=${id}`;
     const live = await call(`${url}&includedData=summaries,attributes`);
-    if (live.status === 404) { await save(r, "gone", [], null); continue; }
+    if (live.status === 404) { await save(r, "gone", [], null); return; }
     const productType = (Array.isArray(live.body.summaries) ? live.body.summaries as Json[] : []).find(s => s.marketplaceId === id)?.productType;
-    if (live.status !== 200 || typeof productType !== "string") { if (++failed >= 5) { run.stopped = `amazon_http_${live.status}`; break; } continue; }
+    if (live.status !== 200 || typeof productType !== "string") { if (++failed >= 5) { run.stopped = `amazon_http_${live.status}`; return false; } return; }
     run.read++;
     const node = r.node ? JSON.parse(r.node) as { title?: string; descriptionHtml?: string; color?: { reference?: { field?: { value?: string } } } } : null;
     const { fixes, patches, waiting } = repairPatches(r.market, r.vendor, r.codes, r.codes.includes(FIXABLE.colour) && /"color"/.test(r.issues ?? ""), (live.body.attributes ?? {}) as Json,
       node?.title ? { title: node.title, descriptionHtml: node.descriptionHtml ?? "", colour: node.color?.reference?.field?.value ?? null } : null);
-    if (patches.length === 0) { run.nothing_to_send++; await save(r, "nothing_to_send", [], waiting.join(",") || null); await deps.sleep(Math.max(0, 250 - (deps.now() - at))); continue; }
+    if (patches.length === 0) { run.nothing_to_send++; await save(r, "nothing_to_send", [], waiting.join(",") || null); return; }
     // Amazon checks it first. The problems the offer already has are expected; a new one means the correction is wrong.
     const known = new Set(r.codes.split(",")), preview = await call(`${url}&issueLocale=it_IT&mode=VALIDATION_PREVIEW`, { productType, patches });
     const fresh = errorsOf(preview.body).filter(code => !known.has(code));
     if (preview.status !== 200 || fresh.length > 0) {
-      if (preview.status === 0 || preview.status === 429 || preview.status >= 500) { run.stopped = `amazon_http_${preview.status}`; break; }
-      run.refused++; await save(r, "refused", fixes, (fresh.join(",") || `http_${preview.status}`).slice(0, 120)); continue;
+      if (preview.status === 0 || preview.status === 429 || preview.status >= 500) { run.stopped = `amazon_http_${preview.status}`; return false; }
+      run.refused++; await save(r, "refused", fixes, (fresh.join(",") || `http_${preview.status}`).slice(0, 120)); return;
     }
-    if (mode === "plan") { run.would_fix++; await save(r, "planned", fixes, waiting.join(",") || null); await deps.sleep(Math.max(0, 500 - (deps.now() - at))); continue; }
+    if (mode === "plan") { run.would_fix++; await save(r, "planned", fixes, waiting.join(",") || null); return; }
     const sent = await call(`${url}&issueLocale=it_IT`, { productType, patches }), accepted = sent.status === 200 && sent.body.status === "ACCEPTED";
     await db.batch([
       db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, status, submission_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(deps.now(), r.market, r.sku, `repair_${fixes.join("_")}`, accepted ? "accepted" : `refused_${sent.status}`, typeof sent.body.submissionId === "string" ? sent.body.submissionId : null),
@@ -125,8 +128,7 @@ export async function repairAmazonOffers(
       db.prepare("UPDATE amazon_diagnosis SET read_at = ?3 WHERE market = ?1 AND sku = ?2").bind(r.market, r.sku, deps.now() - 3 * DAY + DAY / 4),
     ]);
     await save(r, accepted ? "sent" : "refused", fixes, accepted ? waiting.join(",") || null : `http_${sent.status}`);
-    if (accepted) run.sent++; else { run.refused++; if (++failed >= 5) { run.stopped = "amazon_refuses"; break; } }
-    await deps.sleep(Math.max(0, 700 - (deps.now() - at)));
-  }
+    if (accepted) run.sent++; else { run.refused++; if (++failed >= 5) { run.stopped = "amazon_refuses"; return false; } }
+  });
   return run;
 }
