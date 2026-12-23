@@ -99,7 +99,7 @@ export async function handleAmazonCreateListingRequest(request: Request, env: En
     results.push({
       sku, http: r.status, status: r.json.status, submissionId: r.json.submissionId,
       detail: r.status >= 400 && !issues.length ? JSON.stringify(r.json.errors || r.json).slice(0, 600) : undefined,
-      errors: issues.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "") + ":" + String(x.message).slice(0, 260)),
+      errors: issues.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "") + ":" + String(x.message).slice(0, 1200)),
       warnings: issues.filter((x) => x.severity !== "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "")),
     });
   }

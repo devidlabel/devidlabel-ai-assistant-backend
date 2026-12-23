@@ -59,9 +59,10 @@ const rows = [{sku: "NEW"}, {sku: "DONE"}, {sku: "GONE"}, {sku: "ODD"}, {sku: "T
 let db = await setup(rows);
 equal([(await round(db, "off")).waiting, sent], [0, []]);
 let run = await round(db, "plan");
-equal([run.waiting, run.would_fix, run.nothing_to_send, run.sent, sent], [4, 2, 1, 0, []], "plan sends nothing");
+equal([run.waiting, run.would_fix, run.refused, run.nothing_to_send, run.sent, sent], [4, 1, 1, 1, 0, []], "plan only asks: a new problem in Amazon's check stops the correction, trademark complaints are never touched");
+equal((await round(db, "plan")).waiting, 0, "each answer is kept: the next round goes on with the others");
 run = await round(db, "on");
-equal([run.sent, run.refused, run.nothing_to_send, sent], [1, 1, 1, ["NEW"]], "a new problem in Amazon's check stops the correction; trademark complaints are never touched");
+equal([run.waiting, run.sent, run.refused, sent], [1, 1, 0, ["NEW"]], "what was found good is sent at once");
 equal(db.raw.prepare("SELECT kind, status FROM amazon_writes").all().map(x => ({...x})), [{kind: "repair_gpsr", status: "accepted"}]);
 equal(db.raw.prepare("SELECT sku, state, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "DONE", state: "nothing_to_send", detail: "gpsr_already_sent"}, {sku: "GONE", state: "gone", detail: null}, {sku: "NEW", state: "sent", detail: null}, {sku: "ODD", state: "refused", detail: "4000001"}]);
 equal((await round(db, "on")).waiting, 0, "each offer once a week");

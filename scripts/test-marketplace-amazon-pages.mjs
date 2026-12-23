@@ -1,0 +1,141 @@
+import assert from "node:assert/strict";
+import {build} from "esbuild";
+import {memoryD1} from "./lib/d1-memory.mjs";
+
+// Pages are built only from facts the shop has, checked by Amazon first, and created only when switched on. Synthetic data.
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+  bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
+const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
+let checks = 0;
+const equal = (a, b, message) => {assert.deepEqual(a, b, message); checks++;};
+const check = (v, message) => {assert(v, message); checks++;};
+
+// ---- facts read from the shop's texts --------------------------------------------------------------------------------
+const p = (title, productType, text = "", over = {}) => ({id: "gid://shopify/Product/77", title, vendor: "MC2 Saint Barth", productType, descriptionHtml: `<p>${text}</p>`, gender: "Donna", model: null, colour: null, images: ["https://cdn/a.jpg", "https://cdn/b.jpg"], ...over});
+equal([["Lady Hunter Jacket", "Giacche e cappotti", "Piumino donna in nylon"], ["Bikini Top Guiana", "Costumi", ""], ["Slip Naomi", "Costumi", ""], ["Costume Uomo Syros", "Costumi", ""], ["Felpa Full Zip con cappuccio", "Felpe", ""], ["Cuffia Wengen", "Cappelli e cuffie", ""], ["Set regalo", "Set regalo", ""]].map(([t, c, d]) => m.kindOf(p(t, c, d))),
+  ["down", "bikini_top", "bikini_bottom", "swim_shorts", "zip_sweat", "beanie", null]);
+equal(["Sneaker White/Blue", "Felpa Sixte Green Blackish - Ecru", "3-Pack Slip Bianco/Blu/Nero", "Sciarpa Tartan 00", "Pochette A Righe Azzurre", "Shop Bag"].map(m.firstColour), ["white", "green", "multi", "multi", "light_blue", null]);
+equal(m.colourOf(p("Stivale Rodeo", "Stivali", "fantasia nei toni del marrone e bianco", {colour: "Verde"})), "brown", "what the text says beats a wrong field");
+equal(m.colourOf(p("Maglia Lucille", "Maglieria", "", {colour: "Grigio"})), "grey");
+equal(m.compositionOf("40% lana, 10% cashmere, 25% viscosa, 25% poliammide. Fodera 100% cotone").map(c => [c.percent, c.material[0]]), [[40, "Lana"], [25, "Viscosa"], [25, "Poliammide"], [10, "Cashmere"]]);
+equal(m.compositionOf("73% pelle, 22% camoscio"), [], "an incomplete list is not stated");
+equal(m.compositionOf("imbottitura 100% piuma"), [], "the filling is not the fabric");
+const made = (text, title = "Nome") => { const r = m.materialsOf(`${title}\n${text}`); return r && `${r.blend ? "misto " : ""}${r.materials.map(x => x[0]).join("+")}`; };
+equal(["Borsa in vera pelle con manici", "Felpa morbida sulla pelle, da abbinare al denim. Polsini elasticizzati", "Maglia pensata per te. ".repeat(15) + "Con pantaloni in lino", "realizzato in paglia sintetica, decorato con manici e bordi in vera pelle", "Realizzata in morbida maglia di lana e viscosa , offre calore", "Borsa in morbida eco-pelliccia con tracolla in pelle sintetica", "Realizzata in morbido misto cashmere, garantisce una sensazione piacevole sulla pelle", "Giacca con cappuccio foderato in eco-pelliccia", "con imbottitura 100% piuma, guscio in nylon antivento e dettagli in pelle", "Tomaia: 73% pelle, 22% suede, 5% tessuto glitter. Suola: 100% gomma"].map(x => made(x)),
+  ["Pelle", null, null, "Paglia sintetica", "Lana+Viscosa", "Ecopelliccia", "misto Cashmere", null, "Nylon", "Pelle+Pelle scamosciata"]);
+equal([made("Perfetta con ogni look", "Borsa Colette In Lino Panna"), made("Maglia calda", "Camicia Gigy Corduroy")], ["Lino", "Velluto"], "the title says it when the text does not");
+equal(m.compositionOf("Fodera: 100% cotone. Esterno: 80% lana 20% poliammide").map(c => [c.percent, c.material[0]]), [[80, "Lana"], [20, "Poliammide"]], "the lining is not the fabric");
+equal([m.compositionOf("Esterno e fodera: 100% poliammide. Imbottitura: 100% poliestere"), m.compositionOf("35% cotone, 65% poliestere"), m.compositionOf("Suola: 100% gomma")].map(l => l.map(c => `${c.percent} ${c.material[0]}`)), [["100 Poliammide"], ["65 Poliestere", "35 Cotone"], []], "largest first; a sole is not the shoe");
+equal([m.measuresOf("Dimensioni: L 32 cm x H 38 cm x P 12 cm"), m.measuresOf("Dimensioni: 37 x 25 x 11,5 cm"), m.measuresOf("cm 9 x cm 12"), m.measuresOf("10.000 mm di colonna d'acqua")], [[32, 38, 12], [37, 25, 11.5], [9, 12], null]);
+equal(["Taglia Unica", "XS/S", "3XL", "40 EU", "42", "W31"].map(s => m.sizeOf(s, "COAT")), [{one: true}, {alpha: "x_s", to: "s"}, {alpha: "3x_l"}, {numeric: 40}, {numeric: 42}, null]);
+equal([m.sizeOf("40 EU", "SHOES"), m.sizeOf("12", "SHOES")], [{shoe: 40}, null]);
+
+// ---- the page ---------------------------------------------------------------------------------------------------------
+const price = {price: 100, min: 80, max: 130}, v = (size, over = {}) => ({sku: `MC2_X_${size}`, size, barcode: "8057338516699", qty: 2, price, list: 90, origin: null, ...over});
+const g = (item, k) => item.attributes[k]?.[0]?.value;
+const knit = p("Maglia Lucille Soft 13 Nut", "Maglieria", "Maglia girocollo in cotone con logo ricamato. Composizione: 100% cotone", {model: "Lucille Soft"});
+const brand = m.brandOf("MC2 Saint Barth");
+let page = m.buildPage(knit, [v("S"), v("M")], brand, "IT");
+equal(page.items.map(i => [i.sku, g(i, "parentage_level"), g(i, "item_name")]), [["P-77", "parent", "MC2 Saint Barth Maglione Donna Lucille Soft, Marrone"], ["MC2_X_S", "child", "MC2 Saint Barth Maglione Donna Lucille Soft, Marrone, S"], ["MC2_X_M", "child", "MC2 Saint Barth Maglione Donna Lucille Soft, Marrone, M"]]);
+equal([g(page.items[1], "country_of_origin"), page.items[1].attributes.list_price[0].value_with_tax, page.items[1].attributes.fulfillment_availability[0].quantity, page.items[1].attributes.purchasable_offer[0].minimum_seller_allowed_price[0].schedule[0].value_with_tax], ["CN", 100, 2, 80], "list price never below the price");
+check(!page.items[0].attributes.purchasable_offer && !page.items[0].attributes.fulfillment_availability, "the parent sells nothing");
+equal(["DE", "FR", "ES"].map(x => g(m.buildPage(knit, [v("S")], brand, x).items[0], "item_name")), ["MC2 Saint Barth Pullover Damen Lucille Soft, Braun, S", "MC2 Saint Barth Pull Femme Lucille Soft, Marron, S", "MC2 Saint Barth Jersey Mujer Lucille Soft, Marrón, S"]);
+const german = m.buildPage(knit, [v("S")], brand, "DE").items[0].attributes;
+equal(german.bullet_point.map(b => b.value).slice(0, 3), ["MC2 Saint Barth Pullover für Damen Lucille Soft: Originalprodukt in der Farbe Braun.", "ZUSAMMENSETZUNG: 100% Baumwolle.", "DETAILS: Rundhalsausschnitt, gesticktes Logo."]);
+check(!/maglia|cotone|ricamato/i.test(JSON.stringify(german)), "no Italian left on a German page");
+check(!/devidlabel|hotmail/i.test(JSON.stringify(page.items)), "never a contact of ours on another brand");
+equal(page.items[1].attributes.gpsr_manufacturer_reference[0].gpsr_manufacturer_email_address, "info@mc2saintbarth.com");
+// numbers of Italian clothing sizes abroad
+equal([["DE", "COAT", "female", 42], ["FR", "COAT", "female", 42], ["ES", "PANTS", "female", 42], ["DE", "PANTS", "male", 50], ["FR", "PANTS", "male", 48], ["ES", "SHORTS", "male", 50], ["FR", "COAT", "male", 50], ["ES", "PANTS", "male", 32], ["DE", "PANTS", "female", 28], ["DE", "COAT", "unisex", 48], ["IT", "PANTS", "male", 50]].map(x => m.localSize(...x)), [36, 38, 38, 50, 42, 44, 50, 32, 28, null, 50]);
+const jacket = p("Giacca Audrey Nera", "Giacche e cappotti", "Giacca", {vendor: "K-Way"}), kway = m.brandOf("K-Way");
+const abroad = (market, options) => m.buildPage(jacket, [v("42", {origin: "CN", asin: "B0AAAAAAAA"})], kway, market, options).items[0];
+equal([g(abroad("DE"), "merchant_suggested_asin"), abroad("DE").attributes.apparel_size[0].size, abroad("DE").attributes.apparel_size[0].size_system, g(abroad("DE"), "item_name")], ["B0AAAAAAAA", "numeric_36", "as3", "K-Way Jacke Damen Audrey, Schwarz, IT 42"]);
+check(abroad("FR").attributes.bullet_point.some(b => /taille italienne 42, soit environ une taille française 38/.test(b.value)) && /taille italienne 42/.test(g(abroad("FR"), "product_description")), "the text says both numbers");
+equal(abroad("FR", {sizeShift: 0}).attributes.apparel_size[0].size, "numeric_42", "a family that shows Italian numbers goes on showing them");
+const jeans = p("Jeans Grover Blu", "Jeans", "Jeans dritti in denim", {vendor: "K-Way", gender: "Uomo"}), w32 = m.buildPage(jeans, [v("32", {origin: "TN"})], kway, "ES").items[0];
+equal([w32.attributes.bottoms_size[0].size, g(w32, "item_name").split(", ").pop(), w32.attributes.leg[0].style[0].value], ["numeric_32", "W32", "Pierna recta"], "inches are the same everywhere");
+// what is missing is never invented
+equal(m.buildPage(jacket, [v("S")], kway, "IT").refused, [{sku: "MC2_X_S", reason: "origin_unknown"}]);
+equal(m.buildPage(knit, [v("S", {barcode: null})], brand, "IT").refused, [{sku: "MC2_X_S", reason: "no_barcode"}]);
+equal(m.buildPage(p("Pochette Smooth Nera", "Pochette", "Pochette unisex"), [v("Taglia Unica")], brand, "IT"), {refused: "measures_unknown"});
+equal(m.buildPage({...knit, images: []}, [v("S")], brand, "IT"), {refused: "no_image"});
+const own = m.buildPage(p("Helsinki - Maglia Scollo V - Grigio", "Maglieria", "100% lana", {vendor: "Devid Label", gender: "Uomo"}), [v("S", {barcode: null})], m.brandOf("Devid Label"), "IT").items[0];
+equal([g(own, "supplier_declared_has_product_identifier_exemption"), g(own, "country_of_origin")], [true, "IT"], "our own goods have no codes: Amazon exempted them");
+const pack = m.buildPage(p("Thong Brief Tri-Pack Multicolore", "Intimo", "Perizoma"), [v("S")], brand, "FR").items[0];
+equal([g(pack, "number_of_items"), g(pack, "item_name")], [3, "MC2 Saint Barth String Femme Thong Brief Tri-Pack, Multicolore, S"]);
+
+// ---- Amazon's answers ---------------------------------------------------------------------------------------------------
+equal(m.readAnswer(200, {status: "VALID", issues: [{severity: "WARNING", code: "1"}]}).ok, true);
+equal(m.readAnswer(200, {status: "INVALID", issues: [{severity: "ERROR", code: "90220", attributeNames: ["closure"], message: "x"}]}).detail, "90220:closure");
+const twin = m.readAnswer(200, {status: "INVALID", issues: [{severity: "ERROR", code: "8541", attributeNames: ["color"], message: "The item_id value provided corresponds to the ASIN B0G2CPZCLS, but some data contradicts: color (Merchant: 'Weiß' / Amazon: 'White'), item_name (Merchant: 'a' / Amazon: 'Roy Roger's Coat')"}]});
+equal(twin.page, {asin: "B0G2CPZCLS", says: {color: "White", item_name: "Roy Roger's Coat"}});
+const theirs = m.inAmazonsWords(page.items[1], "MC2 Saint Barth", {color: "White"});
+equal([theirs.attributes.color[0].value, theirs.attributes.color[0].standardized_values, g(page.items[1], "color")], ["White", ["Marrone"], "Marrone"], "only the word changes, on a copy");
+equal([m.inAmazonsWords(page.items[1], "MC2 Saint Barth", {brand: "Somebody Else"}), m.inAmazonsWords(page.items[1], "MC2 Saint Barth", {}), g(m.inAmazonsWords(page.items[1], "MC2 Saint Barth", {brand: "Mc2 Saint Barth"}), "brand")], [null, null, "Mc2 Saint Barth"], "another brand is another product");
+
+// ---- the round ------------------------------------------------------------------------------------------------------------
+const NOW = Date.parse("2026-12-23T19:00:00Z");
+const setup = async rows => {
+  const db = memoryD1();
+  await m.ensureEngineSchema(db);
+  for (const [i, x] of rows.entries()) {
+    const id = `gid://shopify/Product/${i + 1}`, node = {title: x.title ?? "Maglia Lucille Nera", vendor: x.vendor ?? "MC2 Saint Barth", productType: x.type ?? "Maglieria", descriptionHtml: "<p>Maglia in cotone</p>", psc1: {value: "Donna"}, model: {value: "Lucille"}, media: {nodes: [{image: {url: "https://cdn/a.jpg"}}]}, publishedAt: "2026-01-01"};
+    await db.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, '', 0, ?2)").bind(id, JSON.stringify(node)).run();
+    for (const [n, size] of (x.sizes ?? ["S", "M"]).entries()) {
+      const sku = `${x.key}_${size}`, market = x.market ?? "IT";
+      await db.prepare("INSERT INTO variants (id, product_id, title, sku, barcode, price, compare_at, qty, product_updated_at, position, changed_at) VALUES (?1, ?2, ?3, ?4, '8057338516699', '100', '100', 1, '', ?5, 0)").bind(`gid://shopify/ProductVariant/${i}${n}`, id, size, sku, n).run();
+      await db.prepare("INSERT INTO amazon_listings (market, sku, status, want_qty, want_price, vendor, problem, seen_at) VALUES (?1, ?2, NULL, 1, ?3, ?4, 'missing', 0)").bind(market, sku, 100 - i, node.vendor).run();
+      await db.prepare("INSERT INTO amazon_new_offers (market, sku, asin, state, reason, checked_at) VALUES (?1, ?2, NULL, ?3, NULL, 0)").bind(market, sku, x.state ?? "no_page").run();
+      if (x.complaint) await db.prepare("INSERT INTO amazon_diagnosis (market, sku, read_at, codes) VALUES ('ES', ?1, 0, ?2)").bind(sku, x.complaint).run();
+    }
+  }
+  return db;
+};
+let answers, calls, sentBodies = {};
+const fetchImpl = async (input, init = {}) => {
+  const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop()), preview = url.searchParams.get("mode") === "VALIDATION_PREVIEW";
+  equal([url.origin, init.redirect], ["https://sellingpartnerapi-eu.amazon.com", "manual"]);
+  if (init.method === "GET") { calls.push(`read ${sku}`); return Response.json(url.pathname.startsWith("/catalog/") ? {summaries: [{size: "44 ES"}]} : {relationships: [{relationships: [{parentSkus: ["FAMILY"], variationTheme: {theme: "SIZE"}}]}]}); }
+  const body = JSON.parse(init.body);
+  equal([init.method, body.requirements], ["PUT", "LISTING"]);
+  calls.push(`${preview ? "check" : "create"} ${sku}`);
+  sentBodies[sku] = body.attributes;
+  let wrong = answers[sku.replace(/_(S|M|\d\d)$/, "")];
+  if (typeof wrong === "function") wrong = wrong(body.attributes);
+  return Response.json(wrong ? {status: "INVALID", issues: [{severity: "ERROR", ...wrong}]} : {status: preview ? "VALID" : "ACCEPTED", submissionId: "s"});
+};
+const query = async (_q, {ids}) => ({nodes: ids.map(id => ({id, inventoryItem: {countryCodeOfOrigin: null}}))});
+const round = (db, mode) => { calls = []; return m.createNewPages(db, {MARKETPLACE_AMAZON_PAGES: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {query, token: async () => "t", fetchImpl, now: () => NOW, sleep: async () => {}, deadline: NOW + 300_000}); };
+answers = {CLOSED: {code: "5461", message: "x"}, TWIN: {code: "8541", attributeNames: ["model_name"], message: "ASIN B0G2CPZCLS"},
+  WORDS: a => (a.color[0].value === "White" ? null : {code: "8541", attributeNames: ["color"], message: "ASIN B0G2CPZCLT: color (Merchant: 'Nero' / Amazon: 'White')"}), BAD: {code: "90220", attributeNames: ["closure"], message: "x"}};
+const rows = [{key: "GOOD"}, {key: "CLOSED", vendor: "Refrigiwear", title: "Maglia Nera"}, {key: "CLOSED2", vendor: "Refrigiwear"}, {key: "TWIN", sizes: ["S"]}, {key: "WORDS", sizes: ["S"]}, {key: "BAD", sizes: ["S"]}, {key: "COMPLAINT", complaint: "100632,18516"}, {key: "SPR", vendor: "Sprayground"}, {key: "COM", vendor: "Marcelo Burlon - County Of Milan", market: "DE"}, {key: "NOBARCODE", state: "no_barcode"}, {key: "NOBRAND", vendor: "Nobody"}];
+let db = await setup(rows);
+equal([(await round(db, "off")).waiting, calls], [0, []]);
+let run = await round(db, "plan");
+check(calls.every(c => c.startsWith("check ")), "plan: Amazon only checks");
+check(!calls.some(c => /COMPLAINT|SPR|COM_|NOBARCODE|NOBRAND/.test(c)), "never under a trademark complaint, never where a person said no, never without a known brand");
+equal([run.valid, run.created, run.exists, run.refused], [3, 0, 1, 1]);
+const states = () => Object.fromEntries(db.raw.prepare("SELECT sku, state, detail FROM amazon_pages ORDER BY sku").all().map(x => [x.sku, x.detail ? `${x.state} ${x.detail}` : x.state]));
+equal(states(), {BAD_S: "refused 90220:closure", CLOSED2_M: "missing_fact origin_unknown", CLOSED2_S: "missing_fact origin_unknown", CLOSED_M: "missing_fact origin_unknown", CLOSED_S: "missing_fact origin_unknown", GOOD_M: "valid", GOOD_S: "valid", TWIN_S: "exists 8541:model_name", WORDS_S: "valid"});
+equal(sentBodies.WORDS_S.color[0].value, "White", "asked again in Amazon's words");
+equal({...db.raw.prepare("SELECT state, asin FROM amazon_new_offers WHERE sku = 'TWIN_S'").get()}, {state: "ready", asin: "B0G2CPZCLS"}, "a page that exists goes to the step that opens offers");
+run = await round(db, "plan");
+equal([run.waiting, calls], [0, []], "each answer is kept");
+run = await round(db, "on");
+equal(calls, ["check P-1", "check GOOD_S", "check GOOD_M", "create P-1", "create GOOD_S", "create GOOD_M", "check WORDS_S", "check WORDS_S", "create WORDS_S"], "checked again, then created, the parent first");
+equal([run.created, db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_writes WHERE kind = 'new_page' AND status = 'accepted'").get().n], [3, 3]);
+equal(sentBodies.WORDS_S.color[0].value, "White", "created in Amazon's words too");
+// a brand Amazon does not open: nothing is created, and it is not asked again for two weeks
+db = await setup([{key: "CLOSED"}]);
+answers = {CLOSED: {code: "5461", message: "x"}};
+run = await round(db, "on");
+equal([run.brand_closed, run.created, calls.filter(c => /create/.test(c))], [2, 0, []]);
+equal((await round(db, "on")).waiting, 0);
+// a new size joins the family on sale and numbers itself the same way
+db = await setup([{key: "FAM", vendor: "Devid Label", title: "Culebra Sabbia", type: "Bermuda", sizes: ["50", "46"], market: "ES"}]);
+db.raw.prepare("UPDATE amazon_listings SET status = 'Active', problem = NULL, asin = 'B0SIBLING1' WHERE sku = 'FAM_50'").run();
+db.raw.prepare("DELETE FROM amazon_new_offers WHERE sku = 'FAM_50'").run();
+answers = {};
+run = await round(db, "plan");
+equal([calls, run.valid, sentBodies.FAM_46.child_parent_sku_relationship[0].parent_sku, sentBodies.FAM_46.bottoms_size[0].size], [["read FAM_50", "read B0SIBLING1", "check FAM_46"], 1, "FAMILY", "numeric_40"]);
+console.log(`marketplace amazon pages: ${checks} checks passed`);

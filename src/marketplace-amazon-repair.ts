@@ -11,7 +11,7 @@ import type { D1Like } from "./marketplace-engine-store.js";
  * the attribute that is missing or wrong, once, and leaves prices, quantities and texts alone. Brand approvals, wrong
  * barcodes and trademark complaints are for a person: an offer Amazon removed for its trademark is never touched.
  *
- * MARKETPLACE_AMAZON_REPAIR: off | plan (only counts) | on.
+ * MARKETPLACE_AMAZON_REPAIR: off | plan (Amazon only checks each correction, nothing is changed) | on.
  */
 export type RepairMode = "off" | "plan" | "on";
 export function repairMode(env: { MARKETPLACE_AMAZON_REPAIR?: string; MARKETPLACE_KILL_SWITCH?: string }): RepairMode {
@@ -21,7 +21,7 @@ export function repairMode(env: { MARKETPLACE_AMAZON_REPAIR?: string; MARKETPLAC
 }
 
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items";
-const RUN_MS = 80_000, PER_RUN = 60, DAY = 86_400_000;
+const RUN_MS = 90_000, PER_RUN = 100, DAY = 86_400_000;
 /** Codes this step can answer, and codes that mean "hands off". */
 export const FIXABLE = { gpsr: "100632", condition: "8115", colour: "90220", size: "90248" } as const;
 const TRADEMARK = /\b(?:18516|18146|18669)\b/;
@@ -71,13 +71,14 @@ export async function repairAmazonOffers(
   const run: RepairRun = { mode, waiting: 0, read: 0, would_fix: 0, sent: 0, refused: 0, nothing_to_send: 0, stopped: null };
   if (mode === "off") return run;
   // Each offer is looked at again a week after the last attempt: Amazon takes hours, sometimes days, to put it back on sale.
+  // A correction found good while only checking is due as soon as the step may send it.
   const rows = ((await db.prepare(
     `SELECT d.market, d.sku, l.vendor, d.codes, d.issues, (SELECT p.node FROM variants v JOIN products p ON p.id = v.product_id WHERE v.sku = d.sku LIMIT 1) AS node
      FROM amazon_diagnosis d JOIN amazon_listings l ON l.market = d.market AND l.sku = d.sku LEFT JOIN amazon_repairs r ON r.market = d.market AND r.sku = d.sku
-     WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1)
+     WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1 OR (r.state = 'planned' AND ?2 = 'on'))
        AND (d.codes LIKE '%100632%' OR d.codes LIKE '%8115%' OR d.codes LIKE '%90248%' OR (d.codes LIKE '%90220%' AND d.issues LIKE '%"color"%'))
      ORDER BY l.want_qty * l.want_price DESC, d.market, d.sku`,
-  ).bind(started - 7 * DAY).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
+  ).bind(started - 7 * DAY, mode).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
   run.waiting = rows.length;
   if (rows.length === 0) return run;
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
@@ -108,8 +109,7 @@ export async function repairAmazonOffers(
     const node = r.node ? JSON.parse(r.node) as { title?: string; descriptionHtml?: string; color?: { reference?: { field?: { value?: string } } } } : null;
     const { fixes, patches, waiting } = repairPatches(r.market, r.vendor, r.codes, r.codes.includes(FIXABLE.colour) && /"color"/.test(r.issues ?? ""), (live.body.attributes ?? {}) as Json,
       node?.title ? { title: node.title, descriptionHtml: node.descriptionHtml ?? "", colour: node.color?.reference?.field?.value ?? null } : null);
-    if (patches.length === 0) { run.nothing_to_send++; if (mode === "on") await save(r, "nothing_to_send", [], waiting.join(",") || null); await deps.sleep(Math.max(0, 250 - (deps.now() - at))); continue; }
-    if (mode === "plan") { run.would_fix++; await deps.sleep(Math.max(0, 250 - (deps.now() - at))); continue; }
+    if (patches.length === 0) { run.nothing_to_send++; await save(r, "nothing_to_send", [], waiting.join(",") || null); await deps.sleep(Math.max(0, 250 - (deps.now() - at))); continue; }
     // Amazon checks it first. The problems the offer already has are expected; a new one means the correction is wrong.
     const known = new Set(r.codes.split(",")), preview = await call(`${url}&issueLocale=it_IT&mode=VALIDATION_PREVIEW`, { productType, patches });
     const fresh = errorsOf(preview.body).filter(code => !known.has(code));
@@ -117,6 +117,7 @@ export async function repairAmazonOffers(
       if (preview.status === 0 || preview.status === 429 || preview.status >= 500) { run.stopped = `amazon_http_${preview.status}`; break; }
       run.refused++; await save(r, "refused", fixes, (fresh.join(",") || `http_${preview.status}`).slice(0, 120)); continue;
     }
+    if (mode === "plan") { run.would_fix++; await save(r, "planned", fixes, waiting.join(",") || null); await deps.sleep(Math.max(0, 500 - (deps.now() - at))); continue; }
     const sent = await call(`${url}&issueLocale=it_IT`, { productType, patches }), accepted = sent.status === 200 && sent.body.status === "ACCEPTED";
     await db.batch([
       db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, status, submission_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(deps.now(), r.market, r.sku, `repair_${fixes.join("_")}`, accepted ? "accepted" : `refused_${sent.status}`, typeof sent.body.submissionId === "string" ? sent.body.submissionId : null),

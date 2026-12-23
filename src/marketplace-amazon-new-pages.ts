@@ -1,0 +1,185 @@
+import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
+import { brandOf, type AmazonBrand } from "./marketplace-amazon-brands.js";
+import { sameBrand } from "./marketplace-amazon-new-offers.js";
+import { buildPage, type PageItem, type PageVariant } from "./marketplace-amazon-page.js";
+import { amazonSellerSku, wantedOffers, type AmazonMarket, type WantedOffer } from "./marketplace-amazon-rules.js";
+import { loadOfferSources } from "./marketplace-amazon-shadow.js";
+import { pagesMode, type PagesMode } from "./marketplace-amazon-pages-mode.js";
+import type { ShopifyQuery } from "./marketplace-catalog-sync.js";
+import type { D1Like } from "./marketplace-engine-store.js";
+
+export { pagesMode };
+
+/**
+ * Products with stock that Amazon has no page for. Builds the page from the shop's data, asks Amazon to check it and keeps
+ * the answer; when switched on, a page Amazon finds correct is created, with the right price and quantity.
+ *
+ * MARKETPLACE_AMAZON_PAGES: off | plan (Amazon only checks, nothing is created) | on.
+ *
+ * When Amazon knows the item already and describes it in other words ("White" for "Weiß"), its words are taken over and it
+ * is asked again. It stops at whatever a person has to decide: a brand Amazon does not let us open pages for is left alone
+ * for two weeks, a product with a trademark complaint anywhere is never opened.
+ */
+const HOST = "https://sellingpartnerapi-eu.amazon.com", API = `${HOST}/listings/2021-08-01/items`;
+const RUN_MS = 100_000, PRODUCTS_PER_RUN = 30, TOGETHER = 3, DAY = 86_400_000;
+/** Answers that concern the brand in that country, not the product: a person has to ask Amazon. */
+const BRAND_CODES = new Set(["5461", "5665", "100550", "18299", "18304", "18570", "18749"]);
+const TRADEMARK = "('18516', '18146')";
+/** Not opened: Sprayground in Italy (Davide's choice); County Of Milan abroad until the current writer, which sends a brand name Amazon refuses, is gone. */
+const NOT_OPENED: Partial<Record<AmazonMarket, RegExp>> = { IT: /^sprayground$/i, DE: /^marcelo burlon/i, FR: /^marcelo burlon/i, ES: /^marcelo burlon/i };
+
+type Json = Record<string, unknown>;
+type Work = { market: AmazonMarket; product_id: string; vendor: string; node: string };
+type VariantRow = { id: string; sku: string | null; title: string; barcode: string | null; price: string | null; compare_at: string | null; asin: string | null; wanted: number };
+type Node = { title: string; vendor: string; productType: string; descriptionHtml: string; psc1?: { value?: string } | null; model?: { value?: string } | null; color?: { reference?: { field?: { value?: string } | null } | null } | null; media?: { nodes?: Array<{ image?: { url?: string } | null }> } };
+export type PagesRun = { mode: PagesMode; waiting: number; products: number; checked: number; valid: number; created: number; exists: number; refused: number; brand_closed: number; missing_facts: number; stopped: string | null };
+export type PageState = "valid" | "sent" | "exists" | "brand_closed" | "missing_fact" | "refused";
+
+const list = (v: unknown): Json[] => (Array.isArray(v) ? v.filter((x): x is Json => x !== null && typeof x === "object") : []);
+type Answer = { status: number; ok: boolean; codes: string[]; detail: string; /** The item Amazon says this is, and what its page says where we say something else. */ page: { asin: string; says: Record<string, string> } | null };
+/** What Amazon says about a page: fine, or which codes and attributes are wrong, or that the page exists already. */
+export function readAnswer(status: number, body: Json): Answer {
+  const errors = list(body.issues).filter(i => i.severity === "ERROR"), codes = [...new Set(errors.map(i => String(i.code)))];
+  const twins = errors.filter(i => String(i.code) === "8541"), text = twins.map(i => String(i.message ?? "")).join("\n"), asin = /\b(B0[A-Z0-9]{8})\b/.exec(text)?.[1];
+  const attributes = [...new Set(errors.flatMap(i => (Array.isArray(i.attributeNames) ? i.attributeNames.map(String) : [])))];
+  // color (Merchant: 'Weiß' / Amazon: 'White'), item_name (Merchant: '...' / Amazon: '...')
+  const says = Object.fromEntries([...text.matchAll(/([a-z_]{3,40})\s*\([^:()]{2,20}:\s*['"](.*?)['"]\s*\/\s*Amazon\s*:\s*['"](.*?)['"]\s*\)/gi)].map(m => [m[1].toLowerCase(), m[3]]));
+  const detail = `${codes.join(",") || `http_${status}`}${attributes.length ? `:${attributes.slice(0, 6).join(",")}` : ""}${Object.keys(says).length ? ` ${JSON.stringify(says)}` : ""}`;
+  return { status, ok: status === 200 && errors.length === 0 && (body.status === "VALID" || body.status === "ACCEPTED"), codes, detail: detail.slice(0, 300), page: asin ? { asin, says } : null };
+}
+/** The same item in the words Amazon's page uses. Null when what differs cannot be taken over: another brand is another product. */
+export function inAmazonsWords(item: PageItem, vendor: string, says: Readonly<Record<string, string>>): PageItem | null {
+  const attributes = { ...item.attributes };
+  if (Object.keys(says).length === 0) return null;
+  for (const [key, value] of Object.entries(says)) {
+    const now = attributes[key], one = Array.isArray(now) ? now[0] as Json | undefined : undefined;
+    if (!value || typeof one?.value !== "string" || (key === "brand" && !sameBrand(vendor, value))) return null;
+    attributes[key] = [{ ...one, value }];
+  }
+  return { ...item, attributes };
+}
+
+export async function createNewPages(
+  db: D1Like, env: { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_PAGES?: string; MARKETPLACE_KILL_SWITCH?: string },
+  deps: { query: ShopifyQuery; token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number },
+): Promise<PagesRun> {
+  const mode = pagesMode(env), started = deps.now(), { fetchImpl } = deps;
+  const run: PagesRun = { mode, waiting: 0, products: 0, checked: 0, valid: 0, created: 0, exists: 0, refused: 0, brand_closed: 0, missing_facts: 0, stopped: null };
+  if (mode === "off") return run;
+  const disputed = new Set(((await db.prepare(`SELECT DISTINCT v.product_id FROM amazon_diagnosis d JOIN variants v ON v.sku = d.sku WHERE EXISTS (SELECT 1 FROM json_each('["' || REPLACE(d.codes, ',', '","') || '"]') c WHERE c.value IN ${TRADEMARK})`).all<{ product_id: string }>()).results ?? []).map(r => r.product_id));
+  await db.prepare("DELETE FROM amazon_pages WHERE NOT EXISTS (SELECT 1 FROM amazon_new_offers n WHERE n.market = amazon_pages.market AND n.sku = amazon_pages.sku)").run();
+  // In "on" a page already found correct is due at once; otherwise each answer is good for two weeks.
+  const due = (await db.prepare(
+    `SELECT n.market, v.product_id, p.vendor, p.node, SUM(l.want_qty * l.want_price) AS value
+     FROM amazon_new_offers n JOIN amazon_listings l ON l.market = n.market AND l.sku = n.sku JOIN variants v ON v.sku = n.sku JOIN products p ON p.id = v.product_id
+       LEFT JOIN amazon_pages a ON a.market = n.market AND a.sku = n.sku
+     WHERE l.problem = 'missing' AND l.want_qty > 0 AND (n.state = 'no_page' OR n.reason = 'ASIN_NOT_FOUND' OR (n.state = 'no_barcode' AND LOWER(p.vendor) = 'devid label'))
+       AND (a.checked_at IS NULL OR a.checked_at < ?1 OR (a.state = 'valid' AND ?2 = 'on'))
+     GROUP BY n.market, v.product_id ORDER BY value DESC`,
+  ).bind(started - 14 * DAY, mode).all<Work>()).results ?? [];
+  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && brandOf(w.vendor));
+  run.waiting = open.length;
+  if (open.length === 0) return run;
+  const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
+  if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
+  const token = await deps.token(), until = Math.min(deps.deadline, started + RUN_MS), { offers } = wantedOffers(await loadOfferSources(db));
+
+  const call = async (market: AmazonMarket, sku: string, extra: string, body?: unknown): Promise<{ status: number; body: Json }> => {
+    const url = `${API}/${encodeURIComponent(seller)}/${encodeURIComponent(sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[market]}${extra}`;
+    try {
+      const response = await fetchImpl(url, { method: body ? "PUT" : "GET", redirect: "manual", signal: AbortSignal.timeout(28_000), headers: { "x-amz-access-token": token, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+      let json: Json = {};
+      try { json = await response.json() as Json; } catch { /* the status says enough */ }
+      return { status: response.status, body: json };
+    } catch { return { status: 0, body: {} }; }
+  };
+  /** The size Amazon shows on a page, when it is a number ("50", "44 ES"). */
+  const shownSize = async (market: AmazonMarket, asin: string): Promise<number | null> => {
+    try {
+      const response = await fetchImpl(`${HOST}/catalog/2022-04-01/items/${encodeURIComponent(asin)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[market]}&includedData=summaries`, { method: "GET", redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "x-amz-access-token": token, Accept: "application/json" } });
+      const size = list((await response.json() as Json).summaries).map(x => x.size).find(x => typeof x === "string");
+      return Number(/\b(\d{2})\b/.exec(String(size ?? ""))?.[1]) || null;
+    } catch { return null; }
+  };
+  const save = async (w: Work, sku: string, state: PageState, detail: string | null, asin: string | null = null) => {
+    await db.prepare(`INSERT INTO amazon_pages (market, sku, vendor, state, detail, asin, checked_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+      ON CONFLICT (market, sku) DO UPDATE SET vendor = excluded.vendor, state = excluded.state, detail = excluded.detail, asin = excluded.asin, checked_at = excluded.checked_at`).bind(w.market, sku, w.vendor, state, detail, asin, deps.now()).run();
+  };
+  const send = (market: AmazonMarket, item: PageItem, live: boolean) => call(market, item.sku, `&issueLocale=en_GB${live ? "" : "&mode=VALIDATION_PREVIEW"}`, { productType: item.productType, requirements: "LISTING", attributes: item.attributes });
+
+  for (const w of open.slice(0, PRODUCTS_PER_RUN)) {
+    if (deps.now() >= until) { run.stopped = "time_over"; break; }
+    const node = JSON.parse(w.node) as Node, brand = brandOf(w.vendor) as AmazonBrand;
+    const rows = (await db.prepare(
+      `SELECT v.id, v.sku, v.title, v.barcode, v.price, v.compare_at, n.asin, CASE WHEN l.problem = 'missing' AND l.want_qty > 0 AND n.sku IS NOT NULL THEN 1 ELSE 0 END AS wanted
+       FROM variants v LEFT JOIN amazon_listings l ON l.market = ?2 AND l.sku = v.sku LEFT JOIN amazon_new_offers n ON n.market = ?2 AND n.sku = v.sku WHERE v.product_id = ?1 ORDER BY v.position`,
+    ).bind(w.product_id, w.market).all<VariantRow>()).results ?? [];
+    const wanted = rows.filter(r => r.wanted === 1 && r.sku);
+    if (wanted.length === 0) continue;
+    run.products++;
+    const known = await deps.query<{ nodes: Array<{ id: string; inventoryItem?: { countryCodeOfOrigin: string | null } } | null> }>("query PageOrigins($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id inventoryItem { countryCodeOfOrigin } } } }", { ids: wanted.map(r => r.id) });
+    const origins = new Map((known.nodes ?? []).filter(n => n !== null).map(n => [n.id, n.inventoryItem?.countryCodeOfOrigin ?? null]));
+    const variants = wanted.flatMap((r): PageVariant[] => {
+      const sku = amazonSellerSku(r.sku, r.barcode), offer: WantedOffer | undefined = sku ? offers.get(sku) : undefined;
+      return sku && offer?.price && offer.qty > 0 ? [{ sku, size: r.title, barcode: r.barcode, qty: offer.qty, price: offer.price, list: Number(r.compare_at) || Number(r.price) || offer.price.price, origin: origins.get(r.id) ?? null, asin: r.asin }] : [];
+    });
+    if (variants.length === 0) continue; // sold in the meantime
+    // New sizes join the family of the sizes already on sale, when there is one, and number themselves the way it does.
+    const sibling = await db.prepare("SELECT l.sku, l.asin, v.title AS size FROM variants v JOIN amazon_listings l ON l.market = ?2 AND l.sku = v.sku WHERE v.product_id = ?1 AND l.status IS NOT NULL AND l.problem IS NOT 'missing' ORDER BY l.asin IS NULL LIMIT 1").bind(w.product_id, w.market).first<{ sku: string; asin: string | null; size: string }>();
+    let parentSku: string | null = null, sizeShift: number | null = null;
+    if (sibling) {
+      const family = list((await call(w.market, sibling.sku, "&includedData=relationships")).body.relationships).flatMap(r => list(r.relationships)).find(r => Array.isArray(r.parentSkus) && r.parentSkus.length > 0 && /^SIZE$/i.test(String((r.variationTheme as Json | undefined)?.theme ?? "")));
+      parentSku = family ? String((family.parentSkus as unknown[])[0]) : null;
+      const label = /^\d{2}$/.exec(sibling.size.trim())?.[0];
+      if (w.market !== "IT" && label && sibling.asin) {
+        const shown = await shownSize(w.market, sibling.asin);
+        if (shown !== null) sizeShift = shown - Number(label);
+      }
+    }
+    const page = buildPage({ id: w.product_id, title: node.title, vendor: node.vendor, productType: node.productType, descriptionHtml: node.descriptionHtml ?? "", gender: node.psc1?.value ?? null, model: node.model?.value ?? null, colour: node.color?.reference?.field?.value ?? null, images: (node.media?.nodes ?? []).map(n => n.image?.url ?? "").filter(Boolean) },
+      variants, brand, w.market, { parentSku, sizeShift });
+    if ("refused" in page && !("items" in page)) { for (const x of variants) await save(w, x.sku, "missing_fact", String(page.refused)); run.missing_facts += variants.length; continue; }
+    const built = page as Exclude<typeof page, { refused: string }>;
+    for (const r of built.refused) { await save(w, r.sku, "missing_fact", r.reason); run.missing_facts++; }
+
+    const answers = new Map<string, Answer>(), items = new Map(built.items.map(i => [i.sku, i]));
+    const ask = async (skus: string[]) => {
+      for (let i = 0; i < skus.length; i += TOGETHER) {
+        const at = deps.now();
+        await Promise.all(skus.slice(i, i + TOGETHER).map(async sku => { const { status, body } = await send(w.market, items.get(sku) as PageItem, false); answers.set(sku, readAnswer(status, body)); }));
+        await deps.sleep(Math.max(0, 700 - (deps.now() - at)));
+      }
+    };
+    await ask([...items.keys()]);
+    const inTheirWords = [...answers].flatMap(([sku, answer]) => { const other = answer.page ? inAmazonsWords(items.get(sku) as PageItem, w.vendor, answer.page.says) : null; return other ? [other] : []; });
+    for (const item of inTheirWords) items.set(item.sku, item);
+    await ask(inTheirWords.map(i => i.sku));
+    const busy = [...answers.values()].find(a => a.status === 0 || a.status === 429 || a.status >= 500);
+    if (busy) { run.stopped = `amazon_http_${busy.status}`; break; }
+    const sizes = [...items.values()].filter(i => variants.some(x => x.sku === i.sku)), parent = [...items.values()].find(i => !variants.some(x => x.sku === i.sku));
+    run.checked += sizes.length;
+    const parentAnswer = parent ? answers.get(parent.sku) : undefined, good: PageItem[] = [];
+    for (const item of sizes) {
+      const answer = answers.get(item.sku) as Answer, brandCode = answer.codes.find(c => BRAND_CODES.has(c));
+      if (answer.ok && (!parentAnswer || parentAnswer.ok)) { good.push(item); continue; }
+      if (answer.page && !variants.some(x => x.sku === item.sku && x.asin) && (!answer.page.says.brand || sameBrand(w.vendor, answer.page.says.brand))) {
+        // Found by its barcode, but not on our terms: an offer on that page needs none of this.
+        await save(w, item.sku, "exists", answer.detail, answer.page.asin); run.exists++;
+        await db.prepare("UPDATE amazon_new_offers SET state = 'ready', asin = ?3, reason = 'found_by_barcode', checked_at = ?4 WHERE market = ?1 AND sku = ?2").bind(w.market, item.sku, answer.page.asin, deps.now()).run();
+      } else if (brandCode) { await save(w, item.sku, "brand_closed", answer.detail); run.brand_closed++; }
+      else { await save(w, item.sku, "refused", answer.ok ? `parent ${parentAnswer?.detail}` : answer.detail, answer.page?.asin ?? null); run.refused++; }
+    }
+    if (mode === "plan" || good.length === 0) { for (const item of good) await save(w, item.sku, "valid", null); run.valid += good.length; continue; }
+    // The parent first: without it Amazon would leave each size on its own.
+    let linked = !parent;
+    if (parent) { const sent = readAnswer(...await send(w.market, parent, true).then(r => [r.status, r.body] as const)); linked = sent.ok; if (!linked) { for (const item of good) await save(w, item.sku, "refused", `parent ${sent.detail}`); run.refused += good.length; continue; } }
+    for (const item of good) {
+      const x = variants.find(y => y.sku === item.sku) as PageVariant, { status, body } = await send(w.market, item, true), answer = readAnswer(status, body);
+      await db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, to_qty, to_price, status, submission_id) VALUES (?1, ?2, ?3, 'new_page', ?4, ?5, ?6, ?7)").bind(deps.now(), w.market, item.sku, x.qty, x.price.price, answer.ok ? "accepted" : `refused_${status}`, typeof body.submissionId === "string" ? body.submissionId : null).run();
+      await save(w, item.sku, answer.ok ? "sent" : "refused", answer.ok ? null : answer.detail);
+      if (answer.ok) run.created++; else run.refused++;
+      await deps.sleep(250);
+    }
+  }
+  return run;
+}

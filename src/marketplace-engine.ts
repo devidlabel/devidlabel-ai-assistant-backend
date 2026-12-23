@@ -1,6 +1,7 @@
 import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
+import { createNewPages, pagesMode } from "./marketplace-amazon-new-pages.js";
 import { repairAmazonOffers, repairMode } from "./marketplace-amazon-repair.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
 import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
@@ -28,6 +29,7 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": lowers an Amazon quantity to the units Shopify has;
  *  - MARKETPLACE_CUTOVER_MODES: Amazon prices, quantities, new offers, orders and tracking, Spartoo stock, orders and
  *    tracking, flow by flow and country by country;
+ *  - MARKETPLACE_AMAZON_PAGES "on": Amazon pages for products it does not have yet, once Amazon's own check is clean;
  *  - MARKETPLACE_AMAZON_REPAIR "on": missing safety contacts, condition or colour on offers Amazon keeps off sale;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
@@ -45,6 +47,7 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   /** off | plan | links | links_and_email: puts right the carrier address Packlink leaves broken on site orders. */
   MARKETPLACE_TRACKING_LINKS?: string;
   MARKETPLACE_AMAZON_REPAIR?: string;
+  MARKETPLACE_AMAZON_PAGES?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
 export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
@@ -246,6 +249,11 @@ export const ENGINE_STEPS: readonly Step[] = [
     // What each product without an offer needs; opens the offers itself only where the registry gives us the catalogue.
     name: "amazon_new_offers", everyMs: 5 * MINUTE, heavy: false, ready: c => catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => openNewOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // Pages for the products Amazon does not have: built from the shop's data and checked by Amazon before anything is created.
+    name: "amazon_new_pages", everyMs: 5 * MINUTE, heavy: false, ready: async c => pagesMode(c.env) !== "off" && catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID && await freshStep(c, "amazon_new_offers", HOUR),
+    run: c => createNewPages(c.db, c.env, { query: createEngineShopify(c.env, c.deps).query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
 ];
 
