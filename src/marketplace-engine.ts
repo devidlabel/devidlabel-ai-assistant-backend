@@ -8,6 +8,7 @@ import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
 import { openNewOffers } from "./marketplace-amazon-new-offers.js";
+import { followOpened } from "./marketplace-amazon-opened.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
 import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
 import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
@@ -244,6 +245,11 @@ export const ENGINE_STEPS: readonly Step[] = [
     // After the diagnosis: puts right what we can answer ourselves on the offers Amazon keeps off sale.
     name: "amazon_repair", everyMs: 5 * MINUTE, heavy: false, ready: c => repairMode(c.env) !== "off" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => repairAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // Whether the pages and offers we opened went on sale; the two steps below open more only as these do.
+    name: "amazon_opened", everyMs: 5 * MINUTE, heavy: false, ready: c => pagesMode(c.env) === "on" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => followOpened(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
   {
     // What each product without an offer needs; opens the offers itself only where the registry gives us the catalogue.

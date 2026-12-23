@@ -3,6 +3,7 @@ import { AMAZON_MARKETS, wantedOffers, type AmazonMarket } from "./marketplace-a
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
+import { roomFor } from "./marketplace-amazon-opened.js";
 import { pagesMode } from "./marketplace-amazon-pages-mode.js";
 
 /**
@@ -145,7 +146,8 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
   run.would_open = ready.length - ours.length;
   if (ours.length === 0) return run;
   const { offers } = wantedOffers(await loadOfferSources(db));
-  for (const r of ours.slice(0, SEND_PER_RUN)) {
+  const { room } = await roomFor(db, "new_offer", started);
+  for (const r of ours.slice(0, Math.min(SEND_PER_RUN, room))) {
     if (deps.now() >= until) { run.stopped ??= "time_over"; break; }
     const want = offers.get(r.sku);
     if (!want?.price || want.qty <= 0) continue; // sold in the meantime

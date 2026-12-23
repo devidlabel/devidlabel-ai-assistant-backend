@@ -1,6 +1,7 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import { brandOf, type AmazonBrand } from "./marketplace-amazon-brands.js";
 import { sameBrand } from "./marketplace-amazon-new-offers.js";
+import { roomFor } from "./marketplace-amazon-opened.js";
 import { buildPage, type PageItem, type PageVariant } from "./marketplace-amazon-page.js";
 import { COLOURS, firstColour, LOCALES, say } from "./marketplace-amazon-page-words.js";
 import { amazonSellerSku, wantedOffers, type AmazonMarket, type WantedOffer } from "./marketplace-amazon-rules.js";
@@ -16,7 +17,8 @@ export { pagesMode };
  * Products with stock that Amazon has no page for. Builds the page from the shop's data, asks Amazon to check it and keeps
  * the answer; when switched on, a page Amazon finds correct is created, with the right price and quantity.
  *
- * MARKETPLACE_AMAZON_PAGES: off | plan (Amazon only checks, nothing is created) | on.
+ * MARKETPLACE_AMAZON_PAGES: off | plan (Amazon only checks, nothing is created) | on. When on, the first pages go out ten at
+ * a time and the others as Amazon puts the first ones on sale (see marketplace-amazon-opened.ts).
  *
  * When Amazon knows the item already and describes it in other words ("White" for "Weiß"), its words are taken over and it
  * is asked again. It stops at whatever a person has to decide: a brand Amazon does not let us open pages for is left alone
@@ -32,7 +34,7 @@ const TRADEMARK = "('18516', '18146')";
 const NOT_OPENED: Partial<Record<AmazonMarket, RegExp>> = { IT: /^sprayground$/i, DE: /^marcelo burlon/i, FR: /^marcelo burlon/i, ES: /^marcelo burlon/i };
 
 type Json = Record<string, unknown>;
-type Work = { market: AmazonMarket; product_id: string; vendor: string; node: string };
+type Work = { market: AmazonMarket; product_id: string; vendor: string; node: string; /** Some of its sizes were found correct already and only wait to be created. */ ready: number };
 type VariantRow = { id: string; sku: string | null; title: string; barcode: string | null; price: string | null; compare_at: string | null; asin: string | null; wanted: number };
 type Node = { title: string; vendor: string; productType: string; descriptionHtml: string; psc1?: { value?: string } | null; model?: { value?: string } | null; color?: { reference?: { field?: { value?: string } | null } | null } | null; media?: { nodes?: Array<{ image?: { url?: string } | null }> } };
 export type PagesRun = { mode: PagesMode; waiting: number; products: number; checked: number; valid: number; created: number; exists: number; refused: number; brand_closed: number; missing_facts: number; stopped: string | null };
@@ -101,7 +103,7 @@ export async function createNewPages(
   // In "on" a page already found correct is due at once; otherwise each answer is good for two weeks. A missing fact is
   // looked for again every day, a refused page as soon as the shop changes the product.
   const due = (await db.prepare(
-    `SELECT n.market, v.product_id, p.vendor, p.node, SUM(l.want_qty * l.want_price) AS value
+    `SELECT n.market, v.product_id, p.vendor, p.node, SUM(l.want_qty * l.want_price) AS value, MAX(COALESCE(a.state = 'valid', 0)) AS ready
      FROM amazon_new_offers n JOIN amazon_listings l ON l.market = n.market AND l.sku = n.sku JOIN variants v ON v.sku = n.sku JOIN products p ON p.id = v.product_id
        LEFT JOIN amazon_pages a ON a.market = n.market AND a.sku = n.sku
      WHERE l.problem = 'missing' AND l.want_qty > 0 AND (n.state = 'no_page' OR n.reason = 'ASIN_NOT_FOUND' OR (n.state = 'no_barcode' AND LOWER(p.vendor) = 'devid label'))
@@ -109,7 +111,8 @@ export async function createNewPages(
          OR (a.state = 'refused' AND p.shop_updated_at > strftime('%Y-%m-%dT%H:%M:%SZ', a.checked_at / 1000, 'unixepoch')))
      GROUP BY n.market, v.product_id ORDER BY value DESC`,
   ).bind(started - 14 * DAY, mode, started - DAY).all<Work>()).results ?? [];
-  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && brandOf(w.vendor));
+  let { room } = mode === "on" ? await roomFor(db, "new_page", started) : { room: 0 };
+  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && brandOf(w.vendor) && (!w.ready || room > 0));
   run.waiting = open.length;
   if (open.length === 0) return run;
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
@@ -145,6 +148,7 @@ export async function createNewPages(
   let lost = 0;
   await fewAtATime(open.slice(0, PRODUCTS_PER_RUN), deps.workers ?? WORKERS, async w => {
     if (deps.now() >= until) { run.stopped ??= "time_over"; return false; }
+    if (w.ready && room <= 0) return; // correct already, and its turn has not come
     const node = JSON.parse(w.node) as Node, brand = brandOf(w.vendor) as AmazonBrand;
     const rows = (await db.prepare(
       `SELECT v.id, v.sku, v.title, v.barcode, v.price, v.compare_at, n.asin, CASE WHEN l.problem = 'missing' AND l.want_qty > 0 AND n.sku IS NOT NULL THEN 1 ELSE 0 END AS wanted
@@ -200,7 +204,9 @@ export async function createNewPages(
       } else if (brandCode) { await save(w, item.sku, "brand_closed", answer.detail); run.brand_closed++; }
       else { await save(w, item.sku, "refused", answer.ok ? `parent ${parentAnswer?.detail}` : answer.detail, answer.page?.asin ?? null); run.refused++; }
     }
-    if (mode === "plan" || good.length === 0) { for (const item of good) await save(w, item.sku, "valid", null); run.valid += good.length; return; }
+    const go = mode === "on" && good.length > 0 && room > 0;
+    if (go) room -= good.length; // taken before anything is sent: the others at work must not count on it
+    if (!go) { for (const item of good) await save(w, item.sku, "valid", null); run.valid += good.length; return; }
     // The parent first: without it Amazon would leave each size on its own.
     if (parent) {
       const { status, body } = await send(w.market, parent, true), sent = readAnswer(status, body);

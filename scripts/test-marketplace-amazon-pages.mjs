@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Pages are built only from facts the shop has, checked by Amazon first, and created only when switched on. Synthetic data.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export * from './src/marketplace-parallel.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-opened.ts'; export {KINDS, colourSaid} from './src/marketplace-amazon-page-words.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export * from './src/marketplace-parallel.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -17,6 +17,15 @@ equal([["Lady Hunter Jacket", "Giacche e cappotti", "Piumino donna in nylon"], [
 equal(["Sneaker White/Blue", "Felpa Sixte Green Blackish - Ecru", "3-Pack Slip Bianco/Blu/Nero", "Sciarpa Tartan 00", "Pochette A Righe Azzurre", "Shop Bag"].map(m.firstColour), ["white", "green", "multi", "multi", "light_blue", null]);
 equal(m.colourOf(p("Stivale Rodeo", "Stivali", "fantasia nei toni del marrone e bianco", {colour: "Verde"})), "brown", "what the text says beats a wrong field");
 equal(m.colourOf(p("Maglia Lucille", "Maglieria", "", {colour: "Grigio"})), "grey");
+equal([["Slip Marielle 18", "Lo slip Marielle marrone con profili panna", "Multi"], ["Maglia Turtlein", "Maglia uomo marrone in lana con ricamo", "Bianco"], ["Slip String 0010", "nero con profili bianchi", "Multi"], ["Costume Syros 61", "fondo bianco e blu a righe sottili", "Multi"], ["Borsa Vivian", "Borsa con bordi colorati. Dettagli color nero", null], ["Bermuda Cargo", "Interno delle tasche con stampa fantasia", null], ["Cappello Davis", "con scritta rossa", "Blu"]].map(([t, d, c]) => m.colourOf(p(t, "Costumi", d, {colour: c}))),
+  ["brown", "brown", "black", "multi", null, null, "blue"], "the colour of the product, not of its trims; the shop's field comes last");
+equal(["DL MTR 16031 ARMY 44", "Cuffia Aubergine"].map(m.firstColour), ["green", "purple"]);
+const closes = (kind, text) => m.closuresOf(m.KINDS[kind], text).map(c => c[0]).join("+");
+equal([closes("coat", "Cappotto. Chiusura con zip e patta interna antivento / 2 tasche con zip"), closes("dress", "una pratica chiusura frontale con bottoni"), closes("skirt", "gonna midi a portafoglio in similpelle"), closes("bikini_bottom", "slip con laccetti laterali"), closes("handbag", "Tasca interna con zip"), closes("handbag", "Chiusura: Superiore con moschettoni"), closes("handbag", "presenta chiusura a zip, manici"),
+  closes("swim_shorts", "vita elasticizzata, una tasca posteriore con patella, chiusura in velcro"), closes("skirt", "fascia elastica in vita"), closes("skirt", ""), closes("sneakers", ""), closes("sneakers", "slip-on"), closes("card_holder", "patta magnetica"), closes("jeans", "")],
+  ["Cerniera", "Bottoni", "A portafoglio", "Laccetti", "Vedi immagini", "Moschettone", "Cerniera", "Elastico", "Elastico", "Vedi immagini", "Lacci", "Senza chiusura", "Magnetica", "Bottoni+Cerniera"], "what the text says, or what goes without saying, or the pictures");
+equal(["Bordo in pelliccia naturale di volpe (Vulpes lagopus)", "tessuto composto da fibre sintetiche, non da pelliccia animale", "Cappuccio con bordo in vera pelliccia", "giacca effetto pelliccia di volpe", "eco-pelliccia di visone", "collo in pelliccia di procione"].map(t => m.ANIMAL_FUR.test(t)), [true, false, true, false, false, true]);
+equal(m.withoutShopTalk("Reggiseno in cotone. Disponibile nelle taglie M, L, è la scelta giusta.\nMorbido e leggero\nVedi www.esempio.it"), "Reggiseno in cotone.\nMorbido e leggero");
 equal(m.compositionOf("40% lana, 10% cashmere, 25% viscosa, 25% poliammide. Fodera 100% cotone").map(c => [c.percent, c.material[0]]), [[40, "Lana"], [25, "Viscosa"], [25, "Poliammide"], [10, "Cashmere"]]);
 equal(m.compositionOf("73% pelle, 22% camoscio"), [], "an incomplete list is not stated");
 equal(m.compositionOf("imbottitura 100% piuma"), [], "the filling is not the fabric");
@@ -53,19 +62,26 @@ equal([g(abroad("DE"), "merchant_suggested_asin"), abroad("DE").attributes.appar
 check(abroad("FR").attributes.bullet_point.some(b => /taille italienne 42, soit environ une taille française 38/.test(b.value)) && /taille italienne 42/.test(g(abroad("FR"), "product_description")), "the text says both numbers");
 equal(abroad("FR", {sizeShift: 0}).attributes.apparel_size[0].size, "numeric_42", "a family that shows Italian numbers goes on showing them");
 const jeans = p("Jeans Grover Blu", "Jeans", "Jeans dritti in denim", {vendor: "K-Way", gender: "Uomo"}), w32 = m.buildPage(jeans, [v("32", {origin: "TN"})], kway, "ES").items[0];
-equal([w32.attributes.bottoms_size[0], g(w32, "item_name").split(", ").pop(), w32.attributes.leg[0].style[0].value, g(w32, "fabric_wash")], [{size_system: "as4", size_class: "waist", waist_size: "numeric_32", marketplace_id: "A1RKKUPIHCS9HS"}, "W32", "Pierna recta", "Medio"], "inches are the same everywhere");
+equal([w32.attributes.bottoms_size[0], g(w32, "item_name").split(", ").pop(), w32.attributes.leg[0].style[0].value, g(w32, "fabric_wash")], [{size_system: "as4", size_class: "waist", waist_size: "numeric_32", marketplace_id: "A1RKKUPIHCS9HS"}, "W32", "Pierna recta", "Ver las fotos"], "inches are the same everywhere");
 const w32l34 = m.buildPage(jeans, [v("32", {origin: "TN", sku: "KWAY_X_32_L34"})], kway, "FR").items[0];
 equal([w32l34.attributes.bottoms_size[0].waist_size, w32l34.attributes.bottoms_size[0].inseam_size, g(w32l34, "item_name").split(", ").pop()], ["numeric_32", "numeric_34", "W32 L34"]);
 // what is missing is never invented
 const plain = m.buildPage(p("Sneaker Cloud Latte", "Sneakers", "Sneaker da donna con suola in gomma"), [v("38 EU")], brand, "DE").items[0];
 equal([g(plain, "fabric_type"), g(plain, "leather_type"), g(plain, "sole_material"), g(plain, "lining_description"), plain.attributes.bullet_point.some(b => /MATERIAL/.test(b.value))], ["Siehe Etikett", "Nicht angegeben", "Gummi", "Siehe Etikett", false], "what our text does not say, the page does not say either");
 equal(g(m.buildPage(p("Felpa Vital Nera", "Felpe", "Felpa in tessuto tecnico impermeabile"), [v("S")], brand, "IT").items[0], "fabric_type"), "Tessuto tecnico");
+equal(Object.keys(plain).length > 0 && ["toe_style", "neck", "sleeve", "leg"].filter(k => plain.attributes[k]), [], "Amazon does without: left out");
+equal([plain.attributes.shaft[0].height[0].value, g(plain, "height_map")], ["Unter dem Knöchel", "Unter dem Knöchel"], "one height, not two");
+const sweat = m.buildPage(p("Felpa Vital Nera", "Felpe", "Felpa morbida"), [v("S")], brand, "IT").items[0].attributes, vrai = m.buildPage(p("Giacca Le Vrai 4.0 Claude Orsetto Nera", "Giacche e cappotti", "Giacca", {vendor: "K-Way", model: "Le Vrai 4.0 Claude Orsetto"}), [v("S", {origin: "CN"})], kway, "DE").items[0];
+equal([sweat.neck, sweat.water_resistance_level, sweat.fit_type, g(vrai, "item_name"), g(vrai, "water_resistance_level"), vrai.attributes.fit_type], [undefined, undefined, undefined, "K-Way Jacke Damen Le Vrai 4.0 Claude, Schwarz, S", "waterproof", undefined]);
+equal(m.buildPage(p("Piumino Seriola Nero", "Giacche e cappotti", "Bordo in pelliccia naturale di volpe"), [v("S")], brand, "DE"), {refused: "animal_fur"}, "a person decides on real fur");
 equal(m.buildPage(jacket, [v("S")], kway, "IT").refused, [{sku: "MC2_X_S", reason: "origin_unknown"}]);
 equal(m.buildPage(knit, [v("S", {barcode: null})], brand, "IT").refused, [{sku: "MC2_X_S", reason: "no_barcode"}]);
 equal(m.buildPage(p("Pochette Smooth Nera", "Pochette", "Pochette unisex"), [v("Taglia Unica")], brand, "IT"), {refused: "measures_unknown"});
 equal(m.buildPage({...knit, images: []}, [v("S")], brand, "IT"), {refused: "no_image"});
 const own = m.buildPage(p("Helsinki - Maglia Scollo V - Grigio", "Maglieria", "100% lana", {vendor: "Devid Label", gender: "Uomo"}), [v("S", {barcode: null})], m.brandOf("Devid Label"), "IT").items[0];
 equal([g(own, "supplier_declared_has_product_identifier_exemption"), g(own, "country_of_origin")], [true, "IT"], "our own goods have no codes: Amazon exempted them");
+const ours = (title, market) => g(m.buildPage(p(title, "Bermuda", "Bermuda", {vendor: "Devid Label", gender: "Uomo", model: "DLDAV"}), [v("44", {barcode: null, sku: "DL_X 1 SABBIA_44"})], m.brandOf("Devid Label"), market).items[0], "item_name");
+equal([ours("Biarritz - Bermuda in Denim - Light Wash", "ES"), ours("DSQ - Bermuda Cargo - Cotone", "ES"), ours("Culebra - Bermuda Cargo - Essential", "IT")], ["Devid Label Pantalón corto Hombre Biarritz Light Wash, Azul, IT 44", "Devid Label Pantalón corto Hombre Bermuda Cargo, Beige, IT 44", "Devid Label Pantaloncini Uomo Culebra Essential, Beige, 44"], "our own names, never another maker's");
 const pack = m.buildPage(p("Thong Brief Tri-Pack Multicolore", "Intimo", "Perizoma"), [v("S")], brand, "FR").items[0];
 equal([g(pack, "number_of_items"), g(pack, "item_name")], [3, "MC2 Saint Barth String Femme Thong Brief Tri-Pack, Multicolore, S"]);
 
@@ -170,4 +186,42 @@ db.raw.prepare("DELETE FROM amazon_new_offers WHERE sku = 'FAM_50'").run();
 answers = {};
 run = await round(db, "plan");
 equal([calls, run.valid, sentBodies.FAM_46.child_parent_sku_relationship[0].parent_sku, sentBodies.FAM_46.bottoms_size[0].size], [["read FAM_50", "read B0SIBLING1", "check FAM_46"], 1, "FAMILY", "numeric_40"]);
+
+// ---- after the creation: what became of each page, and how many more may go out ---------------------------------------------
+const IT = "APJ6JRA9NG5V4", MIN = 60_000, HOUR = 60 * MIN, answer = (asin, status, issues = []) => ({summaries: [{marketplaceId: IT, asin, status}], issues});
+const blocked = (code, message = "x") => [{code, severity: "ERROR", message, enforcements: {actions: [{action: "LISTING_SUPPRESSED"}]}}];
+equal([[200, answer("B0A", ["BUYABLE"], blocked("1")), 11 * MIN], [200, answer("B0A", [], blocked("8560")), 11 * MIN], [200, answer("B0A", [], blocked("8560")), HOUR], [200, answer("B0A", [], blocked("100632")), HOUR], [200, answer(undefined, []), HOUR], [200, answer(undefined, []), 7 * HOUR], [200, answer("B0A", ["DISCOVERABLE"]), HOUR], [200, answer("B0A", ["DISCOVERABLE"]), 7 * HOUR], [404, {}, HOUR], [404, {}, 7 * HOUR], [500, {}, HOUR]]
+  .map(([s, b, age]) => { const w = m.whatBecame(s, b, IT, age); return w && `${w.state}${w.detail ? ` ${w.detail}` : ""}`; }),
+  ["live", "waiting 8560 | x", "problem 8560 | x", "repair 100632 | x", "waiting in_work", "problem no_page", "waiting page_made", "live not_on_sale_now", "waiting not_found", "problem not_found", null]);
+db = await setup(Array.from({length: 9}, (_, i) => ({key: `W${i}`, sizes: ["S", "M"]})));
+answers = {};
+let clockNow = NOW, live = () => answer("B0NEW00001", ["BUYABLE"]), looked = [];
+const later = (mode = "on") => { calls = []; return m.createNewPages(db, {MARKETPLACE_AMAZON_PAGES: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {query, token: async () => "t", fetchImpl, now: () => clockNow, sleep: async () => {}, deadline: clockNow + 300_000, workers: 1}); };
+const follow = () => { looked = []; return m.followOpened(db, {AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {token: async () => "t", now: () => clockNow, sleep: async () => {}, deadline: clockNow + 300_000, workers: 1,
+  fetchImpl: async (url, init) => { equal([init.method ?? "GET", new URL(url).searchParams.get("includedData")], ["GET", "summaries,issues"], "only reads"); looked.push(decodeURIComponent(new URL(url).pathname.split("/").pop())); return Response.json(live(looked.at(-1))); }}); };
+run = await later("plan");
+equal([run.valid, run.created], [18, 0]);
+run = await later();
+equal([run.created, run.waiting], [10, 9], "ten to begin with");
+run = await later();
+equal([run.created, run.waiting, calls], [0, 0, []], "no more until Amazon has put them on sale, and it is not asked for nothing");
+let after = await follow();
+equal([after.followed, after.read, looked], [10, 0, []], "too early to look");
+clockNow += 11 * MIN;
+after = await follow();
+equal([after.read, after.live, after.waiting, after.held], [10, 10, 0, false]);
+run = await later();
+equal([run.created, (await later()).created], [8, 0], "then three for each one on sale");
+clockNow += 5 * MIN;
+equal([(await follow()).read, (await m.roomFor(db, "new_page", clockNow)).room, (await m.roomFor(db, "new_offer", clockNow)).room], [0, 32, 10]);
+// a page that never goes on sale is a problem; too many of them stop the creation, and a person hears of it
+live = sku => (/^W[5-8]/.test(sku) ? answer("B0NEW00001", [], blocked("8560", "Dettagli incompleti")) : answer("B0NEW00001", ["BUYABLE"]));
+clockNow += HOUR;
+after = await follow();
+equal([after.read, after.live, after.problems, after.held, (await m.roomFor(db, "new_page", clockNow)).room], [8, 10, 8, true, 0]);
+equal(db.raw.prepare("SELECT severity, title FROM alerts WHERE kind = 'amazon_new_stuck' AND resolved_at IS NULL").all().map(x => ({...x})), [{severity: "high", title: "Schede nuove Amazon ferme: 8 con problemi su 18"}]);
+live = () => answer("B0NEW00001", ["BUYABLE"]);
+clockNow += 4 * HOUR;
+after = await follow();
+equal([after.read, after.live, after.problems, after.held, db.raw.prepare("SELECT COUNT(*) AS n FROM alerts WHERE kind = 'amazon_new_stuck' AND resolved_at IS NULL").get().n], [8, 18, 0, false, 0], "looked at again, and the alarm closes");
 console.log(`marketplace amazon pages: ${checks} checks passed`);
