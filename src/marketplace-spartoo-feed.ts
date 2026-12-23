@@ -93,7 +93,6 @@ export function spartooSize(title: string, productType: string): string {
 
 const FW26 = /(A\/I\s*2026[-/ ]?(20)?27|A\/I\s*26|AW\s*26[-/ ]?27|FW\s*26|Autunno\s*\/?\s*Inverno\s*2026)/i;
 const SS26 = /(P\/E\s*2026|S\/S\s*2026|SS\s*26|Primavera\s*\/?\s*Estate\s*2026)/i;
-const KNOWN_SEASON = /(FW26|P\/E\s*2026|S\/S\s*2026|2025|2024|2023|2022|2021|2019|Continu)/i;
 const money = (v: string | null): number | null => {
   const n = v === null || v.trim() === "" ? NaN : Number(v.replace(",", "."));
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -110,10 +109,11 @@ export function spartooPrices(priceRaw: string | null, compareAtRaw: string | nu
   let sale: number;
   if (cmp === null) sale = price as number;
   else {
-    sale = cmp;
+    // Verified on 74 live products (A/I 2019-2022, P/E 2022; Blundstone, Goorin Bros.): every season other than the two
+    // coefficient seasons sells at the Shopify price, with the compare-at price as list price.
+    sale = price ?? cmp;
     if (FW26.test(s)) sale = cmp * 0.92;
     else if (SS26.test(s)) sale = cmp * 0.8;
-    if (!FW26.test(s) && !KNOWN_SEASON.test(s)) sale = price ?? cmp;
     if (/sprayground/i.test(vendor) || /saint barth/i.test(vendor)) sale = cmp * 1.1;
     if (price !== null && cmp < price) sale = price;
   }

@@ -52,10 +52,12 @@ equal(f.spartooPrices("175.00", "350.00", "K-Way", "P/E 2026"), {list: 350, disc
 equal(f.spartooPrices("100.00", null, "K-Way", "Autunno / Inverno 2026"), {list: 100, discount: null});
 equal(f.spartooPrices("175.00", "350.00", "K-Way", null), {list: 350, discount: 175}, "unknown season falls back to the shop price");
 equal(f.spartooPrices("100.00", "200.00", "Sprayground", "Continuous"), {list: 220, discount: null}, "x1.10, no discount because list = sale");
+equal(f.spartooPrices("180.00", "200.00", "Blundstone", "Autunno / Inverno 2019"), {list: 200, discount: 180}, "older seasons: shop price on sale, compare-at as list (live parity)");
+equal(f.spartooPrices("24.95", "49.90", "Goorin Bros.", "Primavera / Estate 2022"), {list: 49.9, discount: 24.95});
 equal(f.spartooPrices("100.00", "200.00", "MC2 Saint Barth", null), {list: 220, discount: null});
 equal(f.spartooPrices("100.00", "90.00", "K-Way", "Continuous"), {list: 100, discount: null}, "compare-at below price: shop price");
 equal(f.spartooPrices(null, null, "K-Way", null), null);
-equal(f.spartooPrices("59,90", "120,00", "Devid Label", "Continuous"), {list: 120, discount: null}, "decimal comma accepted, known season keeps compare-at as sale price");
+equal(f.spartooPrices("59,90", "120,00", "Devid Label", "Continuous"), {list: 120, discount: 59.9}, "decimal comma accepted");
 
 // ---- build ------------------------------------------------------------------------
 const gid = (kind, n) => `gid://shopify/${kind}/${n}`;
