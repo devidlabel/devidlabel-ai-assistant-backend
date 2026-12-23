@@ -1,12 +1,12 @@
 import { shopifyGraphQL } from "./index.js";
-import { mapShopifyNode, type ShopifyFeedNode, type SourceProduct } from "./marketplace-spartoo-feed.js";
+import { isThrottledError, mapShopifyNode, withThrottleRetry, type ShopifyFeedNode, type SourceProduct } from "./marketplace-spartoo-feed.js";
 
 /**
  * Read-only Shopify reader for the Spartoo feed generator: active products that have stock, with the
  * metafields the Channable rules use. It never writes to Shopify.
  */
 type FeedPage = { products: { pageInfo: { hasNextPage: boolean; endCursor: string | null }; nodes: ShopifyFeedNode[] } };
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 5;
 const QUERY = `
   query SpartooFeedProducts($first: Int!, $after: String, $query: String) {
     products(first: $first, after: $after, query: $query, sortKey: ID) {
@@ -35,10 +35,19 @@ export async function readSpartooFeedProducts(env: unknown, options: ReadOptions
   const started = Date.now();
   const products: SourceProduct[] = [];
   let after = options.after, pages = 0, hasNext = true;
-  while (hasNext && products.length < options.limit && Date.now() - started < options.budgetMs) {
-    const data: FeedPage = await shopifyGraphQL<FeedPage>(env as never, QUERY, {
-      first: Math.min(PAGE_SIZE, options.limit - products.length), after, query: "status:active AND inventory_total:>0",
-    });
+  const deadline = started + options.budgetMs;
+  const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+  while (hasNext && products.length < options.limit && Date.now() < deadline) {
+    let data: FeedPage;
+    try {
+      data = await withThrottleRetry(() => shopifyGraphQL<FeedPage>(env as never, QUERY, {
+        first: Math.min(PAGE_SIZE, options.limit - products.length), after, query: "status:active AND inventory_total:>0",
+      }), { sleep, now: Date.now, deadline });
+    } catch (error) {
+      // Keep what was read so far: the caller reports a partial read with a cursor to continue from.
+      if (isThrottledError(error) && products.length > 0) break;
+      throw error;
+    }
     const connection = data.products;
     if (!connection || !Array.isArray(connection.nodes) || typeof connection.pageInfo?.hasNextPage !== "boolean") throw new Error("spartoo_feed_page_incomplete");
     pages++;

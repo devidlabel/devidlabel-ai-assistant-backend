@@ -306,6 +306,35 @@ export type FeedComparison = {
 
 const sameNum = (a: string, b: string) => a === b || (a !== "" && b !== "" && Number(a) === Number(b));
 
+/** Shopify answers "Throttled" when the query-cost bucket is empty; waiting a moment refills it. */
+export function isThrottledError(error: unknown): boolean {
+  return /throttled/i.test(error instanceof Error ? error.message : "");
+}
+
+export async function withThrottleRetry<T>(
+  run: () => Promise<T>,
+  options: { sleep: (ms: number) => Promise<void>; now: () => number; deadline: number; waitMs?: number; maxRetries?: number },
+): Promise<T> {
+  const waitMs = options.waitMs ?? 2500, maxRetries = options.maxRetries ?? 8;
+  for (let attempt = 0; ; attempt++) {
+    try { return await run(); }
+    catch (error) {
+      if (!isThrottledError(error) || attempt >= maxRetries || options.now() + waitMs >= options.deadline) throw error;
+      await options.sleep(waitMs);
+    }
+  }
+}
+
+/** A partial Shopify read covers a contiguous range of product ids; only the reference products in that range are comparable. */
+export function referenceInIdRange(reference: ReadonlyMap<string, ParsedProduct>, minId: number, maxId: number): Map<string, ParsedProduct> {
+  const out = new Map<string, ParsedProduct>();
+  for (const [key, value] of reference) {
+    const id = /^\d{1,16}$/.test(key) ? Number(key) : NaN;
+    if (Number.isSafeInteger(id) && id >= minId && id <= maxId) out.set(key, value);
+  }
+  return out;
+}
+
 /** `reference` is the live Channable feed. Product ids only are listed as samples. */
 export function compareSpartooFeeds(ours: ReadonlyMap<string, ParsedProduct>, reference: ReadonlyMap<string, ParsedProduct>): FeedComparison {
   const onlyOurs: string[] = [], onlyRef: string[] = [];
