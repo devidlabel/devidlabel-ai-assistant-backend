@@ -1,4 +1,5 @@
 import { isMareAutoLogCapability } from "./mare-autonomy-policy.js";
+import { fetchRepositoryFile } from "./mare-repository-file.js";
 
 type JsonObject = Record<string, unknown>;
 
@@ -13,11 +14,11 @@ type DurableObjectNamespaceLike = {
 
 type GitHubAutonomyBridgeEnv = {
   MARE_AUTONOMY_RUNNER?: DurableObjectNamespaceLike;
+  GITHUB_OPERATIONS_TOKEN?: string;
 };
 
 const BRIDGE_PATH = "/internal/github-autonomy-bridge";
 const REQUEST_PATH_PATTERN = /^ops\/autonomy-requests\/[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.json$/;
-const RAW_REPOSITORY_BASE = "https://raw.githubusercontent.com/devidlabel/devidlabel-ai-assistant-backend/main/";
 const MAX_REQUEST_BYTES = 320 * 1024;
 const RETRYABLE_FETCH_STATUSES = new Set([404, 408, 425, 429, 500, 502, 503, 504]);
 
@@ -49,13 +50,10 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchRequestText(requestPath: string): Promise<string> {
+async function fetchRequestText(env: GitHubAutonomyBridgeEnv, requestPath: string): Promise<string> {
   let lastStatus = 0;
   for (let attempt = 1; attempt <= 8; attempt += 1) {
-    const response = await fetch(`${RAW_REPOSITORY_BASE}${requestPath}`, {
-      headers: { Accept: "application/json", "User-Agent": "MARE-Business-OS" },
-      cf: { cacheTtl: 0, cacheEverything: false },
-    } as RequestInit);
+    const response = await fetchRepositoryFile(env, requestPath, "MARE-Business-OS");
     lastStatus = response.status;
     if (response.ok) return response.text();
     if (!RETRYABLE_FETCH_STATUSES.has(response.status) || attempt === 8) break;
@@ -64,7 +62,7 @@ async function fetchRequestText(requestPath: string): Promise<string> {
   throw new Error(`autonomy_request_fetch_failed_${lastStatus || "unknown"}`);
 }
 
-async function loadAuthorizedRequest(requestPath: string): Promise<{
+async function loadAuthorizedRequest(env: GitHubAutonomyBridgeEnv, requestPath: string): Promise<{
   requestPath: string;
   requestHash: string;
   jobId: string;
@@ -73,7 +71,7 @@ async function loadAuthorizedRequest(requestPath: string): Promise<{
 }> {
   if (!REQUEST_PATH_PATTERN.test(requestPath)) throw new Error("invalid_autonomy_request_path");
 
-  const text = await fetchRequestText(requestPath);
+  const text = await fetchRequestText(env, requestPath);
   if (new TextEncoder().encode(text).byteLength > MAX_REQUEST_BYTES) throw new Error("autonomy_request_too_large");
 
   let parsed: JsonObject;
@@ -165,7 +163,7 @@ export async function handleGitHubAutonomyBridgeRequest(request: Request, env: G
   if (!["submit", "status"].includes(action)) return json({ ok: false, error: "invalid_action" }, 400);
 
   try {
-    const authorized = await loadAuthorizedRequest(requestPath);
+    const authorized = await loadAuthorizedRequest(env, requestPath);
     return action === "submit" ? submit(env, authorized) : status(env, authorized);
   } catch (error) {
     return json({ ok: false, error: error instanceof Error ? error.message : "github_autonomy_bridge_failed" }, 400);
