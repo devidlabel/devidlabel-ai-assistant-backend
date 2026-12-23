@@ -79,10 +79,11 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
   const MISSING = "l.problem = 'missing' AND l.want_qty > 0";
   await db.prepare(`DELETE FROM amazon_new_offers WHERE NOT EXISTS (SELECT 1 FROM amazon_listings l WHERE l.market = amazon_new_offers.market AND l.sku = amazon_new_offers.sku AND ${MISSING})`).run();
   run.waiting = (await db.prepare(`SELECT COUNT(*) AS n FROM amazon_listings l WHERE ${MISSING}`).first<{ n: number }>())?.n ?? 0;
-  // What is already known is asked again after two weeks; what looked ready, after three days.
+  // What is already known is asked again after two weeks; what looked ready, after three days. Naming the four countries lets
+  // the database use its key: without them every product would read the whole table.
   const due = (await db.prepare(
     `SELECT l.market, l.sku, l.vendor, (SELECT v.barcode FROM variants v WHERE v.sku = l.sku ORDER BY v.qty DESC LIMIT 1) AS barcode,
-            (SELECT o.asin FROM amazon_listings o WHERE o.sku = l.sku AND o.market <> l.market AND o.asin IS NOT NULL AND LOWER(o.status) = 'active' LIMIT 1) AS sibling
+            (SELECT o.asin FROM amazon_listings o WHERE o.market IN ('IT', 'DE', 'FR', 'ES') AND o.sku = l.sku AND o.market <> l.market AND o.asin IS NOT NULL AND LOWER(o.status) = 'active' LIMIT 1) AS sibling
      FROM amazon_listings l LEFT JOIN amazon_new_offers n ON n.market = l.market AND n.sku = l.sku
      WHERE ${MISSING} AND (n.checked_at IS NULL OR n.checked_at < ?1 OR (n.state = 'ready' AND n.checked_at < ?2)) ORDER BY n.checked_at IS NOT NULL, l.want_qty * l.want_price DESC, l.market, l.sku`,
   ).bind(started - 14 * DAY, started - 3 * DAY).all<Row>()).results ?? [];

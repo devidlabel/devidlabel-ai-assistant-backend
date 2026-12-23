@@ -44,19 +44,19 @@ export function compareListings(listings: readonly ListingRow[], offers: Readonl
 }
 
 /** Replaces the picture of a market. A difference keeps the time it was first seen until it changes or disappears. */
+const LISTING_FIELDS = ["asin", "status", "channel", "price", "qty", "want_price", "want_qty", "reason", "vendor", "problem"] as const;
+/** Only what changed is written: a market has up to 20,000 rows and almost all of them are the same an hour later. */
 export async function storeListings(db: D1Like, market: AmazonMarket, rows: readonly StoredListing[], now: number): Promise<void> {
   const statements = jsonChunks(rows).map(chunk => db.prepare(
-    `INSERT INTO amazon_listings (market, sku, asin, status, channel, price, qty, want_price, want_qty, reason, vendor, problem, problem_since, seen_at)
-     SELECT ?2, json_extract(value, '$.sku'), json_extract(value, '$.asin'), json_extract(value, '$.status'), json_extract(value, '$.channel'),
-            json_extract(value, '$.price'), json_extract(value, '$.qty'), json_extract(value, '$.want_price'), json_extract(value, '$.want_qty'),
-            json_extract(value, '$.reason'), json_extract(value, '$.vendor'), json_extract(value, '$.problem'),
-            CASE WHEN json_extract(value, '$.problem') IS NULL THEN NULL ELSE ?3 END, ?3 FROM json_each(?1) WHERE true
-     ON CONFLICT (market, sku) DO UPDATE SET asin = excluded.asin, status = excluded.status, channel = excluded.channel, price = excluded.price, qty = excluded.qty,
-       want_price = excluded.want_price, want_qty = excluded.want_qty, reason = excluded.reason, vendor = excluded.vendor, seen_at = excluded.seen_at,
+    `INSERT INTO amazon_listings (market, sku, ${LISTING_FIELDS.join(", ")}, problem_since, seen_at)
+     SELECT ?2, json_extract(value, '$.sku'), ${LISTING_FIELDS.map(f => `json_extract(value, '$.${f}')`).join(", ")}, CASE WHEN json_extract(value, '$.problem') IS NULL THEN NULL ELSE ?3 END, ?3 FROM json_each(?1) WHERE true
+     ON CONFLICT (market, sku) DO UPDATE SET ${LISTING_FIELDS.filter(f => f !== "problem").map(f => `${f} = excluded.${f}`).join(", ")}, seen_at = excluded.seen_at,
        problem_since = CASE WHEN excluded.problem IS NULL THEN NULL WHEN amazon_listings.problem = excluded.problem THEN amazon_listings.problem_since ELSE excluded.problem_since END,
-       problem = excluded.problem`,
+       problem = excluded.problem
+     WHERE ${LISTING_FIELDS.map(f => `amazon_listings.${f} IS NOT excluded.${f}`).join(" OR ")}`,
   ).bind(chunk, market, now));
-  statements.push(db.prepare("DELETE FROM amazon_listings WHERE market = ?1 AND seen_at < ?2").bind(market, now));
+  // Rows Amazon no longer lists and Shopify no longer wants.
+  statements.push(db.prepare("DELETE FROM amazon_listings WHERE market = ?1 AND sku NOT IN (SELECT value FROM json_each(?2))").bind(market, JSON.stringify(rows.map(r => r.sku))));
   await db.batch(statements);
 }
 
