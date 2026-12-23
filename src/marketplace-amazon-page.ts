@@ -105,7 +105,7 @@ export function sizeOf(value: string, type: string): Size | null {
   if (!n) return null;
   const number = Number(n[1].replace(",", "."));
   if (/SHOES|BOOT|SANDAL/.test(type)) return number >= 34 && number <= 50 ? { shoe: number } : null;
-  return Number.isInteger(number) && number >= 24 && number <= 62 ? { numeric: number } : null;
+  return Number.isInteger(number) && number >= 22 && number <= 62 ? { numeric: number } : null;
 }
 const SIZE_ATTRIBUTE: Record<string, string> = { SHIRT: "shirt_size", PANTS: "bottoms_size", SHORTS: "bottoms_size", SKIRT: "skirt_size", SWIMWEAR: "shapewear_size", BRA: "shapewear_size", HAT: "headwear_size", COAT: "apparel_size", SWEATSHIRT: "apparel_size", SWEATER: "apparel_size", DRESS: "apparel_size", UNDERPANTS: "apparel_size", SOCKS: "apparel_size" };
 const TROUSERS = /PANTS|SHORTS/;
@@ -207,6 +207,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   if (type === "DRESS") common.item_length_description = t(w(/\blung[oa]\b|\bmaxi\b/i.test(all) ? ["Lungo", "Lang", "Long", "Largo"] : /\bcort[oa]\b|\bmini\b/i.test(all) ? ["Corto", "Kurz", "Court", "Corto"] : ["Midi", "Midi", "Midi", "Midi"]));
   if (type === "BRA") Object.assign(common, { closure: nested("type", [/senza ferretto|bralette|brassi[eè]re|top/i.test(all) ? PULL_ON : ["Gancetti", "Haken und Ösen", "Agrafes", "Corchetes"]]), item_styling: t(kindName), strap_type: t(w(["Spalline", "Träger", "Bretelles", "Tirantes"])), underwire_type: t(w(/con ferretto|underwire/i.test(all) ? ["Con ferretto", "Mit Bügel", "Avec armature", "Con aro"] : ["Senza ferretto", "Bügellos", "Sans armature", "Sin aro"])) });
   if (type === "SWIMWEAR") common.number_of_pieces = v(1);
+  if (type === "PANTS" && /jeans|denim/i.test(`${product.productType} ${product.title}`)) common.fabric_wash = t(w(/super light|light blue|chiaro|bleach|celeste/i.test(product.title) || /lavaggio chiaro/i.test(all) ? ["Chiaro", "Hell", "Clair", "Claro"] : /dark|deep|scuro|black|nero|blue-black|rinse/i.test(product.title) || /lavaggio scuro/i.test(all) ? ["Scuro", "Dunkel", "Foncé", "Oscuro"] : ["Medio", "Mittel", "Moyen", "Medio"]));
   if (type === "PANTS") common.leg = nested("style", [/skinny|gamba (?:stretta|aderente)/i.test(all) ? ["Skinny", "Skinny", "Skinny", "Pitillo"] : /wide leg|palazzo|gamba (?:larga|ampia)/i.test(all) ? ["Ampia", "Weites Bein", "Jambe large", "Pierna ancha"] : /jogger|polsin|elastic[oa] (?:al fondo|alla caviglia)|affusolat/i.test(all) ? ["Affusolata", "Schmal zulaufend", "Jambe fuselée", "Pierna cónica"] : ["Dritta", "Gerades Bein", "Coupe droite", "Pierna recta"]]);
   if (type === "UNDERPANTS") common.bottom_style = t(kindName);
   if (type === "BOOT") return { refused: "measures_unknown" }; // Amazon wants the shaft measured: the shop does not have it
@@ -246,10 +247,13 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
     // Italian clothing numbers mean another garment abroad: the page gives the country's own number and the text says both.
     const italian = size !== null && "numeric" in size && market !== "IT" && !inInches(type, gender, size.numeric) ? size.numeric : null, local = italian === null ? null : localSize(market, type, gender, italian);
     if (!size || (italian !== null && local === null) || (!("one" in size) && !SIZE_ATTRIBUTE[type] && !("shoe" in size))) { refused.push({ sku: x.sku, reason: "size_unknown" }); continue; }
-    const hasCode = /^\d{12,13}$/.test(code);
+    const hasCode = /^\d{12,13}$/.test(code), inches = size !== null && "numeric" in size && inInches(type, gender, size.numeric) ? size.numeric : null;
+    // The length is on the label ("L32"): the shop writes it in the SKU or in the text.
+    const length = inches === null ? null : /[_ -]L(\d{2})$/i.exec(x.sku)?.[1] ?? /lunghezza\s*:?\s*(\d{2})\b/i.exec(all)?.[1] ?? null;
     if (!hasCode && !x.asin && !OWN_BRAND.test(product.vendor)) { refused.push({ sku: x.sku, reason: "no_barcode" }); continue; }
     const a: Record<string, unknown> = { ...common, ...images }, amount = (n: number) => [{ schedule: [{ value_with_tax: n }] }], attribute = SIZE_ATTRIBUTE[type];
     if ("shoe" in size) a.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: `numeric_${String(size.shoe).replace(".", "_point_")}`, age_group: "adult", width: "medium", gender: gender === "female" ? "women" : gender === "male" ? "men" : "unisex", marketplace_id: id }];
+    else if (attribute && inches) a[attribute] = [{ size_system: SYSTEM[market], size_class: length ? "waist_inseam" : "waist", waist_size: `numeric_${inches}`, ...(length ? { inseam_size: `numeric_${length}` } : {}), marketplace_id: id }];
     else if (attribute) {
       const body = attribute === "headwear_size" ? {} : { body_type: "regular", height_type: "regular" };
       const value = "one" in size ? { size_class: "alpha", size: "one_size" } : "alpha" in size ? { size_class: "alpha", size: size.alpha, ...(size.to ? { size_to: size.to } : {}) } : { size_class: "numeric", size: `numeric_${italian === null ? size.numeric : options.sizeShift === null || options.sizeShift === undefined ? local : italian + options.sizeShift}` };
@@ -260,7 +264,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
       Object.assign(a, { bullet_point: own.map(value => ({ value, language_tag: language, marketplace_id: id })), product_description: t(`<p>${own.join("</p><p>")}</p>`) });
     }
     Object.assign(a, {
-      item_name: t(cut([title, colourName, "one" in size ? "" : `${italian !== null ? "IT " : market !== "IT" && "numeric" in size && inInches(type, gender, size.numeric) ? "W" : ""}${x.size.replace(/\s*EU$/i, "")}`].filter(Boolean).join(", "), 190)), country_of_origin: v(origin),
+      item_name: t(cut([title, colourName, "one" in size ? "" : `${italian !== null ? "IT " : inches !== null ? "W" : ""}${x.size.replace(/\s*EU$/i, "")}${length ? ` L${length}` : ""}`].filter(Boolean).join(", "), 190)), country_of_origin: v(origin),
       color: [{ value: colourName, standardized_values: [w(COLOURS[colour].group)], language_tag: language, marketplace_id: id }],
       ...(x.asin ? { merchant_suggested_asin: v(x.asin) } : {}),
       ...(hasCode ? { externally_assigned_product_identifier: [{ type: code.length === 12 ? "upc" : "ean", value: code, marketplace_id: id }] } : { supplier_declared_has_product_identifier_exemption: v(true) }), condition_type: v("new_new"),
