@@ -5,6 +5,7 @@ import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
 import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
+import { openNewOffers } from "./marketplace-amazon-new-offers.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
 import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
 import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
@@ -24,7 +25,8 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *
  * It writes to its own storage. Outside, it can change something only where a person has said so in the configuration:
  *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": takes to zero an Amazon quantity that does not exist in Shopify;
- *  - MARKETPLACE_CUTOVER_MODES: Amazon prices and quantities, Spartoo stock, orders and tracking, flow by flow;
+ *  - MARKETPLACE_CUTOVER_MODES: Amazon prices, quantities, new offers, orders and tracking, Spartoo stock, orders and
+ *    tracking, flow by flow and country by country;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
@@ -231,6 +233,11 @@ export const ENGINE_STEPS: readonly Step[] = [
     // Last, because it uses the time that is left: why offers with stock are not on sale.
     name: "amazon_diagnosis", everyMs: 5 * MINUTE, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => diagnoseAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // What each product without an offer needs; opens the offers itself only where the registry gives us the catalogue.
+    name: "amazon_new_offers", everyMs: 5 * MINUTE, heavy: false, ready: c => catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => openNewOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
 ];
 
