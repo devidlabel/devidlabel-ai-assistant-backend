@@ -180,8 +180,8 @@ export function effectiveMode(config: CutoverConfig, channel: CutoverChannel): E
 }
 
 /**
- * The one write allowed while Channable still owns a channel: setting to zero an Amazon quantity that does not exist in
- * Shopify (src/marketplace-amazon-zero-guard.ts). "plan" only records what it would do. The kill switch stops it too.
+ * The one write allowed while Channable still owns a channel: lowering an Amazon quantity to the units Shopify has
+ * (src/marketplace-amazon-zero-guard.ts). "plan" only records what it would do. The kill switch stops it too.
  */
 export function zeroGuardMode(env: CutoverEnv): "off" | "plan" | "on" {
   const value = String(env.MARKETPLACE_AMAZON_ZERO_GUARD ?? "").trim().toLowerCase();
