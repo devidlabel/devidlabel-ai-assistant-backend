@@ -62,10 +62,12 @@ for (const broken of ["{", "[]", "null", "\"x\""]) {
 // 4. Clamping rules.
 const live = JSON.stringify({"spartoo:*:*": "LIVE", "amazon:*:*": "LIVE"});
 const attested = JSON.stringify(["amazon:IT:catalog", "amazon:IT:stock", "spartoo:IT:order_import"]);
-let e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: attested}, ch("spartoo", "IT", "order_import"));
+let e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(["amazon:IT:order_import"])}, ch("amazon", "IT", "order_import"));
 equal([e.configured_mode, e.effective_mode, e.clamp_reason], ["LIVE", "SHADOW", "writer_not_implemented"]);
 e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: attested}, ch("amazon", "IT", "stock"));
-equal([e.effective_mode, e.clamp_reason], ["CANARY", "bulk_writer_not_implemented"], "PILOT writer cannot be LIVE");
+equal([e.effective_mode, e.clamp_reason], ["LIVE", null]);
+e = eff({MARKETPLACE_CUTOVER_MODES: live}, ch("spartoo", "IT", "order_import"));
+equal([e.effective_mode, e.clamp_reason], ["SHADOW", "channable_not_attested_disabled"], "orders: never two importers");
 e = eff({MARKETPLACE_CUTOVER_MODES: live}, ch("amazon", "DE", "catalog"));
 equal([e.effective_mode, e.clamp_reason], ["SHADOW", "channable_not_attested_disabled"], "LIVE needs the Channable-off attestation");
 e = eff({MARKETPLACE_CUTOVER_MODES: live, MARKETPLACE_CHANNABLE_DISABLED: attested}, ch("amazon", "IT", "catalog"));
@@ -85,8 +87,15 @@ equal(m.decideWrite(canaryEnv, ch("amazon", "ES", "stock"), "SKU-1"), {allowed: 
 equal(m.decideWrite(canaryEnv, ch("amazon", "ES", "stock"), "SKU-9").allowed, false);
 equal(m.decideWrite(canaryEnv, ch("amazon", "ES", "stock")).allowed, false, "no item -> no canary write");
 equal(m.decideWrite(canaryEnv, ch("amazon", "FR", "stock"), "SKU-1").allowed, false, "canary list is per channel");
-equal(m.decideWrite(canaryEnv, ch("spartoo", "IT", "order_import"), "1234"),
-  {allowed: false, mode: "SHADOW", reason: "writer_not_implemented"}, "Spartoo has no writer yet");
+equal(m.decideWrite(canaryEnv, ch("spartoo", "IT", "order_import"), "1234"), {allowed: true, mode: "LIVE", reason: "live_owner"}, "handed over and Channable attested off");
+equal(m.decideWrite({...canaryEnv, MARKETPLACE_CUTOVER_MODES: JSON.stringify({"amazon:IT:order_import": "CANARY"}), MARKETPLACE_CANARY_KEYS: JSON.stringify({"amazon:IT:order_import": ["1234"]})}, ch("amazon", "IT", "order_import"), "1234"),
+  {allowed: false, mode: "SHADOW", reason: "writer_not_implemented"}, "Amazon orders have no writer yet");
+
+// The configuration in the repository hands over nothing: every write to a marketplace is refused until a person changes it.
+const {readFileSync} = await import("node:fs");
+const shipped = Object.fromEntries([...readFileSync("wrangler.toml", "utf8").matchAll(/^(MARKETPLACE_[A-Z_]+) = (["'])(.*)\2$/gm)].map(x => [x[1], x[3]]));
+check(Object.keys(shipped).length >= 5, "the marketplace settings are read from wrangler.toml");
+equal(m.allChannels().filter(c => m.decideWrite(shipped, c, "ANY").allowed), []);
 
 // 6. Steps: machine prerequisites and state.
 const noSecrets = m.readSignals({}, null);

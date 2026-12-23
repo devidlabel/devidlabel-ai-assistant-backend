@@ -48,3 +48,26 @@ export function createEngineShopify(env: { SHOPIFY_SHOP_DOMAIN?: string; SHOPIFY
   return { query, stats: () => ({ calls, available: bucket?.currentlyAvailable ?? null }) };
 }
 export type EngineShopify = ReturnType<typeof createEngineShopify>;
+
+/**
+ * The only Shopify write of the engine: creating the order of a marketplace. It is reached only from the importer, which
+ * asks the cutover registry first. Errors carry field names, never the customer's data.
+ */
+const ORDER_CREATE = `mutation MarketplaceOrderCreate($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
+  orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } }
+}`;
+export async function createShopifyOrder(env: { SHOPIFY_SHOP_DOMAIN?: string; SHOPIFY_API_VERSION?: string }, input: { order: Record<string, unknown>; options: Record<string, unknown> }, deps: EngineShopifyDeps = {}): Promise<{ id: string; name: string }> {
+  const domain = (env.SHOPIFY_SHOP_DOMAIN ?? "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  if (!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/i.test(domain)) throw new Error("shopify_config_missing");
+  const token = await (deps.token ?? (getShopifyAdminAccessToken as unknown as (e: unknown) => Promise<string>))(env);
+  const response = await (deps.fetchImpl ?? fetch)(`https://${domain}/admin/api/${env.SHOPIFY_API_VERSION || "2026-01"}/graphql.json`, {
+    method: "POST", headers: { "X-Shopify-Access-Token": token, "Content-Type": "application/json" }, body: JSON.stringify({ query: ORDER_CREATE, variables: input }), signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`shopify_status_${response.status}`);
+  const payload = await response.json() as Payload<{ orderCreate: { order: { id: string; name: string } | null; userErrors: Array<{ field?: string[] | null }> } }>;
+  if (payload.errors?.length) throw new Error("shopify_order_refused");
+  const result = payload.data?.orderCreate;
+  if (result?.userErrors?.length) throw new Error(`shopify_order_field:${(result.userErrors[0].field ?? ["unknown"]).filter(f => /^[A-Za-z0-9]+$/.test(f)).join("_").toLowerCase().slice(0, 40)}`);
+  if (!result?.order) throw new Error("shopify_order_empty");
+  return result.order;
+}

@@ -34,17 +34,20 @@ export const CUTOVER_MARKETS: Readonly<Record<CutoverProvider, readonly string[]
  * What exists in code TODAY. Change a value only in the pull request that adds
  * the corresponding writer together with its tests.
  * - amazon catalog: listing queue (ops/amazon/jobs) already writes offers/attributes.
- * - amazon stock: single-SKU guarded pilot (mare-business-amazon-stock-sync).
+ * - amazon stock and price: marketplace-amazon-offers (all offers of a market, differences only).
+ * - spartoo catalog, stock and price: our own feed (marketplace-feed-publisher) plus stock changes in between
+ *   (marketplace-spartoo-stock). The feed is live only once Spartoo reads our address.
+ * - spartoo orders and tracking: marketplace-spartoo-import.
  * - everything else: read-only observation / preview only.
  */
 export const WRITER_LEVEL: Readonly<Record<CutoverProvider, Readonly<Record<CutoverFlow, WriterLevel>>>> = {
   amazon: {
-    catalog: "BULK", stock: "PILOT", price: "NONE",
+    catalog: "BULK", stock: "BULK", price: "BULK",
     order_import: "NONE", tracking: "NONE", cancellation_return: "NONE",
   },
   spartoo: {
-    catalog: "NONE", stock: "NONE", price: "NONE",
-    order_import: "NONE", tracking: "NONE", cancellation_return: "NONE",
+    catalog: "BULK", stock: "BULK", price: "BULK",
+    order_import: "BULK", tracking: "BULK", cancellation_return: "NONE",
   },
 };
 

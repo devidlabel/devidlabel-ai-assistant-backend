@@ -4,6 +4,7 @@ import {
   SPARTOO_FEED_HEAD, SPARTOO_FEED_TAIL, compareSpartooFeeds, createFeedBuilder, createFeedReader, parseFeedProduct, parsedFromItem,
   renderSpartooFeedItem, seedFromProduct, spartooGender, type FeedItem, type FeedOptions, type FeedSeed, type ParsedProduct, type SeedTexts,
 } from "./marketplace-spartoo-feed.js";
+import { rememberFeedSizes } from "./marketplace-spartoo-stock.js";
 import { deriveSpartooGender, learnCategories, type CategoryModel } from "./marketplace-spartoo-rules.js";
 
 /**
@@ -149,6 +150,7 @@ export async function publishSpartooFeed(db: D1Like, kv: KvLike, now: () => numb
   });
   const size: FeedSize = { products: 0, sizes: 0, units: 0 };
   let onSaleInFrance = 0;
+  const sent: Array<Pick<FeedItem, "reference" | "sizes">> = [];
   async function* parts(): AsyncGenerator<string> {
     yield SPARTOO_FEED_HEAD;
     for await (const product of iterateCatalog(db)) {
@@ -158,6 +160,7 @@ export async function publishSpartooFeed(db: D1Like, kv: KvLike, now: () => numb
       size.sizes += item.sizes.length;
       size.units += item.sizes.reduce((sum, s) => sum + s.quantity, 0);
       if (item.languages.some(l => l.sales)) onSaleInFrance++;
+      sent.push({ reference: item.reference, sizes: item.sizes });
       yield renderSpartooFeedItem(item);
     }
     yield SPARTOO_FEED_TAIL;
@@ -182,6 +185,7 @@ export async function publishSpartooFeed(db: D1Like, kv: KvLike, now: () => numb
     const day = new Date(started).toISOString().slice(0, 10);
     if (!state?.current || new Date(state.current.built_at).toISOString().slice(0, 10) !== day)
       await kv.put(FEED_DAY_PREFIX + day, body, { metadata: meta, expirationTtl: DAY_COPY_TTL_SECONDS }); // one copy a day, to check later what was offered
+    await rememberFeedSizes(db, sent, started);
     await saveReport(db, "spartoo_feed", report, started);
   }
   await writeState(db, "spartoo_feed", { current: unchanged ? state!.current : meta, hold: null, checked_at: started } satisfies FeedState, started);

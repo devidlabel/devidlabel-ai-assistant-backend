@@ -269,17 +269,28 @@ export async function readSpartooOrders(
 }
 
 /**
+ * One order in full, addresses included, for the importer only. The text goes straight into the Shopify order: callers
+ * must never store or log it.
+ */
+export async function readSpartooOrderXml(env: SpartooEnv, options: { orderId: string; market: SpartooMarket }, deps: SpartooDeps = {}): Promise<string> {
+  if (!TOKEN_RE.test(options.orderId)) throw new Error("spartoo_order_id_invalid");
+  const raw = await post(env, "export_orders", { oID: options.orderId }, deps, options.market);
+  if (raw.http !== 200) throw new Error(`spartoo_order_http_${raw.http}`);
+  return raw.body;
+}
+
+/**
  * The ONLY entry point for write services. Refused unless the cutover registry
  * allows this exact channel and item (order id / SKU). Today always refused.
  */
 export async function writeSpartoo(
   env: SpartooEnv, service: "maj_orders" | "maj_stock_batch", params: Record<string, string>,
   gate: { flow: "stock" | "price" | "order_import" | "tracking" | "cancellation_return" | "catalog"; item: string },
-  deps: SpartooDeps = {},
+  deps: SpartooDeps = {}, market: SpartooMarket = "IT",
 ): Promise<{ http: number; body: string }> {
   const decision = decideWrite(env, { provider: "spartoo", market: "IT", flow: gate.flow }, gate.item);
   if (!decision.allowed) throw new Error(`spartoo_write_blocked:${decision.reason}`);
-  return post(env, service, params, deps);
+  return post(env, service, params, deps, market);
 }
 
 // ---------------------------------------------------------------------------
@@ -448,7 +459,8 @@ export type OrderUpdatePlan =
   | { ok: true; service: "maj_orders"; params: Record<string, string> }
   | { ok: false; reason: string };
 
-const TRACKING_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{3,63}$/;
+/** A parcel number, or the full address of the carrier page (home-delivery mode). */
+const TRACKING_RE = /^(?:[A-Za-z0-9][A-Za-z0-9._-]{3,63}|https:\/\/[a-z0-9.-]+\/[A-Za-z0-9/._?=&%-]{4,180})$/;
 const REF_RE = /^[A-Za-z0-9._-]{1,64}$/;
 const SIZE_REF_RE = /^[A-Za-z0-9._-]{1,80}$/;
 const xmlEscape = (v: string) => v.replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c] as string));

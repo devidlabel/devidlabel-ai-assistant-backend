@@ -160,16 +160,18 @@ const urlErr = await s.readSpartooOrders(env, {sinceMs: 0}, {fetchImpl: async ()
 equal(urlErr.detail, undefined, "detail with URL characters is dropped");
 
 
-// ---- Writes are refused by the registry (no Spartoo writer exists yet) ---------------------
+// ---- Writes are refused by the registry until a person hands the flow over -------------------
 const before = calls.length;
 await rejectsMsg(() => s.writeSpartoo(env, "maj_orders", {oID: "1", statut: "2"}, {flow: "order_import", item: "1"}, {fetchImpl: mockFetch("")}),
   "spartoo_write_blocked:channable_owner");
 const liveEnv = {...env,
   MARKETPLACE_CUTOVER_MODES: JSON.stringify({"spartoo:*:*": "LIVE"}),
-  MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(["spartoo:IT:stock", "spartoo:IT:order_import"]),
+  MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(["spartoo:IT:order_import"]),
   MARKETPLACE_CANARY_KEYS: JSON.stringify({"spartoo:IT:stock": ["A"]})};
 await rejectsMsg(() => s.writeSpartoo(liveEnv, "maj_stock_batch", {xml: "<catalogue/>"}, {flow: "stock", item: "A"}, {fetchImpl: mockFetch("")}),
-  "spartoo_write_blocked:writer_not_implemented");
+  "spartoo_write_blocked:channable_not_attested_disabled");
+await rejectsMsg(() => s.writeSpartoo({...liveEnv, MARKETPLACE_KILL_SWITCH: "true"}, "maj_orders", {oID: "1", statut: "2"}, {flow: "order_import", item: "1"}, {fetchImpl: mockFetch("")}),
+  "spartoo_write_blocked:kill_switch");
 equal(calls.length, before, "no provider call was made by a refused write");
 
 // ---- Order status planning (documented transitions) -----------------------------------------
@@ -178,6 +180,9 @@ equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 3, tracking: "1
   {ok: true, service: "maj_orders", params: {oID: "9", statut: "3", tracking_number: "179123456"}});
 equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 3}), {ok: false, reason: "tracking_required_or_invalid"});
 equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 3, tracking: "a b"}), {ok: false, reason: "tracking_required_or_invalid"});
+equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 3, tracking: "https://services.brt.it/it/tracking?CD=179123456789012"}).ok, true, "full address of the carrier page");
+equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 3, tracking: "http://services.brt.it/x?y=1"}).ok, false);
+equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 3, tracking: "https://a.b/x\" onclick"}).ok, false);
 equal(s.planOrderUpdate({orderId: "9", currentStatus: 11, target: 3, tracking: "179123456"}), {ok: false, reason: "status_3_only_from_2"});
 equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 2}), {ok: false, reason: "status_unchanged"});
 equal(s.planOrderUpdate({orderId: "9", currentStatus: 2, target: 41}), {ok: true, service: "maj_orders", params: {oID: "9", statut: "41"}});

@@ -2,9 +2,12 @@ import { getAmazonAccessToken, type AmazonCredentials } from "./amazon-auth.js";
 import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
-import { zeroGuardMode } from "./marketplace-cutover.js";
+import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
+import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
+import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
+import { pushSpartooStock } from "./marketplace-spartoo-stock.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
-import { createEngineShopify, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
+import { createEngineShopify, createShopifyOrder, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
 import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
 import { syncAmazonOrders, syncShopOrders, syncSpartooOrders } from "./marketplace-orders-sync.js";
 import { watchOrders } from "./marketplace-orders-watch.js";
@@ -15,8 +18,9 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  * The marketplace engine: keeps a private copy of the sellable catalogue, builds the Spartoo feed from it, compares the
  * Amazon offers with it, and records everything in its own database. It runs on the five-minute heartbeat.
  *
- * It writes to its own storage. The only thing it can change outside is taking to zero an Amazon quantity that does not
- * exist in Shopify, and only when MARKETPLACE_AMAZON_ZERO_GUARD is "on".
+ * It writes to its own storage. Outside, it can change something only where a person has said so in the configuration:
+ *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": takes to zero an Amazon quantity that does not exist in Shopify;
+ *  - MARKETPLACE_CUTOVER_MODES: Amazon prices and quantities, Spartoo stock, orders and tracking, flow by flow.
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   AMAZON_SP_API_SELLER_ID?: string;
@@ -27,6 +31,8 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   CHANNABLE_SPARTOO_FEED_URL?: string;
   /** Secret: last part of the public address of our feed. */
   SPARTOO_FEED_TOKEN?: string;
+  /** "number" (default) or "url": what Spartoo expects as tracking, by the mode active on the account. */
+  SPARTOO_TRACKING_MODE?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
 export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
@@ -53,6 +59,17 @@ const fetchOf = (c: StepContext) => c.deps.fetchImpl ?? fetch;
 async function freshStep(c: StepContext, name: string, withinMs: number): Promise<boolean> {
   const state = await readState<StepState>(c.db, `step:${name}`);
   return state?.ok_at != null && c.now() - state.ok_at <= withinMs;
+}
+
+/** True once a person has given us the flow, for all items or for a few of them. */
+const ours = (env: EngineEnv, channel: CutoverChannel) => ["CANARY", "LIVE"].includes(effectiveMode(parseCutoverConfig(env), channel).effective_mode);
+
+function spartooWriteDeps(c: StepContext): SpartooWriteDeps {
+  const { query } = createEngineShopify(c.env, c.deps);
+  return {
+    fetchImpl: fetchOf(c), now: c.now, createOrder: input => createShopifyOrder(c.env, input, c.deps),
+    findOrder: async id => (await query<{ orders: { nodes: Array<{ id: string; name: string }> } }>("query FindMarketplaceOrder($query: String!) { orders(first: 2, query: $query) { nodes { id name } } }", { query: `source_identifier:'${id.replace(/[^A-Za-z0-9._-]/g, "")}'` })).orders.nodes[0] ?? null,
+  };
 }
 
 /** Alerts about the offers and about the engine itself. */
@@ -143,9 +160,28 @@ export const ENGINE_STEPS: readonly Step[] = [
     run: c => syncShopOrders(c.db, createEngineShopify(c.env, c.deps).query, c.now, c.deadline),
   },
   {
-    name: "spartoo_orders", everyMs: 30 * MINUTE, heavy: false, ready: c => spartooConfigured(c.env),
+    name: "spartoo_orders", everyMs: 10 * MINUTE, heavy: false, ready: c => spartooConfigured(c.env),
     run: c => syncSpartooOrders(c.db, c.env, fetchOf(c), c.now),
   },
+  // The four steps below write to a marketplace or to Shopify only for flows a person has handed over in the registry
+  // (MARKETPLACE_CUTOVER_MODES). Until then they count what they would do.
+  {
+    name: "spartoo_import", everyMs: 10 * MINUTE, heavy: false, ready: async c => spartooConfigured(c.env) && await freshStep(c, "spartoo_orders", 15 * MINUTE) && await freshStep(c, "shop_orders", 15 * MINUTE),
+    run: c => importSpartooOrders(c.db, c.env, spartooWriteDeps(c)),
+  },
+  {
+    name: "spartoo_tracking", everyMs: 10 * MINUTE, heavy: false, ready: async c => spartooConfigured(c.env) && await freshStep(c, "spartoo_orders", 15 * MINUTE),
+    run: c => sendSpartooTracking(c.db, c.env, spartooWriteDeps(c)),
+  },
+  {
+    name: "spartoo_stock", everyMs: 10 * MINUTE, heavy: false, ready: c => catalogComplete(c) && spartooConfigured(c.env),
+    run: c => pushSpartooStock(c.db, c.env, fetchOf(c), c.now),
+  },
+  ...AMAZON_MARKETS.map((market): Step => ({
+    name: `amazon_offers_${market}`, everyMs: 10 * MINUTE, heavy: false,
+    ready: async c => catalogComplete(c) && (ours(c.env, { provider: "amazon", market, flow: "stock" }) || ours(c.env, { provider: "amazon", market, flow: "price" })) && await freshStep(c, `amazon_${market}`, 6 * HOUR),
+    run: c => syncAmazonOffers(c.db, c.env, market, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now }),
+  })),
   {
     name: "amazon_orders", everyMs: HOUR, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => syncAmazonOrders(c.db, c.env, c.now, 5, c.deps.readAmazonOrders),

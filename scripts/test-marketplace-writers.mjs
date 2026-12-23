@@ -1,0 +1,188 @@
+import assert from "node:assert/strict";
+import {build} from "esbuild";
+import {memoryD1} from "./lib/d1-memory.mjs";
+
+// Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
+const built = await build({stdin: {contents: `
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts';
+  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
+  bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
+  plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
+const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
+let checks = 0;
+const equal = (actual, expected, message) => {assert.deepEqual(actual, expected, message); checks++;};
+const check = (value, message) => {assert(value, message); checks++;};
+const NOW = Date.parse("2026-12-23T15:00:00Z");
+const newDb = async () => { const db = memoryD1(); await m.ensureEngineSchema(db); return db; };
+const flows = (modes, off = [], canary = {}) => ({SPARTOO_PARTNER_ID: "partner-fixture-1234", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", MARKETPLACE_CUTOVER_MODES: JSON.stringify(modes), MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(off), MARKETPLACE_CANARY_KEYS: JSON.stringify(canary)});
+
+// ======== Spartoo orders ============================================================================================
+const order = (id, over = {}) => {
+  const o = {status: 11, total: "104.90", shipping: "5.00", price: "99.90", variant: "54794701930837", qty: 1, country: "France", state: "", relay: "", ...over};
+  return `<order><orders_id>${id}</orders_id><customers><customers_firstname><![CDATA[Zoé]]></customers_firstname><customers_lastname>PERSONA</customers_lastname><customers_street_address>1 rue Finta</customers_street_address><customers_city>Lyon</customers_city><customers_postcode>69001</customers_postcode><customers_country>${o.country}</customers_country><customers_email_address>zoe@example.test</customers_email_address><customers_telephone>+33600000000</customers_telephone></customers>
+  <delivery><delivery_firstname>Zoé</delivery_firstname><delivery_lastname>PERSONA</delivery_lastname>${o.relay || `<delivery_suburb>2e étage</delivery_suburb><delivery_street_address>1 rue Finta</delivery_street_address><delivery_city>Lyon</delivery_city><delivery_postcode>69001</delivery_postcode><delivery_state>${o.state}</delivery_state><delivery_country>${o.country}</delivery_country>`}</delivery>
+  <shipping_price>${o.shipping}</shipping_price><shipping_name>Fedex</shipping_name><order_total>${o.total}</order_total><orders_status_name>x</orders_status_name><orders_status_id>${o.status}</orders_status_id><date_purchased>2026-12-23 12:00:00</date_purchased><last_modified>2026-12-23 12:00:00</last_modified>
+  <products><product><products_reference>11549353476437</products_reference><products_name>M</products_name><products_qty>${o.qty}</products_qty><products_size>L</products_size><products_size_reference>${o.variant}</products_size_reference><products_price_unit>120.00</products_price_unit><products_price_unit_with_reduce>${o.price}</products_price_unit_with_reduce></product></products></order>`;
+};
+const answer = orders => `<?xml version="1.0"?><root><errors/><orders>${orders.join("")}</orders></root>`;
+const known = new Set(["54794701930837"]);
+
+// ---- the order we would create ------------------------------------------------------------------------------------
+let plan = m.planShopifyOrder(answer([order("2000A")]), "2000A", known);
+check(plan.ok);
+equal(plan.input.options, {inventoryBehaviour: "DECREMENT_OBEYING_POLICY", sendReceipt: false, sendFulfillmentReceipt: false}, "takes the stock down and writes to nobody");
+const {shippingAddress, billingAddress, customer, email, ...rest} = plan.input.order;
+equal(rest, {
+  currency: "EUR", sourceName: "spartoo", sourceIdentifier: "2000A", taxesIncluded: true, financialStatus: "PAID", tags: ["packlink_pending"], buyerAcceptsMarketing: false,
+  customAttributes: [{key: "Spartoo Order ID", value: "2000A"}], note: "Spartoo order id: 2000A",
+  lineItems: [{variantId: "gid://shopify/ProductVariant/54794701930837", quantity: 1, priceSet: {shopMoney: {amount: "99.90", currencyCode: "EUR"}}, requiresShipping: true}],
+  shippingLines: [{title: "Fedex", code: "Shipment Spartoo", source: "spartoo", priceSet: {shopMoney: {amount: "5.00", currencyCode: "EUR"}}}],
+  transactions: [{kind: "SALE", status: "SUCCESS", gateway: "spartoo", amountSet: {shopMoney: {amount: "104.90", currencyCode: "EUR"}}}],
+}, "same shape as the orders Channable creates today");
+equal(shippingAddress, {firstName: "Zoé", lastName: "PERSONA", phone: "+33600000000", company: undefined, address1: "1 rue Finta", address2: "2e étage", city: "Lyon", zip: "69001", countryCode: "FR"});
+equal([billingAddress.countryCode, email, customer.toUpsert.email], ["FR", "zoe@example.test", "zoe@example.test"]);
+const refused = (over, id = "X") => m.planShopifyOrder(answer([order(id, over)]), id, known).reason;
+equal(refused({total: "200.00"}), "total_does_not_add_up");
+equal(refused({variant: "999999999"}), "variant_unknown");
+equal(refused({variant: ""}), "variant_unknown", "a parent code instead of the size is left to a person");
+equal(refused({price: "0"}), "line_price_invalid");
+equal(refused({country: "Atlantide"}), "delivery_address_incomplete");
+equal(m.planShopifyOrder(answer([order("X")]), "Y", known).reason, "order_not_returned");
+equal(m.planShopifyOrder(answer([order("X", {country: "Italia", state: "MO"})]), "X", known).input.order.shippingAddress.provinceCode, "MO");
+equal(m.planShopifyOrder(answer([order("X", {country: "Italia", state: "Modena"})]), "X", known).input.order.shippingAddress.provinceCode, undefined, "a province in words is not guessed");
+const relay = m.planShopifyOrder(answer([order("X", {relay: "<relay_info><relay_id>15</relay_id><relay_name>LE PAPYRUS</relay_name><relay_address>Bd Gambetta</relay_address><relay_city>Grenoble</relay_city><relay_postcode>38000</relay_postcode><relay_country_iso>FR</relay_country_iso></relay_info>"})]), "X", known).input.order.shippingAddress;
+equal([relay.company, relay.address1, relay.city, relay.zip, relay.countryCode], ["LE PAPYRUS", "Bd Gambetta", "Grenoble", "38000", "FR"]);
+equal(["France", "Italia", "España", "Deutschland", "Österreich", "Pays-Bas", "Belgique", "FR", "Nowhere", ""].map(m.countryCode), ["FR", "IT", "ES", "DE", "AT", "NL", "BE", "FR", null, null]);
+
+// ---- importing: closed, then open -------------------------------------------------------------------------------------
+const seed = async (db, orders) => {
+  await db.prepare("INSERT INTO variants (id, product_id, title, qty, product_updated_at, changed_at) VALUES ('gid://shopify/ProductVariant/54794701930837', 'gid://shopify/Product/11549353476437', 'L', 2, '', 0)").run();
+  for (const [id, market, status] of orders) await db.prepare("INSERT INTO channel_orders (provider, order_id, market, status, created_at, first_seen, seen_at) VALUES ('spartoo', ?1, ?2, ?3, ?4, ?4, ?4)").bind(id, market, status, NOW - 3_600_000).run();
+};
+let calls, created, existing, failCreate, orders;
+const spartoo = async (input, init) => {
+  const url = new URL(String(input)), body = Object.fromEntries(new URLSearchParams(String(init.body)));
+  calls.push({host: url.hostname, service: url.pathname.split("/").pop(), ...body, partner: undefined, partenaire: undefined});
+  if (url.pathname.endsWith("xml_export_orders.php")) return new Response(answer(orders.filter(o => o[0] === body.oID).map(o => order(o[0], o[1]))));
+  return new Response("<root><statut><id>1</id><description>ok</description></statut></root>");
+};
+const deps = {fetchImpl: spartoo, now: () => NOW, createOrder: async input => { if (failCreate) throw new Error(failCreate); created.push(input); return {id: "gid://shopify/Order/" + created.length, name: "#" + (97000 + created.length)}; }, findOrder: async id => existing[id] ?? null};
+const reset = () => { calls = []; created = []; existing = {}; failCreate = null; };
+reset(); orders = [["2000A", {}], ["2000B", {status: 2}]];
+let db = await newDb(); await seed(db, [["2000A", "FR", "11"], ["2000B", "IT", "2"], ["2000C", "FR", "3"]]);
+let run = await m.importSpartooOrders(db, flows({}), deps);
+equal([run.waiting, run.would_import, run.imported, calls, created], [2, 2, [], [], []], "Channable owns the flow: nothing read, nothing written");
+run = await m.importSpartooOrders(db, flows({"spartoo:IT:order_import": "LIVE"}), deps);
+equal([run.would_import, calls.length], [2, 0], "LIVE without the declaration that Channable is off is still closed");
+run = await m.importSpartooOrders(db, flows({"spartoo:IT:order_import": "CANARY"}, [], {"spartoo:IT:order_import": ["2000A"]}), deps);
+equal([run.would_import, run.imported, run.accepted, created.length], [1, ["#97001"], 1, 1], "one chosen order");
+equal(calls.map(c => [c.host, c.service, c.oID, c.statut]), [["sws.spartoo.com", "xml_export_orders.php", "2000A", undefined], ["sws.spartoo.com", "xml_maj_orders.php", "2000A", "2"]], "on the site of its country, then accepted");
+equal({...db.raw.prepare("SELECT state, attempts, shop_order_id FROM order_imports WHERE order_id = '2000A'").get()}, {state: "created", attempts: 1, shop_order_id: "gid://shopify/Order/1"});
+check(!JSON.stringify([...db.raw.prepare("SELECT * FROM order_imports").all(), ...db.raw.prepare("SELECT * FROM channel_writes").all(), ...db.raw.prepare("SELECT * FROM channel_orders").all()]).match(/PERSONA|example\.test|rue Finta|\+33/), "no customer data stays in our database");
+
+// ---- never twice ----------------------------------------------------------------------------------------------------------
+const open = flows({"spartoo:IT:order_import": "LIVE", "spartoo:IT:tracking": "LIVE", "spartoo:IT:stock": "LIVE"}, ["spartoo:IT:order_import", "spartoo:IT:tracking", "spartoo:IT:stock"]);
+reset();
+run = await m.importSpartooOrders(db, open, deps);
+equal([run.imported, run.refused, created.length], [["#97001"], {"2000A": "already_claimed_or_given_up"}, 1], "the first one is not created again even before Shopify's list is refreshed");
+equal(calls.filter(c => c.service === "xml_maj_orders.php"), [], "2000B was already accepted");
+db = await newDb(); await seed(db, [["2000A", "FR", "2"]]); reset(); failCreate = "shopify_status_502";
+run = await m.importSpartooOrders(db, open, deps);
+equal(run.refused, {"2000A": "shopify_status_502"});
+failCreate = null; existing = {"2000A": {id: "gid://shopify/Order/77", name: "#96999"}};
+run = await m.importSpartooOrders(db, open, deps);
+equal([run.adopted, created.length], [["#96999"], 0], "the interrupted attempt had created it: adopted, not duplicated");
+db = await newDb(); await seed(db, [["2000A", "FR", "2"]]); reset();
+await db.prepare("INSERT INTO order_imports (provider, order_id, state, attempts, updated_at) VALUES ('spartoo', '2000A', 'creating', 1, ?1)").bind(NOW - 60_000).run();
+equal((await m.importSpartooOrders(db, open, deps)).refused, {"2000A": "already_claimed_or_given_up"}, "another run is working on it");
+db = await newDb(); await seed(db, [["2000A", "FR", "2"]]); reset(); failCreate = "Zoé PERSONA lives at 1 rue Finta";
+for (let i = 0; i < 6; i++) run = await m.importSpartooOrders(db, open, deps);
+equal({...db.raw.prepare("SELECT state, attempts, detail FROM order_imports").get()}, {state: "failed", attempts: 4, detail: "order_import_failed"}, "gives up after four attempts, and a message with personal data is not kept");
+db = await newDb(); await seed(db, [["2000A", "FR", "2"]]); reset();
+await db.prepare("INSERT INTO shop_orders (id, name, source, channel_order_id, created_at, updated_at, read_at) VALUES ('o1', '#1', 'spartoo', '2000A', 1, 1, 1)").run();
+equal((await m.importSpartooOrders(db, open, deps)).waiting, 0, "already in Shopify, whoever created it");
+
+// ---- creating in Shopify ---------------------------------------------------------------------------------------------------
+let shopifyAnswer; const shopifyCalls = [];
+const shop = {fetchImpl: async (url, init) => { shopifyCalls.push([String(url), JSON.parse(init.body)]); return Response.json(shopifyAnswer); }, token: async () => "t"};
+shopifyAnswer = {data: {orderCreate: {order: {id: "gid://shopify/Order/9", name: "#9"}, userErrors: []}}};
+equal(await m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, plan.input, shop), {id: "gid://shopify/Order/9", name: "#9"});
+check(shopifyCalls[0][1].query.includes("orderCreate(") && !/(orderUpdate|Delete|Cancel)/.test(shopifyCalls[0][1].query));
+shopifyAnswer = {data: {orderCreate: {order: null, userErrors: [{field: ["order", "shippingAddress", "zip"], message: "69001 rue Finta is invalid"}]}}};
+await assert.rejects(m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, plan.input, shop), e => e.message === "shopify_order_field:order_shippingaddress_zip"); checks++;
+
+// ======== Spartoo tracking =====================================================================================================
+db = await newDb(); await seed(db, [["T1", "FR", "2"], ["T2", "DE", "11"], ["T3", "FR", "3"], ["T4", "ES", "2"]]);
+const ship = (id, name, extra = {}) => db.prepare("INSERT INTO shop_orders (id, name, source, channel_order_id, created_at, updated_at, shipped_at, tracking, carrier, cancelled_at, read_at) VALUES (?1, ?2, 'spartoo', ?1, 1, 1, ?3, ?4, ?5, ?6, 1)").bind(id, name, extra.shipped === undefined ? NOW : extra.shipped, extra.tracking ?? "179283134389745", extra.carrier ?? "brt", extra.cancelled ?? null).run();
+await ship("T1", "#1"); await ship("T2", "#2", {tracking: "1Z2AVALI0012345678", carrier: "UPS"}); await ship("T3", "#3"); await ship("T4", "#4", {cancelled: 5});
+reset();
+let sent = await m.sendSpartooTracking(db, flows({}), deps);
+equal([sent.waiting, sent.would_send, calls], [2, 2, []]);
+sent = await m.sendSpartooTracking(db, open, deps);
+equal([sent.sent.sort(), calls.map(c => [c.host, c.oID, c.statut, c.tracking_number])], [["#1", "#2"], [["sws.spartoo.com", "T1", "3", "179283134389745"], ["sws.spartoo.de", "T2", "2", undefined], ["sws.spartoo.de", "T2", "3", "1Z2AVALI0012345678"]]], "accepted first when needed; shipped or cancelled orders untouched");
+equal((await m.sendSpartooTracking(db, open, deps)).waiting, 0);
+equal([m.trackingLink("brt", "179283134389745"), m.trackingLink("FedExv2", "386262738331"), m.trackingLink("Altro", "179042134710473"), m.trackingLink("Poste", "X1")], ["https://services.brt.it/it/tracking?CD=179283134389745", "https://www.fedex.com/fedextrack/?trknbr=386262738331", "https://services.brt.it/it/tracking?CD=179042134710473", null]);
+db.raw.exec("UPDATE channel_orders SET status = '2' WHERE order_id = 'T1'"); reset();
+await m.sendSpartooTracking(db, {...open, SPARTOO_TRACKING_MODE: "url"}, deps);
+equal(calls.at(-1).tracking_number, "https://services.brt.it/it/tracking?CD=179283134389745", "full address when the account works that way");
+
+// ======== Spartoo stock ===========================================================================================================
+db = await newDb();
+for (const [id, qty] of [["11", 3], ["12", 0], ["13", 5]]) if (qty) await db.prepare("INSERT INTO variants (id, product_id, title, qty, product_updated_at, changed_at) VALUES (?1, 'gid://shopify/Product/1', 'M', ?2, '', 0)").bind("gid://shopify/ProductVariant/" + id, qty).run();
+await m.rememberFeedSizes(db, [{reference: "1", sizes: [{reference: "11", quantity: 3, name: "S", ean: ""}, {reference: "12", quantity: 2, name: "M", ean: ""}, {reference: "13", quantity: 1, name: "L", ean: ""}]}], NOW);
+equal((await m.stockChanges(db)).map(c => ({...c})), [{variant_id: "12", product_id: "1", qty: 0}, {variant_id: "13", product_id: "1", qty: 5}], "sold out and restocked; the unchanged one is not sent");
+const stockCalls = [];
+let stockReply = code => `<catalogue><products><product><reference_partenaire>1</reference_partenaire><size_list><size><size_reference>12</size_reference><errors>${code}</errors></size><size><size_reference>13</size_reference><errors>-31</errors></size></size_list></product></products></catalogue>`;
+const stockFetch = async (input, init) => { stockCalls.push([String(input), new URLSearchParams(String(init.body)).get("xml")]); return new Response(stockReply(1)); };
+let pushed = await m.pushSpartooStock(db, flows({}), stockFetch, () => NOW);
+equal([pushed.changes, pushed.would_send, stockCalls.length], [2, 2, 0]);
+pushed = await m.pushSpartooStock(db, open, stockFetch, () => NOW);
+equal([pushed.sent, pushed.calls, pushed.refused], [2, 1, {size_reference_unknown: 1}]);
+equal(stockCalls[0], ["https://sws.spartoo.it/mp/xml_maj_stock_batch.php", "<catalogue><products><product><reference_partenaire>1</reference_partenaire><size_list><size><size_reference>12</size_reference><size_quantity>0</size_quantity></size><size><size_reference>13</size_reference><size_quantity>5</size_quantity></size></size_list></product></products></catalogue>"]);
+equal((await m.pushSpartooStock(db, open, stockFetch, () => NOW)).changes, 0, "told once");
+
+// ======== Amazon offers =============================================================================================================
+db = await newDb();
+const variant = (sku, qty, price, compare, vendor = "K-Way") => db.batch([
+  db.prepare("INSERT INTO variants (id, product_id, title, sku, qty, price, compare_at, product_updated_at, changed_at) VALUES (?1, ?2, 'M', ?3, ?4, ?5, ?6, '', 0)").bind("gid://shopify/ProductVariant/" + sku, "gid://shopify/Product/" + sku, sku, qty, price, compare),
+  db.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, '', 0, ?2)").bind("gid://shopify/Product/" + sku, JSON.stringify({vendor, publishedAt: "2026-01-01", season: null}))]);
+const listed = (sku, qty, price, over = {}) => db.prepare("INSERT INTO amazon_listings (market, sku, status, channel, qty, price, seen_at) VALUES (?1, ?2, 'Active', ?3, ?4, ?5, 0)").bind(over.market ?? "ES", sku, over.channel ?? "DEFAULT", qty, price).run();
+await variant("A", 2, "100.00", null); await variant("B", 5, "80.00", "100.00"); await variant("C", 1, "60.00", null); await variant("D", 4, "70.00", null);
+await listed("A", 2, 100); await listed("B", 5, 85); await listed("C", 3, 60); await listed("GONE", 2, 50); await listed("ZERO", 0, 50); await listed("D", 9, 70, {channel: "AMAZON_EU"});
+const amazonCalls = [];
+const amazonFetch = async (input, init = {}) => {
+  const url = new URL(String(input)); amazonCalls.push([init.method, url.hostname + url.pathname, init.body ? JSON.parse(init.body) : null, init.headers]);
+  if (url.pathname.endsWith("/documents")) return Response.json({feedDocumentId: "doc-1", url: "https://tortuga.s3.eu-west-1.amazonaws.com/up?sig=1"});
+  if (url.hostname.endsWith("amazonaws.com")) return new Response("");
+  return Response.json({feedId: "feed-1"}, {status: 202});
+};
+const adeps = {token: async () => "amz-token", fetchImpl: amazonFetch, now: () => NOW};
+let offers = await m.syncAmazonOffers(db, flows({}), "ES", adeps);
+equal([offers.differences, offers.would_send, offers.feed, amazonCalls.length], [{qty: 2, price: 1}, 3, null, 0], "closed: differences counted, nothing sent");
+offers = await m.syncAmazonOffers(db, flows({"amazon:ES:stock": "CANARY"}, [], {"amazon:ES:stock": ["C"]}), "ES", adeps);
+equal([offers.messages, offers.would_send], [1, 2]);
+let message = amazonCalls[1][2].messages[0];
+equal(message, {messageId: 1, sku: "C", operationType: "PATCH", productType: "PRODUCT", patches: [{op: "replace", path: "/attributes/fulfillment_availability", value: [{fulfillment_channel_code: "DEFAULT", quantity: 1}]}]}, "one chosen SKU, quantity only");
+check(!("x-amz-access-token" in amazonCalls[1][3]), "our credentials never go to the upload address");
+equal(amazonCalls[2][2], {feedType: "JSON_LISTINGS_FEED", marketplaceIds: ["A1RKKUPIHCS9HS"], inputFeedDocumentId: "doc-1"});
+amazonCalls.length = 0;
+const amazonOpen = flows({"amazon:ES:stock": "LIVE", "amazon:ES:price": "LIVE"}, ["amazon:ES:stock", "amazon:ES:price"]);
+offers = await m.syncAmazonOffers(db, amazonOpen, "ES", adeps);
+equal(amazonCalls[1][2].messages.map(x => [x.sku, x.patches.map(p => p.path)]), [["GONE", ["/attributes/fulfillment_availability"]], ["B", ["/attributes/purchasable_offer"]]], "what is left, sold-out first; stock held by Amazon is not touched");
+equal(amazonCalls[1][2].messages[1].patches[0].value, [{marketplace_id: "A1RKKUPIHCS9HS", currency: "EUR", audience: "ALL", our_price: [{schedule: [{value_with_tax: 80}]}], minimum_seller_allowed_price: [{schedule: [{value_with_tax: 64}]}], maximum_seller_allowed_price: [{schedule: [{value_with_tax: 104}]}]}], "price with its limits");
+equal((await m.syncAmazonOffers(db, amazonOpen, "ES", adeps)).messages, 0, "not sent twice");
+equal(db.raw.prepare("SELECT sku, from_qty, to_qty, from_price, to_price, status, submission_id FROM amazon_writes ORDER BY id").all().map(r => ({...r})), [
+  {sku: "C", from_qty: 3, to_qty: 1, from_price: null, to_price: null, status: "feed_sent", submission_id: "feed-1"},
+  {sku: "GONE", from_qty: 2, to_qty: 0, from_price: null, to_price: null, status: "feed_sent", submission_id: "feed-1"},
+  {sku: "B", from_qty: null, to_qty: null, from_price: 85, to_price: 80, status: "feed_sent", submission_id: "feed-1"}]);
+equal((await m.syncAmazonOffers(db, amazonOpen, "FR", adeps)).stopped, "no_picture_of_the_market");
+// a wave of changes stops
+db = await newDb();
+for (let i = 0; i < 50; i++) { await variant("W" + i, 2, "100.00", null); await listed("W" + i, 2, i < 20 ? 50 : 100); }
+amazonCalls.length = 0;
+offers = await m.syncAmazonOffers(db, amazonOpen, "ES", adeps);
+equal([offers.stopped, offers.messages, amazonCalls.length], ["too_many_price_changes", 0, 0], "40% of the prices at once: a person decides");
+equal((await m.syncAmazonOffers(db, {...amazonOpen, MARKETPLACE_AMAZON_BULK_RELEASE: "ES"}, "ES", adeps)).messages, 20, "released for that market");
+db.raw.exec("DELETE FROM variants WHERE CAST(substr(sku, 2) AS INTEGER) < 10");
+equal((await m.syncAmazonOffers(db, amazonOpen, "ES", adeps)).stopped, "too_many_offers_to_zero");
+console.log(`marketplace writers: ${checks} checks passed`);
