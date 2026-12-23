@@ -17436,6 +17436,37 @@
       "id": "2026-12-23-get-shopify-scopes-2",
       "kind": "get",
       "path": "/internal/shopify/scopes"
+    },
+    {
+      "id": "2026-12-23-de-inspect-contacts",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "SPR_910B9773NSZ",
+        "SPR_910W9939NSZ",
+        "GOB_137-0043-BLK_L",
+        "KANGOL_K3477_BK001_S",
+        "MOR_BOR MAR_Taglia unica",
+        "MOU_SW451008K/BEI_38",
+        "MOU_MUFW531001B_STME_39_EU",
+        "AMN_SMU674A-USA NAVY_Taglia unica"
+      ]
+    },
+    {
+      "id": "2026-12-23-it-inspect-contacts",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "SPR_910B9773NSZ",
+        "SPR_910B9920NSZ",
+        "GOB_137-0043-BLK_L",
+        "KANGOL_K3523_BK001_UN",
+        "MOR_BOR MAR_Taglia unica",
+        "MOU_SW451008K/BEI_38",
+        "BST_BC2143 RST BLK_38.5 EU",
+        "RLU_714P03152001_BLACK_XL",
+        "AMN_SMU674A-USA NAVY_Taglia unica"
+      ]
     }
   ]
 }
