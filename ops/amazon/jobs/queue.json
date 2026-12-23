@@ -17266,6 +17266,67 @@
       "id": "2026-12-23-schema-hat",
       "kind": "schema",
       "product_type": "HAT"
+    },
+    {
+      "id": "2026-12-23-de-inspect-blocked",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MBU_25ICM30005_LATTE-PINK_WINGS_M",
+        "MBU_26ECM30167_BEIGE_L",
+        "RFR_G00808_XT3792_G06000_M",
+        "SPR_910B8793NSZ",
+        "RPY_M1075_0TQ_795_26E_C009_29_L32",
+        "DL_CARPENTER_ESS1081_MILITARY_48",
+        "D12_F6DCP1626T1085DD00008402",
+        "D12_F6UCP1320T0499DD00000304",
+        "KWAY_K8127XW_DC4_S",
+        "GML_FW2617008_CHOCOLAT_0",
+        "MC2_ALI0002_02226I",
+        "KANGOL_K0875FA_DB410_M",
+        "GOB_101-3225-DES01",
+        "SPR_SP15052"
+      ]
+    },
+    {
+      "id": "2026-12-23-es-inspect-blocked",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "DL_CARPENTER_ESS1081_MILITARY_48",
+        "RFR_G92708_NY0185_F02700_S",
+        "SPR_910B8793NSZ",
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "GOB_101-2449-EDG01",
+        "4B12_HYPER_U3001_40_EU",
+        "MC2_CHARF01_01797I"
+      ]
+    },
+    {
+      "id": "2026-12-23-fr-inspect-blocked",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "RFR_G00808_XT3792_G06000_M",
+        "SPR_910B8793NSZ",
+        "GOB_101-2449-EDG01",
+        "FWM_2020101-70-4D53_37_EU",
+        "PEU_PED545701190986808_808_40",
+        "SPR_SP15052"
+      ]
+    },
+    {
+      "id": "2026-12-23-it-inspect-blocked",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "2B-239V-E87K",
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "S3148NW***AML41****",
+        "RFR_G00808_XT3792_G06000_M",
+        "DL_CARPENTER_ESS1081_MILITARY_48",
+        "MC2_ALI0002_02226I"
+      ]
     }
   ]
 }
