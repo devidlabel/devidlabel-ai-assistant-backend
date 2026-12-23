@@ -47,8 +47,8 @@ for (const [title, type, expected] of [
 ]) equal(f.spartooSize(title, type), expected, `${title}/${type}`);
 
 // ---- prices (net effect of the Channable rules) ---------------------------------
-equal(f.spartooPrices("175.00", "350.00", "K-Way", "Autunno / Inverno 2026"), {list: 350, discount: 322});
-equal(f.spartooPrices("175.00", "350.00", "K-Way", "P/E 2026"), {list: 350, discount: 280});
+equal(f.spartooPrices("175.00", "350.00", "K-Way", "Autunno / Inverno 2026"), {list: 350, discount: 175}, "no season coefficient: shop price on sale (to be re-checked on live A/I 2026 products)");
+equal(f.spartooPrices("101.40", "169.00", "Puraai", "Primavera / Estate 2026"), {list: 169, discount: 101.4}, "P/E 2026 sells at the shop price (live parity, 9 products)");
 equal(f.spartooPrices("100.00", null, "K-Way", "Autunno / Inverno 2026"), {list: 100, discount: null});
 equal(f.spartooPrices("175.00", "350.00", "K-Way", null), {list: 350, discount: 175}, "unknown season falls back to the shop price");
 equal(f.spartooPrices("100.00", "200.00", "Sprayground", "Continuous"), {list: 220, discount: null}, "x1.10, no discount because list = sale");
@@ -88,7 +88,7 @@ equal(first.languages.map(l => l.code), ["IT", "FR", "DE", "ES"]);
 equal(first.languages[0].description, "Pantaloni tecnici & caldi\nSeconda riga");
 equal(first.languages[1].description, "Pantalons de ski");
 equal(first.languages[2].description, first.languages[0].description, "missing translation falls back to Italian and is reported");
-equal([first.languages[0].price, first.languages[0].discount], [350, 322]);
+equal([first.languages[0].price, first.languages[0].discount], [350, 175]);
 equal(built.items[1].quantity, 4, "single size carries product_quantity");
 equal(built.items[1].sizes[0].name, "Unique");
 equal(built.excluded, {variant_no_stock: 3, variant_barcode_invalid: 2, fixed_exclusion: 1, product_without_eligible_size: 1});
@@ -135,8 +135,8 @@ equal(row.photos, 1);
 check(row.descriptionLengthIt > 20, "description survives the CDATA split");
 const parsedBuilt = f.parsedFromItems(built.items);
 equal([...parsedBuilt.keys()], ["10426189119829", "2", "4"]);
-equal(parsedBuilt.get("10426189119829").discountIt, "322.00");
-equal(parsedBuilt.get("2").discountIt, "322.00");
+equal(parsedBuilt.get("10426189119829").discountIt, "175.00");
+equal(parsedBuilt.get("2").discountIt, "175.00");
 equal(f.parsedFromItems(f.buildSpartooFeed([product({variants: [variant(1, "M", 3, "8051781930859", "100.00", null)]})]).items).get("10426189119829").discountIt, "", "no compare-at price: no discount block");
 equal([...f.styleMapFromParsed(parsedBuilt)], [["10426189119829", "10498"]]);
 for (const bad of ["", "<root>", "<root><products><product></products></root>"]) assert.throws(() => f.parseSpartooFeedXml(bad)), checks++;
