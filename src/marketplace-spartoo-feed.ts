@@ -1,4 +1,4 @@
-import { child, childrenOf, parseXml, textOf, type XmlNode } from "./marketplace-spartoo.js";
+import { MAX_FEED_XML_CHARS, child, childrenOf, parseXml, textOf, type XmlNode } from "./marketplace-spartoo.js";
 
 /**
  * Spartoo product feed generated straight from Shopify data (replacement for the Channable
@@ -277,7 +277,7 @@ function parseProduct(node: XmlNode): ParsedProduct {
 }
 
 export function parseSpartooFeedXml(xml: string): Map<string, ParsedProduct> {
-  const root = parseXml(xml);
+  const root = parseXml(xml, MAX_FEED_XML_CHARS);
   const out = new Map<string, ParsedProduct>();
   for (const node of childrenOf(child(root, "products"), "product")) {
     const parsed = parseProduct(node);
