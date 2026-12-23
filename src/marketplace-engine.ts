@@ -77,7 +77,9 @@ async function watchEngine(c: StepContext): Promise<Record<string, unknown>> {
     const state = await readState<StepState>(c.db, `step:${step.name}`);
     if (state && state.failures >= 3) alerts.push({ key: `engine_step_failing:${step.name}`, kind: "engine_step_failing", severity: "medium", title: `Controllo automatico fermo: ${step.name}`, detail: { failures: state.failures, error: state.error, ok_at: state.ok_at } });
   }
-  return { alerts: alerts.length, ...await syncAlerts(c.db, kinds, alerts, at) };
+  // Yes/no only: whether the secrets the next steps need are there. Their values never leave the environment.
+  const secrets = { spartoo_feed_token: feedTokenConfigured(c.env), spartoo_partner_id: spartooConfigured(c.env), amazon: !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID, channable_feed: channableFeedUrl(c.env) !== null };
+  return { alerts: alerts.length, ...await syncAlerts(c.db, kinds, alerts, at), secrets, zero_guard: zeroGuardMode(c.env) };
 }
 
 const errorCode = (error: unknown): string => {
