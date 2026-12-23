@@ -1,6 +1,7 @@
 import { handleAmazonReadonlyRequest } from "./amazon-readonly-handler";
 import { MareMarketplaceOrderJournal } from "./marketplace-order-journal";
-import { MareMarketplaceShadow, handleMarketplaceShadowStatus, readMarketplaceShadowStatus, scheduleMarketplaceShadow } from "./marketplace-shadow";
+import { MareMarketplaceShadow, handleMarketplaceShadowStatus, scheduleMarketplaceShadow } from "./marketplace-shadow";
+import { handleEngineStatusRequest, handleSpartooFeedRequest, readEngineStatus, runMarketplaceEngine } from "./marketplace-engine";
 import { handleMarketplaceCutoverRequest } from "./marketplace-cutover-routes";
 import { readSpartooBulkProducts, readSpartooBulkStatus, readSpartooFeedProducts, startSpartooBulk } from "./marketplace-spartoo-feed-shopify";
 import { handlePaidMediaSnapshotRequest, schedulePaidMediaSnapshot } from "./paid-media-snapshot";
@@ -49,12 +50,20 @@ export default {
       scheduleMarketplaceShadow(env as any),
       schedulePaidMediaSnapshot(env as any, new Date(controller?.scheduledTime || Date.now())),
       scheduleDailyReport(env as any, new Date(controller?.scheduledTime || Date.now())),
+      runMarketplaceEngine(env as any),
     ]);
     for (const [index, result] of results.entries()) {
-      if (result.status === "rejected") console.error(["marketplace_shadow_cron_failed", "paid_media_cron_failed", "daily_report_cron_failed"][index]);
+      if (result.status === "rejected") console.error(["marketplace_shadow_cron_failed", "paid_media_cron_failed", "daily_report_cron_failed", "marketplace_engine_cron_failed"][index]);
     }
   },
   async fetch(request: Request, env: WorkerEnv, context: WorkerExecutionContext): Promise<Response> {
+    // Public, read by Spartoo about once an hour: answered first and without touching anything else.
+    const spartooFeed = await handleSpartooFeedRequest(request, env as any, context as any);
+    if (spartooFeed) return spartooFeed;
+
+    const engineStatus = await handleEngineStatusRequest(request, env as any);
+    if (engineStatus) return engineStatus;
+
     const amazonReadonlyResponse = await handleAmazonReadonlyRequest(request, env as any);
     if (amazonReadonlyResponse) return amazonReadonlyResponse;
 
@@ -67,7 +76,7 @@ export default {
     const shadowStatus = await handleMarketplaceShadowStatus(request, env as any);
     if (shadowStatus) return shadowStatus;
 
-    const cutoverResponse = await handleMarketplaceCutoverRequest(request, env as any, { readShadowStatus: readMarketplaceShadowStatus as any, readFeedProducts: readSpartooFeedProducts as any, bulk: { start: startSpartooBulk as any, status: readSpartooBulkStatus as any, read: readSpartooBulkProducts as any } });
+    const cutoverResponse = await handleMarketplaceCutoverRequest(request, env as any, { readShadowStatus: readEngineStatus as any, readFeedProducts: readSpartooFeedProducts as any, bulk: { start: startSpartooBulk as any, status: readSpartooBulkStatus as any, read: readSpartooBulkProducts as any } });
     if (cutoverResponse) return cutoverResponse;
 
     const klaviyoCrmResponse = await handleMareKlaviyoCrmMcpRequest(request, env as any);
