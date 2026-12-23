@@ -49,7 +49,8 @@ export async function readStock(query: ShopifyQuery, skus: readonly string[]): P
   return stock;
 }
 
-type Live = { quantity: number; productType: string } | null;
+/** "gone": Amazon has no such offer any more. The current writer deletes sold out offers, and the hourly report shows them a while longer. */
+type Live = { quantity: number; productType: string } | "gone" | null;
 async function call(url: string, token: string, fetchImpl: typeof fetch, init: RequestInit = {}): Promise<{ status: number; body: Record<string, unknown> }> {
   const response = await fetchImpl(url, {
     ...init, redirect: "manual", signal: AbortSignal.timeout(20_000),
@@ -63,6 +64,7 @@ async function call(url: string, token: string, fetchImpl: typeof fetch, init: R
 async function readLive(seller: string, item: Candidate, token: string, fetchImpl: typeof fetch): Promise<Live> {
   const id = AMAZON_EU_MARKETPLACES[item.market];
   const { status, body } = await call(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${id}&includedData=summaries,fulfillmentAvailability`, token, fetchImpl);
+  if (status === 404) return "gone";
   if (status !== 200) throw new Error(`amazon_listing_http_${status}`);
   const summary = (body.summaries as Array<{ marketplaceId?: string; productType?: string }> | undefined)?.find(s => s.marketplaceId === id);
   const own = (body.fulfillmentAvailability as Array<{ fulfillmentChannelCode?: string; quantity?: number }> | undefined)?.find(f => f.fulfillmentChannelCode === "DEFAULT");
@@ -115,6 +117,7 @@ export async function runZeroGuard(
       try {
         live = await readLive(seller, item, token, fetchImpl);
         if (!live) status = "not_readable";
+        else if (live === "gone") status = "gone";
         else if (live.quantity <= item.target) status = "already_right"; // never a write that raises
         else {
           const result = await call(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[item.market]}`, token, fetchImpl, {
@@ -125,12 +128,12 @@ export async function runZeroGuard(
         }
       } catch (error) { status = error instanceof Error ? error.message.slice(0, 60) : "failed"; }
       if (status === "accepted") { if (item.target === 0) run.zeroed++; else run.lowered++; }
-      else if (status === "already_right") run.already_right++;
+      else if (status === "already_right" || status === "gone") run.already_right++;
       else run.failed++;
-      const done = status === "accepted" || status === "already_right";
+      const done = status === "accepted" || status === "already_right" || status === "gone", had = live === "gone" ? 0 : live?.quantity ?? null;
       await db.batch([
-        db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, from_qty, to_qty, status, submission_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)").bind(deps.now(), item.market, item.sku, item.kind, live?.quantity ?? item.qty, item.target, status, submission),
-        ...(done ? [db.prepare("UPDATE amazon_listings SET qty = ?3, problem = NULL, problem_since = NULL WHERE market = ?1 AND sku = ?2").bind(item.market, item.sku, Math.min(item.target, live?.quantity ?? item.target))] : []),
+        db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, from_qty, to_qty, status, submission_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)").bind(deps.now(), item.market, item.sku, item.kind, had ?? item.qty, item.target, status, submission),
+        ...(done ? [db.prepare("UPDATE amazon_listings SET qty = ?3, problem = NULL, problem_since = NULL WHERE market = ?1 AND sku = ?2").bind(item.market, item.sku, Math.min(item.target, had ?? item.target))] : []),
       ]);
       if (run.failed >= 5 && run.zeroed + run.lowered === 0) { run.stopped = "amazon_refuses"; break; }
       await deps.sleep(250); // Amazon allows five requests a second
