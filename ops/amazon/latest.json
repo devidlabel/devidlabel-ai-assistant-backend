@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-23T19:30:15.317Z",
+  "generated_at": "2026-12-23T19:34:20.458Z",
   "kind": "amazon_eu_direct_s3_listing_counts",
   "no_listing_writes": true,
   "marketplaces": {
@@ -72,7 +72,7 @@
       "inactive": 14549,
       "status_unknown": 0,
       "report_created_at": "2026-12-23T19:22:37.000Z",
-      "report_age_hours": 0.1,
+      "report_age_hours": 0.2,
       "fresh_within_24h": true,
       "snapshot_complete": true,
       "safe_for_missing_sku_classification": true,
@@ -97,7 +97,7 @@
       "inactive": 16667,
       "status_unknown": 0,
       "report_created_at": "2026-12-23T19:23:20.000Z",
-      "report_age_hours": 0.1,
+      "report_age_hours": 0.2,
       "fresh_within_24h": true,
       "snapshot_complete": true,
       "safe_for_missing_sku_classification": true,
