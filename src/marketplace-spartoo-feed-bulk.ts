@@ -6,7 +6,7 @@ import type { ShopifyFeedNode } from "./marketplace-spartoo-feed.js";
  * the JSONL assembler. Reading only: a bulk query operation never changes store data.
  */
 export const SPARTOO_BULK_INNER_QUERY = `{
-  products(query: "status:active AND inventory_total:>0") {
+  products(query: "status:active") {
     edges { node {
       id title vendor productType descriptionHtml
       psc1: metafield(namespace: "custom", key: "ps_category_1") { value }

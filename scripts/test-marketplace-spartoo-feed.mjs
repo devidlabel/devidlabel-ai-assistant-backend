@@ -48,7 +48,10 @@ for (const [title, type, expected] of [
 ]) equal(f.spartooSize(title, type), expected, `${title}/${type}`);
 
 // ---- prices (net effect of the Channable rules) ---------------------------------
-equal(f.spartooPrices("175.00", "350.00", "K-Way", "Autunno / Inverno 2026"), {list: 350, discount: 175}, "no season coefficient: shop price on sale (to be re-checked on live A/I 2026 products)");
+equal(f.spartooPrices("175.00", "350.00", "K-Way", "Autunno / Inverno 2026"), {list: 350, discount: 322}, "A/I 2026 uses compare-at x0.92");
+equal(f.spartooPrices("720.00", "800.00", "Peuterey", "A/I 2026-2027"), {list: 800, discount: 736}, "live parity: 800 x0.92");
+equal(f.spartooPrices("53.00", "53.00", "Roy Roger's Workwear", "A/I 2026-2027"), {list: 53, discount: 48.76}, "live parity: compare-at equals price, still x0.92");
+equal(f.spartooPrices("129.00", "129.00", "Back70", "Primavera / Estate 2026"), {list: 129, discount: null});
 equal(f.spartooPrices("101.40", "169.00", "Puraai", "Primavera / Estate 2026"), {list: 169, discount: 101.4}, "P/E 2026 sells at the shop price (live parity, 9 products)");
 equal(f.spartooPrices("100.00", null, "K-Way", "Autunno / Inverno 2026"), {list: 100, discount: null});
 equal(f.spartooPrices("175.00", "350.00", "K-Way", null), {list: 350, discount: 175}, "unknown season falls back to the shop price");
@@ -89,7 +92,7 @@ equal(first.languages.map(l => l.code), ["IT", "FR", "DE", "ES"]);
 equal(first.languages[0].description, "Pantaloni tecnici & caldi\nSeconda riga");
 equal(first.languages[1].description, "Pantalons de ski");
 equal(first.languages[2].description, first.languages[0].description, "missing translation falls back to Italian and is reported");
-equal([first.languages[0].price, first.languages[0].discount], [350, 175]);
+equal([first.languages[0].price, first.languages[0].discount], [350, 322]);
 equal(built.items[1].quantity, 4, "single size carries product_quantity");
 equal(built.items[1].sizes[0].name, "Unique");
 equal(built.excluded, {variant_no_stock: 3, variant_barcode_invalid: 2, fixed_exclusion: 1, product_without_eligible_size: 1});
@@ -102,7 +105,10 @@ equal(built.issues.photos_missing.sample, ["4"]);
 equal(built.issues.description_missing.sample, ["4"]);
 equal(f.buildSpartooFeed([product({variants: Array.from({length: 3}, (_, i) => variant(100 + i, "M", 1))})]).issues.size_duplicate.count, 2);
 equal(f.buildSpartooFeed([product({variantsTruncated: true})]).issues.variants_truncated.count, 1);
-equal(f.buildSpartooFeed([product({images: Array.from({length: 20}, (_, i) => `https://img.test/${i}.jpg`)})]).items[0].photos.length, 13, "13 photos at most");
+equal(f.buildSpartooFeed([product({images: Array.from({length: 14}, (_, i) => `https://img.test/${i}.jpg`)})]).items[0].photos.length, 14, "Channable sends all 14 photos (live parity)");
+equal(f.buildSpartooFeed([product({images: Array.from({length: 30}, (_, i) => `https://img.test/${i}.jpg`)})]).items[0].photos.length, 20, "capped at 20");
+equal(f.spartooSize("TU", "Borse"), "TU", "TU is sent as is, like the live Channable feed");
+equal(f.spartooSize("Taglia unica", "Borse"), "Unique");
 
 // ---- Shopify node mapping ---------------------------------------------------------
 const node = {
@@ -136,8 +142,8 @@ equal(row.photos, 1);
 check(row.descriptionLengthIt > 20, "description survives the CDATA split");
 const parsedBuilt = f.parsedFromItems(built.items);
 equal([...parsedBuilt.keys()], ["10426189119829", "2", "4"]);
-equal(parsedBuilt.get("10426189119829").discountIt, "175.00");
-equal(parsedBuilt.get("2").discountIt, "175.00");
+equal(parsedBuilt.get("10426189119829").discountIt, "322.00");
+equal(parsedBuilt.get("2").discountIt, "322.00");
 equal(f.parsedFromItems(f.buildSpartooFeed([product({variants: [variant(1, "M", 3, "8051781930859", "100.00", null)]})]).items).get("10426189119829").discountIt, "", "no compare-at price: no discount block");
 equal([...f.styleMapFromParsed(parsedBuilt)], [["10426189119829", "10498"]]);
 for (const bad of ["", "<root>", "<root><products><product></products></root>"]) assert.throws(() => f.parseSpartooFeedXml(bad)), checks++;
@@ -256,7 +262,7 @@ equal([partialLater.comparison_scope.product_id_min, partialLater.comparison_sco
   equal([feedFromBulk.items.map(i => i.reference), feedFromBulk.items[0].sizes.map(sz => sz.reference)], [["1", "2"].map(String), ["10"]], "a bulk-read catalogue goes through the same generator (variant without stock excluded)");
   for (const bad of ["{not json}", "[1]", "null"]) assert.throws(() => bulkMod.assembleBulkProducts(bad), /spartoo_feed_bulk_invalid/), checks++;
   equal(bulkMod.assembleBulkProducts("\n\n").nodes, [], "empty file");
-  check(bulkMod.SPARTOO_BULK_INNER_QUERY.includes("inventory_total:>0") && !/\bfirst:/.test(bulkMod.SPARTOO_BULK_INNER_QUERY), "bulk query has the same filter and no page arguments");
+  check(bulkMod.SPARTOO_BULK_INNER_QUERY.includes("status:active") && !/\bfirst:/.test(bulkMod.SPARTOO_BULK_INNER_QUERY), "bulk query has the same filter and no page arguments");
   for (const ok of ["https://storage.googleapis.com/shopify-tiers-assets/x.jsonl?GoogleAccessId=1", "https://bulk.shopifycloud.com/x"]) check(bulkMod.isTrustedBulkResultUrl(ok), ok);
   for (const bad of ["http://storage.googleapis.com/x", "https://evil.example/x", "https://storage.googleapis.com.evil.example/x", "javascript:alert(1)", "", null, 5]) check(!bulkMod.isTrustedBulkResultUrl(bad), String(bad));
 
