@@ -11,7 +11,8 @@ import { MAX_FEED_XML_CHARS, child, childrenOf, parseXml, textOf, type XmlNode }
  */
 
 export const SPARTOO_FEED_LANGUAGES = ["IT", "FR", "DE", "ES"] as const;
-export const SPARTOO_MAX_PHOTOS = 13;
+/** Channable sends every photo (14 seen live), so the cap only guards against absurd galleries. */
+export const SPARTOO_MAX_PHOTOS = 20;
 const EXCLUDED_PRODUCT_IDS = new Set(["10452557627733"]); // K-Way Emee, duplicate EAN (Channable rule "Escludi NO STOCK")
 const GENDER_OVERRIDE_IDS = new Map([["52554530750805", "F"]]); // G-Star, fixed Channable exception
 const COLOR_FALLBACK = 534; // "Vari"
@@ -76,7 +77,8 @@ export function spartooColor(color: string | null): { id: number; mapped: boolea
 
 const JEANS_TYPES = /^(jeans|pantaloni|bermuda|gonne)$/i;
 const LETTER_SIZE_TYPES = /^(cappelli e berretti|intimo)$/i;
-const UNIQUE_TITLES = new Set(["default title", "taglia unica", "un", "one", "unique", "tu", "u"]);
+// "TU" is deliberately NOT here: the live Channable feed sends "TU" as is (parity first, fix after the switch).
+const UNIQUE_TITLES = new Set(["default title", "taglia unica", "un", "one", "unique", "u"]);
 
 /** Size label as Spartoo wants it (rules of ops/amazon/CHANNABLE-REGOLE-SPARTOO.md §3.3; calibrated by the parity report). */
 export function spartooSize(title: string, productType: string): string {
@@ -97,20 +99,24 @@ const money = (v: string | null): number | null => {
 };
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
+/** A/I 2026-2027 seasons: the only season with a coefficient in the live Channable feed. */
+const FW26 = /(A\/I\s*2026[-/ ]?(20)?27|A\/I\s*26|AW\s*26[-/ ]?27|FW\s*26|Autunno\s*\/?\s*Inverno\s*2026)/i;
+
 /**
- * Net effect of the Channable price rules (CHANNABLE-REGOLE-SPARTOO.md §3.4), calibrated on the live Channable feed:
- * the sale price is the Shopify price whatever the season (the FW26 x0.92 and SS26 x0.80 rules are overridden by the
- * season fallback rule; confirmed on 83 promotional products from A/I 2019-2022 and P/E 2022-2026), except Sprayground
- * and Saint Barth (compare-at x1.10). A higher compare-at price becomes the list price and the sale price the discount.
- * The season is kept in the signature for the day a season-specific rule shows up in the parity runs.
+ * Net effect of the Channable price rules (CHANNABLE-REGOLE-SPARTOO.md §3.4), calibrated on the live Channable feed
+ * (1,173 products compared): the sale price is the Shopify price, except A/I 2026-2027 (compare-at x0.92: 736 for 800,
+ * 48.76 for 53 even when compare-at equals the price) and Sprayground / Saint Barth (compare-at x1.10). A higher
+ * compare-at price becomes the list price and the sale price the discount. P/E 2026 and older seasons use the shop price.
+ * Open: one American Needle S/S 2024 hat (price 27.93, compare-at 39.90) is sent by Channable without discount.
  */
-export function spartooPrices(priceRaw: string | null, compareAtRaw: string | null, vendor: string, _season: string | null): { list: number; discount: number | null } | null {
-  const price = money(priceRaw), cmp = money(compareAtRaw);
+export function spartooPrices(priceRaw: string | null, compareAtRaw: string | null, vendor: string, season: string | null): { list: number; discount: number | null } | null {
+  const price = money(priceRaw), cmp = money(compareAtRaw), s = season ?? "";
   if (price === null && cmp === null) return null;
   let sale: number;
   if (cmp === null) sale = price as number;
   else {
     sale = price ?? cmp;
+    if (FW26.test(s)) sale = cmp * 0.92;
     if (/sprayground/i.test(vendor) || /saint barth/i.test(vendor)) sale = cmp * 1.1;
     if (price !== null && cmp < price) sale = price;
   }

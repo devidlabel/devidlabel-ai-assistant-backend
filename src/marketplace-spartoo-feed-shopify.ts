@@ -23,7 +23,7 @@ const QUERY = `
         trFr: translations(locale: "fr") { key value }
         trDe: translations(locale: "de") { key value }
         trEs: translations(locale: "es") { key value }
-        media(first: 13) { nodes { ... on MediaImage { image { url } } } }
+        media(first: 20) { nodes { ... on MediaImage { image { url } } } }
         variants(first: 40) { pageInfo { hasNextPage } nodes { id title barcode price compareAtPrice inventoryQuantity } }
       }
     }
@@ -42,7 +42,7 @@ export async function readSpartooFeedProducts(env: unknown, options: ReadOptions
     let data: FeedPage;
     try {
       data = await withThrottleRetry(() => shopifyGraphQL<FeedPage>(env as never, QUERY, {
-        first: Math.min(PAGE_SIZE, options.limit - products.length), after, query: "status:active AND inventory_total:>0",
+        first: Math.min(PAGE_SIZE, options.limit - products.length), after, query: "status:active",
       }), { sleep, now: Date.now, deadline });
     } catch (error) {
       // Keep what was read so far: the caller reports a partial read with a cursor to continue from.
