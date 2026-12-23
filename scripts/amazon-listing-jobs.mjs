@@ -303,6 +303,90 @@ async function runEligibleDump() {
   return { sum: { eligible: rows.length }, res: [] };
 }
 
+// Read-only audit: what Amazon shows (latest listings report) vs what Shopify + the Channable price rules want.
+// Nothing is written to Amazon or Shopify. Output: counts per market plus short samples.
+async function latestListings(mk) {
+  for (let k = 0; k < 4; k++) {
+    try {
+      const link = await fetch(BASE + "/internal/amazon/report-link?marketplace=" + mk, { headers: { Authorization: "Bearer " + T }, redirect: "manual" });
+      const loc = link.headers.get("location");
+      if (loc && new URL(loc).hostname.endsWith(".amazonaws.com")) {
+        const r = await fetch(loc, { redirect: "error" });
+        const buf = Buffer.from(await r.arrayBuffer());
+        const { gunzipSync } = await import("node:zlib");
+        const lines = (buf[0] === 31 ? gunzipSync(buf) : buf).toString("latin1").replace(/^\uFEFF/, "").split(/\r?\n/);
+        const h = lines.shift().split("\t").map((x) => x.trim().toLowerCase());
+        const ix = (n) => h.indexOf(n);
+        const c = { sku: ix("seller-sku"), asin: ix("asin1"), status: ix("status"), qty: ix("quantity"), price: ix("price"), fc: ix("fulfillment-channel") };
+        const rows = [];
+        for (const l of lines) { if (!l) continue; const f = l.split("\t"); rows.push({ sku: f[c.sku], asin: f[c.asin], status: f[c.status], qty: parseInt(f[c.qty] || "0", 10) || 0, price: Number(f[c.price]) || null, fc: f[c.fc] }); }
+        return { created: link.headers.get("x-amazon-report-created-at"), header: h, rows };
+      }
+    } catch (e) { /* retry */ }
+    await sleep(5000 * (k + 1));
+  }
+  return null;
+}
+// Channable price incl. the "+10% Sprayground/MC2" rule (CHANNABLE-REGOLE-AMAZON-EU.md, rule 11), applied last.
+function amazonPriceFull(v) {
+  const cmp = Number(v.compare_at_price);
+  if (/^(sprayground|mc2 saint barth)$/i.test(v.vendor || "") && cmp > 0) return Math.round(cmp * 110) / 100;
+  return amazonPrice(v);
+}
+async function runAmazonAudit(job) {
+  const sh = await shopifyEligible();
+  const sum = { shopify_eligible: sh.size, shopify_read_at: new Date().toISOString() };
+  const res = [];
+  for (const mk of job.markets || ["IT", "DE", "FR", "ES"]) {
+    const rep = await latestListings(mk);
+    if (!rep) { res.push({ mk, error: "report_unavailable" }); continue; }
+    const seen = new Set();
+    const o = { mk, report_created: rep.created, rows: rep.rows.length, active: 0, with_qty: 0,
+      qty_equal: 0, qty_over: 0, qty_under: 0, over_units: 0, sellable_but_not_eligible: 0, not_eligible_active: 0, numeric_with_qty: 0,
+      price_equal: 0, price_diff: 0, price_missing: 0, eligible_listed: 0, eligible_active: 0, eligible_missing: 0, eligible_inactive: 0 };
+    const over = [], under = [], ghost = [], pdiff = {}, psample = [], inactiveByVendor = {}, missingByVendor = {};
+    for (const r of rep.rows) {
+      if (r.status === "Active") o.active++;
+      if (r.qty > 0) o.with_qty++;
+      const v = sh.get(r.sku);
+      if (!v) {
+        if (r.qty > 0) {
+          o.sellable_but_not_eligible++;
+          if (/^\d+$/.test(r.sku)) o.numeric_with_qty++;
+          if (r.status === "Active") { o.not_eligible_active++; ghost.push([r.sku, r.asin, r.qty, r.price, r.fc]); }
+        }
+        continue;
+      }
+      seen.add(r.sku);
+      o.eligible_listed++;
+      if (r.status === "Active") o.eligible_active++; else { o.eligible_inactive++; inactiveByVendor[v.vendor] = (inactiveByVendor[v.vendor] || 0) + 1; }
+      const want = v.inventory_quantity;
+      if (r.qty === want) o.qty_equal++;
+      else if (r.qty > want) { o.qty_over++; o.over_units += r.qty - want; over.push([r.sku, r.qty, want, r.status]); }
+      else { o.qty_under++; under.push([r.sku, r.qty, want, r.status]); }
+      const p = amazonPriceFull(v);
+      if (!r.price) o.price_missing++;
+      else if (Math.abs(r.price - p) <= 0.02) o.price_equal++;
+      else {
+        o.price_diff++;
+        const k = v.vendor + " | " + (v.season_handle || "?");
+        const d = (pdiff[k] = pdiff[k] || { n: 0, ratios: {} });
+        d.n++;
+        const cmp = Number(v.compare_at_price) || 0, base = Number(v.price) || 0;
+        const ratio = (cmp ? (r.price / cmp).toFixed(2) : "-") + "xcmp/" + (base ? (r.price / base).toFixed(2) : "-") + "xprice";
+        d.ratios[ratio] = (d.ratios[ratio] || 0) + 1;
+        if (psample.length < 40) psample.push([r.sku, r.price, p, v.price, v.compare_at_price, v.season_handle, r.status]);
+      }
+    }
+    for (const [sku, v] of sh) if (!seen.has(sku)) { o.eligible_missing++; missingByVendor[v.vendor] = (missingByVendor[v.vendor] || 0) + 1; }
+    for (const d of Object.values(pdiff)) d.ratios = Object.fromEntries(Object.entries(d.ratios).sort((a, b) => b[1] - a[1]).slice(0, 4));
+    res.push({ ...o, header: rep.header, over: over.slice(0, 60), under: under.slice(0, 60), ghost: ghost.slice(0, 80), price_diff_by_vendor_season: pdiff, price_samples: psample, inactive_by_vendor: inactiveByVendor, missing_by_vendor: missingByVendor });
+    sum[mk] = o;
+    console.log(mk, JSON.stringify(o));
+  }
+  return { sum, res };
+}
+
 const q = JSON.parse(fs.readFileSync(QUEUE, "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
 for (const job of q.jobs || []) {
@@ -314,7 +398,7 @@ for (const job of q.jobs || []) {
   const out = job.kind === "get" && /^\/internal\/(shopify\/scopes|marketplace\/status|marketplace\/cutover|amazon\/marketplaces|marketplace\/amazon(\?probe=rdt)?|marketplace\/spartoo(\?probe=orders&hours=\d{1,3}(&status=\d{1,3})?)?|marketplace\/spartoo-feed(\?limit=\d{1,4}(&after=[A-Za-z0-9+/=_-]{1,400})?(&compare=1)?|\?bulk=(start|status|read)(&compare=1)?)?)$/.test(job.path || "") ? { sum: {}, res: [await (async () => { const r = await fetch(BASE + job.path, { headers: { Authorization: "Bearer " + T } }); return { http: r.status, body: await r.json().catch(() => null) }; })()] }
     : job.kind === "schema" ? { sum: {}, res: [await post("/internal/amazon/create-listing", { mode: "SCHEMA", productType: job.product_type, filter: job.filter || "." })] }
     : job.kind === "patch" || job.kind === "put" ? await runListing(job)
-    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : job.kind === "eligible_dump" ? await runEligibleDump() : await runRead(job);
+    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : job.kind === "eligible_dump" ? await runEligibleDump() : job.kind === "amazon_audit" ? await runAmazonAudit(job) : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
   console.log(job.id, JSON.stringify(out.sum, null, 1));
   if (process.env.PUSH_EACH === "1") {
