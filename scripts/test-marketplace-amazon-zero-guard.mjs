@@ -31,6 +31,7 @@ let sent, amazonQty, refuse;
 const fetchImpl = async (input, init = {}) => {
   const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop()), market = url.searchParams.get("marketplaceIds");
   equal([url.origin, init.redirect], ["https://sellingpartnerapi-eu.amazon.com", "manual"]);
+  if (!init.method && amazonQty[sku] === "gone") return Response.json({errors: [{code: "NOT_FOUND"}]}, {status: 404});
   if (!init.method) return Response.json({sku, summaries: [{marketplaceId: market, productType: "HANDBAG"}], fulfillmentAvailability: [{fulfillmentChannelCode: "DEFAULT", quantity: amazonQty[sku] ?? 3}]});
   equal(init.method, "PATCH");
   const body = JSON.parse(init.body);
@@ -58,6 +59,14 @@ equal([log.length, log[0]], [5, {market: "FR", sku: "A1", kind: "zero_guard", fr
 equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_listings WHERE problem IS NOT NULL").get().n, 4, "what was fixed is no longer a problem");
 run = await guard(db, "on");
 equal([run.candidates, run.to_zero, sent], [2, 0, []], "second round: nothing left to do");
+
+// ---- the current writer deletes sold out offers: the report still lists them, Amazon no longer has them ----------------
+amazonQty = {A1: "gone"};
+db = await setup([...["IT", "DE", "FR", "ES"].map(market => ({sku: "A1", market})), {sku: "A2", market: "ES"}, {sku: "DRAFT", market: "IT"}]);
+run = await guard(db, "on");
+equal([run.already_right, run.zeroed, run.failed, run.stopped, sent.length], [4, 2, 0, null, 2], "gone is fine, and the others are still taken care of");
+equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_listings WHERE problem IS NOT NULL OR qty > 0").get().n, 0);
+amazonQty = {};
 
 // ---- a SKU nobody knows, and the one that Amazon sells as another product --------------------------------------
 const HOUR = 3_600_000;
