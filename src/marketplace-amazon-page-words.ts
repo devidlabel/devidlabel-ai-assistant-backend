@@ -116,10 +116,10 @@ export const COLOURS: Record<ColourName, { name: Words; group: Words }> = (() =>
 export const COLOUR_WORDS: ReadonlyArray<readonly [RegExp, ColourName]> = [
   [/multicolor|multicolore|\bmulti\b|total mix/i, "multi"],
   [/bordeaux|burgundy|prune|aubergine|vinaccia/i, "burgundy"], [/celeste|azzurr|light blue|\bsky\b/i, "light_blue"], [/turches|turquoise|ottanio/i, "turquoise"],
-  [/\bner[oaie]\b|black|noir/i, "black"], [/navy|\bblue?\b|\bavio\b/i, "blue"], [/militar|military|\bverde\b|\bverdi\b|green|olive|oliva/i, "green"],
-  [/grigi|grey|gray|mink|melange|antracite/i, "grey"], [/marron|brown|coffee|moka|cuoio|tabacc|\bnut\b|taupe|cioccol|chocolat|brownie/i, "brown"],
-  [/beige|sabbia|\bcream\b|panna|\becru\b|butter|camel|cammello|biscotto|latte|tofu|nude|sand\b|avorio|ivory|khaki|kaki/i, "beige"],
-  [/rosa\b|pink|fuxia|fucsia/i, "pink"], [/aranci|orange/i, "orange"], [/giall|yellow|lime/i, "yellow"], [/viola|purple|lilla|lilac|ametista/i, "purple"],
+  [/\bner[oaie]\b|black|noir/i, "black"], [/navy|\bblue?\b|\bavio\b|petrolio|cobalto/i, "blue"], [/militar|military|\bverde\b|\bverdi\b|green|olive|oliva|salvia/i, "green"],
+  [/grigi|grey|gray|mink|melange|antracite/i, "grey"], [/marron|brown|coffee|moka|cuoio|tabacc|\bnut\b|taupe|tortora|cioccol|chocolat|brownie/i, "brown"],
+  [/beige|sabbia|\bcream\b|panna|\becru\b|butter|camel|cammello|biscotto|latte|tofu|nude|sand\b|avorio|ivory|khaki|kaki|\bcalce\b/i, "beige"],
+  [/rosa\b|pink|fuxia|fucsia|cipria/i, "pink"], [/aranci|orange/i, "orange"], [/giall|yellow|lime|senape/i, "yellow"], [/viola|purple|lilla|lilac|ametista/i, "purple"],
   [/\brosso\b|\brossa\b|\bred\b/i, "red"], [/\bbianc[oaie]\b|white|\bmilk\b/i, "white"], [/\boro\b|gold/i, "gold"], [/argent|silver/i, "silver"],
   [/stripes|\brighe\b|tartan|check|leopard|\bleo\b|maculat|animalier|fantasia/i, "multi"],
 ];
@@ -143,14 +143,20 @@ export const MATERIALS: ReadonlyArray<readonly [RegExp, Words]> = [
   [/cotone|cotton/i, ["Cotone", "Baumwolle", "Coton", "Algodón"]], [/cashmere|cachemire/i, ["Cashmere", "Kaschmir", "Cachemire", "Cachemira"]], [/lana vergine/i, ["Lana vergine", "Schurwolle", "Laine vierge", "Lana virgen"]],
   [/merino/i, ["Lana merino", "Merinowolle", "Laine mérinos", "Lana merina"]], [/\blana\b|wool/i, ["Lana", "Wolle", "Laine", "Lana"]], [/mohair/i, ["Mohair", "Mohair", "Mohair", "Mohair"]], [/alpaca/i, ["Alpaca", "Alpaka", "Alpaga", "Alpaca"]],
   [/\bseta\b|silk/i, ["Seta", "Seide", "Soie", "Seda"]], [/\blino\b|linen/i, ["Lino", "Leinen", "Lin", "Lino"]], [/viscosa|viscose|rayon/i, ["Viscosa", "Viskose", "Viscose", "Viscosa"]], [/modal/i, ["Modal", "Modal", "Modal", "Modal"]],
-  [/lyocell|tencel/i, ["Lyocell", "Lyocell", "Lyocell", "Lyocell"]], [/poliestere|polyester/i, ["Poliestere", "Polyester", "Polyester", "Poliéster"]], [/poliammide|poliamide|polyamide/i, ["Poliammide", "Polyamid", "Polyamide", "Poliamida"]],
+  [/lyocell|tencel/i, ["Lyocell", "Lyocell", "Lyocell", "Lyocell"]], [/poliestere|polyester/i, ["Poliestere", "Polyester", "Polyester", "Poliéster"]], [/poliammid|poliamid|polyamid/i, ["Poliammide", "Polyamid", "Polyamide", "Poliamida"]],
   [/nylon/i, ["Nylon", "Nylon", "Nylon", "Nailon"]], [/elast|spandex|lycra/i, ["Elastan", "Elasthan", "Élasthanne", "Elastano"]], [/acrilic|acrylic/i, ["Acrilico", "Acryl", "Acrylique", "Acrílico"]],
-  [/ecopelle|similpelle|pelle vegana|vegan leather/i, ["Ecopelle", "Kunstleder", "Similicuir", "Piel sintética"]], [/camoscio|scamosciat|suede/i, ["Pelle scamosciata", "Wildleder", "Daim", "Ante"]], [/pelle|leather/i, ["Pelle", "Leder", "Cuir", "Piel"]],
+  [/ecopelle|eco[- ]pelle|simil ?pelle|pelle (?:vegana|sintetica|ecologica)|effetto pelle|vegan leather/i, ["Ecopelle", "Kunstleder", "Similicuir", "Piel sintética"]],
+  [/eco[- ]?pellicc|pelliccia (?:sintetica|ecologica|effetto)|(?:faux|eco)[- ]?fur|(?:effetto|eco)[- ](?:shearling|montone)/i, ["Ecopelliccia", "Kunstfell", "Fausse fourrure", "Pelo sintético"]],
+  [/paglia sintetica/i, ["Paglia sintetica", "Synthetisches Stroh", "Paille synthétique", "Paja sintética"]], [/\bpaglia\b/i, ["Paglia", "Stroh", "Paille", "Paja"]], [/\bspugna\b/i, ["Spugna", "Frottee", "Éponge", "Rizo"]],
+  [/neoprene/i, ["Neoprene", "Neopren", "Néoprène", "Neopreno"]], [/microfibra/i, ["Microfibra", "Mikrofaser", "Microfibre", "Microfibra"]], [/\btela\b|canvas/i, ["Tela", "Canvas", "Toile", "Lona"]], [/camoscio|scamosciat|suede/i, ["Pelle scamosciata", "Wildleder", "Daim", "Ante"]], [/pelle|leather/i, ["Pelle", "Leder", "Cuir", "Piel"]],
   [/poliuretano|polyurethane|\bpu\b/i, ["Poliuretano", "Polyurethan", "Polyuréthane", "Poliuretano"]], [/piuma|down\b|piumino d/i, ["Piuma", "Daunen", "Duvet", "Plumón"]], [/raffia|rafia/i, ["Rafia", "Bast", "Raphia", "Rafia"]],
   [/velluto|corduroy/i, ["Velluto", "Cord", "Velours", "Pana"]], [/denim/i, ["Denim", "Denim", "Denim", "Denim"]], [/pile|fleece/i, ["Pile", "Fleece", "Polaire", "Forro polar"]], [/gomma|rubber/i, ["Gomma", "Gummi", "Caoutchouc", "Goma"]],
   [/metallic|lurex/i, ["Fibra metallizzata", "Metallfaser", "Fibre métallisée", "Fibra metalizada"]], [/canapa/i, ["Canapa", "Hanf", "Chanvre", "Cáñamo"]], [/cupro/i, ["Cupro", "Cupro", "Cupro", "Cupro"]], [/acetato/i, ["Acetato", "Acetat", "Acétate", "Acetato"]],
 ];
 export const PLAIN_FABRIC: Words = ["Tessuto", "Textil", "Textile", "Textil"], TECHNICAL_FABRIC: Words = ["Tessuto tecnico", "Funktionsstoff", "Tissu technique", "Tejido técnico"];
+
+/** "Misto lana" and nothing more: a blend of which only this part is known. */
+export const BLEND: Words = ["Misto {x}", "Mischgewebe mit {x}", "Mélange de {x}", "Mezcla de {x}"];
 
 /** Details we can state because our own description says so. */
 export type Detail = { test: RegExp; not?: RegExp; text: Words; types?: RegExp };
@@ -201,6 +207,8 @@ export const TEXTS = {
   details: ["DETTAGLI: {value}.", "DETAILS: {value}.", "DÉTAILS : {value}.", "DETALLES: {value}."],
   measures: ["DIMENSIONI: {value}.", "MASSE: {value}.", "DIMENSIONS : {value}.", "MEDIDAS: {value}."],
   size: ["TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.", "GRÖSSE: Wählen Sie Ihre übliche Größe und vergleichen Sie sie vor dem Kauf mit der Größentabelle.", "TAILLE : choisissez votre taille habituelle et comparez-la au guide des tailles avant l'achat.", "TALLA: elige tu talla habitual y compárala con la guía de tallas antes de comprar."],
+  /** One size at a time: what the label says and what it is here. */
+  italian_to_local: ["TAGLIA: {it} italiana.", "GRÖSSE: italienische Größe {it}, entspricht etwa der deutschen Größe {local}. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.", "TAILLE : taille italienne {it}, soit environ une taille française {local}. Comparez vos mesures au guide des tailles avant l'achat.", "TALLA: talla italiana {it}, equivale aproximadamente a la talla española {local}. Compara tus medidas con la guía de tallas antes de comprar."],
   one_size: ["TAGLIA UNICA.", "EINHEITSGRÖSSE.", "TAILLE UNIQUE.", "TALLA ÚNICA."],
   original: ["ORIGINALE {brand}: articolo nuovo, con cartellino ed etichette del marchio.", "ORIGINAL {brand}: neue Ware mit Etiketten der Marke.", "ORIGINAL {brand} : article neuf, avec les étiquettes de la marque.", "ORIGINAL {brand}: artículo nuevo, con las etiquetas de la marca."],
   care: ["Seguire le istruzioni riportate sull'etichetta", "Pflegehinweise auf dem Etikett beachten", "Suivre les instructions de l'étiquette", "Seguir las instrucciones de la etiqueta"],

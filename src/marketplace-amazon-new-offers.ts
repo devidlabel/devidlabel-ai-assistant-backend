@@ -3,6 +3,7 @@ import { AMAZON_MARKETS, wantedOffers, type AmazonMarket } from "./marketplace-a
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
+import { pagesMode } from "./marketplace-amazon-pages-mode.js";
 
 /**
  * Products with stock that have no offer yet in a country. For each one it finds out what is needed: an offer on a page
@@ -71,7 +72,7 @@ export async function pagesByEan(fetchImpl: typeof fetch, token: string, market:
 
 export type NewOffersRun = { waiting: number; checked: number; left: number; ready: number; would_open: number; sent: number; refused: number; stopped: string | null };
 
-export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_API_SELLER_ID?: string }, deps: Deps): Promise<NewOffersRun> {
+export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_PAGES?: string }, deps: Deps): Promise<NewOffersRun> {
   const run: NewOffersRun = { waiting: 0, checked: 0, left: 0, ready: 0, would_open: 0, sent: 0, refused: 0, stopped: null }, started = deps.now(), until = Math.min(deps.deadline, started + RUN_MS);
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
   if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
@@ -134,7 +135,8 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
 
   const ready = (await db.prepare(`SELECT n.market, n.sku, n.asin FROM amazon_new_offers n JOIN amazon_listings l ON l.market = n.market AND l.sku = n.sku WHERE n.state = 'ready' AND ${MISSING} ORDER BY l.want_qty * l.want_price DESC`).all<{ market: AmazonMarket; sku: string; asin: string }>()).results ?? [];
   run.ready = ready.length;
-  const ours = ready.filter(r => decideWrite(env, { provider: "amazon", market: r.market, flow: "catalog" }, r.sku).allowed);
+  // Opening an offer where there is none does not step on the current writer: it takes the new offer over like the others.
+  const ours = ready.filter(r => pagesMode(env) === "on" || decideWrite(env, { provider: "amazon", market: r.market, flow: "catalog" }, r.sku).allowed);
   run.would_open = ready.length - ours.length;
   if (ours.length === 0) return run;
   const { offers } = wantedOffers(await loadOfferSources(db));
