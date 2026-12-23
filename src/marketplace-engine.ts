@@ -24,7 +24,7 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  * Amazon offers with it, and records everything in its own database. It runs on the five-minute heartbeat.
  *
  * It writes to its own storage. Outside, it can change something only where a person has said so in the configuration:
- *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": takes to zero an Amazon quantity that does not exist in Shopify;
+ *  - MARKETPLACE_AMAZON_ZERO_GUARD "on": lowers an Amazon quantity to the units Shopify has;
  *  - MARKETPLACE_CUTOVER_MODES: Amazon prices, quantities, new offers, orders and tracking, Spartoo stock, orders and
  *    tracking, flow by flow and country by country;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
