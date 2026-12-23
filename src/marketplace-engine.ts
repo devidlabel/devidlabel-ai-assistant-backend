@@ -47,10 +47,12 @@ export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typ
 const MINUTE = 60_000, HOUR = 60 * MINUTE;
 const TICK_BUDGET_MS = 4 * MINUTE + 30_000;
 const LEASE_MS = 14 * MINUTE;
-const SWEEP_EVERY_MS = 10 * MINUTE;
+const SWEEP_EVERY_MS = 9 * MINUTE;
+/** The heartbeat comes every five minutes give or take some seconds: a step is due if its time falls within this one. */
+const TICK_SLACK_MS = MINUTE;
 
 type StepState = { started_at: number; ok_at: number | null; finished_at: number | null; failures: number; error: string | null; next_at: number; detail: unknown };
-type StepContext = { db: D1Like; env: EngineEnv; deps: EngineDeps; now: () => number; deadline: number; catalog: SyncState | null };
+type StepContext = { db: D1Like; env: EngineEnv; deps: EngineDeps; now: () => number; tickAt: number; deadline: number; catalog: SyncState | null };
 type Step = {
   name: string; everyMs: number;
   /** Heavy steps read or write tens of MB: at most one per tick. */
@@ -245,7 +247,8 @@ async function runStep(step: Step, context: StepContext): Promise<{ name: string
   await writeState(db, key, base, at);
   try {
     const detail = await step.run(context);
-    await writeState(db, key, { ...base, ok_at: now(), finished_at: now(), failures: 0, error: null, next_at: at + step.everyMs, detail } satisfies StepState, now());
+    // Counted from the start of the heartbeat, not of the step: otherwise every step would slip to the following heartbeat.
+    await writeState(db, key, { ...base, ok_at: now(), finished_at: now(), failures: 0, error: null, next_at: context.tickAt + Math.max(0, step.everyMs - TICK_SLACK_MS), detail } satisfies StepState, now());
     return { name: step.name, ok: true };
   } catch (error) {
     const code = errorCode(error);
@@ -266,7 +269,7 @@ export async function runMarketplaceEngine(env: EngineEnv, deps: EngineDeps = {}
   if (!await acquireLease(db, "engine", token, started, LEASE_MS)) return { ran: false, reason: "already_running", steps: [] };
   const done: EngineTick["steps"] = [];
   try {
-    const context: StepContext = { db, env, deps, now, deadline: started + TICK_BUDGET_MS, catalog: await readState<SyncState>(db, "catalog") };
+    const context: StepContext = { db, env, deps, now, tickAt: started, deadline: started + TICK_BUDGET_MS, catalog: await readState<SyncState>(db, "catalog") };
     let heavyUsed = false;
     for (const step of steps) {
       if (now() >= context.deadline) break;
