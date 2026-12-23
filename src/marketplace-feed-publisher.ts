@@ -27,9 +27,10 @@ const SAMPLES = { samples: 60, examples: 25 };
 // ---------------------------------------------------------------------------
 // What the live feed knows and Shopify does not
 // ---------------------------------------------------------------------------
-export async function loadSeedMaps(db: D1Like): Promise<{ styles: Map<string, string>; texts: Map<string, SeedTexts>; model: CategoryModel }> {
-  const styles = new Map<string, string>(), texts = new Map<string, SeedTexts>();
+export async function loadSeedMaps(db: D1Like): Promise<{ styles: Map<string, string>; texts: Map<string, SeedTexts>; model: CategoryModel; live: Set<string> }> {
+  const styles = new Map<string, string>(), texts = new Map<string, SeedTexts>(), live = new Set<string>();
   for (const row of (await db.prepare("SELECT reference, style, texts FROM spartoo_seeds").all<{ reference: string; style: string | null; texts: string | null }>()).results ?? []) {
+    live.add(row.reference);
     if (row.style && row.style !== "0") styles.set(row.reference, row.style);
     if (row.texts && row.texts !== "{}") texts.set(row.reference, JSON.parse(row.texts) as SeedTexts);
   }
@@ -44,7 +45,7 @@ export async function loadSeedMaps(db: D1Like): Promise<{ styles: Map<string, st
     const sex = spartooGender(r.reference, [], r.psc1) ?? deriveSpartooGender({ psCategory1: r.psc1, tags, title: r.title ?? "", productType: r.type ?? "" });
     return { productType: r.type ?? "", sex, code: r.style };
   });
-  return { styles, texts, model: learnCategories(samples) };
+  return { styles, texts, model: learnCategories(samples), live };
 }
 
 export async function saveSeeds(db: D1Like, seeds: readonly FeedSeed[], now: number): Promise<void> {
@@ -144,7 +145,7 @@ export async function publishSpartooFeed(db: D1Like, kv: KvLike, now: () => numb
   const seeds = await loadSeedMaps(db);
   if (seeds.styles.size === 0) return { published: false, reason: "category_codes_not_ready", meta: null, built: nothing, hold: state?.hold ?? null };
   const builder = createFeedBuilder({
-    styleByReference: seeds.styles, textsByReference: seeds.texts, categoryModel: seeds.model, repair: true, excludeFatal: true, now: started, sampleSize: SAMPLES,
+    styleByReference: seeds.styles, textsByReference: seeds.texts, liveReferences: seeds.live, categoryModel: seeds.model, repair: true, excludeFatal: true, now: started, sampleSize: SAMPLES,
   });
   const size: FeedSize = { products: 0, sizes: 0, units: 0 };
   let onSaleInFrance = 0;
@@ -210,7 +211,7 @@ export async function compareWithLiveFeed(db: D1Like, body: ReadableStream<Uint8
   const plain = await parsedOwnFeed(db, { styleByReference: seeds.styles, textsByReference: seeds.texts });
   await saveReport(db, "spartoo_parity", { live_products: live.parsed.size, ...compareSpartooFeeds(plain.parsed, live.parsed, SAMPLES), excluded: plain.summary.excluded, issues: plain.summary.issues }, now());
   plain.parsed.clear();
-  const final = await parsedOwnFeed(db, { styleByReference: seeds.styles, textsByReference: seeds.texts, categoryModel: seeds.model, repair: true, excludeFatal: true, now: now() });
+  const final = await parsedOwnFeed(db, { styleByReference: seeds.styles, textsByReference: seeds.texts, liveReferences: seeds.live, categoryModel: seeds.model, repair: true, excludeFatal: true, now: now() });
   await saveReport(db, "spartoo_final_vs_live", { live_products: live.parsed.size, ...compareSpartooFeeds(final.parsed, live.parsed, SAMPLES), repairs: final.summary.repairs, rejected: final.summary.rejected.slice(0, 200) }, now());
   return { products: live.parsed.size, seeds: live.seeds.length, chars: live.chars };
 }

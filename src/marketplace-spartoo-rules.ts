@@ -99,6 +99,23 @@ export function deriveModelName(input: { title: string; vendor: string }): strin
 }
 
 // ---------------------------------------------------------------------------
+// Colour names in the four languages of the feed
+// ---------------------------------------------------------------------------
+const COLOR_NAMES: Readonly<Record<string, readonly [string, string, string]>> = { // French, German, Spanish
+  bianco: ["Blanc", "Weiß", "Blanco"], giallo: ["Jaune", "Gelb", "Amarillo"], arancione: ["Orange", "Orange", "Naranja"], arancio: ["Orange", "Orange", "Naranja"],
+  rosso: ["Rouge", "Rot", "Rojo"], rosa: ["Rose", "Rosa", "Rosa"], viola: ["Violet", "Violett", "Violeta"], blu: ["Bleu", "Blau", "Azul"], verde: ["Vert", "Grün", "Verde"],
+  marrone: ["Marron", "Braun", "Marrón"], grigio: ["Gris", "Grau", "Gris"], nero: ["Noir", "Schwarz", "Negro"], oro: ["Doré", "Gold", "Dorado"], argento: ["Argenté", "Silber", "Plateado"],
+  multicolore: ["Multicolore", "Mehrfarbig", "Multicolor"], multi: ["Multicolore", "Mehrfarbig", "Multicolor"], vari: ["Multicolore", "Mehrfarbig", "Multicolor"], beige: ["Beige", "Beige", "Beige"],
+};
+/** Name of a basic colour in the language of the shop window; empty when we do not know it (an Italian word would be wrong). */
+export function colorNameIn(color: string | null, language: string): string {
+  const name = (color ?? "").trim();
+  if (language === "IT") return name;
+  const row = COLOR_NAMES[name.toLowerCase()], index = ["FR", "DE", "ES"].indexOf(language);
+  return row && index >= 0 ? row[index] : "";
+}
+
+// ---------------------------------------------------------------------------
 // Sizes
 // ---------------------------------------------------------------------------
 /** Pairs Spartoo accepts for socks and shoes ("41 / 46"): its own table, read on 2026-12-23. */
@@ -124,7 +141,10 @@ export function repairSpartooSize(size: string, productType: string, vendor: str
 // Category: codes already live win; new products follow what the live catalogue does for the same type and gender.
 // ---------------------------------------------------------------------------
 export type CategorySample = { productType: string; sex: string | null; code: string };
-export type CategoryModel = { byTypeSex: Map<string, string>; byType: Map<string, string>; support: Record<string, Record<string, number>> };
+type Learned = { code: string; samples: number };
+export type CategoryModel = { byTypeSex: Map<string, Learned>; byType: Map<string, Learned>; support: Record<string, Record<string, number>> };
+/** One or two products are an accident of today's catalogue, not a rule: then our own table decides. */
+const ENOUGH_SAMPLES = 3;
 const norm = (s: string) => s.trim().toLowerCase();
 
 export function learnCategories(samples: readonly CategorySample[]): CategoryModel {
@@ -139,7 +159,7 @@ export function learnCategories(samples: readonly CategorySample[]): CategoryMod
     count(norm(s.productType), s.code, byType);
   }
   // Ties go to the lower code so that the result does not depend on the reading order.
-  const winner = (codes: Map<string, number>) => [...codes].sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]))[0][0];
+  const winner = (codes: Map<string, number>): Learned => { const [code, samples] = [...codes].sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]))[0]; return { code, samples }; };
   const support: Record<string, Record<string, number>> = {};
   for (const [key, codes] of bySex) support[key] = Object.fromEntries([...codes].sort((a, b) => b[1] - a[1]));
   return {
@@ -166,11 +186,12 @@ export function chooseCategory(input: { liveCode: string | null | undefined; pro
   const live = (input.liveCode ?? "").trim();
   if (live && live !== "0") return { code: live, source: "live" };
   const type = norm(input.productType);
-  for (const code of [input.model?.byTypeSex.get(`${type}|${input.sex ?? "?"}`), input.model?.byType.get(type)])
-    if (code && categoryAllows(code, input.sex)) return { code, source: "learned" };
+  const learned = [input.model?.byTypeSex.get(`${type}|${input.sex ?? "?"}`), input.model?.byType.get(type)].filter((l): l is Learned => !!l && categoryAllows(l.code, input.sex));
+  const solid = learned.find(l => l.samples >= ENOUGH_SAMPLES);
+  if (solid) return { code: solid.code, source: "learned" };
   for (const [pattern, code, sex] of STATIC_CATEGORY)
     if (pattern.test(input.productType.trim()) && (!sex || sex === input.sex) && categoryAllows(code, input.sex)) return { code, source: "static" };
-  return { code: null, source: null };
+  return learned.length ? { code: learned[0].code, source: "learned" } : { code: null, source: null };
 }
 
 // ---------------------------------------------------------------------------

@@ -45,10 +45,18 @@ equal(r.repairSpartooSize("M", "Giacche", "K-Way"), null);
 // ---- categories --------------------------------------------------------------------------------------
 const model = r.learnCategories([{productType: "Giacche", sex: "H", code: "9999"}, {productType: "Giacche", sex: "H", code: "9999"}, {productType: "Giacche", sex: "H", code: "10050"}, {productType: "Vestiti", sex: "F", code: "10000"}, {productType: "Giacche", sex: "F", code: "0"}]);
 equal(r.chooseCategory({liveCode: "10773", productType: "Giacche", sex: "H", model}), {code: "10773", source: "live"}, "a live code is never changed");
-equal(r.chooseCategory({liveCode: "0", productType: "Giacche", sex: "H", model}), {code: "9999", source: "learned"});
+equal(r.chooseCategory({liveCode: "0", productType: "Giacche", sex: "H", model}), {code: "9999", source: "static"}, "two samples are not a rule: our table decides");
+const solid = r.learnCategories([...Array(3).fill({productType: "Giacche", sex: "H", code: "10050"}), {productType: "Giacche", sex: "H", code: "9999"}, {productType: "Oggetto raro", sex: "H", code: "10093"}]);
+equal(r.chooseCategory({liveCode: "", productType: "Giacche", sex: "H", model: solid}), {code: "10050", source: "learned"}, "three or more: follow the live catalogue");
+equal(r.chooseCategory({liveCode: "", productType: "Oggetto raro", sex: "H", model: solid}), {code: "10093", source: "learned"}, "one sample is still better than nothing");
 equal(r.chooseCategory({liveCode: null, productType: "Vestiti", sex: "H", model}), {code: null, source: null}, "a code not allowed for that gender is not used");
 equal(r.chooseCategory({liveCode: null, productType: "Cinture", sex: "M", model}), {code: "10078", source: "static"});
 equal(r.chooseCategory({liveCode: null, productType: "Oggetti", sex: "M", model}), {code: null, source: null});
+
+// ---- colour names --------------------------------------------------------------------------------------
+equal(["IT", "FR", "DE", "ES"].map(l => r.colorNameIn("Nero", l)), ["Nero", "Noir", "Schwarz", "Negro"]);
+equal(["IT", "FR"].map(l => r.colorNameIn("Verde acqua", l)), ["Verde acqua", ""], "an unknown colour is left out abroad, not sent in Italian");
+equal(r.colorNameIn(null, "FR"), "");
 
 // ---- French sales --------------------------------------------------------------------------------------
 const at = iso => Date.parse(iso), old = "2026-10-01T00:00:00Z";
@@ -83,6 +91,12 @@ built = r.buildSpartooFeed([product(1)], {styleByReference: styles, textsByRefer
 equal(built.items[0].languages.map(l => l.description), ["Testo", "Texte", "Testo", "Testo"], "texts already live are kept until Shopify has its own");
 built = r.buildSpartooFeed([product(1, {translations: {fr: "<p>Nouveau</p>"}})], {styleByReference: styles, textsByReference: new Map([["1", {FR: "Texte"}]])});
 equal(built.items[0].languages[1].description, "Nouveau", "a Shopify translation wins");
+
+const colors = b => b.items[0].languages.map(l => l.color);
+equal(colors(r.buildSpartooFeed([product(1)], {styleByReference: styles})), ["", "", "", ""], "parity: the live feed sends no colour text without the marketplace metafield");
+equal(colors(r.buildSpartooFeed([product(1, {marketplaceColor: "Black 001"})], {styleByReference: styles})), ["Black 001", "Black 001", "Black 001", "Black 001"]);
+equal(colors(r.buildSpartooFeed([product(1)], {styleByReference: styles, repair: true})), ["Nero", "Noir", "Schwarz", "Negro"], "new product: colour in each language");
+equal(colors(r.buildSpartooFeed([product(1)], {styleByReference: styles, repair: true, liveReferences: new Set(["1"])})), ["", "", "", ""], "a product already online keeps what it shows");
 
 // ---- streaming reader: any chunk size gives the same products ------------------------------------------------
 const tricky = r.renderSpartooFeedXml(r.buildSpartooFeed([product(1, {descriptionHtml: "Testo </product> e <product> &amp; ]]&gt; fine"}), product(2), product(3)], {styleByReference: styles}).items);

@@ -36,6 +36,9 @@ export const ENGINE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS amazon_listings (
      market TEXT NOT NULL, sku TEXT NOT NULL, asin TEXT, status TEXT, channel TEXT, price REAL, qty INTEGER, want_price REAL, want_qty INTEGER,
      reason TEXT, vendor TEXT, problem TEXT, problem_since INTEGER, seen_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
+  `CREATE TABLE IF NOT EXISTS amazon_writes (
+     id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, market TEXT NOT NULL, sku TEXT NOT NULL, kind TEXT NOT NULL, from_qty INTEGER, to_qty INTEGER,
+     from_price REAL, to_price REAL, status TEXT NOT NULL, submission_id TEXT)`,
   `CREATE TABLE IF NOT EXISTS shop_orders (
      id TEXT PRIMARY KEY, name TEXT NOT NULL, source TEXT NOT NULL, market TEXT, channel_order_id TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
      cancelled_at INTEGER, country TEXT, total REAL, refunded REAL, refunded_at INTEGER, financial TEXT, fulfillment TEXT, shipped_at INTEGER, carrier TEXT, tracking TEXT,

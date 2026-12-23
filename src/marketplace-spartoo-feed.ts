@@ -1,5 +1,5 @@
 import { MAX_FEED_XML_CHARS, child, childrenOf, parseXml, textOf, type XmlNode } from "./marketplace-spartoo.js";
-import { chooseCategory, deriveModelName, deriveSpartooGender, inFrenchSales, repairSpartooSize, type CategoryModel } from "./marketplace-spartoo-rules.js";
+import { chooseCategory, colorNameIn, deriveModelName, deriveSpartooGender, inFrenchSales, repairSpartooSize, type CategoryModel } from "./marketplace-spartoo-rules.js";
 
 /**
  * Spartoo product feed generated straight from Shopify data (replacement for the Channable
@@ -50,6 +50,8 @@ export type FeedOptions = {
   textsByReference?: ReadonlyMap<string, SeedTexts>;
   /** What the live catalogue does per product type and gender, for products without a code of their own. */
   categoryModel?: CategoryModel;
+  /** Products already sent to Spartoo: whatever they show today stays as it is, improvements start with new products. */
+  liveReferences?: ReadonlySet<string>;
   /** Fill the values Spartoo refuses today (gender, model name, size label, category). Off = exact parity with Channable. */
   repair?: boolean;
   /** Leave out products Spartoo would refuse anyway and list them in `rejected`. */
@@ -279,7 +281,10 @@ export function createFeedBuilder(options: FeedOptions = {}): FeedBuilder {
     }
     const itText = htmlToText(product.descriptionHtml);
     if (!itText) issue(issues, "description_missing", reference);
-    const colorName = (product.marketplaceColor ?? product.color ?? "").trim();
+    // The live feed sends the colour text only when the marketplace metafield has one.
+    const liveColor = (product.marketplaceColor ?? "").trim();
+    const fillColor = repair && liveColor === "" && !options.liveReferences?.has(reference);
+    const colorName = liveColor || (fillColor ? colorNameIn(product.color, "IT") : "");
     const seeds = options.textsByReference?.get(reference);
     const frenchSales = options.now !== undefined && prices?.discount != null && inFrenchSales(options.now, product.onSaleSince);
     const languages: FeedLanguage[] = SPARTOO_FEED_LANGUAGES.map(code => {
@@ -287,7 +292,7 @@ export function createFeedBuilder(options: FeedOptions = {}): FeedBuilder {
       const translated = own || (code === "IT" ? "" : seeds?.[code] ?? "");
       if (code !== "IT" && !translated) issue(issues, `translation_missing_${code.toLowerCase()}`, reference);
       return {
-        code, name: name ?? "", description: translated || itText, color: colorName, price: prices?.list ?? 0, discount: prices?.discount ?? null,
+        code, name: name ?? "", description: translated || itText, color: liveColor || (fillColor ? colorNameIn(product.color, code) : ""), price: prices?.list ?? 0, discount: prices?.discount ?? null,
         ...(code === "FR" && frenchSales ? { sales: true } : {}),
       };
     });
