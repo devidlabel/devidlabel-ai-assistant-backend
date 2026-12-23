@@ -57,6 +57,9 @@ equal([w32.attributes.bottoms_size[0], g(w32, "item_name").split(", ").pop(), w3
 const w32l34 = m.buildPage(jeans, [v("32", {origin: "TN", sku: "KWAY_X_32_L34"})], kway, "FR").items[0];
 equal([w32l34.attributes.bottoms_size[0].waist_size, w32l34.attributes.bottoms_size[0].inseam_size, g(w32l34, "item_name").split(", ").pop()], ["numeric_32", "numeric_34", "W32 L34"]);
 // what is missing is never invented
+const plain = m.buildPage(p("Sneaker Cloud Latte", "Sneakers", "Sneaker da donna con suola in gomma"), [v("38 EU")], brand, "DE").items[0];
+equal([g(plain, "fabric_type"), g(plain, "leather_type"), g(plain, "sole_material"), g(plain, "lining_description"), plain.attributes.bullet_point.some(b => /MATERIAL/.test(b.value))], ["Siehe Etikett", "Nicht angegeben", "Gummi", "Siehe Etikett", false], "what our text does not say, the page does not say either");
+equal(g(m.buildPage(p("Felpa Vital Nera", "Felpe", "Felpa in tessuto tecnico impermeabile"), [v("S")], brand, "IT").items[0], "fabric_type"), "Tessuto tecnico");
 equal(m.buildPage(jacket, [v("S")], kway, "IT").refused, [{sku: "MC2_X_S", reason: "origin_unknown"}]);
 equal(m.buildPage(knit, [v("S", {barcode: null})], brand, "IT").refused, [{sku: "MC2_X_S", reason: "no_barcode"}]);
 equal(m.buildPage(p("Pochette Smooth Nera", "Pochette", "Pochette unisex"), [v("Taglia Unica")], brand, "IT"), {refused: "measures_unknown"});

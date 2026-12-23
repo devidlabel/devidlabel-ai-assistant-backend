@@ -2,7 +2,7 @@ import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import type { AmazonBrand } from "./marketplace-amazon-brands.js";
 import type { AmazonMarket, OfferPrice } from "./marketplace-amazon-rules.js";
 import {
-  BLEND, COLOURS, COLOUR_TAIL, DETAILS, GENDER, ITALIAN_WORDS, KINDS, KIND_RULES, LOCALES, MAGNET, MATERIALS, PLAIN_FABRIC, PULL_ON, SHOP_COLOURS, SLIP_ON, TECHNICAL_FABRIC, TEXTS, ZIP,
+  BLEND, COLOURS, COLOUR_TAIL, DETAILS, GENDER, ITALIAN_WORDS, KINDS, KIND_RULES, LOCALES, MAGNET, MATERIALS, PLAIN_FABRIC, PULL_ON, SEE_LABEL, SHOP_COLOURS, SLIP_ON, TECHNICAL_FABRIC, TEXTS, ZIP,
   firstColour, isColourWord, say, type ColourName, type Gender, type Kind, type KindName, type Words,
 } from "./marketplace-amazon-page-words.js";
 
@@ -164,8 +164,12 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
 
   const gender = genderOf(product.gender, all), people = w(GENDER[gender]), model = modelName(product, brand, kind, market), colourName = w(COLOURS[colour].name);
   const composition = compositionOf(all), stated = materialsOf(all);
-  const materials = composition.length ? composition.slice(0, 3).map(c => c.material) : stated?.materials ?? [/COAT|BACKPACK|DUFFEL_BAG|WALLET/.test(type) ? TECHNICAL_FABRIC : PLAIN_FABRIC], main = materials[0];
-  const fabric = composition.length ? composition.map(c => `${c.percent}% ${w(c.material)}`).join(", ") : stated?.blend ? w(BLEND).replace("{x}", market === "DE" ? materials.map(w).join(", ") : materials.map(w).join(", ").toLowerCase()) : materials.map(w).join(", ");
+  // Clothes are of fabric whatever it is; shoes and bags may not be. "Technical" only when our text says so.
+  const unknown = composition.length === 0 && stated === null, technical = /tessuto tecnico|ripstop|softshell|gore-?tex|impermeabil|idrorepellent/i.test(all);
+  const materials = composition.length ? composition.slice(0, 3).map(c => c.material) : stated?.materials ?? [technical ? TECHNICAL_FABRIC : /SHOES|BOOT|SANDAL|HANDBAG|BACKPACK|DUFFEL_BAG|WALLET|KEYCHAIN/.test(type) ? SEE_LABEL : PLAIN_FABRIC], main = materials[0];
+  const fabric = composition.length ? composition.map(c => `${c.percent}% ${w(c.material)}`).join(", ") : stated?.blend ? w(BLEND).replace("{x}", market === "DE" ? materials.map(w).join(", ") : materials.map(w).join(", ").toLowerCase()) : unknown && !technical ? w(SEE_LABEL) : materials.map(w).join(", ");
+  /** What a part (lining, sole) is made of, if the text says so. */
+  const partOf = (stem: string): Words => materialIn(new RegExp(`${stem}\\w*\\s*:?\\s*([^.;\\n]{0,45})`, "i").exec(text)?.[1] ?? "") ?? SEE_LABEL;
   const measures = measuresOf(text), details = DETAILS.filter(d => (!d.types || d.types.test(type)) && d.test.test(all) && !d.not?.test(all)).map(d => w(d.text));
   const names = [...new Set(details)].slice(0, 6), fill = (words: Words, values: Record<string, string>) => w(words).replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
   const pack = Number(/\b([23456])[- ]?pack\b/i.exec(product.title)?.[1] ?? (/\btri-?pack\b/i.test(product.title) ? 3 : /\bbi-?pack\b/i.test(product.title) ? 2 : 1));
@@ -173,7 +177,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
 
   const bullets = [
     fill(TEXTS.intro, { brand: brand.name, kind: market === "DE" ? kindName : kindName.toLowerCase(), gender: people.toLowerCase() === "unisex" || market !== "DE" ? people.toLowerCase() : people, model: model ? ` ${model}` : "", colour: market === "DE" ? colourName : colourName.toLowerCase() }),
-    fill(composition.length ? TEXTS.made_of : TEXTS.material, { value: fabric }),
+    ...(unknown && !technical ? [] : [fill(composition.length ? TEXTS.made_of : TEXTS.material, { value: fabric })]),
     ...(names.length ? [fill(TEXTS.details, { value: names.join(", ") })] : []),
     ...(measures && !sized ? [fill(TEXTS.measures, { value: `${measures.join(" x ").replace(/\./g, ",")} cm` })] : []),
     w(!sized ? TEXTS.one_size : TEXTS.size),
@@ -214,18 +218,18 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   if (/SHOES|BOOT|SANDAL/.test(type)) {
     const leather = materials.find(m => /Pelle|Camoscio/.test(m[0]));
     Object.assign(common, {
-      inner: nested("material", [/fodera\s*:?\s*(?:in\s+)?(?:vera\s+)?pelle\b/i.test(all) ? ["Pelle", "Leder", "Cuir", "Piel"] : PLAIN_FABRIC]), sole_material: t(w(["Gomma", "Gummi", "Caoutchouc", "Goma"])),
+      inner: nested("material", [partOf("foder")]), sole_material: t(w(partOf("suol"))),
       leather_type: t(leather ? w(leather) : w(composition.length || stated ? ["Senza pelle", "Ohne Leder", "Sans cuir", "Sin piel"] : ["Non specificato", "Nicht angegeben", "Non précisé", "No especificado"])), lifestyle: t(w(TEXTS.casual)),
       strap_type: t(w(["Nessuno", "Ohne", "Sans", "Sin correa"])), toe_style: t(w(/punta affusolata/i.test(all) ? ["Punta affusolata", "Spitze Kappe", "Bout pointu", "Punta fina"] : ["Punta tonda", "Runde Kappe", "Bout rond", "Punta redonda"])),
       height_map: t(w(type === "BOOT" ? ["Alla caviglia", "Knöchelhoch", "Hauteur cheville", "Hasta el tobillo"] : ["Sotto la caviglia", "Unter dem Knöchel", "Sous la cheville", "Por debajo del tobillo"])),
-      shaft: [{ height: [{ value: w(["Alla caviglia", "Knöchelhoch", "Hauteur cheville", "Hasta el tobillo"]), language_tag: language }], marketplace_id: id }], lining_description: t(w(PLAIN_FABRIC)),
+      shaft: [{ height: [{ value: w(["Alla caviglia", "Knöchelhoch", "Hauteur cheville", "Hasta el tobillo"]), language_tag: language }], marketplace_id: id }], lining_description: t(w(partOf("foder"))),
     });
   }
   if (/HANDBAG|BACKPACK|DUFFEL_BAG|WALLET|KEYCHAIN/.test(type)) {
     if (!measures && type !== "KEYCHAIN") return { refused: "measures_unknown" };
     const [width, height, depth] = [measures?.[0] ?? 1, measures?.[1] ?? 1, measures?.[2] ?? 1], cm = (value: number) => ({ value, unit: "centimeters" }), shown = `${(measures ?? []).join(" x ").replace(/\./g, ",")} cm`;
     Object.assign(common, {
-      inner: nested("material", [PLAIN_FABRIC]), lining_description: t(w(PLAIN_FABRIC)), size: t(w(TEXTS.one)), number_of_compartments: v(1), number_of_pockets: v(/tasc/i.test(all) ? 2 : 1),
+      inner: nested("material", [partOf("foder")]), lining_description: t(w(partOf("foder"))), size: t(w(TEXTS.one)), number_of_compartments: v(1), number_of_pockets: v(/tasc/i.test(all) ? 2 : 1),
       strap_type: t(w(/tracolla/i.test(all) ? ["Tracolla", "Schulterriemen", "Bandoulière", "Bandolera"] : type === "BACKPACK" ? ["Spallacci", "Schultergurte", "Bretelles", "Tirantes"] : ["Manico", "Griff", "Poignée", "Asa"])),
       ...(type === "HANDBAG" ? { item_dimensions: [{ length: cm(width), width: cm(depth), height: cm(height), marketplace_id: id }], capacity: [{ value: Math.round(width * height * depth), unit: "cubic_centimeters", marketplace_id: id }], size_info: [{ display_name: t(shown), marketplace_id: id }] }
         : { item_depth_width_height: [{ depth: cm(depth), width: cm(width), height: cm(height), marketplace_id: id }], ...(type === "WALLET" ? { wallet_compartment_type: v(name === "card_holder" ? "credit_card" : "paper_money") } : { storage_volume: [{ value: Math.max(1, Math.round(width * height * depth / 1000)), unit: "liters", marketplace_id: id }] }) }),
