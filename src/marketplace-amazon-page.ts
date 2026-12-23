@@ -187,7 +187,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
 
   const common: Record<string, unknown> = {
     brand: t(brand.name), manufacturer: t(brand.name), model_name: t(model || kindName), model_number: t(styleCode(variants[0]?.sku ?? "")), part_number: t(styleCode(variants[0]?.sku ?? "")),
-    fabric_type: t(fabric), material: materials.map(m => ({ value: w(m), language_tag: language, marketplace_id: id })),
+    fabric_type: t(fabric), material: (/SHOES|BOOT|SANDAL|HANDBAG|BACKPACK|DUFFEL_BAG|WALLET/.test(type) ? [main] : materials).map(m => ({ value: w(m), language_tag: language, marketplace_id: id })), // shoes and bags take one
     bullet_point: bullets.map(value => ({ value, language_tag: language, marketplace_id: id })), product_description: t(description),
     generic_keyword: t(cut([kindName, people, colourName, w(main)].join(" ").toLowerCase(), 180)),
     target_gender: v(gender), department: t(people), age_range_description: t(w(TEXTS.adult)), special_size_type: t(w(TEXTS.standard)),
