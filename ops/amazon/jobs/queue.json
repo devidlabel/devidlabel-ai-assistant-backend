@@ -17608,6 +17608,42 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/pages-1223-z-es.json",
       "err_len": 700
+    },
+    {
+      "id": "2026-12-23-bare-it",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/create/pages-1223-bare-it.json",
+      "requirements": "LISTING",
+      "err_len": 900
+    },
+    {
+      "id": "2026-12-23-bare-de",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/create/pages-1223-bare-de.json",
+      "requirements": "LISTING",
+      "err_len": 900
+    },
+    {
+      "id": "2026-12-23-bare-fr",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/create/pages-1223-bare-fr.json",
+      "requirements": "LISTING",
+      "err_len": 900
+    },
+    {
+      "id": "2026-12-23-bare-es",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/create/pages-1223-bare-es.json",
+      "requirements": "LISTING",
+      "err_len": 900
     }
   ]
 }
