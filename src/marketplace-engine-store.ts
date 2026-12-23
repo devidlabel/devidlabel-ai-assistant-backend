@@ -47,6 +47,12 @@ export const ENGINE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS channel_orders (
      provider TEXT NOT NULL, order_id TEXT NOT NULL, market TEXT NOT NULL, status TEXT NOT NULL, created_at INTEGER, modified_at INTEGER, total REAL, country TEXT,
      units INTEGER, lines TEXT, first_seen INTEGER NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (provider, order_id))`,
+  `CREATE TABLE IF NOT EXISTS order_imports (
+     provider TEXT NOT NULL, order_id TEXT NOT NULL, state TEXT NOT NULL, attempts INTEGER NOT NULL, detail TEXT, shop_order_id TEXT, updated_at INTEGER NOT NULL,
+     PRIMARY KEY (provider, order_id))`,
+  `CREATE TABLE IF NOT EXISTS channel_writes (
+     id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, provider TEXT NOT NULL, market TEXT, order_id TEXT, action TEXT NOT NULL, status TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS spartoo_stock (variant_id TEXT PRIMARY KEY, product_id TEXT NOT NULL, qty INTEGER NOT NULL, sent_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS alerts (
      key TEXT PRIMARY KEY, kind TEXT NOT NULL, severity TEXT NOT NULL, title TEXT NOT NULL, detail TEXT, first_seen INTEGER NOT NULL,
      last_seen INTEGER NOT NULL, resolved_at INTEGER)`,
