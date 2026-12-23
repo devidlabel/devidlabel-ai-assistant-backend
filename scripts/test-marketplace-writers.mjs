@@ -213,6 +213,11 @@ await m.diagnoseAmazonOffers(db, flows({}), ddeps);
 equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_diagnosis").get().n, 2, "back on sale: forgotten");
 db.raw.exec("DELETE FROM amazon_diagnosis"); answerStatus = 429;
 equal(await m.diagnoseAmazonOffers(db, flows({}), ddeps), {read: 0, left: 2, failed: 0, stopped: "amazon_busy"});
+answerStatus = 200;
+for (let i = 0; i < 10; i++) await blocked("MANY" + i, 1, 5);
+let together = 0, most = 0; const pauses = [];
+const paced = {...ddeps, fetchImpl: strict(async (url, init) => { together++; most = Math.max(most, together); await new Promise(r => setImmediate(r)); together--; return issueFetch(url, init); }), sleep: async ms => { pauses.push(ms); }};
+equal([(await m.diagnoseAmazonOffers(db, flows({}), paced)).read, most, pauses], [12, 4, [1000, 1000, 1000]], "four at a time, at most four a second");
 
 // ======== Carrier address on the shipments of site orders ===============================================================================
 const shipment = (id, over = {}) => ({id: "gid://shopify/Fulfillment/" + id, status: "SUCCESS", createdAt: "2026-12-23T10:00:00Z", deliveredAt: null, trackingInfo: [{company: "brt", number: "179283134389745", url: "https://services.brt.it/it/tracking?CD=%5Btracking%5D"}], ...over});
