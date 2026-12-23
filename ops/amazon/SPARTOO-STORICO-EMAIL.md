@@ -43,3 +43,13 @@ Letto il 2026-12-23 in sola lettura, dal browser integrato di Davide gia' colleg
 3. Inviare `<sconto>` (price_discount) nel feed diretto: vantaggio immediato per i saldi.
 4. Parser ordini: gestire taglia unica con varianti colore (codice padre) e ordini con size_reference.
 5. Tracking: verificare modalita' corrieri/URL completo.
+
+## Risposta scritta di Alice Boste (Spartoo), 23/12/2026 ore 13:58 (thread "Ordine in ritardo - Devid Label")
+Risposta alla mail informativa di Davide (nessun dato cliente, nessun link/partner id):
+1. **Costi e validazione**: confermato 0 EUR e nessuna nuova validazione manuale dei prodotti, perche' le referenze restano esattamente le stesse; non lo considerano un cambio di integratore.
+2. **Disattivazione**: non necessaria; la sostituzione del feed avviene senza interrompere le vendite.
+3. **Procedura**: inviare in anticipo il NUOVO URL del feed (lo verificano loro); poi importazione diretta con un primo caricamento in modalita' sovrascrittura; circa 5 minuti; senza nuova validazione.
+4. **Web service (ordini, tracking, stock)**: documentazione nel back office e assistente virtuale; per i test propongono di partire con i primi ordini reali, con aggiornamenti manuali come ripiego temporaneo (chiedono se Davide e' d'accordo).
+5. **Saldi**: indicazioni nel back office; per la FRANCIA serve un campo aggiuntivo `sales` con valore 1 sui prodotti in saldo.
+6. **Corrieri**: la modalita' con URL di tracking completo NON e' attiva sul conto; chiede se c'e' un problema concreto, perche' dai loro controlli i link trasmessi oggi funzionano.
+Conseguenze per il piano: (a) prerequisito "conferma scritta" soddisfatto; (b) serve un URL pubblico per il nostro feed, con token nel percorso (secret nel Worker), da inviare ad Alice prima dello switch; (c) per la Francia aggiungere `sales=1` quando il prodotto e' scontato (da leggere nella documentazione del flusso prima di implementarlo: posizione del campo nel XML); (d) risposta di Davide su punti 4 e 6 ancora da dare.
