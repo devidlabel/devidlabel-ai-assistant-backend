@@ -127,6 +127,10 @@ equal(sentBodies.WORDS_S.color[0].value, "Bianco", "asked again in Amazon's word
 equal({...db.raw.prepare("SELECT state, asin FROM amazon_new_offers WHERE sku = 'TWIN_S'").get()}, {state: "ready", asin: "B0G2CPZCLS"}, "a page that exists goes to the step that opens offers");
 run = await round(db, "plan");
 equal([run.waiting, calls], [0, []], "each answer is kept");
+const bad = db.raw.prepare("SELECT v.product_id AS id FROM variants v WHERE v.sku = 'BAD_S'").get().id;
+db.raw.prepare("UPDATE products SET shop_updated_at = ? WHERE id = ?").run(new Date(NOW + 1000).toISOString().replace(/\.\d+/, ""), bad);
+equal([(await round(db, "plan")).waiting, calls], [1, ["check BAD_S"]], "a refused page is asked again when the shop changes the product");
+db.raw.prepare("UPDATE products SET shop_updated_at = '' WHERE id = ?").run(bad);
 run = await round(db, "on");
 equal(calls, ["check P-1", "check GOOD_S", "check GOOD_M", "create P-1", "create GOOD_S", "create GOOD_M", "check WORDS_S", "check WORDS_S", "create WORDS_S"], "checked again, then created, the parent first");
 equal([run.created, db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_writes WHERE kind = 'new_page' AND status = 'accepted'").get().n], [3, 3]);

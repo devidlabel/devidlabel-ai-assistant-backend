@@ -21,11 +21,14 @@ type Row = { market: AmazonMarket; sku: string; vendor: string | null; barcode: 
 type Json = Record<string, unknown>;
 const list = (v: unknown): Json[] => (Array.isArray(v) ? v.filter((x): x is Json => x !== null && typeof x === "object") : []);
 
-export function validEan13(value: string | null): boolean {
-  if (!/^\d{13}$/.test(value ?? "") || value!.endsWith("0000")) return false;
-  const sum = [...value!.slice(0, 12)].reduce((n, d, i) => n + Number(d) * (i % 2 ? 3 : 1), 0);
-  return (10 - (sum % 10)) % 10 === Number(value![12]);
+/** A valid barcode in its 13 digits, or null. American codes have 12: the same with a zero in front. */
+export function ean13(value: string | null): string | null {
+  const code = /^\d{12}$/.test((value ?? "").trim()) ? `0${value!.trim()}` : (value ?? "").trim();
+  if (!/^\d{13}$/.test(code) || code.endsWith("0000")) return null;
+  const sum = [...code.slice(0, 12)].reduce((n, d, i) => n + Number(d) * (i % 2 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === Number(code[12]) ? code : null;
 }
+export const validEan13 = (value: string | null): boolean => ean13(value) !== null;
 
 const words = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 /** A wrong barcode leads to somebody else's product: the brand of the page has to be recognisably the same. */
@@ -61,7 +64,7 @@ export async function pagesByEan(fetchImpl: typeof fetch, token: string, market:
     for (const item of list(body.items)) {
       const summary = list(item.summaries).find(s => s.marketplaceId === id), codes = list(list(item.identifiers).find(g => g.marketplaceId === id)?.identifiers);
       if (summary?.itemClassification === "VARIATION_PARENT") continue;
-      for (const c of codes) { const at = found.get(String(c.identifier)); if (at && !at.some(p => p.asin === item.asin)) at.push({ asin: String(item.asin), brand: String(summary?.brand ?? "") }); }
+      for (const c of codes) { const at = found.get(ean13(String(c.identifier)) ?? ""); if (at && !at.some(p => p.asin === item.asin)) at.push({ asin: String(item.asin), brand: String(summary?.brand ?? "") }); }
     }
     const next = (body.pagination as Json | undefined)?.nextToken;
     if (typeof next !== "string" || !next) return found;
@@ -80,13 +83,15 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
   const MISSING = "l.problem = 'missing' AND l.want_qty > 0";
   await db.prepare(`DELETE FROM amazon_new_offers WHERE NOT EXISTS (SELECT 1 FROM amazon_listings l WHERE l.market = amazon_new_offers.market AND l.sku = amazon_new_offers.sku AND ${MISSING})`).run();
   run.waiting = (await db.prepare(`SELECT COUNT(*) AS n FROM amazon_listings l WHERE ${MISSING}`).first<{ n: number }>())?.n ?? 0;
-  // What is already known is asked again after two weeks; what looked ready, after three days. Naming the four countries lets
+  // What is already known is asked again after two weeks; what looked ready, after three days; a product without a barcode,
+  // as soon as the shop changes it. Naming the four countries lets
   // the database use its key: without them every product would read the whole table.
   const due = (await db.prepare(
     `SELECT l.market, l.sku, l.vendor, (SELECT v.barcode FROM variants v WHERE v.sku = l.sku ORDER BY v.qty DESC LIMIT 1) AS barcode,
             (SELECT o.asin FROM amazon_listings o WHERE o.market IN ('IT', 'DE', 'FR', 'ES') AND o.sku = l.sku AND o.market <> l.market AND o.asin IS NOT NULL AND LOWER(o.status) = 'active' LIMIT 1) AS sibling
      FROM amazon_listings l LEFT JOIN amazon_new_offers n ON n.market = l.market AND n.sku = l.sku
-     WHERE ${MISSING} AND (n.checked_at IS NULL OR n.checked_at < ?1 OR (n.state = 'ready' AND n.checked_at < ?2)) ORDER BY n.checked_at IS NOT NULL, l.want_qty * l.want_price DESC, l.market, l.sku`,
+     WHERE ${MISSING} AND (n.checked_at IS NULL OR n.checked_at < ?1 OR (n.state = 'ready' AND n.checked_at < ?2)
+       OR (n.state = 'no_barcode' AND EXISTS (SELECT 1 FROM variants b WHERE b.sku = l.sku AND b.barcode <> '' AND b.changed_at > n.checked_at))) ORDER BY n.checked_at IS NOT NULL, l.want_qty * l.want_price DESC, l.market, l.sku`,
   ).bind(started - 14 * DAY, started - 3 * DAY).all<Row>()).results ?? [];
   run.left = due.length;
   const save = async (row: { market: string; sku: string }, state: NewOfferState, asin: string | null, reason: string | null) => {
@@ -102,10 +107,10 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
     const byEan = mine.filter(r => !r.sibling && !NOT_OPENED[market]?.test(r.vendor ?? "") && validEan13(r.barcode));
     for (let i = 0; i < byEan.length; i += EANS_PER_CALL) {
       if (deps.now() >= until) break;
-      const at = deps.now(), group = byEan.slice(i, i + EANS_PER_CALL), found = await pagesByEan(fetchImpl, await auth(), market, [...new Set(group.map(r => r.barcode as string))]);
+      const at = deps.now(), group = byEan.slice(i, i + EANS_PER_CALL), found = await pagesByEan(fetchImpl, await auth(), market, [...new Set(group.map(r => ean13(r.barcode) as string))]);
       if (!found) { run.stopped = "catalogue_not_readable"; break; }
       for (const r of group) {
-        const all = found.get(r.barcode as string) ?? [], own = all.filter(p => sameBrand(r.vendor ?? "", p.brand));
+        const all = found.get(ean13(r.barcode) as string) ?? [], own = all.filter(p => sameBrand(r.vendor ?? "", p.brand));
         pages.set(r.sku, own.length === 1 ? { asin: own[0].asin } : { state: own.length > 1 ? "several_pages" : all.length > 0 ? "other_brand" : "no_page" });
       }
       await deps.sleep(Math.max(0, 600 - (deps.now() - at))); // two searches a second are allowed

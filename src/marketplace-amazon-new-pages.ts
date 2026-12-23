@@ -98,15 +98,17 @@ export async function createNewPages(
      WHERE n.asin IS NULL AND n.state = 'no_page' AND NOT EXISTS (SELECT 1 FROM amazon_pages k WHERE k.market = n.market AND k.sku = n.sku AND k.checked_at > ?2)
      GROUP BY n.market, n.sku ON CONFLICT (market, sku) DO UPDATE SET state = excluded.state, detail = excluded.detail, checked_at = excluded.checked_at`,
   ).bind(started, started - 14 * DAY).run();
-  // In "on" a page already found correct is due at once; otherwise each answer is good for two weeks.
+  // In "on" a page already found correct is due at once; otherwise each answer is good for two weeks. A missing fact is
+  // looked for again every day, a refused page as soon as the shop changes the product.
   const due = (await db.prepare(
     `SELECT n.market, v.product_id, p.vendor, p.node, SUM(l.want_qty * l.want_price) AS value
      FROM amazon_new_offers n JOIN amazon_listings l ON l.market = n.market AND l.sku = n.sku JOIN variants v ON v.sku = n.sku JOIN products p ON p.id = v.product_id
        LEFT JOIN amazon_pages a ON a.market = n.market AND a.sku = n.sku
      WHERE l.problem = 'missing' AND l.want_qty > 0 AND (n.state = 'no_page' OR n.reason = 'ASIN_NOT_FOUND' OR (n.state = 'no_barcode' AND LOWER(p.vendor) = 'devid label'))
-       AND (a.checked_at IS NULL OR a.checked_at < ?1 OR (a.state = 'valid' AND ?2 = 'on'))
+       AND (a.checked_at IS NULL OR a.checked_at < ?1 OR (a.state = 'valid' AND ?2 = 'on') OR (a.state = 'missing_fact' AND a.checked_at < ?3)
+         OR (a.state = 'refused' AND p.shop_updated_at > strftime('%Y-%m-%dT%H:%M:%SZ', a.checked_at / 1000, 'unixepoch')))
      GROUP BY n.market, v.product_id ORDER BY value DESC`,
-  ).bind(started - 14 * DAY, mode).all<Work>()).results ?? [];
+  ).bind(started - 14 * DAY, mode, started - DAY).all<Work>()).results ?? [];
   const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && brandOf(w.vendor));
   run.waiting = open.length;
   if (open.length === 0) return run;

@@ -309,6 +309,7 @@ equal(m.businessInvoiceAlerts([{order_id: "1", market: "IT", name: "#96995", tot
 // ======== Amazon: products without an offer ==============================================================================================
 equal([["MC2 Saint Barth", "MC2 SAINT BARTH"], ["Distretto 12", "DISTRETTO12"], ["Puraai", "Pùraai"], ["Colmar Originals", "Colmar"], ["Roy Roger's Workwear", "Roy Roger's"], ["Polo Ralph Lauren", "Ralph Lauren"], ["Marcelo Burlon - County Of Milan", "County of Milan"], ["K-Way", "K-WAY France"], ["Mou", "MOU"], ["G-Star", "G-STAR RAW"],
   ["Bob", "Bobux"], ["Red Sox", "Sprayground"], ["Mou", "Mountain Peak"], ["Replay", ""], ["Hunter", "Hunt"]].map(([a, b]) => m.sameBrand(a, b)), [...Array(10).fill(true), ...Array(5).fill(false)]);
+equal(["090625468521", "792179835759", "8056326402518", " 8056326402518 "].map(m.ean13), ["0090625468521", "0792179835759", "8056326402518", "8056326402518"], "American codes are the same with a zero in front");
 equal(["8056326402518", "8056326402517", "7427277370000", "805632640251", null].map(m.validEan13), [true, false, false, false, false], "a code ending in zeros is a placeholder");
 db = await newDb();
 const missing = async (market, sku, vendor, barcode, qty = 1, price = "100.00") => {
@@ -342,6 +343,9 @@ equal(Object.fromEntries(db.raw.prepare("SELECT sku, state, asin FROM amazon_new
 check(seen.every(c => c[0] === "GET") && seen.filter(c => c[1].includes("/catalog/")).length === 1, "one search for all the barcodes of a country");
 seen.length = 0;
 equal([(await m.openNewOffers(db, flows({}), ndeps)).checked, seen.length], [0, 0], "known for two weeks");
+db.raw.prepare("UPDATE variants SET barcode = '090625468521', changed_at = ? WHERE sku = 'BARE'").run(NOW + 1);
+equal([(await m.openNewOffers(db, flows({}), ndeps)).checked, db.raw.prepare("SELECT state FROM amazon_new_offers WHERE sku = 'BARE'").get().state], [1, "no_page"], "asked at once when the shop gets a barcode, American ones too");
+seen.length = 0;
 opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "CANARY"}, [], {"amazon:ES:catalog": ["SIB"]}), ndeps);
 equal([opened.sent, opened.would_open, seen.map(c => [c[0], c[2].mode ?? "live"])], [1, 1, [["PUT", "VALIDATION_PREVIEW"], ["PUT", "live"]]], "Amazon checks it first, then it is sent");
 equal(seen[1][3], {productType: "PRODUCT", requirements: "LISTING_OFFER_ONLY", attributes: {merchant_suggested_asin: [{value: "B0SIBLING1", marketplace_id: "A1RKKUPIHCS9HS"}], condition_type: [{value: "new_new", marketplace_id: "A1RKKUPIHCS9HS"}],
