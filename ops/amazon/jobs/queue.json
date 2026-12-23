@@ -17327,6 +17327,15 @@
         "DL_CARPENTER_ESS1081_MILITARY_48",
         "MC2_ALI0002_02226I"
       ]
+    },
+    {
+      "id": "2026-12-23-it-pages-preview1",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-it.json",
+      "err_len": 300
     }
   ]
 }
