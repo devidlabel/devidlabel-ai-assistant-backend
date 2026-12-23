@@ -152,6 +152,18 @@ const diff = f.compareSpartooFeeds(parsedBuilt, changed);
 equal([diff.both, diff.only_ours.sample, diff.only_reference.sample, diff.references_identical, diff.size_references_identical], [2, ["4"], ["77"], false, false]);
 equal(Object.fromEntries(Object.entries(diff.mismatches).map(([k, v]) => [k, v.count])), {style: 1, size_quantity: 1, size_references: 1});
 check(f.compareSpartooFeeds(parsedBuilt, new Map()).only_ours.count === 3, "empty reference feed");
+equal(diff.mismatches.style.examples, ["10426189119829: ours=10498 | reference=9999"], "mismatches carry ours-vs-reference values");
+equal(diff.mismatches.size_quantity.examples.length, 1);
+equal(same.discounted, {ours: 3, reference: 3}, "promotional products are counted on both sides");
+{
+  const noDiscount = f.parsedFromItems(built.items);
+  for (const p of noDiscount.values()) p.discountIt = "";
+  const d = f.compareSpartooFeeds(parsedBuilt, noDiscount);
+  equal([d.discounted, d.mismatches.price_discount.count, d.mismatches.price_discount.examples[0].endsWith("reference=none")], [{ours: 3, reference: 0}, 3, true], "a reference without promotions shows as none");
+  const many = new Map(); for (let i = 0; i < 20; i++) many.set(String(100 + i), {...parsedBuilt.get("2"), reference: String(100 + i), priceIt: "1.00"});
+  const manyRef = new Map(); for (const [k, v] of many) manyRef.set(k, {...v, priceIt: "2.00"});
+  equal(f.compareSpartooFeeds(many, manyRef).mismatches.price_list.examples.length, 6, "examples are capped");
+}
 
 // ---- a real feed is far bigger than a web-service reply ----------------------------
 const bigProducts = Array.from({length: 1500}, (_, i) => product({

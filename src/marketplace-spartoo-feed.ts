@@ -40,7 +40,7 @@ export type FeedOptions = {
   /** reference_partenaire -> Spartoo category code, taken from the Channable feed until our own table exists. */
   styleByReference?: ReadonlyMap<string, string>;
 };
-export type IssueSummary = { count: number; sample: string[] };
+export type IssueSummary = { count: number; sample: string[]; examples?: string[] };
 export type FeedBuild = {
   items: FeedItem[];
   excluded: Record<string, number>;
@@ -162,10 +162,12 @@ export function mapShopifyNode(node: ShopifyFeedNode): SourceProduct {
 }
 
 
-function addIssue(issues: Record<string, IssueSummary>, name: string, reference: string) {
+function addIssue(issues: Record<string, IssueSummary>, name: string, reference: string, values?: [string, string]) {
   const entry = issues[name] ?? (issues[name] = { count: 0, sample: [] });
   entry.count++;
   if (entry.sample.length < 8) entry.sample.push(reference);
+  // Catalogue values only (prices, names, sizes): a few "ours vs reference" pairs make a mismatch diagnosable.
+  if (values && (entry.examples ??= []).length < 6) entry.examples.push(`${reference}: ours=${values[0].slice(0, 60)} | reference=${values[1].slice(0, 60)}`);
 }
 
 export function buildSpartooFeed(products: readonly SourceProduct[], options: FeedOptions = {}): FeedBuild {
@@ -302,6 +304,8 @@ export type FeedComparison = {
   only_ours: IssueSummary; only_reference: IssueSummary;
   references_identical: boolean; size_references_identical: boolean;
   mismatches: Record<string, IssueSummary>;
+  /** Products carrying a promotional price on each side. */
+  discounted: { ours: number; reference: number };
 };
 
 const sameNum = (a: string, b: string) => a === b || (a !== "" && b !== "" && Number(a) === Number(b));
@@ -340,27 +344,30 @@ export function compareSpartooFeeds(ours: ReadonlyMap<string, ParsedProduct>, re
   const onlyOurs: string[] = [], onlyRef: string[] = [];
   const mismatches: Record<string, IssueSummary> = {};
   let both = 0, sizeRefsIdentical = true;
-  const miss = (field: string, ref: string) => addIssue(mismatches, field, ref);
+  const miss = (field: string, ref: string, values?: [string, string]) => addIssue(mismatches, field, ref, values);
+  let discountedOurs = 0, discountedRef = 0;
   for (const [ref, mine] of ours) {
     const theirs = reference.get(ref);
     if (!theirs) { onlyOurs.push(ref); continue; }
     both++;
-    if (mine.sex !== theirs.sex) miss("sex", ref);
-    if (mine.style !== theirs.style) miss("style", ref);
-    if (mine.colorId !== theirs.colorId) miss("color_id", ref);
-    if (mine.name !== theirs.name) miss("name", ref);
-    if (mine.manufacturer !== theirs.manufacturer) miss("manufacturer", ref);
-    if (!sameNum(mine.priceIt, theirs.priceIt)) miss("price_list", ref);
-    if (!sameNum(mine.discountIt, theirs.discountIt)) miss("price_discount", ref);
-    if (mine.photos !== theirs.photos) miss("photo_count", ref);
+    if (mine.discountIt !== "") discountedOurs++;
+    if (theirs.discountIt !== "") discountedRef++;
+    if (mine.sex !== theirs.sex) miss("sex", ref, [String(mine.sex), String(theirs.sex)]);
+    if (mine.style !== theirs.style) miss("style", ref, [String(mine.style), String(theirs.style)]);
+    if (mine.colorId !== theirs.colorId) miss("color_id", ref, [String(mine.colorId), String(theirs.colorId)]);
+    if (mine.name !== theirs.name) miss("name", ref, [String(mine.name), String(theirs.name)]);
+    if (mine.manufacturer !== theirs.manufacturer) miss("manufacturer", ref, [mine.manufacturer, theirs.manufacturer]);
+    if (!sameNum(mine.priceIt, theirs.priceIt)) miss("price_list", ref, [mine.priceIt, theirs.priceIt]);
+    if (!sameNum(mine.discountIt, theirs.discountIt)) miss("price_discount", ref, [mine.discountIt || "none", theirs.discountIt || "none"]);
+    if (mine.photos !== theirs.photos) miss("photo_count", ref, [String(mine.photos), String(theirs.photos)]);
     const mineSizes = new Map(mine.sizes.map(s => [s.reference, s])), theirSizes = new Map(theirs.sizes.map(s => [s.reference, s]));
     const sameRefs = mineSizes.size === theirSizes.size && [...mineSizes.keys()].every(k => theirSizes.has(k));
     if (!sameRefs) { miss("size_references", ref); sizeRefsIdentical = false; }
     else for (const [k, s] of mineSizes) {
       const t = theirSizes.get(k)!;
-      if (s.name !== t.name) miss("size_name", ref);
-      if (!sameNum(s.quantity, t.quantity)) miss("size_quantity", ref);
-      if (s.ean !== t.ean) miss("size_ean", ref);
+      if (s.name !== t.name) miss("size_name", ref, [s.name, t.name]);
+      if (!sameNum(s.quantity, t.quantity)) miss("size_quantity", ref, [s.quantity, t.quantity]);
+      if (s.ean !== t.ean) miss("size_ean", ref, [s.ean, t.ean]);
     }
   }
   for (const ref of reference.keys()) if (!ours.has(ref)) onlyRef.push(ref);
@@ -370,6 +377,6 @@ export function compareSpartooFeeds(ours: ReadonlyMap<string, ParsedProduct>, re
     only_ours: summary(onlyOurs), only_reference: summary(onlyRef),
     references_identical: onlyOurs.length === 0 && onlyRef.length === 0,
     size_references_identical: sizeRefsIdentical && onlyOurs.length === 0 && onlyRef.length === 0,
-    mismatches,
+    mismatches, discounted: { ours: discountedOurs, reference: discountedRef },
   };
 }
