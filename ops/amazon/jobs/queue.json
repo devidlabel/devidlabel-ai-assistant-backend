@@ -17491,6 +17491,87 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/create/pages-1223-x-fr-conflict.json",
       "err_len": 1500
+    },
+    {
+      "id": "2026-12-23-y-it-a",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-it-a.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-it-b",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-it-b.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-de-a",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-de-a.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-de-b",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-de-b.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-fr-a",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-fr-a.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-fr-b",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-fr-b.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-es-a",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-es-a.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-es-b",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-es-b.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-23-y-de-words",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/create/pages-1223-y-de-words.json",
+      "err_len": 900
     }
   ]
 }
