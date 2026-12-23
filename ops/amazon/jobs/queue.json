@@ -17176,6 +17176,11 @@
       "id": "2026-12-23-get-spartoo-feed-compare-r5",
       "kind": "get",
       "path": "/internal/marketplace/spartoo-feed?limit=300&after=eyJsYXN0X2lkIjoxMTU3NjczNTMzNDc0MSwibGFzdF92YWx1ZSI6MTE1NzY3MzUzMzQ3NDF9&compare=1"
+    },
+    {
+      "id": "2026-12-23-get-spartoo-feed-compare-r6",
+      "kind": "get",
+      "path": "/internal/marketplace/spartoo-feed?limit=300&after=eyJsYXN0X2lkIjoxMTcwODEyOTM0NTg3NywibGFzdF92YWx1ZSI6MTE3MDgxMjkzNDU4Nzd9&compare=1"
     }
   ]
 }
