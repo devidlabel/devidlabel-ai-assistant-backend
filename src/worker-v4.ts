@@ -2,7 +2,7 @@ import { handleAmazonReadonlyRequest } from "./amazon-readonly-handler";
 import { MareMarketplaceOrderJournal } from "./marketplace-order-journal";
 import { MareMarketplaceShadow, handleMarketplaceShadowStatus, readMarketplaceShadowStatus, scheduleMarketplaceShadow } from "./marketplace-shadow";
 import { handleMarketplaceCutoverRequest } from "./marketplace-cutover-routes";
-import { readSpartooFeedProducts } from "./marketplace-spartoo-feed-shopify";
+import { readSpartooBulkProducts, readSpartooBulkStatus, readSpartooFeedProducts, startSpartooBulk } from "./marketplace-spartoo-feed-shopify";
 import { handlePaidMediaSnapshotRequest, schedulePaidMediaSnapshot } from "./paid-media-snapshot";
 import { handleDailyReportRequest, scheduleDailyReport } from "./daily-report-snapshot";
 import workerV3, { MarePlanCoordinator } from "./worker-v3";
@@ -67,7 +67,7 @@ export default {
     const shadowStatus = await handleMarketplaceShadowStatus(request, env as any);
     if (shadowStatus) return shadowStatus;
 
-    const cutoverResponse = await handleMarketplaceCutoverRequest(request, env as any, { readShadowStatus: readMarketplaceShadowStatus as any, readFeedProducts: readSpartooFeedProducts as any });
+    const cutoverResponse = await handleMarketplaceCutoverRequest(request, env as any, { readShadowStatus: readMarketplaceShadowStatus as any, readFeedProducts: readSpartooFeedProducts as any, bulk: { start: startSpartooBulk as any, status: readSpartooBulkStatus as any, read: readSpartooBulkProducts as any } });
     if (cutoverResponse) return cutoverResponse;
 
     const klaviyoCrmResponse = await handleMareKlaviyoCrmMcpRequest(request, env as any);

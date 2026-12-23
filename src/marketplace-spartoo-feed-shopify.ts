@@ -1,5 +1,6 @@
 import { shopifyGraphQL } from "./index.js";
 import { isThrottledError, mapShopifyNode, withThrottleRetry, type ShopifyFeedNode, type SourceProduct } from "./marketplace-spartoo-feed.js";
+import { SPARTOO_BULK_INNER_QUERY, assembleBulkProducts, isTrustedBulkResultUrl } from "./marketplace-spartoo-feed-bulk.js";
 
 /**
  * Read-only Shopify reader for the Spartoo feed generator: active products that have stock, with the
@@ -58,4 +59,48 @@ export async function readSpartooFeedProducts(env: unknown, options: ReadOptions
     if (hasNext && (!after || after === previous)) throw new Error("spartoo_feed_cursor_invalid");
   }
   return { products, pages, truncated: hasNext, nextCursor: hasNext ? after : null };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Bulk Operation reader (whole catalogue, no query-cost limits). A bulk QUERY operation only exports data.
+// ---------------------------------------------------------------------------------------------
+const BULK_START = `mutation SpartooFeedBulk($query: String!) {
+  bulkOperationRunQuery(query: $query) { bulkOperation { id status } userErrors { field message } }
+}`;
+const BULK_STATUS = `query SpartooFeedBulkStatus {
+  currentBulkOperation(type: QUERY) { id status errorCode createdAt completedAt objectCount fileSize url }
+}`;
+
+export type SpartooBulkStatus = {
+  id: string; status: string; errorCode: string | null; createdAt: string | null; completedAt: string | null;
+  objectCount: string | null; fileSize: string | null; url: string | null;
+} | null;
+
+export async function startSpartooBulk(env: unknown): Promise<{ id: string | null; status: string | null }> {
+  const data = await shopifyGraphQL<{ bulkOperationRunQuery: { bulkOperation: { id: string; status: string } | null; userErrors: Array<{ message?: string }> } }>(
+    env as never, BULK_START, { query: SPARTOO_BULK_INNER_QUERY });
+  const result = data.bulkOperationRunQuery;
+  if (result.userErrors?.length) {
+    const detail = result.userErrors.map(e => e.message ?? "error").join(" | ").replace(/[^A-Za-z0-9 _=;:.,'()\[\]-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
+    throw Object.assign(new Error("spartoo_feed_bulk_start_rejected"), { detail });
+  }
+  return { id: result.bulkOperation?.id ?? null, status: result.bulkOperation?.status ?? null };
+}
+
+export async function readSpartooBulkStatus(env: unknown): Promise<SpartooBulkStatus> {
+  const data = await shopifyGraphQL<{ currentBulkOperation: SpartooBulkStatus }>(env as never, BULK_STATUS, {});
+  return data.currentBulkOperation ?? null;
+}
+
+export async function readSpartooBulkProducts(env: unknown, fetchImpl: typeof fetch): Promise<{ products: SourceProduct[]; bulk: Omit<NonNullable<SpartooBulkStatus>, "url">; assembly: { lines: number; orphans: number; variantsTruncatedProducts: number } }> {
+  const status = await readSpartooBulkStatus(env);
+  if (!status) throw new Error("spartoo_feed_bulk_not_started");
+  if (status.status !== "COMPLETED") throw new Error("spartoo_feed_bulk_" + (status.status === "RUNNING" || status.status === "CREATED" ? "running" : "not_completed"));
+  if (!isTrustedBulkResultUrl(status.url)) throw new Error(status.url ? "spartoo_feed_bulk_url_untrusted" : "spartoo_feed_bulk_empty");
+  const response = await fetchImpl(status.url);
+  if (!response.ok) throw new Error("spartoo_feed_bulk_download_" + response.status);
+  const text = await response.text();
+  const assembly = assembleBulkProducts(text);
+  const { url: _url, ...bulk } = status;
+  return { products: assembly.nodes.map(mapShopifyNode), bulk, assembly: { lines: assembly.lines, orphans: assembly.orphans, variantsTruncatedProducts: assembly.variantsTruncatedProducts } };
 }

@@ -9,6 +9,7 @@ const bundle = async entry => {
 };
 const f = await bundle("src/marketplace-spartoo-feed.ts");
 const routes = await bundle("src/marketplace-cutover-routes.ts");
+const bulkMod = await bundle("src/marketplace-spartoo-feed-bulk.ts");
 
 let checks = 0;
 const equal = (actual, expected, message) => {assert.deepEqual(actual, expected, message); checks++;};
@@ -231,6 +232,58 @@ const partialLater = await (await call("/internal/marketplace/spartoo-feed?compa
   readFeedProducts: async () => ({products: [product()], pages: 1, truncated: true, nextCursor: "def"}),
 })).json();
 equal([partialLater.comparison_scope.product_id_min, partialLater.comparison_scope.product_id_max, partialLater.comparison_scope.reference_products_in_range], [10426189119829, 10426189119829, 1], "with a cursor the range starts at the first product read");
+
+// ---- bulk operation reader -------------------------------------------------------------
+{
+  const P = n => `gid://shopify/Product/${n}`, V = n => `gid://shopify/ProductVariant/${n}`, M = n => `gid://shopify/MediaImage/${n}`;
+  const lines = [
+    {id: P(1), title: "Pantalone", vendor: "K-Way", productType: "Pantaloni", descriptionHtml: "<p>Ciao</p>", psc1: {value: "Uomo"}, psc2: {value: "Pantaloni"}, model: {value: "PANT"}, mcolor: null, color: null, season: null, trFr: [{key: "body_html", value: "<p>Salut</p>"}], trDe: [], trEs: []},
+    {id: V(10), title: "M", barcode: "8051781930859", price: "100.00", compareAtPrice: "150.00", inventoryQuantity: 3, __parentId: P(1)},
+    {id: P(2), title: "Cappello", vendor: "Goorin Bros.", productType: "Cappelli e berretti", descriptionHtml: "", psc1: null, psc2: null, model: null, mcolor: null, color: null, season: null, trFr: [], trDe: [], trEs: []},
+    {id: M(100), image: {url: "https://img.test/a.jpg"}, __parentId: P(1)},
+    {id: V(11), title: "L", barcode: "8051781930866", price: "100.00", compareAtPrice: null, inventoryQuantity: 0, __parentId: P(1)},
+    {id: V(20), title: "Unique", barcode: "8030859218792", price: "20.00", compareAtPrice: null, inventoryQuantity: 2, __parentId: P(2)},
+    {id: M(101), image: {url: "https://img.test/b.jpg"}, __parentId: P(1)},
+    {id: V(99), title: "X", barcode: null, price: "1", compareAtPrice: null, inventoryQuantity: 1, __parentId: P(404)},
+  ];
+  const jsonl = lines.map(l => JSON.stringify(l)).join("\n") + "\n";
+  const asm = bulkMod.assembleBulkProducts(jsonl);
+  equal([asm.nodes.length, asm.lines, asm.orphans, asm.variantsTruncatedProducts], [2, 8, 1, 0], "products rebuilt, children of an unknown parent counted as one orphan group");
+  equal([asm.nodes[0].variants.nodes.map(v => v.title), asm.nodes[0].media.nodes.map(m => m.image.url), asm.nodes[1].media.nodes.length], [["M", "L"], ["https://img.test/a.jpg", "https://img.test/b.jpg"], 0], "children are grouped by parent in file order");
+  const mapped = f.mapShopifyNode(asm.nodes[0]);
+  equal([mapped.id, mapped.translations.fr, mapped.images.length, mapped.variants.length, mapped.variantsTruncated], [P(1), "<p>Salut</p>", 2, 2, false]);
+  const feedFromBulk = f.buildSpartooFeed(asm.nodes.map(f.mapShopifyNode));
+  equal([feedFromBulk.items.map(i => i.reference), feedFromBulk.items[0].sizes.map(sz => sz.reference)], [["1", "2"].map(String), ["10"]], "a bulk-read catalogue goes through the same generator (variant without stock excluded)");
+  for (const bad of ["{not json}", "[1]", "null"]) assert.throws(() => bulkMod.assembleBulkProducts(bad), /spartoo_feed_bulk_invalid/), checks++;
+  equal(bulkMod.assembleBulkProducts("\n\n").nodes, [], "empty file");
+  check(bulkMod.SPARTOO_BULK_INNER_QUERY.includes("inventory_total:>0") && !/\bfirst:/.test(bulkMod.SPARTOO_BULK_INNER_QUERY), "bulk query has the same filter and no page arguments");
+  for (const ok of ["https://storage.googleapis.com/shopify-tiers-assets/x.jsonl?GoogleAccessId=1", "https://bulk.shopifycloud.com/x"]) check(bulkMod.isTrustedBulkResultUrl(ok), ok);
+  for (const bad of ["http://storage.googleapis.com/x", "https://evil.example/x", "https://storage.googleapis.com.evil.example/x", "javascript:alert(1)", "", null, 5]) check(!bulkMod.isTrustedBulkResultUrl(bad), String(bad));
+
+  const bulkDeps = {
+    start: async () => ({id: "gid://shopify/BulkOperation/1", status: "CREATED"}),
+    status: async () => ({id: "gid://shopify/BulkOperation/1", status: "COMPLETED", objectCount: "10"}),
+    read: async () => ({products: [product()], bulk: {id: "gid://shopify/BulkOperation/1", status: "COMPLETED"}, assembly: {lines: 3, orphans: 0, variantsTruncatedProducts: 0}}),
+  };
+  const started = await (await call("/internal/marketplace/spartoo-feed?bulk=start", env, {bulk: bulkDeps})).json();
+  equal([started.ok, started.bulk_operation_started, started.operation.status, started.provider_writes], [true, true, "CREATED", 0]);
+  clock += 25_000;
+  const statusBody = await (await call("/internal/marketplace/spartoo-feed?bulk=status", env, {bulk: bulkDeps})).json();
+  equal(statusBody.bulk_status.status, "COMPLETED");
+  clock += 25_000;
+  const bulkRead = await (await call("/internal/marketplace/spartoo-feed?bulk=read&compare=1", withSecret, {bulk: bulkDeps})).json();
+  equal([bulkRead.ok, bulkRead.truncated, bulkRead.bulk.status, bulkRead.bulk.lines, bulkRead.feed.products, bulkRead.comparison.only_ours.count, bulkRead.comparison.only_reference.count], [true, false, "COMPLETED", 3, 1, 0, 1], "a complete bulk read compares the whole catalogue against the reference");
+  clock += 25_000;
+  equal((await call("/internal/marketplace/spartoo-feed?bulk=nope", env, {bulk: bulkDeps})).status, 400);
+  equal((await call("/internal/marketplace/spartoo-feed?bulk=read", env, {bulk: undefined})).status, 503);
+  const running = await call("/internal/marketplace/spartoo-feed?bulk=read", env, {bulk: {...bulkDeps, read: async () => {throw new Error("spartoo_feed_bulk_running");}}});
+  equal([running.status, (await running.json()).error], [502, "spartoo_feed_bulk_running"]);
+  clock += 25_000;
+  const rejected = await call("/internal/marketplace/spartoo-feed?bulk=start", env, {bulk: {...bulkDeps, start: async () => {throw Object.assign(new Error("spartoo_feed_bulk_start_rejected"), {detail: "A bulk operation is already in progress"});}}});
+  const rejectedBody = await rejected.json();
+  equal([rejected.status, rejectedBody.error, rejectedBody.error_detail], [502, "spartoo_feed_bulk_start_rejected", "A bulk operation is already in progress"]);
+  clock += 25_000;
+}
 
 // ---- throttle retry and id range ------------------------------------------------
 {
