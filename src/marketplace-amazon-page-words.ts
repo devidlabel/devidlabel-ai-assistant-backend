@@ -153,6 +153,8 @@ export const MATERIALS: ReadonlyArray<readonly [RegExp, Words]> = [
   [/velluto|corduroy/i, ["Velluto", "Cord", "Velours", "Pana"]], [/denim/i, ["Denim", "Denim", "Denim", "Denim"]], [/pile|fleece/i, ["Pile", "Fleece", "Polaire", "Forro polar"]], [/gomma|rubber/i, ["Gomma", "Gummi", "Caoutchouc", "Goma"]],
   [/metallic|lurex/i, ["Fibra metallizzata", "Metallfaser", "Fibre métallisée", "Fibra metalizada"]], [/canapa/i, ["Canapa", "Hanf", "Chanvre", "Cáñamo"]], [/cupro/i, ["Cupro", "Cupro", "Cupro", "Cupro"]], [/acetato/i, ["Acetato", "Acetat", "Acétate", "Acetato"]],
 ];
+/** When our own text does not say what it is made of, the page says so too. */
+export const SEE_LABEL: Words = ["Vedi etichetta", "Siehe Etikett", "Voir l'étiquette", "Ver etiqueta"];
 export const PLAIN_FABRIC: Words = ["Tessuto", "Textil", "Textile", "Textil"], TECHNICAL_FABRIC: Words = ["Tessuto tecnico", "Funktionsstoff", "Tissu technique", "Tejido técnico"];
 
 /** "Misto lana" and nothing more: a blend of which only this part is known. */
