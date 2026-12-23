@@ -1,0 +1,1 @@
+{"job":{"id":"2026-12-23-x-de-as3","kind":"put","mode":"PREVIEW","marketplace":"DE","requirements":"LISTING","spec":"ops/amazon/create/pages-1223-x-de-as3.json","err_len":1500},"finished_at":"2026-12-23T18:45:52.208Z","seconds":3,"sum":{"VALID:ok":1},"res":[{"sku":"PEU_PED545801190986808_808_42","http":200,"st":"VALID","e":[],"w":["90000900:[\"neck\"]"]}]}
