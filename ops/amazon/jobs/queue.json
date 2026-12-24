@@ -18412,6 +18412,30 @@
         "P-11576715805013",
         "MC2_HER0024_00177M_L"
       ]
+    },
+    {
+      "id": "2026-12-24-de-foto-principale-invio-2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-DE-2.json",
+      "err_len": 260
+    },
+    {
+      "id": "2026-12-24-fr-foto-principale-invio-2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-FR-2.json",
+      "err_len": 260
+    },
+    {
+      "id": "2026-12-24-es-foto-principale-invio-2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-ES-2.json",
+      "err_len": 260
     }
   ]
 }

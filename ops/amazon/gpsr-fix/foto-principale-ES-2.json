@@ -1,0 +1,95 @@
+{
+ "nota": "Il capo da solo su fondo bianco.",
+ "items": [
+  {
+   "sku": "P-11576715805013",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-1.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-1.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-1.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-1.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-1.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}
