@@ -18794,6 +18794,44 @@
       "marketplace": "FR",
       "spec": "ops/amazon/gpsr-fix/prova-offerta-con-FR.json",
       "err_len": 500
+    },
+    {
+      "id": "2026-12-24-it-distretto-lettura",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "D12_F6DPA1747T0607DD00002202",
+        "D12_F6UPA1678T0607DD32002003",
+        "D12_F6UPA1548T0646DD32002705"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-distretto-lettura",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "D12_F6DPA1747T0607DD00002202",
+        "D12_F6UPA1678T0607DD32002003",
+        "D12_F6DPA1747T0607DD00002203"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-distretto-lettura",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "D12_F6DPA1747T0607DD00002202",
+        "D12_F6UPA1678T0607DD32002003"
+      ]
+    },
+    {
+      "id": "2026-12-24-de-distretto-lettura",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "D12_F6DPA1747T0607DD00002202",
+        "D12_F6UPA1678T0607DD32002003"
+      ]
     }
   ]
 }
