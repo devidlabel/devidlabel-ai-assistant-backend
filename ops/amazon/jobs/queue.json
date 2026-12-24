@@ -18740,6 +18740,60 @@
         "COL_20000011_2JY_624_42",
         "COL_12000053R_4ZP_68_50"
       ]
+    },
+    {
+      "id": "2026-12-24-de-prova-offerta-senza",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/prova-offerta-senza-DE.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-de-prova-offerta-con",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/prova-offerta-con-DE.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-es-prova-offerta-senza",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/prova-offerta-senza-ES.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-es-prova-offerta-con",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/prova-offerta-con-ES.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-fr-prova-offerta-senza",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/prova-offerta-senza-FR.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-fr-prova-offerta-con",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/prova-offerta-con-FR.json",
+      "err_len": 500
     }
   ]
 }
