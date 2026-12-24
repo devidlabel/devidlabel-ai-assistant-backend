@@ -1,0 +1,53 @@
+{
+ "nota": "Grace & Mila: lettura completa del conflitto di taglia (0=S, 1=M, 2=L; la pagina dice 3XS, XXS, XS).",
+ "items": [
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "apparel_size": [
+     {
+      "size": "s",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "apparel_size": [
+     {
+      "size": "l",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_PEA0001_00446I_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "apparel_size": [
+     {
+      "size": "l",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

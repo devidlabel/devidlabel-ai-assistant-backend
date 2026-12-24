@@ -1,0 +1,21 @@
+{
+ "nota": "K-Way Jacko AL7 XL: la pagina italiana dice L (in DE/FR/ES dice XL, giusto) e nella nostra scheda italiana la taglia manca. La mando.",
+ "items": [
+  {
+   "sku": "KWAY_K8133DW_AL7_XL",
+   "productType": "COAT",
+   "attributes": {
+    "apparel_size": [
+     {
+      "size": "x_l",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

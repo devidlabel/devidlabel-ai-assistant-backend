@@ -1,0 +1,53 @@
+{
+ "nota": "Ralph Lauren 714844759: le pagine italiane dicono M-L, XXL-3XL e XL-XXL per le nostre XL, S e S. Prova con la taglia giusta.",
+ "items": [
+  {
+   "sku": "RLU_714844759001_BLACK_XL",
+   "productType": "SHIRT",
+   "attributes": {
+    "shirt_size": [
+     {
+      "size": "x_l",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RLU_714844759003_GREY_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "shirt_size": [
+     {
+      "size": "s",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RLU_714844759004_WHITE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "shirt_size": [
+     {
+      "size": "s",
+      "size_system": "as6",
+      "size_class": "alpha",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

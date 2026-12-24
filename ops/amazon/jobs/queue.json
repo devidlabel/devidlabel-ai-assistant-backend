@@ -26271,6 +26271,30 @@
         "size",
         "item_name"
       ]
+    },
+    {
+      "id": "2026-12-24-it-misura-kway",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-kway-IT.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-it-misura-ralph",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-ralph-IT.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-it-misura-gml",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-gml-IT.json",
+      "err_len": 2500
     }
   ]
 }
