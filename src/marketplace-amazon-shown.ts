@@ -23,9 +23,9 @@ export function showMode(env: { MARKETPLACE_AMAZON_SHOW?: string; MARKETPLACE_KI
 }
 
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items";
-const RUN_MS = 60_000, PER_RUN = 60, WORKERS = 4, CALL_EVERY_MS = 250, DAY = 86_400_000;
+const RUN_MS = 90_000, PER_RUN = 130, WORKERS = 4, CALL_EVERY_MS = 250, DAY = 86_400_000;
 type Json = Record<string, unknown>;
-type Listing = { productType: string; attributes: Json; parents: string[] };
+type Listing = { productType: string; attributes: Json; parents: string[]; /** Amazon took a picture of it for indecent (it happens with swimwear worn by a model): the same one is not sent twice. */ indecent?: boolean };
 type Product = { title: string; descriptionHtml: string; colour: string | null; gender: string | null; images: string[]; /** File name of the picture that shows the whole item on white, where a person picked one. */ main: string | null };
 
 const first = (attributes: Json, key: string): Json => { const v = attributes[key]; return Array.isArray(v) && v[0] && typeof v[0] === "object" ? v[0] as Json : {}; };
@@ -47,15 +47,16 @@ export function complaintsOf(issue: string): Complaint[] {
 }
 
 /** What to send for one offer. Pure: `wanting` says what we cannot answer. */
-export function showPatches(market: AmazonMarket, complaints: readonly Complaint[], sizeTitle: string, listing: Pick<Listing, "productType" | "attributes">, product: Product): { fixes: string[]; attributes: Record<string, unknown>; wanting: string[] } {
+export function showPatches(market: AmazonMarket, complaints: readonly Complaint[], sizeTitle: string, listing: Pick<Listing, "productType" | "attributes" | "indecent">, product: Product): { fixes: string[]; attributes: Record<string, unknown>; wanting: string[] } {
   const id = AMAZON_EU_MARKETPLACES[market], fixes: string[] = [], wanting: string[] = [], attributes: Record<string, unknown> = {}, has = listing.attributes, text = plain(product.descriptionHtml);
   const images = mainFirst(product.images, product.main), sent = file(first(has, "main_product_image_locator").media_location);
   if (complaints.some(c => c === "no_picture" || c === "wrong_picture" || c === "parent")) {
-    // Amazon refused the one it has: only another one helps, and which one shows the item alone on white is for a person to say.
+    // Where Amazon refused the picture it has, only another one helps, and which one shows the item alone on white is for a
+    // person to say. Where the page has none, ours goes in, unless it is the very one that was not taken.
     const other = images.length > 0 && file(images[0]) !== sent, picked = product.main !== null && file(images[0]) === product.main;
-    if (other && (picked || (complaints.includes("no_picture") && !sent))) { Object.assign(attributes, pictures(images, id)); fixes.push("picture"); }
+    if (other && (picked || (complaints.includes("no_picture") && !listing.indecent))) { Object.assign(attributes, pictures(images, id)); fixes.push("picture"); }
     else if (picked && !other) wanting.push(ALREADY_THERE);
-    else if (!complaints.includes("parent") || complaints.length > 1) wanting.push(images.length === 0 ? "no_image" : "needs_another_picture");
+    else if (!complaints.includes("parent") || complaints.length > 1) wanting.push(images.length === 0 ? "no_image" : listing.indecent ? "picture_taken_for_indecent" : `needs_another_picture${sent ? `: ${sent}` : ""}`);
   }
   if (complaints.includes("color") && !first(has, "color").value) {
     const colour = colourOf(product);
@@ -104,10 +105,10 @@ export async function showHiddenOffers(
     `INSERT INTO amazon_shown (market, sku, state, fixes, detail, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
      ON CONFLICT (market, sku) DO UPDATE SET state = excluded.state, fixes = excluded.fixes, detail = excluded.detail, at = excluded.at`).bind(r.market, r.sku, state, fixes.join(","), detail, deps.now()).run();
   const read = async (market: AmazonMarket, sku: string): Promise<{ status: number; listing: Listing | null }> => {
-    const { status, body } = await call("GET", market, sku, "&includedData=summaries,attributes,relationships"), id = AMAZON_EU_MARKETPLACES[market];
+    const { status, body } = await call("GET", market, sku, "&includedData=summaries,attributes,relationships,issues"), id = AMAZON_EU_MARKETPLACES[market];
     const productType = (Array.isArray(body.summaries) ? body.summaries as Json[] : []).find(s => s.marketplaceId === id)?.productType;
     const parents = (Array.isArray(body.relationships) ? body.relationships as Json[] : []).flatMap(r => (Array.isArray(r.relationships) ? r.relationships as Json[] : [])).flatMap(r => (Array.isArray(r.parentSkus) ? r.parentSkus.map(String) : []));
-    return { status, listing: status === 200 && typeof productType === "string" ? { productType, attributes: (body.attributes ?? {}) as Json, parents } : null };
+    return { status, listing: status === 200 && typeof productType === "string" ? { productType, attributes: (body.attributes ?? {}) as Json, parents, indecent: (Array.isArray(body.issues) ? body.issues as Json[] : []).some(i => String(i.code) === "100232") } : null };
   };
   /** Checked by Amazon, then sent: null when all is well, otherwise what it says. */
   const put = async (market: AmazonMarket, sku: string, productType: string, attributes: Record<string, unknown>, kind: string): Promise<string | null> => {
@@ -143,7 +144,7 @@ export async function showHiddenOffers(
         return theirs.fixes.length ? put(r.market, parent, p.listing.productType, theirs.attributes, "show_parent") : theirs.wanting[0] ?? null;
       }));
       wrong = await parentsDone.get(key) as string | null;
-      if (wrong === null) fixes.push("parent"); else if (/^(?:no_image|needs_another_picture|already_there)$/.test(wrong)) { wanting.push(wrong); wrong = null; }
+      if (wrong === null) fixes.push("parent"); else if (/^(?:no_image|needs_another_picture|picture_taken_for_indecent|already_there)\b/.test(wrong)) { wanting.push(wrong); wrong = null; }
     }
     if (wrong === null && Object.keys(attributes).length > 0) wrong = await put(r.market, r.sku, listing.productType, attributes, `show_${fixes.filter(f => f !== "parent").join("_")}`);
     if (wrong !== null) {
@@ -151,7 +152,7 @@ export async function showHiddenOffers(
       run.refused++; await save(r, "refused", fixes, wrong.slice(0, 120)); return;
     }
     if (fixes.length === 0 && wanting.length > 0 && wanting.every(x => x === ALREADY_THERE)) { await save(r, "sent_before", [], null); return; }
-    if (fixes.length === 0) { run.for_a_person++; await save(r, "for_a_person", [], [...new Set(wanting)].join(",") || "nothing_to_send"); return; }
+    if (fixes.length === 0) { run.for_a_person++; await save(r, "for_a_person", [], ([...new Set(wanting)].join(",") || "nothing_to_send").slice(0, 200)); return; }
     if (mode === "on") run.sent++; else run.would_fix++;
     await save(r, mode === "on" ? "sent" : "planned", fixes, [...new Set(wanting)].join(",") || null);
   });
