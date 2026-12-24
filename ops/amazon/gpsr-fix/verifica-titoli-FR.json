@@ -1,0 +1,29 @@
+{
+ "nota": "Sola verifica dei titoli in conflitto.",
+ "items": [
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}

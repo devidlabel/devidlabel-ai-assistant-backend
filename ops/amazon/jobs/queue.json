@@ -19510,6 +19510,30 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/red-sox-parole-pagina-DE.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-titoli-conflitto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-titoli-DE.json",
+      "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-fr-titoli-conflitto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/verifica-titoli-FR.json",
+      "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-es-titoli-conflitto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/verifica-titoli-ES.json",
+      "err_len": 4000
     }
   ]
 }
