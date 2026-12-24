@@ -17837,6 +17837,78 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/secondo-invio-DE.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-24-it-tipi",
+      "kind": "diag",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_CYS0001_07842L_XS",
+        "MC2_SLO0018_00095L_XL",
+        "SPR_910CL305NSZ",
+        "SPR_910CL290NSZ",
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "FWM_2020101-70-4D53_38_EU",
+        "MC2_ALI0002_02226I",
+        "MC2_HER0001_00626M_M",
+        "MC2_VANMI001_00761I",
+        "GML_FW2617021_MARINE_1",
+        "MOR_BOR MAR_Taglia unica",
+        "MC2_LEH00014_08627L_L",
+        "PEU_PEU593901182061215_215_L"
+      ]
+    },
+    {
+      "id": "2026-12-24-de-tipi",
+      "kind": "diag",
+      "marketplace": "DE",
+      "skus": [
+        "PEU_PEU593901182061215_215_L",
+        "MC2_LEH00014_08627L_L",
+        "SPR_910CL290NSZ",
+        "RPY_UK00AU_000_7246IG_C07W_M",
+        "RSX_67167G2_903B4_-_ASSNERO",
+        "MC2_ALI0002_02226I",
+        "MC2_VANMI001_00761I",
+        "MC2_QUE0010_00469I_S",
+        "GML_FW2617021_MARINE_1",
+        "RPY_W000H_000_800_G03_C01D_24_L30",
+        "MC2_EMI0001_08614L_XS"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-tipi",
+      "kind": "diag",
+      "marketplace": "ES",
+      "skus": [
+        "MOR_BOR MAR_Taglia unica",
+        "MBU_F6CMMATH040_412_S",
+        "MC2_ALI0002_02226I",
+        "GML_FW2617021_MARINE_1",
+        "RPY_W000H_000_800_G03_C01D_24_L30",
+        "MC2_VANMI001_00761I",
+        "MC2_CYS0001_07842L_XS",
+        "MC2_BLUN001_00027M_L",
+        "PEU_PEU593901182061215_215_L",
+        "SPR_910CL305NSZ",
+        "RSX_RF30055_V5266_-_ITS_YOU_NERO"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-tipi",
+      "kind": "diag",
+      "marketplace": "FR",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "RPY_W000H_000_800_G03_C01D_24_L30",
+        "MC2_VANMI001_00761I",
+        "MC2_BLUN001_00027M_L",
+        "MC2_SHBM0002_00509I",
+        "PEU_PEU593901182061215_215_L",
+        "SPR_910CL305NSZ",
+        "RSX_67167G2_903B4_-_ASSNERO",
+        "MC2_WENG001_00420I"
+      ]
     }
   ]
 }
