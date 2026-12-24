@@ -39,10 +39,10 @@ export async function handleAmazonReadonlyRequest(request: Request, env: Env): P
     const market = url.searchParams.get("marketplace") || "";
     if (url.pathname !== "/internal/amazon/marketplaces" && !Object.hasOwn(AMAZON_EU_MARKETPLACES, market)) return respond({ ok: false, error: "invalid_marketplace" }, 400);
     if (url.pathname === "/internal/amazon/catalog-brand") {
-      const raw = url.searchParams.get("eans") || "";
+      const raw = url.searchParams.get("eans") || "", asins = url.searchParams.get("asins") || "";
       const keywords = url.searchParams.get("keywords") || "";
       return respond({ ok: true, read_only: true,
-        result: await readAmazonCatalogBrands(env, market as keyof typeof AMAZON_EU_MARKETPLACES, { eans: raw ? raw.split(",") : [], keywords, brands: url.searchParams.get("brands") || "", ...(url.searchParams.has("pages") ? { pages: Number(url.searchParams.get("pages")) } : {}) }) });
+        result: await readAmazonCatalogBrands(env, market as keyof typeof AMAZON_EU_MARKETPLACES, { eans: raw ? raw.split(",") : [], ...(asins ? { asins: asins.split(",") } : {}), keywords, brands: url.searchParams.get("brands") || "", ...(url.searchParams.has("pages") ? { pages: Number(url.searchParams.get("pages")) } : {}) }) });
     }
     if (url.pathname === "/internal/amazon/catalog-upcs") {
       const raw = url.searchParams.get("upcs") || "";
