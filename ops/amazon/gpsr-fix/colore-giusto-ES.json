@@ -1,0 +1,505 @@
+{
+ "nota": "Schede nostre con il colore sbagliato (Blu denim, Blu o Bianco presi da una parola della descrizione): colore e titolo tornano quelli dell'articolo.",
+ "items": [
+  {
+   "sku": "DL_CROPPED BULL BIANCO_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Blanco 44",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanco",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Blanco 46",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanco",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Blanco 48",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanco",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Blanco 50",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanco",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Blanco 52",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanco",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Verde 44",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Verde 46",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Verde 48",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Verde 50",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Vaqueros de denim grueso Verde 52",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Jersey de cuello redondo Marrón S",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avellana",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Jersey de cuello redondo Marrón M",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avellana",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Jersey de cuello redondo Marrón L",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avellana",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Jersey de cuello redondo Marrón XL",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avellana",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Jersey de cuello redondo Marrón XXL",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avellana",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_XS",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Camiseta de cuello redondo Amoris Marfil XS",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marfil",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Camiseta de cuello redondo Amoris Marfil S",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marfil",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_M",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Camiseta de cuello redondo Amoris Marfil M",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marfil",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_L",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila Camiseta de cuello redondo Amoris Marfil L",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marfil",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Jersey de cuello redondo Blunt Mouline Verde S",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Jersey de cuello redondo Blunt Mouline Verde L",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Jersey de cuello redondo Blunt Mouline Verde XL",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Jersey de cuello redondo Blunt Mouline Rojo S",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rojo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Jersey de cuello redondo Blunt Mouline Rojo L",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rojo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Jersey de cuello redondo Blunt Mouline Rojo XL",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rojo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}

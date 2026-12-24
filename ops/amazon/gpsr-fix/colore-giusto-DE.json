@@ -1,0 +1,505 @@
+{
+ "nota": "Schede nostre con il colore sbagliato (Blu denim, Blu o Bianco presi da una parola della descrizione): colore e titolo tornano quelli dell'articolo.",
+ "items": [
+  {
+   "sku": "DL_CROPPED BULL BIANCO_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Weiß 44",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Weiß",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Weiß 46",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Weiß",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Weiß 48",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Weiß",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Weiß 50",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Weiß",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Weiß 52",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Weiß",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Grün 44",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Grün 46",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Grün 48",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Grün 50",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Bull-Denim-Jeans Grün 52",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Rundhalspullover Braun S",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Haselnuss",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Rundhalspullover Braun M",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Haselnuss",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Rundhalspullover Braun L",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Haselnuss",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Rundhalspullover Braun XL",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Haselnuss",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Rundhalspullover Braun XXL",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Haselnuss",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_XS",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt mit Rundhalsausschnitt Amoris Elfenbein XS",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Elfenbein",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt mit Rundhalsausschnitt Amoris Elfenbein S",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Elfenbein",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_M",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt mit Rundhalsausschnitt Amoris Elfenbein M",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Elfenbein",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_L",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt mit Rundhalsausschnitt Amoris Elfenbein L",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Elfenbein",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Rundhalspullover Blunt Mouline Grün S",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Rundhalspullover Blunt Mouline Grün L",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Rundhalspullover Blunt Mouline Grün XL",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grün",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Rundhalspullover Blunt Mouline Rot S",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rot",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Rundhalspullover Blunt Mouline Rot L",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rot",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Rundhalspullover Blunt Mouline Rot XL",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rot",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,545 @@
+{
+ "nota": "Schede nostre con il colore sbagliato (Blu denim, Blu o Bianco presi da una parola della descrizione): colore e titolo tornano quelli dell'articolo.",
+ "items": [
+  {
+   "sku": "DL_CROPPED BULL BIANCO_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Bianco - 44",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Bianco - 46",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Bianco - 48",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Bianco - 50",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Bianco - 52",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Verde militare - 44",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militare",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Verde militare - 46",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militare",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Verde militare - 48",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militare",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Verde militare - 50",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militare",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Jeans Torino - Verde militare - 52",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militare",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Maglione Girocollo Stockholm - Nocciola - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nocciola",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Maglione Girocollo Stockholm - Nocciola - M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nocciola",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Maglione Girocollo Stockholm - Nocciola - L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nocciola",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Maglione Girocollo Stockholm - Nocciola - XL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nocciola",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Maglione Girocollo Stockholm - Nocciola - XXL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nocciola",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_XS",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt Girocollo Amoris Ivoire - Avorio - XS",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avorio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt Girocollo Amoris Ivoire - Avorio - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avorio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_M",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt Girocollo Amoris Ivoire - Avorio - M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avorio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_L",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt Girocollo Amoris Ivoire - Avorio - L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Avorio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_S6CMMABE005_110_S",
+   "productType": "SHORTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "County Of Milan Bermuda In Felpa Outline Wings - Nero - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_S6CMMABE005_110_M",
+   "productType": "SHORTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "County Of Milan Bermuda In Felpa Outline Wings - Nero - M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Verde British - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Verde British - L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Verde British - XL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Rosso Syrah - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Rosso Syrah - L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Rosso Syrah - XL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

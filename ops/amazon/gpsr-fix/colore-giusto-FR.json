@@ -1,0 +1,505 @@
+{
+ "nota": "Schede nostre con il colore sbagliato (Blu denim, Blu o Bianco presi da una parola della descrizione): colore e titolo tornano quelli dell'articolo.",
+ "items": [
+  {
+   "sku": "DL_CROPPED BULL BIANCO_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Blanc 44",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanc",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Blanc 46",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanc",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Blanc 48",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanc",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Blanc 50",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanc",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Blanc 52",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blanc",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Vert 44",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Vert 46",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Vert 48",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Vert 50",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Torino Jean en denim épais Vert 52",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert militaire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Pull col rond Marron S",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Noisette",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Pull col rond Marron M",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Noisette",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Pull col rond Marron L",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Noisette",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Pull col rond Marron XL",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Noisette",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Devid Label Stockholm Pull col rond Marron XXL",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Noisette",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_XS",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-shirt col rond Amoris Ivoire XS",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ivoire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-shirt col rond Amoris Ivoire S",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ivoire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_M",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-shirt col rond Amoris Ivoire M",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ivoire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_L",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-shirt col rond Amoris Ivoire L",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Ivoire",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Pull col rond Blunt Mouline Vert S",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Pull col rond Blunt Mouline Vert L",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Pull col rond Blunt Mouline Vert XL",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Vert",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Pull col rond Blunt Mouline Rouge S",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rouge",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Pull col rond Blunt Mouline Rouge L",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rouge",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Pull col rond Blunt Mouline Rouge XL",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rouge",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -25654,6 +25654,38 @@
         "3616531385539",
         "3616531385546"
       ]
+    },
+    {
+      "id": "2026-12-24-it-colore-giusto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-IT.json",
+      "err_len": 400
+    },
+    {
+      "id": "2026-12-24-de-colore-giusto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-DE.json",
+      "err_len": 400
+    },
+    {
+      "id": "2026-12-24-fr-colore-giusto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-FR.json",
+      "err_len": 400
+    },
+    {
+      "id": "2026-12-24-es-colore-giusto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-ES.json",
+      "err_len": 400
     }
   ]
 }
