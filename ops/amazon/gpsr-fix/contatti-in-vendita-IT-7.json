@@ -1,0 +1,33 @@
+{
+ "nota": "Come la 6, con la parola che Amazon usa sulla pagina.",
+ "items": [
+  {
+   "sku": "MC2_HER0005_00138M_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
