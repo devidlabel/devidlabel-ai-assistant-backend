@@ -1,0 +1,77 @@
+{
+ "nota": "Secondo invio dei contatti del produttore: erano giusti, ma mandati prima che la scheda del produttore in Seller Central fosse valida.",
+ "items": [
+  {
+   "sku": "RPY_W0550_000_800_261_C007_28_L28",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "replayjeans.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@replay.it",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00027M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GST_D26999-D776_H465_34",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "support@g-star.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "support@g-star.com",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

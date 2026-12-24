@@ -17815,6 +17815,28 @@
         "MBU_F5CAMASI032_110_L",
         "PEU_PEU593901182061215_215_L"
       ]
+    },
+    {
+      "id": "2026-12-24-it-secondo-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "allow_codes": [
+        "100632"
+      ],
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/secondo-invio-IT.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-secondo-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "allow_codes": [
+        "100632"
+      ],
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/secondo-invio-DE.json",
+      "err_len": 300
     }
   ]
 }
