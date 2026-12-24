@@ -17772,6 +17772,49 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/gpsr-fix/verifica-marche-IT.json",
       "err_len": 420
+    },
+    {
+      "id": "2026-12-24-ispeziona-gpsr-it",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "RPY_W0550_000_800_261_C007_28_L28",
+        "RPY_UK00AU_000_7246IG_C07W_M",
+        "FWM_2020101-70-4D53_38_EU",
+        "MTR_FW47549 993+790 1_38",
+        "GST_D26999-D776_H465_34",
+        "MC2_CHARF01_01797I",
+        "MC2_HER0001_00626M_M",
+        "MC2_SLO0010_00109L_M",
+        "MC2_VANMI001_00761I",
+        "MC2_QUE0010_00469I_S",
+        "GML_FW2617008_CHOCOLAT_0",
+        "GML_FW2617021_MARINE_1",
+        "MOR_BOR MAR_Taglia unica",
+        "RSX_67167G2_903B4_-_ASSNERO"
+      ]
+    },
+    {
+      "id": "2026-12-24-ispeziona-gpsr-de",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "RPY_W0550_000_800_261_C007_28_L28",
+        "RPY_UK00AU_000_7246IG_C07W_M",
+        "MTR_FW47549 993+790 1_38",
+        "GST_D26999-D776_H465_34",
+        "MC2_CHARF01_01797I",
+        "MC2_BLUN001_00027M_L",
+        "MC2_HER0001_00626M_M",
+        "MC2_SLO0010_00109L_M",
+        "MC2_VANMI001_00761I",
+        "MC2_QUE0010_00469I_S",
+        "GML_FW2617008_CHOCOLAT_0",
+        "GML_FW2617021_MARINE_1",
+        "MBU_F5CAMASI032_110_L",
+        "PEU_PEU593901182061215_215_L"
+      ]
     }
   ]
 }
