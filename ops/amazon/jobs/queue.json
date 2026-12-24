@@ -19494,6 +19494,22 @@
       "marketplace": "FR",
       "spec": "ops/amazon/gpsr-fix/red-sox-nome-pagina-FR.json",
       "err_len": 3000
+    },
+    {
+      "id": "2026-12-24-fr-red-sox-parole-invio",
+      "kind": "patch",
+      "mode": "LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/red-sox-parole-pagina-FR.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-red-sox-parole-invio",
+      "kind": "patch",
+      "mode": "LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/red-sox-parole-pagina-DE.json",
+      "err_len": 300
     }
   ]
 }
