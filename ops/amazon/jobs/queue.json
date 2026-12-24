@@ -25086,6 +25086,15 @@
         "VTD_SCF-RPL-M7",
         "VTD_SCF-RPL-R5"
       ]
+    },
+    {
+      "id": "2026-12-24-de-mou-lettura",
+      "kind": "diag",
+      "marketplace": "DE",
+      "skus": [
+        "MOU_SW661000N/TEA_37",
+        "MOU_SW661000N/TEA_38"
+      ]
     }
   ]
 }
