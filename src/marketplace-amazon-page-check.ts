@@ -83,10 +83,29 @@ export function judge(ours: Article & { asin?: string }, page: PageSeen | null):
   return { verdict: "ok", detail: null };
 }
 
+export type PageDeps = { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number };
+/** Twenty pages of one country, as its buyers see them. Other searches of ours share the same allowance: told to slow down, it waits and asks again. */
+export async function askPages(deps: PageDeps, token: string, market: AmazonMarket, asins: readonly string[], until: number): Promise<{ status: number; items: Json[] | null }> {
+  const url = new URL(API);
+  for (const [k, v] of Object.entries({ marketplaceIds: AMAZON_EU_MARKETPLACES[market], identifiers: [...new Set(asins)].join(","), identifiersType: "ASIN", includedData: "summaries,productTypes,images", pageSize: "20" })) url.searchParams.set(k, v);
+  let status = 0, body: Json = {};
+  for (let turn = 0; turn < 3; turn++) {
+    if (turn) await deps.sleep(TOO_FAST_MS * turn);
+    status = 0; body = {};
+    try {
+      const response = await deps.fetchImpl(url.toString(), { headers: { "x-amz-access-token": token, Accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(20_000) });
+      status = response.status;
+      body = await response.json() as Json;
+    } catch { /* the status says enough */ }
+    if (status !== 429 || deps.now() >= until) break;
+  }
+  return { status, items: status === 200 && Array.isArray(body.items) ? list(body.items) : null };
+}
+
 type Due = Article & { sku: string; asin: string; market: AmazonMarket };
 export type PageCheckRun = { waiting: number; read: number; wrong: number; colours: number; without_page: number; stopped: string | null };
 
-export async function checkPages(db: D1Like, deps: { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number }): Promise<PageCheckRun> {
+export async function checkPages(db: D1Like, deps: PageDeps): Promise<PageCheckRun> {
   const run: PageCheckRun = { waiting: 0, read: 0, wrong: 0, colours: 0, without_page: 0, stopped: null }, started = deps.now(), until = Math.min(deps.deadline, started + RUN_MS);
   // One page is the same in every country: it is read once, in Italian where the offer is there. Naming the countries lets the database use its key.
   const WAITING = `FROM variants v JOIN products p ON p.id = v.product_id JOIN amazon_listings l ON l.market IN ('IT', 'DE', 'FR', 'ES') AND l.sku = v.sku
@@ -104,23 +123,10 @@ export async function checkPages(db: D1Like, deps: { token: () => Promise<string
       const mine = due.filter(r => r.market === market), id = AMAZON_EU_MARKETPLACES[market];
       for (let i = 0; i < mine.length && !run.stopped; i += PER_CALL) {
         if (calls >= CALLS_PER_RUN || deps.now() >= until) { run.stopped = "time_over"; break; }
-        const at = deps.now(), group = mine.slice(i, i + PER_CALL), url = new URL(API);
-        for (const [k, v] of Object.entries({ marketplaceIds: id, identifiers: [...new Set(group.map(r => r.asin))].join(","), identifiersType: "ASIN", includedData: "summaries,productTypes,images", pageSize: "20" })) url.searchParams.set(k, v);
-        let status = 0, body: Json = {};
-        // Other searches of ours share the same allowance: told to slow down, it waits and asks again.
-        for (let turn = 0; turn < 3; turn++) {
-          if (turn) await deps.sleep(TOO_FAST_MS * turn);
-          status = 0; body = {};
-          try {
-            const response = await deps.fetchImpl(url.toString(), { headers: { "x-amz-access-token": token, Accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(20_000) });
-            status = response.status;
-            body = await response.json() as Json;
-          } catch { /* the status says enough */ }
-          if (status !== 429 || deps.now() >= until) break;
-        }
+        const at = deps.now(), group = mine.slice(i, i + PER_CALL), { status, items } = await askPages(deps, token, market, group.map(r => r.asin), until);
         calls++;
-        if (status !== 200 || !Array.isArray(body.items)) { run.stopped = `amazon_http_${status}`; break; }
-        const pages = new Map(list(body.items).map(item => {
+        if (!items) { run.stopped = `amazon_http_${status}`; break; }
+        const pages = new Map(items.map(item => {
           const s = list(item.summaries).find(x => x.marketplaceId === id), pictures = list(list(item.images).find(x => x.marketplaceId === id)?.images);
           return [String(item.asin), s ? { brand: text(s.brand, 80), title: text(s.itemName, 300), size: text(s.size, 60), colour: text(s.color, 80), shelf: text(s.websiteDisplayGroupName, 60) ?? text(s.websiteDisplayGroup, 60),
             kind: text(list(item.productTypes).find(x => x.marketplaceId === id)?.productType, 60), picture: text(pictures.filter(x => x.variant === "MAIN").sort((a, b) => Number(b.width) - Number(a.width))[0]?.link, 200) } : null] as const;

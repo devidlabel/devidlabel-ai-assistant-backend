@@ -112,7 +112,7 @@ const log = [];
 const deps = {fetchImpl, now: () => clock, sleep: async ms => {clock += ms;}, amazonToken: async () => "amz-fixture", log: e => log.push(e)};
 const db = env.MARE_MARKETPLACE_DB;
 const tick = async (minutes = 5) => { clock += minutes * 60_000; return m.runMarketplaceEngine(env, deps); };
-const WATCHERS = new Set(["shop_orders", "spartoo_orders", "amazon_orders", "amazon_order_facts", "amazon_import", "amazon_tracking", "amazon_diagnosis", "amazon_new_offers", "amazon_page_check", "tracking_links", "watch_orders", "watch_engine"]);
+const WATCHERS = new Set(["shop_orders", "spartoo_orders", "amazon_orders", "amazon_order_facts", "amazon_import", "amazon_tracking", "amazon_diagnosis", "amazon_new_offers", "amazon_page_check", "amazon_size_abroad", "tracking_links", "watch_orders", "watch_engine"]);
 const names = t => t.steps.filter(s => !WATCHERS.has(s.name)).map(s => s.name + (s.ok ? "" : "!"));
 const watchers = t => t.steps.filter(s => WATCHERS.has(s.name)).map(s => s.name + (s.ok ? "" : "!"));
 const row = (sql, ...v) => db.prepare(sql).bind(...v).first();
@@ -125,7 +125,7 @@ await rejects(m.runMarketplaceEngine({...env, MARE_MARKETPLACE_DB: undefined}, d
 costLimit = 700; throttleNext = 1;
 let t = await tick(0);
 equal(names(t), ["catalog", "spartoo_live_feed", "amazon_IT", "amazon_DE", "amazon_FR", "amazon_ES", "amazon_hidden"], "one heavy step per tick: our feed waits for the next one");
-equal(watchers(t), ["shop_orders", "watch_orders", "watch_engine", "amazon_page_check"], "marketplace orders only with their credentials");
+equal(watchers(t), ["shop_orders", "watch_orders", "watch_engine", "amazon_page_check", "amazon_size_abroad"], "marketplace orders only with their credentials");
 equal((await m.catalogCounts(db)), {products: 30, variants: 60, units: 180, without_details: 0});
 equal(calls.details, 30, "every product read once, in smaller batches after the cost refusal");
 equal((await row("SELECT vendor, season_handle, product_type FROM products WHERE id = ?1", "gid://shopify/Product/101")), {vendor: "K-Way", season_handle: "autunno-inverno-2026-2027", product_type: "Giacche"}, "generated columns");

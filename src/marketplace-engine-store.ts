@@ -65,6 +65,9 @@ export const ENGINE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS amazon_page_check (
      asin TEXT NOT NULL, sku TEXT NOT NULL, market TEXT NOT NULL, vendor TEXT, brand TEXT, title TEXT, size TEXT, colour TEXT, shelf TEXT, kind TEXT, picture TEXT,
      verdict TEXT NOT NULL, detail TEXT, checked_at INTEGER NOT NULL, PRIMARY KEY (asin, sku))`,
+  // The size each country shows for a garment with a number, and the one its buyers should read (`want`).
+  `CREATE TABLE IF NOT EXISTS amazon_size_abroad (
+     market TEXT NOT NULL, sku TEXT NOT NULL, asin TEXT NOT NULL, vendor TEXT, title TEXT, size TEXT, want REAL, verdict TEXT NOT NULL, checked_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
   `CREATE TABLE IF NOT EXISTS amazon_order_facts (
      order_id TEXT PRIMARY KEY, market TEXT NOT NULL, status TEXT, created_at INTEGER, facts TEXT NOT NULL, read_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS shop_orders (
