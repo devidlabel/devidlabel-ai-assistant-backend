@@ -26049,6 +26049,22 @@
         "merchant_suggested_asin",
         "externally_assigned_product_identifier"
       ]
+    },
+    {
+      "id": "2026-12-24-it-punti-colore",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/punti-colore-IT.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-it-verifica-misura-como",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/verifica-misura-como-IT.json",
+      "err_len": 3000
     }
   ]
 }

@@ -1,0 +1,896 @@
+{
+ "nota": "Il punto elenco sul colore diceva Blu denim, Blu o Bianco: ora dice il colore dell'articolo.",
+ "items": [
+  {
+   "sku": "DL_CROPPED BULL BIANCO_44",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE BIANCO: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_46",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE BIANCO: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_48",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE BIANCO: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_50",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE BIANCO: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL BIANCO_52",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE BIANCO: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE MILITARE: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE MILITARE: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE MILITARE: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE MILITARE: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_CROPPED BULL MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Torino, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% cotone. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "JEANS: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE MILITARE: ricami e grafiche distintive tipiche di Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Made by Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Stockholm, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Lana. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIONE GIROCOLLO: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NOCCIOLA: dettagli e finiture distintivi del brand Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Stockholm, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Lana. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIONE GIROCOLLO: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NOCCIOLA: dettagli e finiture distintivi del brand Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Stockholm, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Lana. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIONE GIROCOLLO: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NOCCIOLA: dettagli e finiture distintivi del brand Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Stockholm, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Lana. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIONE GIROCOLLO: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NOCCIOLA: dettagli e finiture distintivi del brand Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_ML921_NOCCIOLA_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Devid Label: abbigliamento uomo modello Stockholm, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Lana. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIONE GIROCOLLO: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NOCCIOLA: dettagli e finiture distintivi del brand Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Devid Label.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_XS",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Grace & Mila: abbigliamento donna modello T-Shirt Girocollo Amoris Ivoire, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Cotone, Elastan. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "T-SHIRT: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE AVORIO: dettagli e finiture distintivi del brand Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Grace & Mila: abbigliamento donna modello T-Shirt Girocollo Amoris Ivoire, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Cotone, Elastan. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "T-SHIRT: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE AVORIO: dettagli e finiture distintivi del brand Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_M",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Grace & Mila: abbigliamento donna modello T-Shirt Girocollo Amoris Ivoire, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Cotone, Elastan. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "T-SHIRT: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE AVORIO: dettagli e finiture distintivi del brand Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617056_IVOIRE_L",
+   "productType": "SPORTING_GOODS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "Grace & Mila: abbigliamento donna modello T-Shirt Girocollo Amoris Ivoire, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Cotone, Elastan. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "T-SHIRT: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE AVORIO: dettagli e finiture distintivi del brand Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale Grace & Mila.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_S6CMMABE005_110_S",
+   "productType": "SHORTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "County Of Milan: abbigliamento uomo modello Bermuda In Felpa Outline Wings Logo, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Cotone. Prodotto originale County Of Milan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "BERMUDA: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NERO: dettagli e finiture distintivi del brand County Of Milan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale County Of Milan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_S6CMMABE005_110_M",
+   "productType": "SHORTS",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "County Of Milan: abbigliamento uomo modello Bermuda In Felpa Outline Wings Logo, prodotto originale dal design curato e facile da abbinare.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Cotone. Prodotto originale County Of Milan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "BERMUDA: vestibilità regolare, facile da abbinare nel guardaroba di ogni giorno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE NERO: dettagli e finiture distintivi del brand County Of Milan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale County Of Milan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "MC2 SAINT BARTH: maglieria uomo modello Girocollo Blunt Mouline Verde British, lo stile ironico e riconoscibile del brand di Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Lana. Filato morbido e caldo, pensato per l'inverno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIA GIROCOLLO: collo girocollo, maniche lunghe e vestibilità regolare, facile da abbinare a jeans e pantaloni casual.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE BRITISH: ricami e grafiche distintive tipiche di MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "MC2 SAINT BARTH: maglieria uomo modello Girocollo Blunt Mouline Verde British, lo stile ironico e riconoscibile del brand di Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Lana. Filato morbido e caldo, pensato per l'inverno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIA GIROCOLLO: collo girocollo, maniche lunghe e vestibilità regolare, facile da abbinare a jeans e pantaloni casual.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE BRITISH: ricami e grafiche distintive tipiche di MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "MC2 SAINT BARTH: maglieria uomo modello Girocollo Blunt Mouline Verde British, lo stile ironico e riconoscibile del brand di Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Lana. Filato morbido e caldo, pensato per l'inverno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIA GIROCOLLO: collo girocollo, maniche lunghe e vestibilità regolare, facile da abbinare a jeans e pantaloni casual.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE VERDE BRITISH: ricami e grafiche distintive tipiche di MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "MC2 SAINT BARTH: maglieria uomo modello Girocollo Blunt Mouline Rosso Syrah, lo stile ironico e riconoscibile del brand di Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Lana. Filato morbido e caldo, pensato per l'inverno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIA GIROCOLLO: collo girocollo, maniche lunghe e vestibilità regolare, facile da abbinare a jeans e pantaloni casual.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE ROSSO SYRAH: ricami e grafiche distintive tipiche di MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "MC2 SAINT BARTH: maglieria uomo modello Girocollo Blunt Mouline Rosso Syrah, lo stile ironico e riconoscibile del brand di Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Lana. Filato morbido e caldo, pensato per l'inverno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIA GIROCOLLO: collo girocollo, maniche lunghe e vestibilità regolare, facile da abbinare a jeans e pantaloni casual.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE ROSSO SYRAH: ricami e grafiche distintive tipiche di MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "bullet_point": [
+     {
+      "value": "MC2 SAINT BARTH: maglieria uomo modello Girocollo Blunt Mouline Rosso Syrah, lo stile ironico e riconoscibile del brand di Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: Lana. Filato morbido e caldo, pensato per l'inverno.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MAGLIA GIROCOLLO: collo girocollo, maniche lunghe e vestibilità regolare, facile da abbinare a jeans e pantaloni casual.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COLORE ROSSO SYRAH: ricami e grafiche distintive tipiche di MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Verifica la tua misura nella tabella taglie prima dell'acquisto. Prodotto originale MC2 Saint Barth.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
