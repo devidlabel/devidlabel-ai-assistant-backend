@@ -45,6 +45,8 @@ export const ENGINE_SCHEMA = [
      market TEXT NOT NULL, sku TEXT NOT NULL, asin TEXT, state TEXT NOT NULL, reason TEXT, checked_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
   `CREATE TABLE IF NOT EXISTS amazon_repairs (
      market TEXT NOT NULL, sku TEXT NOT NULL, state TEXT NOT NULL, fixes TEXT, detail TEXT, at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
+  `CREATE TABLE IF NOT EXISTS amazon_contacts (
+     market TEXT NOT NULL, sku TEXT NOT NULL, vendor TEXT, state TEXT NOT NULL, maker TEXT, person TEXT, read_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
   `CREATE TABLE IF NOT EXISTS amazon_pages (
      market TEXT NOT NULL, sku TEXT NOT NULL, vendor TEXT NOT NULL, state TEXT NOT NULL, detail TEXT, asin TEXT, checked_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
   // What the suppliers' own lists, the makers' sites or the pictures say about an item and the shop does not hold yet.

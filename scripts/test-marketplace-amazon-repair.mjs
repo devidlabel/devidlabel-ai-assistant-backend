@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Only the missing attribute, only once, never on an offer Amazon removed for its trademark. Synthetic data, no network.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-repair.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-repair.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-words.ts'; export * from './src/marketplace-amazon-contacts.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -158,4 +158,33 @@ equal(state("WINGS").detail, "old_name_put_back", "nor in Germany and France, wh
 equal([live[0][3].attributes.merchant_suggested_asin[0].value, live[0][3].attributes.fulfillment_availability[0].quantity, was("WINGS"), db.raw.prepare("SELECT codes FROM amazon_diagnosis WHERE sku = 'WINGS' AND market = 'ES'").get().codes], ["B0HTZW6H1Y", 2, {state: "sent", fixes: "offer_only", detail: null}, "100632"]);
 remembers = ["5665"]; time += 31 * 60_000; run = await go("on");
 equal([run.sent, live, was("WINGS").fixes], [1, [["PATCH", "ES", "WINGS", {gpsr_manufacturer_reference: "https://www.marceloburlon.eu", dsa_responsible_party_address: "https://www.marceloburlon.eu", gpsr_safety_attestation: true}]], "gpsr"], "and half an hour later who makes it, even if Amazon still remembers the old brand name");
+// ---- contacts on what is on sale: only read ------------------------------------------------------------------------------
+{
+  const contacts = (maker, person) => ({...(maker ? {gpsr_manufacturer_reference: [{gpsr_manufacturer_email_address: maker}]} : {}), ...(person ? {dsa_responsible_party_address: [{value: person}]} : {})});
+  const state = (vendor, maker, person) => m.contactState(vendor, contacts(maker, person)).state;
+  equal([state("MC2 Saint Barth", "info@mc2saintbarth.com", "http://www.mc2saintbarth.com"), state("MC2 Saint Barth", "devidlabel@hotmail.it", "http://www.mc2saintbarth.com"), state("MC2 Saint Barth", "info@mc2saintbarth.com", "https://www.devidlabel.com"),
+    state("MC2 Saint Barth", "info@mc2saintbarth.com", null), state("MC2 Saint Barth"), state("Morado", "info@morado.it", "info@morado.it"), state("Morado", "devidlabel@hotmail.it"), state("Devid Label", "www.devidlabel.com", "devidlabel@hotmail.it")],
+  ["right", "ours", "ours", "other", "none", "unknown", "ours", "right"]);
+  const store = memoryD1();
+  await m.ensureEngineSchema(store);
+  for (const [sku, vendor, problem, want] of [["DEAR", "MC2 Saint Barth", null, 3], ["PRICE", "Replay", "price", 1], ["OURS", "Devid Label", null, 1], ["STOPPED", "Replay", "not_active", 1], ["ABSENT", "Replay", "missing", 1], ["SOLD", "Replay", null, 0]])
+    await store.prepare("INSERT INTO amazon_listings (market, sku, status, qty, want_qty, want_price, vendor, problem, seen_at) VALUES ('IT', ?1, 'Active', 1, ?2, 100, ?3, ?4, ?5)").bind(sku, want, vendor, problem, NOW).run();
+  const held = {DEAR: contacts("devidlabel@hotmail.it", "http://www.mc2saintbarth.com"), PRICE: contacts("replayjeans.com", "info@replay.it")}, seen = [];
+  let at = NOW, answer = 200;
+  const look = () => m.readContacts(store, {AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {token: async () => "t", now: () => at, sleep: async () => {}, deadline: at + 60_000, workers: 1, fetchImpl: async (input, init = {}) => {
+    const url = new URL(String(input)), sku = url.pathname.split("/").pop();
+    equal([url.origin, init.method ?? "GET", url.searchParams.get("includedData")], ["https://sellingpartnerapi-eu.amazon.com", "GET", "attributes"], "it only reads");
+    seen.push(sku);
+    return Response.json({attributes: held[sku]}, {status: answer});
+  }});
+  equal([await look(), seen.splice(0)], [{read: 2, left: 0, stopped: null, so_far: {ours: 1, right: 1}}, ["DEAR", "PRICE"]], "on sale, of other brands, the most valuable first");
+  equal([(await look()).left, seen.length], [0, 0]);
+  at += 2 * 86_400_000; held.DEAR = contacts("info@mc2saintbarth.com", "http://www.mc2saintbarth.com");
+  equal([(await look()).so_far, seen.splice(0)], [{right: 2}, ["DEAR"]], "what was wrong is read again after a day");
+  at += 15 * 86_400_000; answer = 429;
+  equal([(({read, left, stopped}) => ({read, left, stopped}))(await look()), seen.splice(0).length], [{read: 0, left: 2, stopped: "amazon_http_429"}, 1], "stops at once when Amazon is busy");
+  await store.prepare("UPDATE amazon_listings SET problem = 'not_active' WHERE sku = 'DEAR'").run(); answer = 200;
+  equal((await look()).so_far, {right: 1}, "off sale: forgotten");
+}
+
 console.log(`marketplace amazon repair: ${checks} checks passed`);
