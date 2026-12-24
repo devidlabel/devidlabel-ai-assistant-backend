@@ -18545,6 +18545,31 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/prova-valigia-DE.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-it-pezzi-lettura",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "RPY_MA972_000_886_0C2_009_30_L32",
+        "RPY_MA972_000_886_0C1_007_29_L32",
+        "MC2_HER0024_03447I_XL",
+        "MC2_VAMI020_00149M"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-prova-pezzi",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/prova-pezzi-IT.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-schema-pezzi",
+      "kind": "schema",
+      "product_type": "PANTS",
+      "filter": "unit_count"
     }
   ]
 }
