@@ -19534,6 +19534,17 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/verifica-titoli-ES.json",
       "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-de-titoli-pagina",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/titoli-pagina-DE.json",
+      "err_len": 700,
+      "allow_codes": [
+        "100632"
+      ]
     }
   ]
 }
