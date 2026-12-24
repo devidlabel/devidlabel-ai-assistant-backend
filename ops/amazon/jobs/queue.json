@@ -18634,6 +18634,29 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-IT-7.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-it-ferme-contatti-lettura",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "S6144RW***G0836****",
+        "VTD_SCF-RPL-C2",
+        "MOU_MUFW101126M_COG_38_EU",
+        "RSX_62484G_V4763_-_GENZIANA",
+        "MTR_FW47549 993+790 1_38"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-ferme-contatti-lettura",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "S6144RW***G0836****",
+        "GOB_101-2686-PEN_ONE",
+        "MBU_26ECM30167_BEIGE_L",
+        "MOU_MUFW101126M_COG_38_EU"
+      ]
     }
   ]
 }
