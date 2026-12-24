@@ -18249,6 +18249,38 @@
         "MC2_QUE0010_03836I_XS",
         "MC2_ARN0004_03419I_S"
       ]
+    },
+    {
+      "id": "2026-12-24-de-foto-principale-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-DE.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-es-foto-principale-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-ES.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-fr-foto-principale-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-FR.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-it-foto-principale-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-IT.json",
+      "err_len": 300
     }
   ]
 }

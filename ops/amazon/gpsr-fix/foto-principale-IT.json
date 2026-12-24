@@ -1,0 +1,77 @@
+{
+ "nota": "La prima foto era un dettaglio: come foto principale va quella che mostra il capo intero su fondo bianco.",
+ "items": [
+  {
+   "sku": "MC2_SYR0001_04068L_XXL",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-costume-uomo-syros-stripes-s-new-61-emb-mc2-syr0001-04068l-foto-03.jpg?v=1787833615",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-costume-uomo-syros-stripes-s-new-61-emb-mc2-syr0001-04068l-foto-01.jpg?v=1787833662",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "P-11196424749397",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-03.jpg?v=1787832965",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-01.jpg?v=1787832966",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_NAIM002_02903L_ML",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-03.jpg?v=1787832965",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-01.jpg?v=1787832966",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_NAIM002_02903L_SM",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-03.jpg?v=1787832965",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-01.jpg?v=1787832966",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

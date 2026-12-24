@@ -1,0 +1,473 @@
+{
+ "nota": "La prima foto era un dettaglio: come foto principale va quella che mostra il capo intero su fondo bianco.",
+ "items": [
+  {
+   "sku": "MC2_QUE0010_00471I_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-maglia-new-queen-brillante-strass-mc2-que0010-00471i-foto-02.jpg?v=1787832357",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-maglia-new-queen-brillante-strass-mc2-que0010-00471i-foto-01.jpg?v=1787832357",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_QUE0010_03836I_XS",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-maglia-new-queen-girl-boss-mc2-que0010-03836i-foto-02.jpg?v=1787832301",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-maglia-new-queen-girl-boss-mc2-que0010-03836i-foto-01.jpg?v=1787832301",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "P-10426214744405",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-01.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-01.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-01.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-01.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL020_22834_MORO_XS",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-02.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-tromsoe-maglia-girocollo-lana-cashmere-moro-dl-dl020-22834-moro-foto-01.jpg?v=1787828425",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "P-10426351223125",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-01.jpg?v=1787828332",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-01.jpg?v=1787828332",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-01.jpg?v=1787828332",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DL011_22817_GRIGIO_BLU_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-02.jpg?v=1787828333",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devid-label-helsinki-maglia-scollo-v-lana-cashmere-blu-dl-dl011-22817-grigio-blu-foto-01.jpg?v=1787828332",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_ARN0001_00648I_XXL",
+   "productType": "SHIRT",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-t-shirt-arnott-iniza-la-danza-mc2-arn0001-00648i-foto-02.jpg?v=1787831293",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-t-shirt-arnott-iniza-la-danza-mc2-arn0001-00648i-foto-01.jpg?v=1787831293",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00587I_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-maglia-heron-light-embry-turtlein-mc2-her0024-00587i-foto-02.jpg?v=1787831337",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-maglia-heron-light-embry-turtlein-mc2-her0024-00587i-foto-01.jpg?v=1787831337",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SYR0001_04068L_XXL",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-costume-uomo-syros-stripes-s-new-61-emb-mc2-syr0001-04068l-foto-03.jpg?v=1787833615",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-costume-uomo-syros-stripes-s-new-61-emb-mc2-syr0001-04068l-foto-01.jpg?v=1787833662",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "P-11196424749397",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-03.jpg?v=1787832965",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-01.jpg?v=1787832966",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_NAIM002_02903L_ML",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-03.jpg?v=1787832965",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-01.jpg?v=1787832966",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_NAIM002_02903L_SM",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-03.jpg?v=1787832965",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-bikini-top-crinkle-naima-w-crinkle-11-mc2-naim002-02903l-foto-01.jpg?v=1787832966",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "P-11576706859349",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762457037.jpg?v=1790762459",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762451337.jpg?v=1790762454",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BOND002_00044M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762457037.jpg?v=1790762459",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762451337.jpg?v=1790762454",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BOND002_00044M_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762457037.jpg?v=1790762459",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762451337.jpg?v=1790762454",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BOND002_00044M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762457037.jpg?v=1790762459",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1790762451337.jpg?v=1790762454",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "P-11576715805013",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-3.png?v=1790350300",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-3.png?v=1790350300",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-3.png?v=1790350300",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-3.png?v=1790350300",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_00177M_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-2.png?v=1790350299",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-her0024-00177m-3.png?v=1790350300",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}
