@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-12-24T09:54:53.849Z",
+  "generated_at": "2026-12-24T10:04:36.253Z",
   "search_console": {
     "permission_level": "siteFullUser",
     "timeframe": {
@@ -27,7 +27,7 @@
     "purchase_revenue": 6167.787495,
     "landing_page_rows": 250,
     "source_medium_rows": 30,
-    "realtime_rows": 5
+    "realtime_rows": 4
   },
   "daily_pulse": {
     "ga4_yesterday_ok": true,
