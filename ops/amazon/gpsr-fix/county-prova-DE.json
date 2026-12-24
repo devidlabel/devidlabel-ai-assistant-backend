@@ -1,0 +1,87 @@
+{
+ "nota": "Due offerte ferme riscritte come semplici offerte sulla pagina che esiste gia.",
+ "items": [
+  {
+   "sku": "MBU_26ICM30214_NERO_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZW6H1Y",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 84.15
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F5CAMASI032_040_XL",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZZK7PZ",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 135
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

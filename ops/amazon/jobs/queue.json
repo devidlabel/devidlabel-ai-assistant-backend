@@ -18072,6 +18072,15 @@
       "kind": "schema",
       "product_type": "DUFFEL_BAG",
       "filter": "^(item_length_width_height|item_depth_width_height|compartment|storage_volume|number_of_compartments|item_dimensions)$"
+    },
+    {
+      "id": "2026-12-24-de-county-prova",
+      "kind": "put",
+      "mode": "LIVE",
+      "marketplace": "DE",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/county-prova-DE.json",
+      "err_len": 300
     }
   ]
 }
