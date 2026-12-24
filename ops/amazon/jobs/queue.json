@@ -18048,6 +18048,30 @@
       "requirements": "LISTING_OFFER_ONLY",
       "spec": "ops/amazon/gpsr-fix/verifica-county-offerta-FR.json",
       "err_len": 900
+    },
+    {
+      "id": "2026-12-24-it-jeans",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/gpsr-fix/verifica-jeans-IT.json",
+      "err_len": 420
+    },
+    {
+      "id": "2026-12-24-it-jeans-lunghezza",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/gpsr-fix/verifica-jeans-lunghezza-IT.json",
+      "err_len": 420
+    },
+    {
+      "id": "2026-12-24-schema-duffel",
+      "kind": "schema",
+      "product_type": "DUFFEL_BAG",
+      "filter": "^(item_length_width_height|item_depth_width_height|compartment|storage_volume|number_of_compartments|item_dimensions)$"
     }
   ]
 }

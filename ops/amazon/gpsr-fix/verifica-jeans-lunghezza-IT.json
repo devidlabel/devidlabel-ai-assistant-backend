@@ -1,0 +1,722 @@
+{
+ "nota": "Come sopra, con la lunghezza.",
+ "items": [
+  {
+   "sku": "GST_D25219-D388_H526_33",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "G-STAR",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "G-STAR",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Rovic Zip 3d Loose",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "D25219-D388_H526",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "D25219-D388_H526",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "70% Cotone, 30% Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "G-STAR pantaloni cargo uomo Rovic Zip 3d Loose: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 70% Cotone, 30% Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: materiali riciclati.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE G-STAR: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>I pantaloni cargo G-star Rovic Zip 3D Loose offrono una vita bassa e una vestibilità comoda, con un esclusivo design 3D con dettagli zip.</p><p>Chiusura con cerniera e bottone</p><p>Molteplici tasche cargo</p><p>Elementi di progettazione 3D</p><p>Cuciture rinforzate</p><p>Materiali</p><p>70% cotone, 30% cotone riciclato</p><p>Tessuto cotone</p><p>Dettaglio colore</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantaloni cargo uomo beige cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni Cargo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni Cargo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "support@g-star.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "support@g-star.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/g-star-cargo-rovic-zip-3d-loose-overdye-desert-palm-gd-gst-d25219-d388-h526-foto-01.jpg?v=1787830072",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "waist_inseam",
+      "waist_size": "numeric_33",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "body_type": "regular",
+      "height_type": "regular",
+      "inseam_size": "numeric_32"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "G-STAR Pantaloni Cargo Uomo Rovic Zip 3d Loose, Beige, W33",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8721135961258",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 170,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 85
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 68
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 110.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_M1052_000519_970_007_29",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Replay",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Replay",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Waine",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "M1052_000519_970_007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "M1052_000519_970_007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Replay jeans uomo Waine: prodotto originale nel colore blu.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Denim.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Replay: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Jeans da uomo Replay modello Wayne in denim blu, vestibilità regular tapered, lavaggio used. Un classico casual dal comfort moderno.</p><p>Il jeans da uomo Replay modello Wayne è un’icona di stile casual reinterpretata con dettagli contemporanei. Realizzato in denim blu di alta qualità, presenta un lavaggio used che dona un look autentico e vissuto, perfetto per chi ama un’estetica urbana senza rinunciare alla raffinatezza. La vestibilità regular tapered garantisce comfort e libertà di movimento, stringendosi leggermente verso il fondo per un fit attuale e versatile. Il design è arricchito da cuciture a contrasto e dai dettagli caratteristici Replay che lo rendono immediatamente riconoscibile. Ideale da abbinare a t-shirt e sneakers per un outfit informale o a camicie e giacche per un look più ricercato.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "jeans uomo blu denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Jeans",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Jeans",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Denim",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "replayjeans.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@replay.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_wash": [
+     {
+      "value": "Scuro",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/replay-jeans-waine-dark-blue-rpy-m1052-000519-970-007-foto-01.jpg?v=1787832422",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "waist_inseam",
+      "waist_size": "numeric_29",
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "body_type": "regular",
+      "height_type": "regular",
+      "inseam_size": "numeric_32"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Replay Jeans Uomo Waine, Blu, W29",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blu",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8053816282612",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 149,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 74.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 59.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 96.85
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
