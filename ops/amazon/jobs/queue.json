@@ -18165,6 +18165,22 @@
         "MC2_VANMD001_00777I",
         "MC2_MRL0013_08627L_L"
       ]
+    },
+    {
+      "id": "2026-12-24-es-chi-scrive",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "GML_FW2617021_MARINE_1",
+        "PEU_PEU593901182061215_215_L",
+        "RPY_W000H_000_800_G03_C01D_24_L30",
+        "MBU_F6CMMAHS037_412_M",
+        "MBU_26ECM30168_NERO_L",
+        "MBU_F6CMMATH091_412_S",
+        "MC2_BLUN001_00027M_L",
+        "KANGOL_K3477_CP202_M"
+      ]
     }
   ]
 }
