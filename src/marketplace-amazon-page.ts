@@ -3,7 +3,7 @@ import type { AmazonBrand } from "./marketplace-amazon-brands.js";
 import type { AmazonMarket, OfferPrice } from "./marketplace-amazon-rules.js";
 import {
   BLEND, BUTTONS, CLASP, COLOURS, COLOUR_TAIL, DETAILS, DRAWSTRING, ELASTIC, GENDER, ITALIAN_WORDS, KINDS, KIND_RULES, LACES, LOCALES, MAGNET, MATERIALS, NOT_SAID, PLAIN_FABRIC, PULL_ON, SEE_IMAGES, SEE_LABEL, SHOP_COLOURS, SLIP_ON, TECHNICAL_FABRIC, TEXTS, TIES, VELCRO, WRAP, ZIP,
-  colourSaid, colourStated, firstColour, isColourWord, say, type ColourName, type Gender, type Kind, type KindName, type Words,
+  colourSaid, colourStated, firstColour, isColourWord, ownKind, say, shadeOf, type ColourName, type Gender, type Kind, type KindName, type Words,
 } from "./marketplace-amazon-page-words.js";
 
 /**
@@ -182,7 +182,8 @@ export function modelName(product: PageProduct, brand: AmazonBrand, kind: Kind, 
   };
   // Our own titles read "Name - what it is - style": name and style are the model.
   const parts = OWN_BRAND.test(product.vendor) ? product.title.split(/\s+-\s+/) : [], own = parts.length > 1 ? clean((parts.length > 2 ? `${parts[0]} ${parts.at(-1)}` : parts[0]).split(" ").filter(x => !MATERIALS.some(([re]) => re.test(x))).join(" "), false) : ""; // "Cashmere" in a title says more than 5% of it
-  if (parts.length > 1) return own || clean(product.title, true);
+  // "Bristol Button Down" is a collar, not feathers; "100%" and "Misto" are what is left of a composition.
+  if (parts.length > 1) return own.replace(/\s+(?:100%|misto(?: e)?|e)$/i, "").replace(/\bButton$/i, "Button Down");
   const model = product.model && !brand.namedByTitle && !/^[A-Z]{0,3}\d{3,}$/.test(product.model) ? clean(product.model, false) : "";
   return model || clean(product.title, true);
 }
@@ -190,14 +191,18 @@ export function modelName(product: PageProduct, brand: AmazonBrand, kind: Kind, 
 const OWN_BRAND = /^devid label$/i; // our own goods have no GS1 codes: Amazon exempted them
 const styleCode = (sku: string) => sku.replace(/^[A-Z0-9]{2,5}_/, "").replace(/[_-](?:X{0,4}[SL]|M|\d{2}(?:_EU)?|TAGLIA UNICA|UNICA|UN|TU)$/i, "").slice(0, 40);
 
-/** `parentSku`: the family the other sizes are in already. `sizeShift`: how much its pages move the Italian number (0: "50" is shown as 50). */
+/**
+ * `parentSku`: the family the other sizes are in already. `sizeShift`: how much its pages move the Italian number (0: "50"
+ * is shown as 50); not followed on our own pages, where Amazon had turned men's sizes into women's (found on 2026-12-24).
+ */
 export type PageOptions = { parentSku?: string | null; sizeShift?: number | null };
 export function buildPage(product: PageProduct, variants: readonly PageVariant[], brand: AmazonBrand, market: AmazonMarket, options: PageOptions = {}): Page | { refused: PageRefusal } {
   const name = kindOf(product);
   if (!name) return { refused: "kind_unknown" };
   // Our own SKUs carry the colour in words ("..._SABBIA_44"): surer than a text that also speaks of linings and prints.
-  const inSku = firstColour((variants[0]?.sku ?? "").replace(/[_-]/g, " ")), kind: Kind = KINDS[name];
-  const colour = OWN_BRAND.test(product.vendor) ? firstColour(product.title) ?? inSku ?? colourOf(product) : colourOf(product) ?? inSku;
+  const inSku = firstColour((variants[0]?.sku ?? "").replace(/[_-]/g, " ")), kind: Kind = KINDS[name], own = OWN_BRAND.test(product.vendor), shoes = kind.type === "SHOES", shade = own && !shoes ? shadeOf(variants[0]?.sku ?? "") : null;
+  // On our sneakers the SKU names the heel tab ("..._LILLA_37" is a white shoe): there the shop's field comes first.
+  const colour = shade?.colour ?? (own && shoes ? SHOP_COLOURS[(product.colour ?? "").trim().toLowerCase()] : null) ?? (own ? firstColour(product.title) ?? inSku ?? colourOf(product) : colourOf(product) ?? inSku);
   if (!colour) return { refused: "colour_unknown" };
   if (product.images.length === 0) return { refused: "no_image" };
   if (ANIMAL_FUR.test(plain(product.descriptionHtml))) return { refused: "animal_fur" };
@@ -205,7 +210,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   const text = plain(product.descriptionHtml), all = `${product.title}\n${text}`, w = (words: Words) => say(words, market);
   const t = (value: string) => [{ value, language_tag: language, marketplace_id: id }], v = (value: unknown) => [{ value, marketplace_id: id }], nested = (key: string, words: readonly Words[]) => [{ [key]: words.map(x => ({ value: w(x), language_tag: language })), marketplace_id: id }];
 
-  const gender = genderOf(product.gender, all), people = w(GENDER[gender]), model = modelName(product, brand, kind, market), colourName = w(COLOURS[colour].name);
+  const gender = genderOf(product.gender, all), people = w(GENDER[gender]), model = modelName(product, brand, kind, market), colourName = w(shade?.name ?? COLOURS[colour].name);
   const composition = compositionOf(all), stated = materialsOf(all);
   // Clothes are of fabric whatever it is; shoes and bags may not be. "Technical" only when our text says so.
   const unknown = composition.length === 0 && stated === null, technical = /tessuto tecnico|ripstop|softshell|gore-?tex|impermeabil|idrorepellent/i.test(all);
@@ -216,14 +221,15 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
   const measures = measuresOf(text), details = DETAILS.filter(d => (!d.types || d.types.test(type)) && d.test.test(all) && !d.not?.test(all)).map(d => w(d.text));
   const names = [...new Set(details)].slice(0, 6), fill = (words: Words, values: Record<string, string>) => w(words).replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
   const pack = Number(/\b([23456])[- ]?pack\b/i.exec(product.title)?.[1] ?? (/\btri-?pack\b/i.test(product.title) ? 3 : /\bbi-?pack\b/i.test(product.title) ? 2 : 1));
-  const kindName = w(kind.name), sized = variants.some(x => !("one" in (sizeOf(x.size, type) ?? { one: true })));
+  const kindName = w((own ? ownKind(product.title, type) : null) ?? kind.name), sized = variants.some(x => !("one" in (sizeOf(x.size, type) ?? { one: true })));
+  const larger = /\bveste (?:circa )?una taglia in pi[uù]/i.test(text) ? w(TEXTS.fits_large) : "";
 
   const bullets = [
     fill(TEXTS.intro, { brand: brand.name, kind: market === "DE" ? kindName : kindName.toLowerCase(), gender: market !== "DE" ? people.toLowerCase() : gender === "unisex" ? "Damen und Herren" : people, model: model ? ` ${model}` : "", colour: market === "DE" ? colourName : colourName.toLowerCase() }),
     ...(unknown && !technical ? [] : [fill(composition.length ? TEXTS.made_of : TEXTS.material, { value: fabric })]),
     ...(names.length ? [fill(TEXTS.details, { value: names.join(", ") })] : []),
     ...(measures && !sized ? [fill(TEXTS.measures, { value: `${measures.join(" x ").replace(/\./g, ",")} cm` })] : []),
-    w(!sized ? TEXTS.one_size : TEXTS.size),
+    !sized ? w(TEXTS.one_size) : w(TEXTS.size) + larger,
     fill(TEXTS.original, { brand: brand.name }),
   ].slice(0, 5);
   // At home the page carries the shop's own text; abroad it is made of the same facts, in the buyer's language.
@@ -236,7 +242,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
     brand: t(brand.name), manufacturer: t(brand.name), model_name: t(model || kindName), model_number: t(styleCode(variants[0]?.sku ?? "")), part_number: t(styleCode(variants[0]?.sku ?? "")),
     fabric_type: t(fabric), material: (/SHOES|BOOT|SANDAL|HANDBAG|BACKPACK|DUFFEL_BAG|WALLET/.test(type) ? [main] : materials).map(m => ({ value: w(m), language_tag: language, marketplace_id: id })), // shoes and bags take one
     bullet_point: bullets.map(value => ({ value, language_tag: language, marketplace_id: id })), product_description: t(description),
-    generic_keyword: t(cut([kindName, people, colourName, ...(unknown && !technical ? [] : [w(main)])].join(" ").toLowerCase(), 180)),
+    generic_keyword: t(cut([kindName, people, w(COLOURS[colour].name), ...(unknown && !technical ? [] : [w(main)])].join(" ").toLowerCase(), 180)),
     target_gender: v(gender), department: t(people), age_range_description: t(w(TEXTS.adult)), special_size_type: t(w(TEXTS.standard)),
     item_type_name: t(kindName), style: t(kindName), care_instructions: t(w(TEXTS.care)),
     outer: nested("material", [main]), number_of_items: v(pack), item_package_quantity: v(1), ...(pack > 1 ? { unit_count: [{ value: pack, type: { value: w(["unità", "stück", "unité", "unidad"]), language_tag: language }, marketplace_id: id }] } : {}), batteries_required: v(false), supplier_declared_dg_hz_regulation: v("not_applicable"),
@@ -313,12 +319,12 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
     else if (attribute && inches) a[attribute] = [{ size_system: SYSTEM[market], ...(length ? { size_class: "waist_inseam", waist_size: `numeric_${inches}`, inseam_size: `numeric_${length}` } : { size_class: "waist", waist_size: `numeric_${inches}`, body_type: "regular", height_type: "regular" }), marketplace_id: id }];
     else if (attribute) {
       const body = attribute === "headwear_size" ? {} : { body_type: "regular", height_type: "regular" };
-      const value = "one" in size ? { size_class: "alpha", size: "one_size" } : "alpha" in size ? { size_class: "alpha", size: size.alpha, ...(size.to ? { size_to: size.to } : {}) } : { size_class: "numeric", size: `numeric_${italian === null ? size.numeric : options.sizeShift === null || options.sizeShift === undefined ? local : italian + options.sizeShift}` };
+      const value = "one" in size ? { size_class: "alpha", size: "one_size" } : "alpha" in size ? { size_class: "alpha", size: size.alpha, ...(size.to ? { size_to: size.to } : {}) } : { size_class: "numeric", size: `numeric_${italian === null ? size.numeric : own || options.sizeShift === null || options.sizeShift === undefined ? local : italian + options.sizeShift}` };
       a[attribute] = [{ size_system: SYSTEM[market], ...value, ...body, marketplace_id: id }];
     }
     if (italian !== null) {
-      const own = bullets.map(b => (b === w(TEXTS.size) ? fill(TEXTS.italian_to_local, { it: String(italian), local: String(local) }) : b));
-      Object.assign(a, { bullet_point: own.map(value => ({ value, language_tag: language, marketplace_id: id })), product_description: t(`<p>${own.join("</p><p>")}</p>`) });
+      const both = bullets.map(b => (b.startsWith(w(TEXTS.size)) ? fill(TEXTS.italian_to_local, { it: String(italian), local: String(local) }) + larger : b));
+      Object.assign(a, { bullet_point: both.map(value => ({ value, language_tag: language, marketplace_id: id })), product_description: t(`<p>${both.join("</p><p>")}</p>`) });
     }
     Object.assign(a, {
       item_name: t(cut([title, colourName, "one" in size ? "" : `${italian !== null ? "IT " : inches !== null ? "W" : ""}${x.size.replace(/\s*EU$/i, "")}${length ? ` L${length}` : ""}`].filter(Boolean).join(", "), 190)), country_of_origin: v(origin),
