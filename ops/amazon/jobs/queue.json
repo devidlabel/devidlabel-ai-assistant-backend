@@ -25218,6 +25218,34 @@
         "100632",
         "8541"
       ]
+    },
+    {
+      "id": "2026-12-24-pagine-valigie-sprayground",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT",
+        "DE",
+        "FR",
+        "ES"
+      ],
+      "eans": [
+        "0195029063867"
+      ],
+      "searches": [
+        {
+          "ref": "CL290",
+          "kw": "910CL290NSZ"
+        },
+        {
+          "ref": "CL288",
+          "kw": "910CL288NSZ"
+        },
+        {
+          "ref": "JET",
+          "kw": "Sprayground Jetstream carry-on luggage",
+          "brands": "Sprayground"
+        }
+      ]
     }
   ]
 }
