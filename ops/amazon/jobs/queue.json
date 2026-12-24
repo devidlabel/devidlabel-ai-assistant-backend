@@ -26638,6 +26638,106 @@
           "brands": "Devid Label"
         }
       ]
+    },
+    {
+      "id": "2026-12-25-it-taglie-pantaloni",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_COURMAYER_19304-NEWTABACCO_48",
+        "DL_CROPPED BULL BIANCO_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M"
+      ],
+      "keys": [
+        "bottoms_size",
+        "apparel_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name",
+        "age_range_description",
+        "waist",
+        "fit_type"
+      ]
+    },
+    {
+      "id": "2026-12-25-de-taglie-pantaloni",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_COURMAYER_19304-NEWTABACCO_48",
+        "DL_CROPPED BULL BIANCO_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M"
+      ],
+      "keys": [
+        "bottoms_size",
+        "apparel_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name",
+        "age_range_description",
+        "waist",
+        "fit_type"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-taglie-pantaloni",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_COURMAYER_19304-NEWTABACCO_48",
+        "DL_CROPPED BULL BIANCO_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M"
+      ],
+      "keys": [
+        "bottoms_size",
+        "apparel_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name",
+        "age_range_description",
+        "waist",
+        "fit_type"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-taglie-pantaloni",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_COURMAYER_19304-NEWTABACCO_48",
+        "DL_CROPPED BULL BIANCO_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M"
+      ],
+      "keys": [
+        "bottoms_size",
+        "apparel_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name",
+        "age_range_description",
+        "waist",
+        "fit_type"
+      ]
     }
   ]
 }
