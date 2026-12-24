@@ -19399,6 +19399,22 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/verifica-conflitti-fermi-ES.json",
       "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-catalogo-spr-cl290",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT",
+        "DE"
+      ],
+      "eans": [
+        "0195029063867",
+        "195029063867"
+      ],
+      "keywords": [
+        "Sprayground Jetstream Brown Carry-on Luggage",
+        "Sprayground 910CL290NSZ"
+      ]
     }
   ]
 }
