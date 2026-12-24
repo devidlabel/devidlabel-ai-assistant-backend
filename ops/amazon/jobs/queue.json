@@ -18190,6 +18190,65 @@
       "requirements": "LISTING",
       "spec": "ops/amazon/gpsr-fix/verifica-senza-codice-IT.json",
       "err_len": 330
+    },
+    {
+      "id": "2026-12-24-de-foto-ispeziona",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "P-10426214744405",
+        "DL_DL020_22834_MORO_M",
+        "DL_DL020_22834_MORO_S",
+        "DL_DL020_22834_MORO_XS",
+        "P-10426351223125",
+        "DL_DL011_22817_GRIGIO_BLU_M",
+        "DL_DL011_22817_GRIGIO_BLU_S",
+        "DL_DL011_22817_GRIGIO_BLU_XL",
+        "DL_DL011_22817_GRIGIO_BLU_XXL",
+        "MC2_QUE0010_00471I_S",
+        "MC2_ARN0001_00648I_XXL",
+        "MC2_HER0024_00587I_XXL",
+        "MC2_SYR0001_04068L_XXL",
+        "P-11196424749397",
+        "MC2_NAIM002_02903L_ML",
+        "P-11576706859349",
+        "MC2_BOND002_00044M_L",
+        "P-11576715805013",
+        "MC2_HER0024_00177M_L"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-foto-ispeziona",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "P-10426214744405",
+        "DL_DL020_22834_MORO_L",
+        "DL_DL020_22834_MORO_M",
+        "DL_DL020_22834_MORO_S",
+        "DL_DL020_22834_MORO_XS",
+        "P-10426351223125",
+        "DL_DL011_22817_GRIGIO_BLU_L",
+        "DL_DL011_22817_GRIGIO_BLU_XL",
+        "DL_DL011_22817_GRIGIO_BLU_XXL"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-foto-ispeziona",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "P-10426214744405",
+        "DL_DL020_22834_MORO_S",
+        "DL_DL020_22834_MORO_M",
+        "DL_DL020_22834_MORO_XS",
+        "P-10426351223125",
+        "DL_DL011_22817_GRIGIO_BLU_L",
+        "P-10426351780181",
+        "MC2_ARN0001_00648I_XL",
+        "MC2_QUE0010_03836I_XS",
+        "MC2_ARN0004_03419I_S"
+      ]
     }
   ]
 }
