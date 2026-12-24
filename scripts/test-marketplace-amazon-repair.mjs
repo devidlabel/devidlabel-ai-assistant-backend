@@ -107,7 +107,7 @@ equal([m.otherItem(page(null, "Sneakers Sanchia, 37.5 EU"), "Flower Mountain", {
 
 // ---- the words that clash are on our offer in another country ----------------------------------------------------------------
 const LOC = {IT: "it_IT", DE: "de_DE", FR: "fr_FR", ES: "es_ES", GB: "en_GB"}, ID = {IT: "APJ6JRA9NG5V4", DE: "A1PA6795UKMFR9", FR: "A13V1IB3VIYZZH", ES: "A1RKKUPIHCS9HS"};
-let time, offers, pages, live;
+let time, offers, pages, live, remembers = [];
 const text = (market, value) => [{value, language_tag: LOC[market], marketplace_id: ID[market]}];
 /** One attribute at a time, with every offer of ours that says something else than the page: what Amazon does. */
 const held = (sku, market, after) => {
@@ -122,7 +122,7 @@ const amazon = async (input, init = {}) => {
   if (init.method === "GET") return mine ? Response.json({summaries: [{marketplaceId: ID[market], productType: "SWEATER"}], attributes: mine, issues: held(sku, market, mine)}) : Response.json({}, {status: 404});
   const body = JSON.parse(init.body), after = init.method === "PUT" ? body.attributes : {...mine, ...Object.fromEntries(body.patches.map(p => [p.path.split("/").pop(), p.value]))};
   const wrong = [...(after.brand?.[0].value.includes("Burlon") ? [{code: "5665", severity: "ERROR"}] : []), ...held(sku, market, after)];
-  if (url.searchParams.get("mode")) return Response.json({status: "INVALID", issues: [...(market === "IT" ? [] : [{code: "100632", severity: "ERROR"}]), ...wrong]});
+  if (url.searchParams.get("mode")) return Response.json({status: "INVALID", issues: [...(market === "IT" ? [] : [{code: "100632", severity: "ERROR"}]), ...remembers.map(code => ({code, severity: "ERROR"})), ...wrong]});
   offers[sku][market] = after; live.push([init.method, market, sku, init.method === "PUT" ? body : Object.fromEntries(body.patches.map(p => [p.path.split("/").pop(), p.value[0].value ?? p.value[0].gpsr_manufacturer_email_address]))]);
   return Response.json({status: "ACCEPTED", submissionId: "s"});
 };
@@ -153,6 +153,6 @@ pages = {}; offers = {WINGS: {DE: {brand: text("DE", "Marcelo Burlon - County Of
 run = await go("on");
 equal([run.sent, run.nothing_to_send, live.map(x => x.slice(0, 3)), live[0][3].requirements, Object.keys(live[0][3].attributes).sort()], [1, 1, [["PUT", "DE", "WINGS"]], "LISTING_OFFER_ONLY", ["condition_type", "fulfillment_availability", "merchant_suggested_asin", "purchasable_offer"]], "no brand name, no barcode, nothing about the item; not where the brand is closed to us");
 equal([live[0][3].attributes.merchant_suggested_asin[0].value, live[0][3].attributes.fulfillment_availability[0].quantity, state("WINGS"), db.raw.prepare("SELECT codes FROM amazon_diagnosis WHERE sku = 'WINGS'").get().codes], ["B0HTZW6H1Y", 2, {state: "sent", fixes: "offer_only", detail: null}, "100632"]);
-time += 31 * 60_000; run = await go("on");
-equal([run.sent, live, state("WINGS").fixes], [1, [["PATCH", "DE", "WINGS", {gpsr_manufacturer_reference: "https://www.marceloburlon.eu", dsa_responsible_party_address: "https://www.marceloburlon.eu", gpsr_safety_attestation: true}]], "gpsr"], "and half an hour later who makes it");
+remembers = ["5665"]; time += 31 * 60_000; run = await go("on");
+equal([run.sent, live, state("WINGS").fixes], [1, [["PATCH", "DE", "WINGS", {gpsr_manufacturer_reference: "https://www.marceloburlon.eu", dsa_responsible_party_address: "https://www.marceloburlon.eu", gpsr_safety_attestation: true}]], "gpsr"], "and half an hour later who makes it, even if Amazon still remembers the old brand name");
 console.log(`marketplace amazon repair: ${checks} checks passed`);

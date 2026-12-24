@@ -174,8 +174,9 @@ export async function repairAmazonOffers(
     }
     if (patches.length === 0) { run.nothing_to_send++; await save(r, "nothing_to_send", [], waiting.join(",") || null); return; }
 
-    // Amazon checks it first. The problems the offer already has are expected; a new one means the correction is wrong.
-    const known = new Set([...r.codes.split(","), CLASH]), check = () => call("PATCH", r.market, r.sku, "&issueLocale=en_GB&mode=VALIDATION_PREVIEW", { productType, patches });
+    // Amazon checks it first. The problems the offer already has are expected; a new one means the correction is wrong. The
+    // brand name of an offer just written again as a plain one is still in Amazon's memory for a while: we no longer send it.
+    const known = new Set([...r.codes.split(","), CLASH, "5665", "8566", "8572"]), check = () => call("PATCH", r.market, r.sku, "&issueLocale=en_GB&mode=VALIDATION_PREVIEW", { productType, patches });
     const said = () => ({ ...has, ...Object.fromEntries(patches.map(p => [p.path.split("/").pop() as string, p.value])) });
     const named = () => Object.keys(clashesIn(clashText(preview.body))).filter(k => k !== "customer_id").join("+") || "?";
     let preview = await check(), held: string | null = null, words = false;
