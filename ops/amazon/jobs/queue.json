@@ -18916,6 +18916,28 @@
         "DL_DL011_22817_GRIGIO_BLU_L",
         "COL_12000053R_4ZP_68_54"
       ]
+    },
+    {
+      "id": "2026-12-24-de-distretto12-contatti",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/distretto12-offerte-nuove-DE.json",
+      "err_len": 300,
+      "allow_codes": [
+        "100632"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-distretto12-contatti",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/distretto12-offerte-nuove-ES.json",
+      "err_len": 300,
+      "allow_codes": [
+        "100632"
+      ]
     }
   ]
 }

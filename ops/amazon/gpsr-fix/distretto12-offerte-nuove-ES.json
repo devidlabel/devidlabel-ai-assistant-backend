@@ -1,0 +1,77 @@
+{
+ "nota": "Offerte Distretto 12 aperte oggi: contatti del marchio, perche' la prima richiesta e' passata senza.",
+ "items": [
+  {
+   "sku": "D12_F6DPA1747T0607DD00008404",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "cs@distretto12.com",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "cs@distretto12.com",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002003",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "cs@distretto12.com",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "cs@distretto12.com",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002006",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "cs@distretto12.com",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "cs@distretto12.com",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}
