@@ -18657,6 +18657,30 @@
         "MBU_26ECM30167_BEIGE_L",
         "MOU_MUFW101126M_COG_38_EU"
       ]
+    },
+    {
+      "id": "2026-12-24-de-prova-parole",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/prova-parole-DE.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-es-prova-parole",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/prova-parole-ES.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-fr-prova-parole",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/prova-parole-FR.json",
+      "err_len": 1200
     }
   ]
 }
