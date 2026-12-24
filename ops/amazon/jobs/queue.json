@@ -18618,6 +18618,14 @@
         "MC2_SEEF005_00372M_XL",
         "MC2_HER0005_00138M_M"
       ]
+    },
+    {
+      "id": "2026-12-24-it-contatti-in-vendita-6",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-IT-6.json",
+      "err_len": 1200
     }
   ]
 }

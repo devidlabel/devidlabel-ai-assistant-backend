@@ -1,0 +1,113 @@
+{
+ "nota": "Offerte in vendita: contatti del marchio al posto dei nostri.",
+ "items": [
+  {
+   "sku": "MC2_MIND005_00623M_M",
+   "productType": "SWEATSHIRT",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0024_03392I_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0001_02226I_XXL",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_DOLC001_02226I_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SEEF005_00372M_XL",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0005_00138M_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
