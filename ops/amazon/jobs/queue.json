@@ -18832,6 +18832,44 @@
         "D12_F6DPA1747T0607DD00002202",
         "D12_F6UPA1678T0607DD32002003"
       ]
+    },
+    {
+      "id": "2026-12-24-de-controllo-secondo-giro",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "COL_22000020_2YO_636_40",
+        "COL_12000053R_4ZP_68_48",
+        "COL_11000050_8ZR_378_52",
+        "D12_F6DPA1747T0607DD00002202",
+        "MC2_VANI050_00478M",
+        "S6144RW***G0836****"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-controllo-secondo-giro",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "COL_22000020_2YO_636_40",
+        "COL_20000011_2JY_624_42",
+        "COL_12000053R_4ZP_68_50",
+        "S6144RW***G0836****",
+        "VTD_SCF-RPL-C2",
+        "MOU_MUFW101126M_COG_38_EU"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-controllo-secondo-giro",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "COL_22000020_2YO_636_44",
+        "D12_F6UPA1678T0607DD32002003",
+        "KWAY_K5122RW_USY_M",
+        "GOB_101-2686-PEN_ONE",
+        "MC2_VANI050_00478M"
+      ]
     }
   ]
 }
