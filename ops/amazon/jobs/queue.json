@@ -18376,6 +18376,25 @@
         "100632"
       ],
       "err_len": 700
+    },
+    {
+      "id": "2026-12-24-de-colmar-foto",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "COL_20000011_2JY_624_40",
+        "COL_12000023_3JQ_68_46",
+        "MC2_MRL0001_00232L_L"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-colmar-foto",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "COL_20000011_2JY_624_40",
+        "MC2_MRL0001_00232L_L"
+      ]
     }
   ]
 }
