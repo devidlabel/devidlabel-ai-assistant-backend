@@ -25,7 +25,7 @@ export function showMode(env: { MARKETPLACE_AMAZON_SHOW?: string; MARKETPLACE_KI
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items";
 const RUN_MS = 90_000, PER_RUN = 130, WORKERS = 4, CALL_EVERY_MS = 250, DAY = 86_400_000;
 type Json = Record<string, unknown>;
-type Listing = { productType: string; attributes: Json; parents: string[]; /** Amazon took a picture of it for indecent (it happens with swimwear worn by a model): the same one is not sent twice. */ indecent?: boolean };
+type Listing = { productType: string; attributes: Json; parents: string[]; /** Amazon took a picture of it for indecent (it happens with swimwear worn by a model): the same one is not sent twice. */ indecent?: boolean; /** What Amazon misses on it right now: its list of hidden offers names one reason at a time. */ missing?: Complaint[] };
 type Product = { title: string; descriptionHtml: string; colour: string | null; gender: string | null; images: string[]; /** File name of the picture that shows the whole item on white, where a person picked one. */ main: string | null };
 
 const first = (attributes: Json, key: string): Json => { const v = attributes[key]; return Array.isArray(v) && v[0] && typeof v[0] === "object" ? v[0] as Json : {}; };
@@ -37,12 +37,13 @@ const ALREADY_THERE = "already_there";
 
 /** What Amazon complains about, in its own (English) words. */
 export type Complaint = "no_picture" | "wrong_picture" | "parent" | "color" | "footwear_size" | "unit_count" | "other";
+const ours = (key: unknown): key is "color" | "footwear_size" | "unit_count" => key === "color" || key === "footwear_size" || key === "unit_count";
 export function complaintsOf(issue: string): Complaint[] {
   const found: Complaint[] = [];
   if (/main image is missing/i.test(issue)) found.push("no_picture");
   if (/pure white background|cropped|human model|packaging|text, logo|too small in frame/i.test(issue)) found.push("wrong_picture");
   if (/problems with its parent ASIN/i.test(issue)) found.push("parent");
-  for (const [, key] of issue.matchAll(/'\[([a-z_]+)\]' is required but missing/gi)) if (key === "color" || key === "footwear_size" || key === "unit_count") found.push(key);
+  for (const [, key] of issue.matchAll(/'\[([a-z_]+)\]' is required but missing/gi)) if (ours(key)) found.push(key);
   return found.length ? [...new Set(found)] : ["other"];
 }
 
@@ -82,11 +83,11 @@ export async function showHiddenOffers(
   const run: ShowRun = { mode, waiting: 0, read: 0, would_fix: 0, sent: 0, refused: 0, for_a_person: 0, stopped: null };
   if (mode === "off") return run;
   await db.prepare("DELETE FROM amazon_shown WHERE at < ?1").bind(started - 30 * DAY).run();
-  // Once a week each, or sooner when a person has picked another picture since.
+  // Once a week each, or sooner when a person has picked another picture since, or Amazon has another reason by now.
   const rows = (await db.prepare(
     `SELECT h.market, h.sku, l.vendor, h.issue, v.title AS size, p.node, c.main FROM amazon_hidden h JOIN amazon_listings l ON l.market = h.market AND l.sku = h.sku
        JOIN variants v ON v.sku = h.sku JOIN products p ON p.id = v.product_id LEFT JOIN product_pictures c ON c.product_id = p.id LEFT JOIN amazon_shown s ON s.market = h.market AND s.sku = h.sku
-     WHERE l.want_qty > 0 AND COALESCE(l.problem, '') NOT IN ('missing', 'not_active') AND (s.at IS NULL OR s.at < ?1 OR (s.state = 'planned' AND ?2 = 'on') OR (c.at > s.at))
+     WHERE l.want_qty > 0 AND COALESCE(l.problem, '') NOT IN ('missing', 'not_active') AND (s.at IS NULL OR s.at < ?1 OR (s.state = 'planned' AND ?2 = 'on') OR c.at > s.at OR h.since > s.at)
      GROUP BY h.market, h.sku ORDER BY l.want_qty * l.want_price DESC, h.sku, h.market`,
   ).bind(started - 7 * DAY, mode).all<Row>()).results ?? [];
   run.waiting = rows.length;
@@ -108,7 +109,9 @@ export async function showHiddenOffers(
     const { status, body } = await call("GET", market, sku, "&includedData=summaries,attributes,relationships,issues"), id = AMAZON_EU_MARKETPLACES[market];
     const productType = (Array.isArray(body.summaries) ? body.summaries as Json[] : []).find(s => s.marketplaceId === id)?.productType;
     const parents = (Array.isArray(body.relationships) ? body.relationships as Json[] : []).flatMap(r => (Array.isArray(r.relationships) ? r.relationships as Json[] : [])).flatMap(r => (Array.isArray(r.parentSkus) ? r.parentSkus.map(String) : []));
-    return { status, listing: status === 200 && typeof productType === "string" ? { productType, attributes: (body.attributes ?? {}) as Json, parents, indecent: (Array.isArray(body.issues) ? body.issues as Json[] : []).some(i => String(i.code) === "100232") } : null };
+    const issues = Array.isArray(body.issues) ? body.issues as Json[] : [];
+    const missing = issues.filter(i => i.severity === "ERROR").flatMap((i): Complaint[] => (String(i.code) === "18320" ? ["no_picture"] : String(i.code) === "90220" && Array.isArray(i.attributeNames) ? i.attributeNames.filter(ours) : []));
+    return { status, listing: status === 200 && typeof productType === "string" ? { productType, attributes: (body.attributes ?? {}) as Json, parents, indecent: issues.some(i => String(i.code) === "100232"), missing } : null };
   };
   /** Checked by Amazon, then sent: null when all is well, otherwise what it says. */
   const put = async (market: AmazonMarket, sku: string, productType: string, attributes: Record<string, unknown>, kind: string): Promise<string | null> => {
@@ -132,7 +135,7 @@ export async function showHiddenOffers(
     if (status === 404) { await save(r, "gone", [], null); return; }
     if (!listing) { if (status === 429 || ++failed >= 5) { run.stopped ??= `amazon_http_${status}`; return false; } return; }
     run.read++;
-    const complaints = complaintsOf(r.issue ?? ""), { fixes, attributes, wanting } = showPatches(r.market, complaints, r.size, listing, product);
+    const complaints = [...new Set([...complaintsOf(r.issue ?? ""), ...(listing.missing ?? [])])], { fixes, attributes, wanting } = showPatches(r.market, complaints, r.size, listing, product);
     let wrong: string | null = null;
     const parent = listing.parents[0];
     if (complaints.includes("parent") && parent) {

@@ -330,7 +330,7 @@ await rejects(m.readListings(new Blob([""]).stream()), /amazon_report_empty|amaz
   equal(opened, before, "the same report is not read again");
   at += 7 * H; text += "X\tAltro\tDARK\tB0DARK\tMaglia\tManca il colore.\r\n"; reports.IT = [report("DONE", at)];
   await look();
-  equal(own.raw.prepare("SELECT issue, since FROM amazon_hidden WHERE sku = 'DARK'").all().map(x => ({...x})), [{issue: "Foto principale non bianca. Invia un'altra foto. | Manca il colore.", since: 100 * H}], "two reasons are kept together, and the day it was first seen stays");
+  equal(own.raw.prepare("SELECT sku, issue, since FROM amazon_hidden ORDER BY sku").all().map(x => ({...x})), [{sku: "DARK", issue: "Foto principale non bianca. Invia un'altra foto. | Manca il colore.", since: 107 * H}, {sku: "PARENT", issue: "Foto principale non bianca. Ancora.", since: 100 * H}], "two reasons are kept together, and the date is the one from which Amazon says so");
   at += 7 * H; text = "Stato\tMotivo\tSKU\tASIN\tNome prodotto\tDescrizione del problema\n"; reports.IT = [report("DONE", at)];
   await look();
   equal(own.raw.prepare("SELECT COUNT(*) AS n FROM amazon_hidden WHERE market = 'IT'").get().n, 0, "put right: gone from the list");
