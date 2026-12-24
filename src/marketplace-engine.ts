@@ -12,6 +12,7 @@ import { readHiddenOffers } from "./marketplace-amazon-hidden.js";
 import { openNewOffers } from "./marketplace-amazon-new-offers.js";
 import { followOpened } from "./marketplace-amazon-opened.js";
 import { checkPages } from "./marketplace-amazon-page-check.js";
+import { checkSizesAbroad } from "./marketplace-amazon-size-abroad.js";
 import { showHiddenOffers, showMode } from "./marketplace-amazon-shown.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
 import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
@@ -292,6 +293,15 @@ export const ENGINE_STEPS: readonly Step[] = [
       return !last?.ok_at || (last.detail as { waiting?: number } | null)?.waiting !== 0 || c.now() - last.ok_at >= HOUR - 10 * MINUTE;
     },
     run: c => checkPages(c.db, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // Only reads: the size Germany, France and Spain show for our clothes with a number. After the pages it looks at are known.
+    name: "amazon_size_abroad", everyMs: 10 * MINUTE, heavy: false, ready: async c => {
+      if (!c.env.AMAZON_SP_API_REFRESH_TOKEN || !await freshStep(c, "amazon_page_check", 3 * HOUR)) return false;
+      const last = await readState<StepState>(c.db, "step:amazon_size_abroad");
+      return !last?.ok_at || (last.detail as { waiting?: number } | null)?.waiting !== 0 || c.now() - last.ok_at >= HOUR - 10 * MINUTE;
+    },
+    run: c => checkSizesAbroad(c.db, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
 ];
 

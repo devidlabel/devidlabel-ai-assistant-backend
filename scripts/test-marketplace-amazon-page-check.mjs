@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Is each offer on the page of its own article? Synthetic data, no network, no secret; Amazon is only ever read.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page-check.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page-check.ts'; export * from './src/marketplace-amazon-size-abroad.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -84,5 +84,33 @@ run = await round();
 equal([asked.length, run.read, run.waiting, run.stopped], [13, 240, 20, "next_round"], "a dozen searches a round, one of them asked twice");
 run = await round();
 equal([asked.length, run.waiting, run.stopped], [1, 0, null]);
+
+// ---- the size each country shows -----------------------------------------------------------------------------
+const seen = (market, size, shown, kind = "PANTS", gender = "Uomo") => { const r = m.sizeSeen(market, {size, kind, gender, title: "Stanford - Pantalone Chino"}, shown === undefined ? null : {size: shown}); return `${r.verdict} ${r.want}`; };
+equal([seen("DE", "48", "42"), seen("DE", "48", "48"), seen("FR", "48", "44"), seen("FR", "48", "42"), seen("ES", "48", "42 ES")], ["converted 48", "ok 48", "converted 42", "ok 42", "ok 42"], "a man's trousers: the Italian number in Germany, six less in France and Spain");
+equal([seen("DE", "44", "38", "PANTS", "Donna"), seen("FR", "44", "40", "PANTS", "Donna"), seen("DE", "44", "44", "COAT", "Donna"), seen("DE", "50", "50", "COAT"), seen("FR", "50", "44", "COAT")], ["ok 38", "ok 40", "converted 38", "ok 50", "converted 50"], "a woman's sizes move, a man's jackets do not");
+equal([seen("FR", "29", "29W / 32L", "PANTS"), seen("ES", "26", "52", "PANTS", "Donna"), seen("DE", "48", null), seen("DE", "48", "siehe Tabelle"), seen("DE", "48", undefined), seen("DE", "48", "M", "COAT"), seen("DE", "48", "S", "COAT")], ["ok 29", "converted 26", "missing 48", "ok 48", "no_page 48", "ok 48", "converted 48"], "inches are the same everywhere; no number at all, words, no page, letters");
+const sizes = memoryD1();
+await m.ensureEngineSchema(sizes);
+const garment = async (sku, asin, over = {}) => {
+  const id = `gid://shopify/Product/${sku}`;
+  await sizes.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, 'x', 1, ?2)").bind(id, JSON.stringify({title: "Stanford - Pantalone Chino", vendor: over.vendor ?? "Devid Label", productType: "Pantaloni", psc1: {value: "Uomo"}})).run();
+  await sizes.prepare("INSERT INTO variants (id, product_id, title, sku, qty, product_updated_at, changed_at) VALUES (?1, ?2, ?3, ?4, 1, 'x', 1)").bind(`v-${sku}`, id, over.size ?? "48", sku).run();
+  for (const market of ["IT", "DE", "FR"]) await sizes.prepare("INSERT INTO amazon_listings (market, sku, asin, status, want_qty, seen_at) VALUES (?1, ?2, ?3, 'Active', 1, 1)").bind(market, sku, market === "FR" ? null : asin).run();
+  await sizes.prepare("INSERT INTO amazon_page_check (asin, sku, market, kind, verdict, checked_at) VALUES (?1, ?2, 'IT', ?3, 'ok', 1)").bind(asin, sku, over.kind ?? "PANTS").run();
+};
+await garment("DL_A_48", "B0PANTS001"); await garment("DL_B_48", "B0PANTS002"); await garment("D12_C_48", "B0PANTS003", {vendor: "Distretto 12"}); await garment("SHOE_42", "B0SHOES001", {size: "42 EU", kind: "SHOES"}); await garment("TOP_M", "B0TOPS0001", {size: "M", kind: "SHIRT"});
+let shown = {A1PA6795UKMFR9: {B0PANTS001: "42", B0PANTS002: "48", B0PANTS003: "42"}, A13V1IB3VIYZZH: {B0PANTS001: "42", B0PANTS002: undefined, B0PANTS003: "44"}}, clockAbroad = NOW;
+const abroadCalls = [], roundAbroad = () => { abroadCalls.length = 0; return m.checkSizesAbroad(sizes, {token: async () => "t", now: () => clockAbroad, sleep: async ms => { clockAbroad += ms; }, deadline: clockAbroad + 120_000, fetchImpl: async (input, init = {}) => {
+  const q = Object.fromEntries(new URL(String(input)).searchParams), asins = q.identifiers.split(",");
+  equal([init.method ?? "GET", init.body ?? null], ["GET", null], "Amazon is only read"); abroadCalls.push([q.marketplaceIds, asins.join()]);
+  return Response.json({items: asins.map(asin => ({asin, summaries: [{marketplaceId: q.marketplaceIds, itemName: "Hose", ...(shown[q.marketplaceIds][asin] ? {size: shown[q.marketplaceIds][asin]} : {})}]}))}); }}); };
+let sizeRun = await roundAbroad();
+equal([abroadCalls, sizeRun], [[["A1PA6795UKMFR9", "B0PANTS003,B0PANTS001,B0PANTS002"], ["A13V1IB3VIYZZH", "B0PANTS003,B0PANTS001,B0PANTS002"]], {waiting: 0, read: 6, wrong: 3, missing: 1, stopped: null}], "garments with a number only, each country on its own");
+const sizeAlert = () => { const a = sizes.raw.prepare("SELECT title, detail, resolved_at FROM alerts WHERE key = 'amazon_size_abroad'").get(); return [a.title, JSON.parse(a.detail).map(d => `${d.market} ${d.vendor} ${d.verdict} ${d.n}`).sort(), a.resolved_at !== null]; };
+equal(sizeAlert(), ["Amazon: 3 offerte all'estero mostrano una taglia sbagliata", ["DE Devid Label converted 1", "DE Distretto 12 converted 1", "FR Devid Label missing 1", "FR Distretto 12 converted 1"], false]);
+clockAbroad = NOW + DAY; await roundAbroad(); equal(abroadCalls, [], "not read again the next day");
+clockAbroad = NOW + 3 * DAY; shown = {A1PA6795UKMFR9: {B0PANTS001: "48", B0PANTS003: "48"}, A13V1IB3VIYZZH: {B0PANTS002: "42", B0PANTS003: "42"}}; sizeRun = await roundAbroad();
+equal([abroadCalls, sizeRun.wrong, sizeRun.missing, sizeAlert()[2]], [[["A1PA6795UKMFR9", "B0PANTS003,B0PANTS001"], ["A13V1IB3VIYZZH", "B0PANTS003,B0PANTS002"]], 0, 0, true], "what was wrong is looked at again, and the alert goes when it is right");
 
 console.log(`marketplace amazon page check: ${checks} checks passed`);
