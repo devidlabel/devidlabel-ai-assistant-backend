@@ -45,12 +45,13 @@ const add = async (sku, asin, over = {}) => {
 };
 for (let i = 0; i < 23; i++) await add(`OK-${String(i).padStart(2, "0")}`, `B0OK${String(i).padStart(6, "0")}`);
 await add("BRAND", "B0BRAND000"); await add("SIZE", "B0SIZE0000", {markets: ["DE", "ES", "FR"]}); await add("GONE", "B0GONE0000"); await add("SOLD", "B0SOLD0000", {qty: 0}); await add("TWIN-A", "B0TWIN0000"); await add("TWIN-B", "B0TWIN0000", {title: "Maglione Blu Sidney"}); await add("FR-ONLY", "B0FR000000", {markets: ["FR"]});
-let asked, status = 200, brandOf = asin => asin === "B0BRAND000" ? "Casio" : "MC2 Saint Barth";
+let asked, status = 200, busy = 0, brandOf = asin => asin === "B0BRAND000" ? "Casio" : "MC2 Saint Barth";
 const fetchImpl = async (input, init = {}) => {
   const url = new URL(String(input)), q = Object.fromEntries(url.searchParams), asins = q.identifiers.split(",");
   equal([url.origin + url.pathname, init.method ?? "GET", init.body ?? null, init.redirect, q.identifiersType, q.includedData], ["https://sellingpartnerapi-eu.amazon.com/catalog/2022-04-01/items", "GET", null, "manual", "ASIN", "summaries,productTypes,images"], "Amazon is only read");
   check(asins.length <= 20 && new Set(asins).size === asins.length, "twenty pages at a time, each once");
   asked.push([q.marketplaceIds, asins.length]);
+  if (busy > 0) { busy--; return Response.json({errors: []}, {status: 429}); }
   if (status !== 200) return Response.json({errors: []}, {status});
   return Response.json({items: asins.filter(a => a !== "B0GONE0000").map(asin => ({asin, summaries: [{marketplaceId: "other", brand: "Nope"}, {marketplaceId: q.marketplaceIds, brand: brandOf(asin), itemName: "Maglione da uomo", size: asin === "B0SIZE0000" ? "XL" : "M", color: "Blu", websiteDisplayGroupName: "Apparel"}],
     productTypes: [{marketplaceId: q.marketplaceIds, productType: "SWEATER"}], images: [{marketplaceId: q.marketplaceIds, images: [{variant: "PT01", link: "https://m.media-amazon.com/2.jpg", width: 900}, {variant: "MAIN", link: "https://m.media-amazon.com/1s.jpg", width: 75}, {variant: "MAIN", link: "https://m.media-amazon.com/1.jpg", width: 1000}]}]}))});
@@ -72,12 +73,12 @@ run = await round();
 equal([asked, rows().map(r => r.sku)], [[["APJ6JRA9NG5V4", 3], ["A1RKKUPIHCS9HS", 1]], ["GONE", "SIZE"]], "what looked wrong is read again after two days: one put right, one twin sold, one still wrong");
 equal(alert().skus, ["SIZE"]);
 now = NOW + 31 * DAY; status = 429; run = await round();
-equal([run.stopped, run.read, run.waiting > 20, asked.length], ["amazon_http_429", 0, true, 1], "too many requests: the next round goes on");
+equal([run.stopped, run.read, run.waiting > 20, asked.length], ["amazon_http_429", 0, true, 3], "too many requests, three times over: the next round goes on");
 status = 200; now += 600_000; db.raw.prepare("UPDATE amazon_listings SET want_qty = 0").run(); run = await round();
 equal([asked, db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_page_check").get().n, alert().resolved], [[], 0, true], "what is no longer offered is forgotten");
-for (let i = 0; i < 260; i++) await add(`MANY-${i}`, `B1${String(i).padStart(8, "0")}`);
+busy = 1; for (let i = 0; i < 260; i++) await add(`MANY-${i}`, `B1${String(i).padStart(8, "0")}`);
 run = await round();
-equal([asked.length, run.read, run.waiting, run.stopped], [12, 240, 20, "time_over"], "a dozen searches a round");
+equal([asked.length, run.read, run.waiting, run.stopped], [13, 240, 20, "time_over"], "a dozen searches a round, one of them asked twice");
 run = await round();
 equal([asked.length, run.waiting, run.stopped], [1, 0, null]);
 

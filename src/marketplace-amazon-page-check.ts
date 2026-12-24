@@ -11,7 +11,7 @@ import { coloursIn, near, sameBrand } from "./marketplace-amazon-words.js";
  * it. Amazon is only read, twenty pages at a time; what looks wrong is written down for a person, never touched here.
  */
 const API = "https://sellingpartnerapi-eu.amazon.com/catalog/2022-04-01/items";
-const PER_CALL = 20, CALLS_PER_RUN = 12, CALL_EVERY_MS = 650, RUN_MS = 30_000, DAY = 86_400_000;
+const PER_CALL = 20, CALLS_PER_RUN = 12, CALL_EVERY_MS = 1000, TOO_FAST_MS = 3000, RUN_MS = 45_000, DAY = 86_400_000;
 /** A page may be rewritten by others at any time. What looked wrong is looked at again sooner: it may have been put right. */
 const AGAIN_AFTER = 30 * DAY, WRONG_AGAIN_AFTER = 2 * DAY;
 
@@ -101,11 +101,17 @@ export async function checkPages(db: D1Like, deps: { token: () => Promise<string
         const at = deps.now(), group = mine.slice(i, i + PER_CALL), url = new URL(API);
         for (const [k, v] of Object.entries({ marketplaceIds: id, identifiers: [...new Set(group.map(r => r.asin))].join(","), identifiersType: "ASIN", includedData: "summaries,productTypes,images", pageSize: "20" })) url.searchParams.set(k, v);
         let status = 0, body: Json = {};
-        try {
-          const response = await deps.fetchImpl(url.toString(), { headers: { "x-amz-access-token": token, Accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(20_000) });
-          status = response.status;
-          body = await response.json() as Json;
-        } catch { /* the status says enough */ }
+        // Other searches of ours share the same allowance: told to slow down, it waits and asks again.
+        for (let turn = 0; turn < 3; turn++) {
+          if (turn) await deps.sleep(TOO_FAST_MS * turn);
+          status = 0; body = {};
+          try {
+            const response = await deps.fetchImpl(url.toString(), { headers: { "x-amz-access-token": token, Accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(20_000) });
+            status = response.status;
+            body = await response.json() as Json;
+          } catch { /* the status says enough */ }
+          if (status !== 429 || deps.now() >= until) break;
+        }
         calls++;
         if (status !== 200 || !Array.isArray(body.items)) { run.stopped = `amazon_http_${status}`; break; }
         const pages = new Map(list(body.items).map(item => {
@@ -122,7 +128,7 @@ export async function checkPages(db: D1Like, deps: { token: () => Promise<string
              picture = excluded.picture, verdict = excluded.verdict, detail = excluded.detail, checked_at = excluded.checked_at`,
         ).bind(JSON.stringify(rows), deps.now()).run();
         run.read += rows.length; run.waiting -= rows.length;
-        await deps.sleep(Math.max(0, CALL_EVERY_MS - (deps.now() - at))); // two searches a second are allowed, and other steps search too
+        await deps.sleep(Math.max(0, CALL_EVERY_MS - (deps.now() - at))); // a steady pace, well under what Amazon allows
       }
       if (run.stopped) break;
     }
