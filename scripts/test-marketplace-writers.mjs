@@ -320,8 +320,9 @@ const missing = async (market, sku, vendor, barcode, qty = 1, price = "100.00") 
   }
 };
 const ean = n => { const base = "80563264" + String(n).padStart(4, "0"); const sum = [...base].reduce((t, d, i) => t + Number(d) * (i % 2 ? 3 : 1), 0); return base + (10 - sum % 10) % 10; };
-await missing("ES", "SIB", "Devid Label", null, 3, "139.00"); await listed("SIB", 3, 139, {market: "IT"}); db.raw.exec("UPDATE amazon_listings SET asin = 'B0SIBLING1' WHERE sku = 'SIB' AND market = 'IT'");
-await missing("ES", "ONLYIT", "Devid Label", null, 1, "99.00"); await listed("ONLYIT", 1, 99, {market: "IT"}); db.raw.exec("UPDATE amazon_listings SET asin = 'B0ONLYIT01' WHERE sku = 'ONLYIT' AND market = 'IT'");
+await missing("ES", "SIB", "K-Way", null, 3, "139.00"); await listed("SIB", 3, 139, {market: "IT"}); db.raw.exec("UPDATE amazon_listings SET asin = 'B0SIBLING1' WHERE sku = 'SIB' AND market = 'IT'");
+await missing("ES", "ONLYIT", "K-Way", null, 1, "99.00"); await listed("ONLYIT", 1, 99, {market: "IT"}); db.raw.exec("UPDATE amazon_listings SET asin = 'B0ONLYIT01' WHERE sku = 'ONLYIT' AND market = 'IT'");
+await missing("ES", "OURS", "Devid Label", null, 1, "99.00"); await listed("OURS", 1, 99, {market: "IT"}); db.raw.exec("UPDATE amazon_listings SET asin = 'B0OURS0001' WHERE sku = 'OURS' AND market = 'IT'");
 await missing("ES", "EANOK", "Colmar Originals", ean(1)); await missing("ES", "OTHER", "Replay", ean(2)); await missing("ES", "TWO", "Replay", ean(3)); await missing("ES", "NONE", "Replay", ean(4)); await missing("ES", "BARE", "Devid Label", null);
 await missing("ES", "ASK", "K-Way", ean(5)); await missing("ES", "NO", "K-Way", ean(6)); await missing("IT", "SPR", "Sprayground", ean(7));
 const pageOf = {[ean(1)]: [["B0COLMAR01", "Colmar"]], [ean(2)]: [["B0WRONG001", "Tommy Hilfiger"]], [ean(3)]: [["B0TWO00001", "Replay"], ["B0TWO00002", "REPLAY"]], [ean(5)]: [["B0KWAY0001", "K-Way"]], [ean(6)]: [["B0KWAY0002", "K-Way"]]};
@@ -341,10 +342,11 @@ const newFetch = strict(async (url, init = {}) => {
 });
 const ndeps = {token: async () => "t", fetchImpl: newFetch, now: () => NOW, sleep: async () => {}, deadline: NOW + 1e6};
 let opened = await m.openNewOffers(db, flows({}), ndeps);
-equal(opened, {waiting: 10, checked: 10, left: 0, ready: 2, would_open: 2, sent: 0, refused: 0, stopped: null}, "closed: only finds out");
-equal({...db.raw.prepare("SELECT state, asin, reason FROM amazon_new_offers WHERE sku = 'ONLYIT'").get()}, {state: "no_page", asin: "B0ONLYIT01", reason: "not_in_this_country"}, "a page of ours that is only in Italy has to be made here too: an offer on it would be dropped");
-equal(Object.fromEntries(db.raw.prepare("SELECT sku, state, asin FROM amazon_new_offers WHERE sku <> 'ONLYIT'").all().map(r => [r.sku, [r.state, r.asin]])), {SIB: ["ready", "B0SIBLING1"], EANOK: ["ready", "B0COLMAR01"], OTHER: ["other_brand", null], TWO: ["several_pages", null], NONE: ["no_page", null], BARE: ["no_barcode", null], ASK: ["approval", "B0KWAY0001"], NO: ["not_allowed", "B0KWAY0002"], SPR: ["not_opened_here", null]});
-check(seen.every(c => c[0] === "GET") && seen.filter(c => c[1].includes("/catalog/")).length === 2, "one search for all the barcodes of a country, one for the pages of ours elsewhere");
+equal(opened, {waiting: 11, checked: 11, left: 0, ready: 2, would_open: 2, sent: 0, refused: 0, stopped: null}, "closed: only finds out");
+equal({...db.raw.prepare("SELECT state, asin, reason FROM amazon_new_offers WHERE sku = 'ONLYIT'").get()}, {state: "no_page", asin: "B0ONLYIT01", reason: "not_in_this_country"}, "a page that is only in Italy has to be made here too: an offer on it would be dropped");
+equal([{...db.raw.prepare("SELECT state, asin, reason FROM amazon_new_offers WHERE sku = 'OURS'").get()}, JSON.stringify(seen).includes("B0OURS0001")], [{state: "no_page", asin: "B0OURS0001", reason: "own_page"}, false], "our own brand: the whole page is made in each country, without asking");
+equal(Object.fromEntries(db.raw.prepare("SELECT sku, state, asin FROM amazon_new_offers WHERE sku NOT IN ('ONLYIT', 'OURS')").all().map(r => [r.sku, [r.state, r.asin]])), {SIB: ["ready", "B0SIBLING1"], EANOK: ["ready", "B0COLMAR01"], OTHER: ["other_brand", null], TWO: ["several_pages", null], NONE: ["no_page", null], BARE: ["no_barcode", null], ASK: ["approval", "B0KWAY0001"], NO: ["not_allowed", "B0KWAY0002"], SPR: ["not_opened_here", null]});
+check(seen.every(c => c[0] === "GET") && seen.filter(c => c[1].includes("/catalog/")).length === 2, "one search for all the barcodes of a country, one for the pages we sell on elsewhere");
 seen.length = 0;
 equal([(await m.openNewOffers(db, flows({}), ndeps)).checked, seen.length], [0, 0], "known for two weeks");
 db.raw.prepare("UPDATE variants SET barcode = '090625468521', changed_at = ? WHERE sku = 'BARE'").run(NOW + 1);

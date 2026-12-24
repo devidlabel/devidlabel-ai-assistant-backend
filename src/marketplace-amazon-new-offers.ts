@@ -1,4 +1,5 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
+import { isOwnBrand } from "./marketplace-amazon-brands.js";
 import { AMAZON_MARKETS, wantedOffers, type AmazonMarket } from "./marketplace-amazon-rules.js";
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
@@ -112,13 +113,14 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
 
   for (const market of AMAZON_MARKETS) {
     const mine = due.filter(r => r.market === market).slice(0, CHECK_PER_RUN);
-    const pages = new Map<string, { asin: string } | { state: NewOfferState; from?: string }>();
-    const known = mine.filter(r => r.sibling && !NOT_OPENED[market]?.test(r.vendor ?? ""));
+    const pages = new Map<string, { asin: string } | { state: NewOfferState; from?: string; why?: string }>();
+    for (const r of mine) if (r.sibling && isOwnBrand(r.vendor)) pages.set(r.sku, { state: "no_page", from: r.sibling, why: "own_page" });
+    const known = mine.filter(r => r.sibling && !isOwnBrand(r.vendor) && !NOT_OPENED[market]?.test(r.vendor ?? ""));
     for (let i = 0; i < known.length; i += EANS_PER_CALL) {
       if (deps.now() >= until) break;
       const at = deps.now(), group = known.slice(i, i + EANS_PER_CALL), here = await pagesHere(fetchImpl, await auth(), market, [...new Set(group.map(r => r.sibling as string))]);
       if (!here) { run.stopped = "catalogue_not_readable"; break; }
-      for (const r of group) pages.set(r.sku, here.has(r.sibling as string) ? { asin: r.sibling as string } : { state: "no_page", from: r.sibling as string });
+      for (const r of group) pages.set(r.sku, here.has(r.sibling as string) ? { asin: r.sibling as string } : { state: "no_page", from: r.sibling as string, why: "not_in_this_country" });
       await deps.sleep(Math.max(0, 600 - (deps.now() - at)));
     }
     const byEan = mine.filter(r => !r.sibling && !NOT_OPENED[market]?.test(r.vendor ?? "") && validEan13(r.barcode));
@@ -141,7 +143,7 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
         if (NOT_OPENED[market]?.test(r.vendor ?? "")) { await save(r, "not_opened_here", null, null); }
         else if (!page && !r.sibling && !validEan13(r.barcode)) { await save(r, "no_barcode", null, null); }
         else if (!page) return; // its search has not been made in this round
-        else if ("state" in page) { await save(r, page.state, page.from ?? null, page.from ? "not_in_this_country" : null); }
+        else if ("state" in page) { await save(r, page.state, page.from ?? null, page.why ?? null); }
         else {
           asked++;
           const { status, body } = await call(fetchImpl, await auth(), `${HOST}/listings/2021-08-01/restrictions?${new URLSearchParams({ asin: page.asin, sellerId: seller, marketplaceIds: AMAZON_EU_MARKETPLACES[market], conditionType: "new_new" })}`);

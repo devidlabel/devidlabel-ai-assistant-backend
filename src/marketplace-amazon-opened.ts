@@ -99,6 +99,11 @@ export async function followOpened(
       const now = whatBecame(status, body, id, deps.now() - r.sent_at);
       if (!now) { if (status === 429 || ++lost >= 5) { run.stopped = `amazon_http_${status}`; return false; } return; }
       run.read++;
+      // The page is not in this country after all: an offer alone cannot live there, so the whole page is made here too.
+      if (r.kind === "new_offer" && now.state === "problem" && /\b13013\b/.test(now.detail ?? "")) {
+        now.state = "repair";
+        await db.prepare("UPDATE amazon_new_offers SET state = 'no_page', reason = 'not_in_this_country', checked_at = ?3 WHERE market = ?1 AND sku = ?2 AND state IN ('sent', 'ready')").bind(r.market, r.sku, deps.now()).run();
+      }
       await db.prepare("UPDATE amazon_opened SET state = ?3, detail = ?4, asin = COALESCE(?5, asin), looked_at = ?6 WHERE market = ?1 AND sku = ?2").bind(r.market, r.sku, now.state, now.detail, now.asin, deps.now()).run();
     });
   }
