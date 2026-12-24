@@ -18101,6 +18101,29 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/county-prova-contatti-DE.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-county-dopo-2",
+      "kind": "diag",
+      "marketplace": "DE",
+      "skus": [
+        "MBU_26ICM30214_NERO_L",
+        "MBU_F5CAMASI032_040_XL",
+        "RPY_W0550_000_800_261_C007_28_L28",
+        "MC2_BLUN001_00027M_L",
+        "GST_D26999-D776_H465_34"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-dopo-2",
+      "kind": "diag",
+      "marketplace": "IT",
+      "skus": [
+        "RPY_W0550_000_800_261_C007_28_L28",
+        "MTR_FW47549 993+790 1_38",
+        "GST_D26999-D776_H465_34",
+        "RSX_67167G2_903B4_-_ASSNERO"
+      ]
     }
   ]
 }
