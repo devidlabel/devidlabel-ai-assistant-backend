@@ -18281,6 +18281,38 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/foto-principale-IT.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-24-it-foto-principale-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-IT.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-foto-principale-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-DE.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-es-foto-principale-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-ES.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-fr-foto-principale-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/foto-principale-FR.json",
+      "err_len": 300
     }
   ]
 }
