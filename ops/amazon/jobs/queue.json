@@ -25135,6 +25135,20 @@
       "marketplace": "FR",
       "spec": "ops/amazon/gpsr-fix/verifica-titolo-peuterey-FR.json",
       "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-pagine-peuterey-grace",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT",
+        "DE",
+        "FR",
+        "ES"
+      ],
+      "eans": [
+        "8059983339043",
+        "3701147459696"
+      ]
     }
   ]
 }
