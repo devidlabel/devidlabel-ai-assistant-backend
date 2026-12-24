@@ -18009,6 +18009,19 @@
         "MBU_F5CAMASI032_110_L",
         "MBU_F6CMMATH040_412_S"
       ]
+    },
+    {
+      "id": "2026-12-24-de-county-tipi",
+      "kind": "diag",
+      "marketplace": "DE",
+      "skus": [
+        "MBU_26ICM30214_NERO_L",
+        "MBU_26ECM30167_BEIGE_L",
+        "MBU_F5CAMASI032_040_XL",
+        "MBU_COMAF261022UNICA0964",
+        "MBU_F6CMMAHS037_412_M",
+        "MBU_26ICM30221_NERO_L"
+      ]
     }
   ]
 }
