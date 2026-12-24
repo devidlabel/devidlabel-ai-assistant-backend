@@ -2,7 +2,8 @@
  * What Amazon needs to know about each brand we sell: the name it accepts, who makes the goods and who answers for them
  * in the EU (GPSR). Every contact comes from a public source, from an invoice or from the account's own list of verified
  * manufacturers; see ops/amazon/gpsr-fix/contacts.json for the source of each one. Never a contact of ours for a brand
- * that is not ours. `origin` only where the shop's owner or an invoice said so for the whole brand: otherwise the country
+ * that is not ours. The address must be, letter by letter, the one of a record already in Seller Central (Account health,
+ * General Product Safety Regulation): Amazon takes an address without a record as no address at all. `origin` only where the shop's owner or an invoice said so for the whole brand: otherwise the country
  * recorded on the product counts, and a product without one gets no new page.
  */
 export type AmazonBrand = { name: string; maker: string; person: string; origin?: string; /** The shop's model field says too little: the title is the better source. */ namedByTitle?: true };
@@ -26,15 +27,21 @@ const BRANDS: Record<string, AmazonBrand> = {
   "peuterey": brand("Peuterey", "https://www.peuterey.com/it", "http://www.peuterey.it"),
   "distretto 12": brand("Distretto 12", "cs@distretto12.com"),
   "marcelo burlon - county of milan": brand("County Of Milan", "https://www.marceloburlon.eu"),
-  "superga": brand("Superga", "customer@superga.com"),
+  "superga": brand("Superga", "https://www.superga.com"),
   "grace & mila": brand("Grace & Mila", "eshop@graceandmila.com", undefined, "CN"),
   "manila grace": brand("Manila Grace", "customer@manilagrace.com", "https://www.manilagrace.com"),
   "roy roger's workwear": brand("Roy Roger's", "info@royrogers.it", "https://www.royrogers.it"),
   "palm angels": brand("Palm Angels", "https://www.palmangels.com"),
-  "red sox": brand("Red Sox", "https://www.red-sox.it", undefined, "IT"),
+  "red sox": brand("Red Sox", "info@rede.it", undefined, "IT"),
   "polo ralph lauren": brand("Polo Ralph Lauren", "https://www.ralphlauren.it"),
   "pro-keds": brand("Pro-Keds", "customercare@prokeds1949.com", "https://www.prokeds1949.com", "CN"),
   "montereggi": brand("Montereggi", "orfatti@orfatti.it", "https://shop.orfatti.it"),
-  "ko samui": brand("Ko Samui", "https://kosamuitailors.com", undefined, "IT"),
+  "ko samui": brand("Ko Samui", "www.apachefactory.com", undefined, "IT"),
+  "sprayground": brand("Sprayground", "https://www.sprayground.com", "zes@zuccheroescimmie.it"),
+  "goorin bros.": brand("Goorin Bros.", "customerservice@313distribution.com"),
+  "hunter": brand("Hunter", "customerservice@313distribution.com"),
+  "mou": brand("Mou", "moucustomerservices@artcrafts.it"),
+  "verb to do": brand("Verb to do", "info@verbtodo.com"),
+  "disclaimer": brand("Disclaimer", "info@modaeffe.it", "http://www.modaeffe.it"),
 };
 export const brandOf = (vendor: string | null | undefined): AmazonBrand | null => BRANDS[(vendor ?? "").trim().toLowerCase()] ?? null;

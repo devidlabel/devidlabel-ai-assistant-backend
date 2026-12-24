@@ -34,6 +34,15 @@ export async function roomFor(db: D1Like, kind: OpenedKind, now: number): Promis
   return { room: held ? 0 : Math.max(0, FIRST + FOR_EACH_LIVE * n.live - waiting), held, waiting, live: n.live, problems: n.problems };
 }
 
+/** Brands Amazon keeps off sale in a country whatever we send ("market|vendor"): three problems and nothing on sale. No more of them go out. */
+export async function stuckBrands(db: D1Like, now: number): Promise<Set<string>> {
+  const rows = (await db.prepare(
+    `SELECT o.market, p.vendor FROM amazon_opened o JOIN variants v ON v.sku = o.sku JOIN products p ON p.id = v.product_id
+     WHERE o.sent_at > ?1 GROUP BY o.market, p.vendor HAVING SUM(o.state = 'problem') >= 3 AND SUM(o.state = 'live') = 0`,
+  ).bind(now - FOLLOWED_FOR).all<{ market: string; vendor: string }>()).results ?? [];
+  return new Set(rows.map(r => `${r.market}|${r.vendor}`));
+}
+
 type Row = { market: AmazonMarket; sku: string; kind: OpenedKind; sent_at: number; state: OpenedState };
 /** Reads one answer. Pure: `age` is how long ago it was sent. */
 export function whatBecame(status: number, body: Record<string, unknown>, marketplaceId: string, age: number): { state: OpenedState; detail: string | null; asin: string | null } | null {

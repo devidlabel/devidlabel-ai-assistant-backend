@@ -46,13 +46,13 @@
  },
  "g-star": {
   "mfr": "support@g-star.com",
-  "rp": null,
+  "rp": "support@g-star.com",
   "entity": "G-Star Raw C.V."
  },
  "sprayground": {
   "mfr": "https://www.sprayground.com",
-  "rp": null,
-  "entity": "Spray Moret, LLC"
+  "rp": "zes@zuccheroescimmie.it",
+  "entity": "Produttore Spray Moret, LLC (New York). Responsabile UE: Zucchero e Scimmie S.r.l., Via di Scolivigne 2/a, 50012 Bagno a Ripoli (FI) (fonte: zuccheroescimmie.it; registrato il 24/12/2026)"
  },
  "fessura": {
   "mfr": "https://www.fessura.com",
@@ -95,9 +95,9 @@
   "entity": "Marcelo Burlon S.r.l. (Milano) - registrata 2026-12-10, in revisione"
  },
  "superga": {
-  "mfr": "customer@superga.com",
-  "rp": "customer@superga.com",
-  "entity": "Superga S.r.l., presso BasicNet S.p.A., Largo Maurizio Vitale 1, 10152 Torino (fonte: superga.com/pages/accessibility-statement)"
+  "mfr": "https://www.superga.com",
+  "rp": "https://www.superga.com",
+  "entity": "BasicNet S.p.A., Largo Maurizio Vitale 1, 10152 Torino (record produttore gia valido nell'account; responsabile registrato il 24/12/2026)"
  },
  "manila grace": {
   "mfr": "customer@manilagrace.com",
@@ -115,9 +115,9 @@
   "entity": "Palm Angels (sito ufficiale)"
  },
  "red sox": {
-  "mfr": "https://www.red-sox.it",
-  "rp": "https://www.red-sox.it",
-  "entity": "Calzificio di Parabiago Mario Re Depaolini S.p.A."
+  "mfr": "info@rede.it",
+  "rp": "info@rede.it",
+  "entity": "CDP S.r.l., Via Santa Maria 60, 20015 Parabiago (MI) (responsabile registrato il 24/12/2026)"
  },
  "polo ralph lauren": {
   "mfr": "https://www.ralphlauren.it",
@@ -135,8 +135,33 @@
   "entity": "Confezioni Orfatti S.r.l., Via Salani 24, 50050 Limite sull'Arno (FI), P.IVA 00439970484 (fonte: shop.orfatti.it/dati-societari)"
  },
  "ko samui": {
-  "mfr": "https://kosamuitailors.com",
-  "rp": "https://kosamuitailors.com",
-  "entity": "Apache S.r.l., Viale del Lavoro 7, 35010 Vigonza (PD), P.IVA 05745630284 (fonte: kosamuitailors.com privacy policy)"
+  "mfr": "www.apachefactory.com",
+  "rp": "www.apachefactory.com",
+  "entity": "Apache Factory S.r.l., Viale del Lavoro 7, 35010 Vigonza (PD) (record produttore gia valido nell'account)"
+ },
+ "goorin bros.": {
+  "mfr": "customerservice@313distribution.com",
+  "rp": "customerservice@313distribution.com",
+  "entity": "313 S.r.l., Via Morgagni 4/A, 37135 Verona (fonte: 313-distribution.com/contact; responsabile registrato il 24/12/2026)"
+ },
+ "hunter": {
+  "mfr": "customerservice@313distribution.com",
+  "rp": "customerservice@313distribution.com",
+  "entity": "313 S.r.l., Via Morgagni 4/A, 37135 Verona (fonte: 313-distribution.com/brands)"
+ },
+ "mou": {
+  "mfr": "moucustomerservices@artcrafts.it",
+  "rp": "moucustomerservices@artcrafts.it",
+  "entity": "Artcrafts International S.p.A., licenziataria del marchio, Via Francesco Datini 44, 50126 Firenze (fonte: mou-online.com, condizioni di vendita; registrati il 24/12/2026)"
+ },
+ "verb to do": {
+  "mfr": "info@verbtodo.com",
+  "rp": "info@verbtodo.com",
+  "entity": "Milpoints Industries SL, Avenida de Lugo 7 bajo, 36004 Pontevedra, Spagna (fonte: verbtodo.com; registrati il 24/12/2026)"
+ },
+ "disclaimer": {
+  "mfr": "info@modaeffe.it",
+  "rp": "http://www.modaeffe.it",
+  "entity": "Moda Effe S.r.l., Via Strasburgo 5-7-9, 76121 Barletta (record gia validi nell'account)"
  }
 }
