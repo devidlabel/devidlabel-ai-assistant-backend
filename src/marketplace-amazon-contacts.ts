@@ -8,14 +8,24 @@ import { fewAtATime, turnstile } from "./marketplace-parallel.js";
  * Who the offers on sale say makes the goods and answers for them. Offers written before each brand's contacts were known
  * can still carry ours on goods we only resell: Amazon sells them all the same, but what the buyer reads there is wrong.
  *
- * Read-only: for each offer on sale of a brand that is not ours it keeps the two contacts Amazon holds and how they compare
- * with the brand's own. It uses the time the other steps leave, the most valuable goods first; what is right is read again
- * after two weeks, what is not after a day.
+ * This step only reads: for each offer on sale of a brand that is not ours it keeps the two contacts Amazon holds and how
+ * they compare with the brand's own. It uses the time the other steps leave, the most valuable goods first; what is right
+ * is read again after two weeks, what is not after a day. The repair step (marketplace-amazon-repair.ts) writes the brand's
+ * own where none or another one is found, under its own switch.
+ *
+ * MARKETPLACE_AMAZON_CONTACTS: off | plan (Amazon only checks each correction, nothing is changed) | on.
  */
+export type ContactsMode = "off" | "plan" | "on";
+export function contactsMode(env: { MARKETPLACE_AMAZON_CONTACTS?: string; MARKETPLACE_KILL_SWITCH?: string }): ContactsMode {
+  const value = String(env.MARKETPLACE_AMAZON_CONTACTS ?? "").trim().toLowerCase();
+  if (value !== "plan" && value !== "on") return "off";
+  return value === "on" && String(env.MARKETPLACE_KILL_SWITCH ?? "").trim().toLowerCase() === "true" ? "plan" : value;
+}
+
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items";
 const DAY = 86_400_000, RUN_MS = 45_000, PER_RUN = 170, WORKERS = 4, CALL_EVERY_MS = 250;
 
-/** right: the brand's own; ours: our address on another brand; other: neither; none: Amazon holds no contact; unknown: we hold none for the brand. */
+/** right: the brand's own; ours: our address on another brand; other: neither; none: Amazon holds no contact; unknown: we hold none for the brand. (In the table also "sent": corrected, to be read again tomorrow.) */
 export type ContactState = "right" | "ours" | "other" | "none" | "unknown";
 type Json = Record<string, unknown>;
 const first = (attributes: Json, key: string): Json => { const v = attributes[key]; return Array.isArray(v) && v[0] && typeof v[0] === "object" ? v[0] as Json : {}; };
