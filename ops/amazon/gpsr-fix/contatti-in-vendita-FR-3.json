@@ -1,0 +1,23 @@
+{
+ "nota": "Offerte in vendita: contatti del marchio al posto dei nostri.",
+ "items": [
+  {
+   "sku": "SPR_910B8807NSZ",
+   "productType": "BACKPACK",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}
