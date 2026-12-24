@@ -11,6 +11,7 @@ import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
 import { readHiddenOffers } from "./marketplace-amazon-hidden.js";
 import { openNewOffers } from "./marketplace-amazon-new-offers.js";
 import { followOpened } from "./marketplace-amazon-opened.js";
+import { showHiddenOffers, showMode } from "./marketplace-amazon-shown.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
 import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel } from "./marketplace-cutover.js";
 import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
@@ -34,6 +35,7 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *    tracking, flow by flow and country by country;
  *  - MARKETPLACE_AMAZON_PAGES "on": Amazon pages for products it does not have yet, once Amazon's own check is clean;
  *  - MARKETPLACE_AMAZON_REPAIR "on": missing safety contacts, condition or colour on offers Amazon keeps off sale;
+ *  - MARKETPLACE_AMAZON_SHOW "on": the picture, colour or size missing on offers Amazon hides from its search;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
@@ -51,6 +53,7 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   MARKETPLACE_TRACKING_LINKS?: string;
   MARKETPLACE_AMAZON_REPAIR?: string;
   MARKETPLACE_AMAZON_PAGES?: string;
+  MARKETPLACE_AMAZON_SHOW?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
 export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
@@ -252,6 +255,11 @@ export const ENGINE_STEPS: readonly Step[] = [
     // After the diagnosis: puts right what we can answer ourselves on the offers Amazon keeps off sale.
     name: "amazon_repair", everyMs: 5 * MINUTE, heavy: false, ready: c => repairMode(c.env) !== "off" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => repairAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // Offers on sale that Amazon keeps out of its search: sends what is missing, or only has it checked.
+    name: "amazon_shown", everyMs: 5 * MINUTE, heavy: false, ready: async c => showMode(c.env) !== "off" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID && await freshStep(c, "amazon_hidden", 2 * HOUR),
+    run: c => showHiddenOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
   {
     // Whether the pages and offers we opened went on sale; the two steps below open more only as these do.

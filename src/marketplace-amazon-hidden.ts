@@ -34,7 +34,10 @@ async function one(db: D1Like, market: AmazonMarket, token: string, fetchImpl: t
   if (newest === null || newest === before?.report_created_at) return { report_created_at: newest, with_stock: before?.with_stock ?? null, note };
   const all = none ? [] : await readHidden(await openReport(token, latest!.document_id, fetchImpl)), at = now();
   const wanted = new Set(((await db.prepare("SELECT sku FROM amazon_listings WHERE market = ?1 AND want_qty > 0 AND COALESCE(problem, '') NOT IN ('missing', 'not_active')").bind(market).all<{ sku: string }>()).results ?? []).map(r => r.sku));
-  const rows = [...new Map(all.filter(r => wanted.has(r.sku)).map(r => [r.sku, r])).values()];
+  // An offer can be on the list more than once, for a reason each time: they are kept together.
+  const mine = all.filter(r => wanted.has(r.sku)), bySku = new Map<string, HiddenRow>();
+  for (const r of mine) { const kept = bySku.get(r.sku); bySku.set(r.sku, !kept ? r : kept.issue.includes(r.issue) ? kept : { ...kept, issue: `${kept.issue} | ${r.issue}`.slice(0, 900) }); }
+  const rows = [...bySku.values()];
   await db.batch([
     db.prepare("DELETE FROM amazon_hidden WHERE market = ?1 AND sku NOT IN (SELECT value FROM json_each(?2))").bind(market, JSON.stringify(rows.map(r => r.sku))),
     ...jsonChunks(rows).map(chunk => db.prepare(
@@ -42,7 +45,7 @@ async function one(db: D1Like, market: AmazonMarket, token: string, fetchImpl: t
        ON CONFLICT (market, sku) DO UPDATE SET asin = excluded.asin, reason = excluded.reason, issue = excluded.issue`).bind(chunk, market, at)),
   ]);
   const reasons: Record<string, number> = {};
-  for (const r of rows) reasons[inShort(r)] = (reasons[inShort(r)] ?? 0) + 1;
+  for (const r of mine) reasons[inShort(r)] = (reasons[inShort(r)] ?? 0) + 1;
   await saveReport(db, kind, { report_created_at: newest, hidden: all.length, with_stock: rows.length, reasons } satisfies Kept, at);
   return { report_created_at: newest, with_stock: rows.length, note };
 }
