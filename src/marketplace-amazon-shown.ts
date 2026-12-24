@@ -1,7 +1,7 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import { oldNamePutBack } from "./marketplace-amazon-brands.js";
 import { mainFirst } from "./marketplace-amazon-new-pages.js";
-import { ANIMAL_FUR, colourOf, genderOf, plain, sizeOf } from "./marketplace-amazon-page.js";
+import { ANIMAL_FUR, colourOf, genderOf, plain, shoeGender, sizeOf } from "./marketplace-amazon-page.js";
 import { COLOURS, LOCALES, say } from "./marketplace-amazon-page-words.js";
 import type { AmazonMarket } from "./marketplace-amazon-rules.js";
 import { asPatches, errorsOf } from "./marketplace-amazon-words.js";
@@ -63,8 +63,8 @@ export function showPatches(market: AmazonMarket, complaints: readonly Complaint
     if (colour) { attributes.color = [{ value: say(COLOURS[colour].name, market), standardized_values: [say(COLOURS[colour].group, market)], language_tag: LOCALES[market], marketplace_id: id }]; fixes.push("colour"); } else wanting.push("colour_unknown");
   }
   if (complaints.includes("footwear_size") && !first(has, "footwear_size").size) {
-    const size = sizeOf(sizeTitle, "SHOES"), gender = genderOf(product.gender, text);
-    if (size && "shoe" in size) { attributes.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: `numeric_${String(size.shoe).replace(".", "_point_")}`, age_group: "adult", width: "medium", gender: gender === "female" ? "women" : gender === "male" ? "men" : "unisex", marketplace_id: id }]; fixes.push("size"); } else wanting.push("size_unknown");
+    const size = sizeOf(sizeTitle, "SHOES");
+    if (size && "shoe" in size) { attributes.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: `numeric_${String(size.shoe).replace(".", "_point_")}`, age_group: "adult", width: "medium", gender: shoeGender(market, genderOf(product.gender, text), product.gender, size.shoe), marketplace_id: id }]; fixes.push("size"); } else wanting.push("size_unknown");
   }
   if (complaints.includes("unit_count") && !first(has, "unit_count").value) { attributes.unit_count = [{ value: 1, type: { value: say(["unità", "stück", "unité", "unidad"], market), language_tag: LOCALES[market] }, marketplace_id: id }]; fixes.push("pieces"); }
   if (complaints.includes("other")) wanting.push("other");

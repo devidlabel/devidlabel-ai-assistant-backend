@@ -57,6 +57,7 @@ check(!/devidlabel|hotmail/i.test(JSON.stringify(page.items)), "never a contact 
 equal(page.items[1].attributes.gpsr_manufacturer_reference[0].gpsr_manufacturer_email_address, "info@mc2saintbarth.com");
 // numbers of Italian clothing sizes abroad
 equal([["DE", "COAT", "female", 42], ["FR", "COAT", "female", 42], ["ES", "PANTS", "female", 42], ["DE", "PANTS", "male", 50], ["FR", "PANTS", "male", 48], ["ES", "SHORTS", "male", 50], ["FR", "COAT", "male", 50], ["ES", "PANTS", "male", 32], ["DE", "PANTS", "female", 28], ["DE", "COAT", "unisex", 48], ["IT", "PANTS", "male", 50]].map(x => m.localSize(...x)), [36, 38, 38, 50, 42, 44, 50, 32, 28, null, 50]);
+equal([["DE", "unisex", "Donna", 38], ["FR", "unisex", "Uomo", 38], ["DE", "unisex", "Unisex", 41], ["FR", "unisex", null, 40], ["IT", "unisex", "Donna", 38], ["ES", "unisex", null, 44], ["FR", "male", "Donna", 38], ["DE", "female", null, 45]].map(x => m.shoeGender(...x)), ["women", "men", "men", "women", "unisex", "unisex", "men", "women"], "no unisex shoe sizes in Germany and France");
 const jacket = p("Giacca Audrey Nera", "Giacche e cappotti", "Giacca", {vendor: "K-Way"}), kway = m.brandOf("K-Way");
 const abroad = (market, options) => m.buildPage(jacket, [v("42", {origin: "CN", asin: "B0AAAAAAAA"})], kway, market, options).items[0];
 equal([g(abroad("DE"), "merchant_suggested_asin"), abroad("DE").attributes.apparel_size[0].size, abroad("DE").attributes.apparel_size[0].size_system, g(abroad("DE"), "item_name")], ["B0AAAAAAAA", "numeric_36", "as3", "K-Way Jacke Damen Audrey, Schwarz, IT 42"]);
@@ -173,6 +174,7 @@ await round(db, "plan");
 equal([states(), sentBodies.FACT_S.country_of_origin[0].value, sentBodies.FACT_S.fabric_type[0].value], [{FACT_S: "valid"}, "MM", "65% Cotone, 35% Poliestere"]);
 // the first picture must show the whole item on white: where the shop begins with a detail, the right one goes first
 equal([m.mainFirst(["https://c/a.jpg?v=1", "https://c/b.jpg?v=2", "https://c/d.jpg"], "b.jpg"), m.mainFirst(["https://c/a.jpg", "https://c/xb.jpg"], "b.jpg"), m.mainFirst(["https://c/a.jpg"], null)], [["https://c/b.jpg?v=2", "https://c/a.jpg?v=1", "https://c/d.jpg"], ["https://c/a.jpg", "https://c/xb.jpg"], ["https://c/a.jpg"]]);
+equal([m.mainFirst(["https://c/a.gif?v=1", "https://c/b.png?v=2", "https://c/d.GIF"], null), m.mainFirst(["https://c/a.gif?v=1"], null), m.mainFirst(["https://c/a.gif", "https://c/b.png", "https://c/d.png"], "d.png")], [["https://c/b.png?v=2"], ["https://c/a.gif?v=1"], ["https://c/d.png", "https://c/b.png"]], "a moving picture is not taken by Amazon");
 db = await setup([{key: "DETAIL", sizes: ["S"]}]);
 db.raw.exec("UPDATE products SET node = json_set(node, '$.media', json('{\"nodes\":[{\"image\":{\"url\":\"https://cdn/close.jpg?v=1\"}},{\"image\":{\"url\":\"https://cdn/whole.jpg?v=1\"}}]}')); INSERT INTO product_pictures (product_id, main, at) VALUES ('gid://shopify/Product/1', 'whole.jpg', 0)");
 await round(db, "plan");

@@ -160,6 +160,9 @@ export function localSize(market: AmazonMarket, type: string, gender: Gender, it
 const SYSTEM: Record<AmazonMarket, string> = { IT: "as6", DE: "as3", FR: "as4", ES: "as4" };
 
 export const genderOf = (gender: string | null, text: string): Gender => (/unisex/i.test(gender ?? "") || /\bunisex\b/i.test(text) ? "unisex" : /donna/i.test(gender ?? "") ? "female" : /uomo/i.test(gender ?? "") ? "male" : /\bda donna\b/i.test(text) ? "female" : /\bda uomo\b/i.test(text) ? "male" : "unisex");
+/** Germany and France have no "unisex" among the shoe sizes (90244): there the shop's own department says which scale, and failing that the size. */
+export const shoeGender = (market: AmazonMarket, gender: Gender, department: string | null, size: number): "women" | "men" | "unisex" =>
+  gender === "female" ? "women" : gender === "male" ? "men" : market === "IT" || market === "ES" ? "unisex" : /donna/i.test(department ?? "") ? "women" : /uomo/i.test(department ?? "") || size > 40 ? "men" : "women";
 
 /** The name of the model without what the title already says: kind of product, gender, colour, brand. */
 export function modelName(product: PageProduct, brand: AmazonBrand, kind: Kind, market: AmazonMarket): string {
@@ -305,7 +308,7 @@ export function buildPage(product: PageProduct, variants: readonly PageVariant[]
     const length = inches === null ? null : /[_ -]L(\d{2})$/i.exec(x.sku)?.[1] ?? /lunghezza\s*:?\s*(\d{2})\b/i.exec(all)?.[1] ?? null;
     if (!hasCode && !x.asin && !OWN_BRAND.test(product.vendor)) { refused.push({ sku: x.sku, reason: "no_barcode" }); continue; }
     const a: Record<string, unknown> = { ...common, ...images }, amount = (n: number) => [{ schedule: [{ value_with_tax: n }] }], attribute = SIZE_ATTRIBUTE[type];
-    if ("shoe" in size) a.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: `numeric_${String(size.shoe).replace(".", "_point_")}`, age_group: "adult", width: "medium", gender: gender === "female" ? "women" : gender === "male" ? "men" : "unisex", marketplace_id: id }];
+    if ("shoe" in size) a.footwear_size = [{ size_system: "eu_footwear_size_system", size_class: "numeric", size: `numeric_${String(size.shoe).replace(".", "_point_")}`, age_group: "adult", width: "medium", gender: shoeGender(market, gender, product.gender, size.shoe), marketplace_id: id }];
     // The waist alone wants build and height beside it, waist and length refuse them (Amazon's check, 2026-12-24).
     else if (attribute && inches) a[attribute] = [{ size_system: SYSTEM[market], ...(length ? { size_class: "waist_inseam", waist_size: `numeric_${inches}`, inseam_size: `numeric_${length}` } : { size_class: "waist", waist_size: `numeric_${inches}`, body_type: "regular", height_type: "regular" }), marketplace_id: id }];
     else if (attribute) {

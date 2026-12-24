@@ -60,8 +60,14 @@ export function inAmazonsWords(item: PageItem, vendor: string, market: AmazonMar
   return next ? { ...item, attributes: { ...item.attributes, ...next } } : null;
 }
 
-/** Amazon wants the whole item on white as the first picture; where the shop begins with a detail, the right one goes first. */
-export const mainFirst = (images: string[], main: string | null): string[] => { const at = main ? images.findIndex(url => url.split("?")[0].endsWith(`/${main}`)) : -1; return at > 0 ? [images[at], ...images.slice(0, at), ...images.slice(at + 1)] : images; };
+/**
+ * Amazon wants the whole item on white as the first picture; where the shop begins with a detail, the right one goes first.
+ * It takes no moving pictures (20015: "file type not supported"): a GIF stays out where there are others.
+ */
+export const mainFirst = (images: string[], main: string | null): string[] => {
+  const still = images.filter(url => !/\.gif(?:\?|$)/i.test(url)), all = still.length ? still : images, at = main ? all.findIndex(url => url.split("?")[0].endsWith(`/${main}`)) : -1;
+  return at > 0 ? [all[at], ...all.slice(0, at), ...all.slice(at + 1)] : all;
+};
 
 export async function createNewPages(
   db: D1Like, env: { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_PAGES?: string; MARKETPLACE_KILL_SWITCH?: string },
