@@ -21208,6 +21208,292 @@
         "8057270112980",
         "8057270112997"
       ]
+    },
+    {
+      "id": "2026-12-24-cerca-modello-it-3",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT"
+      ],
+      "pages": 2,
+      "searches": [
+        {
+          "ref": "gob1",
+          "kw": "Goorin Bros Squad black trucker cap"
+        },
+        {
+          "ref": "gob2",
+          "kw": "Goorin Bros Bestie dog cap"
+        },
+        {
+          "ref": "gob3",
+          "kw": "Goorin Bros Panther Camo"
+        },
+        {
+          "ref": "gob4",
+          "kw": "Goorin Bros King Camo lion"
+        },
+        {
+          "ref": "gob5",
+          "kw": "Goorin Bros Denim Dead skull"
+        },
+        {
+          "ref": "gob6",
+          "kw": "Goorin 101-1431"
+        },
+        {
+          "ref": "gob7",
+          "kw": "Goorin 101-1782"
+        },
+        {
+          "ref": "gob8",
+          "kw": "Goorin 101-2249"
+        },
+        {
+          "ref": "gob9",
+          "kw": "Goorin 101-2250"
+        },
+        {
+          "ref": "gob10",
+          "kw": "Goorin 101-2589"
+        },
+        {
+          "ref": "hun1",
+          "kw": "Hunter WFS1000RMA-BLK 39"
+        },
+        {
+          "ref": "hun2",
+          "kw": "Hunter WFS2078RMA-BLK 36"
+        },
+        {
+          "ref": "hun3",
+          "kw": "Hunter WFT1000RMA-BLK 36"
+        },
+        {
+          "ref": "hun4",
+          "kw": "Hunter UAS3401RCF short boot sock navy"
+        },
+        {
+          "ref": "hun5",
+          "kw": "Hunter Original Chelsea nero 36"
+        },
+        {
+          "ref": "hun6",
+          "kw": "Hunter Original Short nero 39 EU donna"
+        },
+        {
+          "ref": "hun7",
+          "kw": "Hunter Original Tall nero 36 EU donna"
+        },
+        {
+          "ref": "jui1",
+          "kw": "Juicy Couture Robertson felpa VEJB70001WJZJ32"
+        },
+        {
+          "ref": "jui2",
+          "kw": "Juicy Couture Yuka pantalone VIJB70776WJZJ32"
+        },
+        {
+          "ref": "jui3",
+          "kw": "Juicy Couture Diamante wide leg jeans"
+        },
+        {
+          "ref": "jui4",
+          "kw": "Juicy Couture Madison Outline hoodie nero"
+        },
+        {
+          "ref": "jui5",
+          "kw": "Juicy Couture Tina Outline pantaloni nero"
+        },
+        {
+          "ref": "jui6",
+          "kw": "Juicy Couture Margo Puffa jacket"
+        },
+        {
+          "ref": "jui7",
+          "kw": "Juicy Couture Lightening velour gilet"
+        },
+        {
+          "ref": "jui8",
+          "kw": "Juicy Couture crest ringer t-shirt"
+        },
+        {
+          "ref": "rns1",
+          "kw": "Rains Rolltop Rucksack Mini Mystique"
+        },
+        {
+          "ref": "rns2",
+          "kw": "Rains Wash Bag Small Mystique"
+        },
+        {
+          "ref": "kway1",
+          "kw": "K-Way Valen stretch nylon jersey gilet"
+        },
+        {
+          "ref": "kway2",
+          "kw": "K-Way K3123TW"
+        },
+        {
+          "ref": "fsa1",
+          "kw": "Fessura SBL E-10 trail"
+        },
+        {
+          "ref": "fsa2",
+          "kw": "Fessura sneaker trail lime orange"
+        },
+        {
+          "ref": "fsa3",
+          "kw": "Fessura TRA002"
+        },
+        {
+          "ref": "rpy1",
+          "kw": "Replay M1037 Lanny"
+        },
+        {
+          "ref": "rpy2",
+          "kw": "Replay M1037.000.899 262"
+        },
+        {
+          "ref": "rpy3",
+          "kw": "Replay M1037 795 28B relaxed tapered"
+        },
+        {
+          "ref": "mc21",
+          "kw": "MC2 Saint Barth Kalea crochet camicia"
+        },
+        {
+          "ref": "mc22",
+          "kw": "MC2 Saint Barth KALE003"
+        },
+        {
+          "ref": "vos1",
+          "kw": "Vision of Super stars t-shirt"
+        },
+        {
+          "ref": "vos2",
+          "kw": "Vision of Super heart embroidered tee"
+        },
+        {
+          "ref": "vos3",
+          "kw": "Vision of Super black pants workwear"
+        },
+        {
+          "ref": "vos4",
+          "kw": "Vision of Super sweater star hole"
+        },
+        {
+          "ref": "d121",
+          "kw": "Distretto 12 T-Active polo"
+        },
+        {
+          "ref": "d122",
+          "kw": "Distretto 12 York Active pantalone"
+        },
+        {
+          "ref": "d123",
+          "kw": "Distretto 12 Jacket Active giacca"
+        },
+        {
+          "ref": "col1",
+          "kw": "Colmar 2233 2YO nero 40 donna"
+        },
+        {
+          "ref": "col2",
+          "kw": "Colmar 2211 4ZO cintura animalier"
+        },
+        {
+          "ref": "col3",
+          "kw": "Colmar 9257 pantalone palazzo donna"
+        },
+        {
+          "ref": "col4",
+          "kw": "Colmar 9265R felpa trecce donna"
+        },
+        {
+          "ref": "peu1",
+          "kw": "Peuterey Takan MQN 05 fur long"
+        },
+        {
+          "ref": "rfr1",
+          "kw": "Refrigiwear parka original G81500 uomo XXL"
+        },
+        {
+          "ref": "rsx1",
+          "kw": "REDETIME Amarelli liquirizia calza"
+        },
+        {
+          "ref": "rsx2",
+          "kw": "REDETIME Depot aftershave calza"
+        },
+        {
+          "ref": "rsx3",
+          "kw": "REDETIME Secret Pleasure candela calza"
+        },
+        {
+          "ref": "rsx4",
+          "kw": "REDETIME boxer mare seersucker"
+        },
+        {
+          "ref": "rsx5",
+          "kw": "REDETIME felpa uomo girocollo"
+        },
+        {
+          "ref": "rsx6",
+          "kw": "REDETIME t-shirt uomo"
+        },
+        {
+          "ref": "rsx7",
+          "kw": "REDETIME salvapiede costa vanisé"
+        },
+        {
+          "ref": "rsx8",
+          "kw": "Red Sox Appeal costume uomo"
+        },
+        {
+          "ref": "ame1",
+          "kw": "American Needle Bowie ballpark"
+        },
+        {
+          "ref": "ame2",
+          "kw": "American Needle Miller High Life camo"
+        },
+        {
+          "ref": "bob1",
+          "kw": "Bob Bristol maglia reversibile"
+        },
+        {
+          "ref": "bob2",
+          "kw": "Bob giubbotto scamosciato page"
+        },
+        {
+          "ref": "tav1",
+          "kw": "Tavus Milano giacca reversibile pelliccia"
+        },
+        {
+          "ref": "fst1",
+          "kw": "Front Street 8 Looney Tunes"
+        },
+        {
+          "ref": "fst2",
+          "kw": "Front Street 8 Ostuni gilet"
+        },
+        {
+          "ref": "toc1",
+          "kw": "Tooco camicia bowling"
+        },
+        {
+          "ref": "toc2",
+          "kw": "Tooco costume uomo"
+        },
+        {
+          "ref": "jja1",
+          "kw": "Jeja Milano eau de parfum Chloris"
+        },
+        {
+          "ref": "jja2",
+          "kw": "Jeja profumo"
+        }
+      ]
     }
   ]
 }
