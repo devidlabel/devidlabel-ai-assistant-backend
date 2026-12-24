@@ -39222,6 +39222,38 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/colore-foto-ES.json",
       "err_len": 600
+    },
+    {
+      "id": "2026-12-25-it-colore-foto-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-IT.json",
+      "err_len": 600
+    },
+    {
+      "id": "2026-12-25-de-colore-foto-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-DE.json",
+      "err_len": 600
+    },
+    {
+      "id": "2026-12-25-fr-colore-foto-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-FR.json",
+      "err_len": 600
+    },
+    {
+      "id": "2026-12-25-es-colore-foto-invio",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-ES.json",
+      "err_len": 600
     }
   ]
 }
