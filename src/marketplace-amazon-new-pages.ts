@@ -160,9 +160,10 @@ export async function createNewPages(
     run.products++;
     const known = await deps.query<{ nodes: Array<{ id: string; inventoryItem?: { countryCodeOfOrigin: string | null } } | null> }>("query PageOrigins($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id inventoryItem { countryCodeOfOrigin } } } }", { ids: wanted.map(r => r.id) });
     const origins = new Map((known.nodes ?? []).filter(n => n !== null).map(n => [n.id, n.inventoryItem?.countryCodeOfOrigin ?? null]));
+    const facts = new Map(((await db.prepare("SELECT f.sku, f.origin, f.composition FROM product_facts f JOIN variants v ON v.sku = f.sku WHERE v.product_id = ?1").bind(w.product_id).all<{ sku: string; origin: string | null; composition: string | null }>()).results ?? []).map(f => [f.sku, f]));
     const variants = wanted.flatMap((r): PageVariant[] => {
       const sku = amazonSellerSku(r.sku, r.barcode), offer: WantedOffer | undefined = sku ? offers.get(sku) : undefined;
-      return sku && offer?.price && offer.qty > 0 ? [{ sku, size: r.title, barcode: r.barcode, qty: offer.qty, price: offer.price, list: Number(r.compare_at) || Number(r.price) || offer.price.price, origin: origins.get(r.id) ?? null, asin: r.asin }] : [];
+      return sku && offer?.price && offer.qty > 0 ? [{ sku, size: r.title, barcode: r.barcode, qty: offer.qty, price: offer.price, list: Number(r.compare_at) || Number(r.price) || offer.price.price, origin: origins.get(r.id) ?? facts.get(r.sku as string)?.origin ?? null, asin: r.asin }] : [];
     });
     if (variants.length === 0) return; // sold in the meantime
     // New sizes join the family of the sizes already on sale, when there is one, and number themselves the way it does.
@@ -177,7 +178,9 @@ export async function createNewPages(
         if (shown !== null) sizeShift = shown - Number(label);
       }
     }
-    const page = buildPage({ id: w.product_id, title: node.title, vendor: node.vendor, productType: node.productType, descriptionHtml: node.descriptionHtml ?? "", gender: node.psc1?.value ?? null, model: node.model?.value ?? null, colour: node.color?.reference?.field?.value ?? null, images: (node.media?.nodes ?? []).map(n => n.image?.url ?? "").filter(Boolean) },
+    // The shop's text comes first: the supplier's composition only counts where the text gives none.
+    const made = [...facts.values()].find(f => f.composition)?.composition, descriptionHtml = `${node.descriptionHtml ?? ""}${made ? `<p>Composizione: ${made}.</p>` : ""}`;
+    const page = buildPage({ id: w.product_id, title: node.title, vendor: node.vendor, productType: node.productType, descriptionHtml, gender: node.psc1?.value ?? null, model: node.model?.value ?? null, colour: node.color?.reference?.field?.value ?? null, images: (node.media?.nodes ?? []).map(n => n.image?.url ?? "").filter(Boolean) },
       variants, brand, w.market, { parentSku, sizeShift });
     if ("refused" in page && !("items" in page)) { for (const x of variants) await save(w, x.sku, "missing_fact", String(page.refused)); run.missing_facts += variants.length; return; }
     const built = page as Exclude<typeof page, { refused: string }>;

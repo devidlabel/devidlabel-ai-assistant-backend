@@ -16,8 +16,8 @@
  },
  "ecoalf": {
   "mfr": "contacto@ecoalf.com",
-  "rp": null,
-  "entity": "Ecoalf Recycled Fabrics, S.L."
+  "rp": "contacto@ecoalf.com",
+  "entity": "Ecoalf Recycled Fabrics, S.L., C/ Gran Via 1, 28013 Madrid (responsabile registrato il 24/12/2026)"
  },
  "4b12": {
   "mfr": "amministrazione@medusashoes.com",
@@ -102,12 +102,12 @@
  "manila grace": {
   "mfr": "customer@manilagrace.com",
   "rp": "https://www.manilagrace.com",
-  "entity": "AC Creativity S.r.l. (fonte: sito ufficiale manilagrace.com)"
+  "entity": "AC Creativity S.r.l., Via Gaetano Ferraiolo 62, 80047 San Giuseppe Vesuviano (NA) (fonte: manilagrace.com, termini e condizioni; registrati il 24/12/2026)"
  },
  "roy roger's workwear": {
   "mfr": "info@royrogers.it",
   "rp": "https://www.royrogers.it",
-  "entity": "Manifatture 7 Bell S.p.A. (fonte pubblica: elenco imprese, Via Maestri del Lavoro 41/43 Campi Bisenzio)"
+  "entity": "Manifatture 7 Bell S.p.A., Via Maestri del Lavoro 41/43, 50013 Campi Bisenzio (FI) (fonte pubblica: elenco imprese; registrati il 24/12/2026)"
  },
  "palm angels": {
   "mfr": "https://www.palmangels.com",
@@ -127,7 +127,7 @@
  "pro-keds": {
   "mfr": "customercare@prokeds1949.com",
   "rp": "https://www.prokeds1949.com",
-  "entity": "Pro-keds International S.r.l., Via Enrico Caviglia 3/A, 20139 Milano (fonte: prokeds1949.com/contacts)"
+  "entity": "Pro-keds International S.r.l., Via Enrico Caviglia 3/A, 20139 Milano (fonte: prokeds1949.com/contacts; registrati il 24/12/2026)"
  },
  "montereggi": {
   "mfr": "orfatti@orfatti.it",
@@ -140,14 +140,9 @@
   "entity": "Apache Factory S.r.l., Viale del Lavoro 7, 35010 Vigonza (PD) (record produttore gia valido nell'account)"
  },
  "goorin bros.": {
-  "mfr": "customerservice@313distribution.com",
+  "mfr": "support@goorin.com",
   "rp": "customerservice@313distribution.com",
-  "entity": "313 S.r.l., Via Morgagni 4/A, 37135 Verona (fonte: 313-distribution.com/contact; responsabile registrato il 24/12/2026)"
- },
- "hunter": {
-  "mfr": "customerservice@313distribution.com",
-  "rp": "customerservice@313distribution.com",
-  "entity": "313 S.r.l., Via Morgagni 4/A, 37135 Verona (fonte: 313-distribution.com/brands)"
+  "entity": "Produttore Goorin Brothers, Inc., 583 Shotwell St, San Francisco, CA 94110 (fonte: goorin.com, privacy policy; registrato il 24/12/2026). Responsabile UE: 313 S.r.l., Via Morgagni 4/A, 37135 Verona (fonte: 313-distribution.com/contact)"
  },
  "mou": {
   "mfr": "moucustomerservices@artcrafts.it",

@@ -1,5 +1,6 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import { brandOf } from "./marketplace-amazon-brands.js";
+import { inAmazonsWords, pageSays } from "./marketplace-amazon-new-pages.js";
 import { colourOf } from "./marketplace-amazon-page.js";
 import { COLOURS, LOCALES, say } from "./marketplace-amazon-page-words.js";
 import type { AmazonMarket } from "./marketplace-amazon-rules.js";
@@ -9,8 +10,10 @@ import { fewAtATime, turnstile } from "./marketplace-parallel.js";
 /**
  * Puts right the offers with stock that Amazon keeps off sale for something we can answer ourselves: who makes the goods
  * and who answers for them (GPSR), the condition, the colour, trouser sizes written with a field too many. It sends only
- * the attribute that is missing or wrong, once, and leaves prices, quantities and texts alone. Brand approvals, wrong
- * barcodes and trademark complaints are for a person: an offer Amazon removed for its trademark is never touched.
+ * the attribute that is missing or wrong, once, and leaves prices and quantities alone. Where the page describes the item in
+ * other words than ours Amazon drops everything we send, the safety contacts too: there its words are taken over. Brand
+ * approvals, wrong barcodes and trademark complaints are for a person: an offer Amazon removed for its trademark is never
+ * touched.
  *
  * MARKETPLACE_AMAZON_REPAIR: off | plan (Amazon only checks each correction, nothing is changed) | on.
  */
@@ -26,10 +29,19 @@ const RUN_MS = 90_000, PER_RUN = 200, WORKERS = 4, CALL_EVERY_MS = 250, DAY = 86
 /** Codes this step can answer, and codes that mean "hands off". */
 export const FIXABLE = { gpsr: "100632", condition: "8115", colour: "90220", size: "90248" } as const;
 const TRADEMARK = /\b(?:18516|18146|18669)\b/;
+/** Our data contradict the page. Not worth answering while the brand itself is closed to us. */
+const CLASH = "8541", CLOSED = /\b(?:18304|18749)\b/;
 
 type Json = Record<string, unknown>;
 type Patch = { op: "replace"; path: string; value: unknown };
 const first = (attributes: Json, key: string): Json => { const v = attributes[key]; return Array.isArray(v) && v[0] && typeof v[0] === "object" ? v[0] as Json : {}; };
+
+const clashes = (body: Json): string => (Array.isArray(body.issues) ? body.issues as Json[] : []).filter(i => i.severity === "ERROR" && String(i.code) === CLASH).map(i => String(i.message ?? "")).join("\n");
+/** What to send so that our data say what the page says. Nothing when the page is another brand's. Pure. */
+export function wordsPatches(market: AmazonMarket, vendor: string | null, sku: string, productType: string, attributes: Json, message: string): Patch[] {
+  const says = pageSays(message, LOCALES[market]), next = Object.keys(says).length ? inAmazonsWords({ sku, productType, attributes }, vendor ?? "", market, says) : null;
+  return next ? Object.keys(says).filter(key => next.attributes[key] !== attributes[key]).map(key => ({ op: "replace" as const, path: `/attributes/${key}`, value: next.attributes[key] })) : [];
+}
 
 /** What to send for one offer, given what Amazon has and what is wrong. Pure. */
 export function repairPatches(market: AmazonMarket, vendor: string | null, codes: string, missingColour: boolean, attributes: Json, product: { title: string; descriptionHtml: string; colour: string | null } | null): { fixes: string[]; patches: Patch[]; waiting: string[] } {
@@ -77,7 +89,7 @@ export async function repairAmazonOffers(
     `SELECT d.market, d.sku, l.vendor, d.codes, d.issues, (SELECT p.node FROM variants v JOIN products p ON p.id = v.product_id WHERE v.sku = d.sku LIMIT 1) AS node
      FROM amazon_diagnosis d JOIN amazon_listings l ON l.market = d.market AND l.sku = d.sku LEFT JOIN amazon_repairs r ON r.market = d.market AND r.sku = d.sku
      WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1 OR (r.state = 'planned' AND ?2 = 'on'))
-       AND (d.codes LIKE '%100632%' OR d.codes LIKE '%8115%' OR d.codes LIKE '%90248%' OR (d.codes LIKE '%90220%' AND d.issues LIKE '%"color"%'))
+       AND (d.codes LIKE '%100632%' OR d.codes LIKE '%8115%' OR d.codes LIKE '%90248%' OR d.codes LIKE '%8541%' OR (d.codes LIKE '%90220%' AND d.issues LIKE '%"color"%'))
      ORDER BY l.want_qty * l.want_price DESC, d.market, d.sku`,
   ).bind(started - 7 * DAY, mode).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
   run.waiting = rows.length;
@@ -104,7 +116,7 @@ export async function repairAmazonOffers(
   await fewAtATime(rows.slice(0, PER_RUN), deps.workers ?? WORKERS, async r => {
     if (deps.now() >= until) { run.stopped ??= "time_over"; return false; }
     const id = AMAZON_EU_MARKETPLACES[r.market], url = `${API}/${encodeURIComponent(seller)}/${encodeURIComponent(r.sku)}?marketplaceIds=${id}`;
-    const live = await call(`${url}&includedData=summaries,attributes`);
+    const clash = r.codes.split(",").includes(CLASH) && !CLOSED.test(r.codes), live = await call(`${url}&includedData=summaries,attributes${clash ? ",issues&issueLocale=en_GB" : ""}`);
     if (live.status === 404) { await save(r, "gone", [], null); return; }
     const productType = (Array.isArray(live.body.summaries) ? live.body.summaries as Json[] : []).find(s => s.marketplaceId === id)?.productType;
     if (live.status !== 200 || typeof productType !== "string") { if (++failed >= 5) { run.stopped = `amazon_http_${live.status}`; return false; } return; }
@@ -112,9 +124,19 @@ export async function repairAmazonOffers(
     const node = r.node ? JSON.parse(r.node) as { title?: string; descriptionHtml?: string; color?: { reference?: { field?: { value?: string } } } } : null;
     const { fixes, patches, waiting } = repairPatches(r.market, r.vendor, r.codes, r.codes.includes(FIXABLE.colour) && /"color"/.test(r.issues ?? ""), (live.body.attributes ?? {}) as Json,
       node?.title ? { title: node.title, descriptionHtml: node.descriptionHtml ?? "", colour: node.color?.reference?.field?.value ?? null } : null);
+    const has = (live.body.attributes ?? {}) as Json, words = clash ? wordsPatches(r.market, r.vendor, r.sku, productType, has, clashes(live.body)) : [];
+    if (words.length) { patches.push(...words.filter(p => !patches.some(q => q.path === p.path))); fixes.push("words"); } else if (clash) waiting.push("words_unknown");
     if (patches.length === 0) { run.nothing_to_send++; await save(r, "nothing_to_send", [], waiting.join(",") || null); return; }
     // Amazon checks it first. The problems the offer already has are expected; a new one means the correction is wrong.
-    const known = new Set(r.codes.split(",")), preview = await call(`${url}&issueLocale=it_IT&mode=VALIDATION_PREVIEW`, { productType, patches });
+    const known = new Set(r.codes.split(",")), check = () => call(`${url}&issueLocale=en_GB&mode=VALIDATION_PREVIEW`, { productType, patches });
+    let preview = await check();
+    if (words.length && preview.status === 200 && errorsOf(preview.body).includes(CLASH)) {
+      // It names the differences a few at a time: once more, with those it names now.
+      const said = new Map(patches.map(p => [p.path.split("/").pop() as string, p.value])), more = wordsPatches(r.market, r.vendor, r.sku, productType, { ...has, ...Object.fromEntries(said) }, clashes(preview.body));
+      for (const p of more) { const at = patches.findIndex(q => q.path === p.path); if (at >= 0) patches[at] = p; else patches.push(p); }
+      if (more.length) preview = await check();
+      if (preview.status === 200 && errorsOf(preview.body).includes(CLASH)) { run.refused++; await save(r, "refused", fixes, `${CLASH}: ${Object.keys(pageSays(clashes(preview.body), LOCALES[r.market])).join(",") || "?"}`.slice(0, 120)); return; }
+    }
     const fresh = errorsOf(preview.body).filter(code => !known.has(code));
     if (preview.status !== 200 || fresh.length > 0) {
       if (preview.status === 0 || preview.status === 429 || preview.status >= 500) { run.stopped = `amazon_http_${preview.status}`; return false; }

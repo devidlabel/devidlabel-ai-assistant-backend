@@ -160,6 +160,14 @@ run = await round(db, "on");
 equal(calls, ["check P-1", "check GOOD_S", "check GOOD_M", "create P-1", "create GOOD_S", "create GOOD_M", "check WORDS_S", "check WORDS_S", "create WORDS_S"], "checked again, then created, the parent first");
 equal([run.created, db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_writes WHERE kind = 'new_page' AND status = 'accepted'").get().n], [3, 3]);
 equal(sentBodies.WORDS_S.color[0].value, "Bianco", "created in Amazon's words too");
+// what the shop does not hold, the supplier's list may: the country, and the composition when our text gives none
+db = await setup([{key: "FACT", vendor: "Refrigiwear", sizes: ["S"]}]);
+answers = {};
+await round(db, "plan");
+equal(states(), {FACT_S: "missing_fact origin_unknown"});
+db.raw.exec("INSERT INTO product_facts (sku, origin, composition, source, at) VALUES ('FACT_S', 'MM', '65% cotone, 35% poliestere', 'listino', 0); DELETE FROM amazon_pages");
+await round(db, "plan");
+equal([states(), sentBodies.FACT_S.country_of_origin[0].value, sentBodies.FACT_S.fabric_type[0].value], [{FACT_S: "valid"}, "MM", "65% Cotone, 35% Poliestere"]);
 // a brand Amazon does not open: nothing is created, and it is not asked again for two weeks
 db = await setup([{key: "CLOSED"}]);
 answers = {CLOSED: {code: "5461", message: "x"}};
@@ -226,6 +234,13 @@ clockNow += HOUR;
 after = await follow();
 equal([after.read, after.live, after.problems, after.held, (await m.roomFor(db, "new_page", clockNow)).room], [8, 10, 8, true, 0]);
 equal(db.raw.prepare("SELECT severity, title FROM alerts WHERE kind = 'amazon_new_stuck' AND resolved_at IS NULL").all().map(x => ({...x})), [{severity: "high", title: "Schede nuove Amazon ferme: 8 con problemi su 18"}]);
+// an offer on a page that is not in this country: not a problem, the whole page is made here
+db.raw.prepare("INSERT INTO amazon_writes (at, market, sku, kind, status) VALUES (?1, 'IT', 'LONELY', 'new_offer', 'accepted')").run(clockNow - 2 * HOUR);
+db.raw.prepare("INSERT INTO amazon_new_offers (market, sku, asin, state, reason, checked_at) VALUES ('IT', 'LONELY', 'B0LONELY01', 'sent', NULL, 0)").run();
+live = sku => (sku === "LONELY" ? answer(undefined, [], blocked("13013", "not in the catalog")) : answer("B0NEW00001", ["BUYABLE"]));
+await follow();
+equal([{...db.raw.prepare("SELECT state, asin, reason FROM amazon_new_offers WHERE sku = 'LONELY'").get()}, db.raw.prepare("SELECT state FROM amazon_opened WHERE sku = 'LONELY'").get().state, (await m.roomFor(db, "new_offer", clockNow)).problems], [{state: "no_page", asin: "B0LONELY01", reason: "not_in_this_country"}, "repair", 0]);
+db.raw.exec("DELETE FROM amazon_opened WHERE sku = 'LONELY'; DELETE FROM amazon_writes WHERE sku = 'LONELY'");
 live = () => answer("B0NEW00001", ["BUYABLE"]);
 clockNow += 4 * HOUR;
 after = await follow();
