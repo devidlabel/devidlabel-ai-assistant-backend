@@ -13,7 +13,7 @@ const bundle = async contents => {
   return import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 };
 const m = await bundle(`
-  export * from './src/marketplace-engine.ts'; export * from './src/marketplace-engine-store.ts'; export * from './src/marketplace-catalog-sync.ts';
+  export * from './src/marketplace-engine.ts'; export * from './src/marketplace-engine-store.ts'; export * from './src/marketplace-amazon-hidden.ts'; export * from './src/marketplace-catalog-sync.ts';
   export * from './src/marketplace-feed-publisher.ts'; export * from './src/marketplace-amazon-rules.ts'; export * from './src/marketplace-amazon-shadow.ts';
   export * from './src/marketplace-amazon-report.ts'; export {createEngineShopify} from './src/marketplace-engine-shopify.ts';
   export {parseSpartooFeedXml, buildSpartooFeed, renderSpartooFeedXml} from './src/marketplace-spartoo-feed.ts';`);
@@ -124,7 +124,7 @@ await rejects(m.runMarketplaceEngine({...env, MARE_MARKETPLACE_DB: undefined}, d
 // ---- first run: catalogue, then the live feed, then our own feed -------------------------------------------------
 costLimit = 700; throttleNext = 1;
 let t = await tick(0);
-equal(names(t), ["catalog", "spartoo_live_feed", "amazon_IT", "amazon_DE", "amazon_FR", "amazon_ES"], "one heavy step per tick: our feed waits for the next one");
+equal(names(t), ["catalog", "spartoo_live_feed", "amazon_IT", "amazon_DE", "amazon_FR", "amazon_ES", "amazon_hidden"], "one heavy step per tick: our feed waits for the next one");
 equal(watchers(t), ["shop_orders", "watch_orders", "watch_engine"], "marketplace orders only with their credentials");
 equal((await m.catalogCounts(db)), {products: 30, variants: 60, units: 180, without_details: 0});
 equal(calls.details, 30, "every product read once, in smaller batches after the cost refusal");
@@ -171,7 +171,7 @@ t = await tick();
 equal(names(t), ["catalog"], "no change, no rebuild");
 const before = calls.details;
 t = await tick(55);
-equal(names(t), ["catalog", "spartoo_feed", "amazon_IT", "amazon_DE", "amazon_FR", "amazon_ES"]);
+equal(names(t), ["catalog", "spartoo_feed", "amazon_IT", "amazon_DE", "amazon_FR", "amazon_ES", "amazon_hidden"]);
 equal([(await m.readState(db, "spartoo_feed")).current.built_at, calls.details], [state.current.built_at, before], "same content: not published again, details not read again");
 
 // ---- a sale: stock and product change ----------------------------------------------------------------------------
@@ -302,6 +302,37 @@ equal((await m.checkAmazonMarket(db, "ES", "amz-fixture", fetchImpl, () => clock
 equal(amazon.requested.length, 1, "never two requests for the same report");
 await rejects(m.readListings(new Blob(["a\tb\nc\td\n"]).stream()), /amazon_report_columns_missing/);
 await rejects(m.readListings(new Blob([""]).stream()), /amazon_report_empty|amazon_report_columns_missing/);
+
+// ---- on sale and out of the search ----------------------------------------------------------------------------------------
+{
+  const own = memoryD1(), H = 3_600_000;
+  await m.ensureEngineSchema(own);
+  for (const [sku, problem, want] of [["SEEN", null, 1], ["DARK", null, 2], ["PARENT", "price", 1], ["SOLD", null, 0], ["OFF", "not_active", 1]])
+    await own.prepare("INSERT INTO amazon_listings (market, sku, status, qty, want_qty, vendor, problem, seen_at) VALUES ('IT', ?1, 'Active', 1, ?2, 'MC2 Saint Barth', ?3, 0)").bind(sku, want, problem).run();
+  let at = 100 * H, reports = {IT: [], DE: [], FR: [], ES: []}, text = "Stato\tMotivo\tSKU\tASIN\tNome prodotto\tDescrizione del problema\r\nX\tImmagine\tDARK\tB0DARK\tMaglia\tFoto principale non bianca. Invia un'altra foto.\r\nX\tAltro\tSOLD\tB0SOLD\tMaglia\tAltro\r\nX\tImmagine\tPARENT\tB0PAR\tMaglia\tFoto principale non bianca. Ancora.\r\n", asked = [], opened = 0;
+  const markets = {APJ6JRA9NG5V4: "IT", A1PA6795UKMFR9: "DE", A13V1IB3VIYZZH: "FR", A1RKKUPIHCS9HS: "ES"};
+  const look = () => m.readHiddenOffers(own, "t", async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.hostname.endsWith(".amazonaws.com")) { opened++; equal(init.headers, undefined, "our credentials never travel to the file"); return new Response(gzipSync(text)); }
+    if (url.pathname.includes("/documents/")) return Response.json({url: "https://x.s3.amazonaws.com/doc", compressionAlgorithm: "GZIP"});
+    if (init.method === "POST") { const body = JSON.parse(init.body); equal(body.reportType, "GET_MERCHANTS_LISTINGS_FYP_REPORT"); asked.push(markets[body.marketplaceIds[0]]); return Response.json({reportId: "1"}); }
+    equal(url.searchParams.get("reportTypes"), "GET_MERCHANTS_LISTINGS_FYP_REPORT");
+    return Response.json({reports: reports[markets[url.searchParams.get("marketplaceIds")]]});
+  }, () => at);
+  const report = (status, when) => ({reportType: "GET_MERCHANTS_LISTINGS_FYP_REPORT", processingStatus: status, createdTime: new Date(when).toISOString(), ...(status === "DONE" ? {reportDocumentId: "d"} : {})});
+  equal([await look(), asked.splice(0)], [Object.fromEntries(["IT", "DE", "FR", "ES"].map(k => [k, {report_created_at: null, with_stock: null, note: "requested"}])), ["IT", "DE", "FR", "ES"]], "asked for where there is none");
+  reports = {IT: [report("DONE", at)], DE: [report("CANCELLED", at)], FR: [report("IN_QUEUE", at)], ES: [report("DONE", at - 8 * H), report("IN_PROGRESS", at)]};
+  equal([(({IT, DE, FR, ES}) => [IT.with_stock, DE.with_stock, FR.note, ES.note])(await look()), asked.splice(0)], [[2, 0, "in_preparation", "in_preparation"], []], "a cancelled one means nothing is hidden; never asked for twice");
+  equal(own.raw.prepare("SELECT market, sku, asin, reason, issue FROM amazon_hidden WHERE market = 'IT' ORDER BY sku").all().map(x => ({...x})), [{market: "IT", sku: "DARK", asin: "B0DARK", reason: "Immagine", issue: "Foto principale non bianca. Invia un'altra foto."}, {market: "IT", sku: "PARENT", asin: "B0PAR", reason: "Immagine", issue: "Foto principale non bianca. Ancora."}], "only what is on sale with stock");
+  equal((await m.lastReport(own, "amazon_hidden_IT")).summary.reasons, {"Foto principale non bianca": 2});
+  const before = opened;
+  await look();
+  equal(opened, before, "the same report is not read again");
+  at += 7 * H; text = "Stato\tMotivo\tSKU\tASIN\tNome prodotto\tDescrizione del problema\n"; reports.IT = [report("DONE", at)];
+  await look();
+  equal(own.raw.prepare("SELECT COUNT(*) AS n FROM amazon_hidden WHERE market = 'IT'").get().n, 0, "put right: gone from the list");
+  await rejects(m.readHidden(new Blob(["a\tb\n"]).stream()), /amazon_report_columns_missing/);
+}
 
 // ---- big values never reach the D1 limit ---------------------------------------------------------------------------------
 const chunks = m.jsonChunks(Array.from({length: 9}, (_, i) => ({i, text: "è".repeat(200_000)})));

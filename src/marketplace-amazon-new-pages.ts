@@ -60,6 +60,9 @@ export function inAmazonsWords(item: PageItem, vendor: string, market: AmazonMar
   return next ? { ...item, attributes: { ...item.attributes, ...next } } : null;
 }
 
+/** Amazon wants the whole item on white as the first picture; where the shop begins with a detail, the right one goes first. */
+export const mainFirst = (images: string[], main: string | null): string[] => { const at = main ? images.findIndex(url => url.split("?")[0].endsWith(`/${main}`)) : -1; return at > 0 ? [images[at], ...images.slice(0, at), ...images.slice(at + 1)] : images; };
+
 export async function createNewPages(
   db: D1Like, env: { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_PAGES?: string; MARKETPLACE_KILL_SWITCH?: string },
   deps: { query: ShopifyQuery; token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number; workers?: number },
@@ -159,7 +162,7 @@ export async function createNewPages(
     // The shop's text comes first: what others say only counts where the text says nothing.
     const told = (key: "composition" | "colour" | "measures") => [...facts.values()].find(f => f[key])?.[key] ?? null, made = told("composition"), measures = told("measures");
     const descriptionHtml = `${node.descriptionHtml ?? ""}${made ? `<p>Composizione: ${made}.</p>` : ""}${measures ? `<p>Dimensioni: ${measures} cm</p>` : ""}`;
-    const page = buildPage({ id: w.product_id, title: node.title, vendor: node.vendor, productType: node.productType, descriptionHtml, gender: node.psc1?.value ?? null, model: node.model?.value ?? null, colour: node.color?.reference?.field?.value ?? told("colour"), images: (node.media?.nodes ?? []).map(n => n.image?.url ?? "").filter(Boolean) },
+    const page = buildPage({ id: w.product_id, title: node.title, vendor: node.vendor, productType: node.productType, descriptionHtml, gender: node.psc1?.value ?? null, model: node.model?.value ?? null, colour: node.color?.reference?.field?.value ?? told("colour"), images: mainFirst((node.media?.nodes ?? []).map(n => n.image?.url ?? "").filter(Boolean), (await db.prepare("SELECT main FROM product_pictures WHERE product_id = ?1").bind(w.product_id).first<{ main: string }>())?.main ?? null) },
       variants, brand, w.market, { parentSku, sizeShift });
     if ("refused" in page && !("items" in page)) { for (const x of variants) await save(w, x.sku, "missing_fact", String(page.refused)); run.missing_facts += variants.length; return; }
     const built = page as Exclude<typeof page, { refused: string }>;

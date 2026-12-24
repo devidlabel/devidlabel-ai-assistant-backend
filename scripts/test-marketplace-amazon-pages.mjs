@@ -171,6 +171,12 @@ equal(states(), {FACT_S: "missing_fact origin_unknown"});
 db.raw.exec("INSERT INTO product_facts (sku, origin, composition, source, at) VALUES ('FACT_S', 'MM', '65% cotone, 35% poliestere', 'listino', 0); DELETE FROM amazon_pages");
 await round(db, "plan");
 equal([states(), sentBodies.FACT_S.country_of_origin[0].value, sentBodies.FACT_S.fabric_type[0].value], [{FACT_S: "valid"}, "MM", "65% Cotone, 35% Poliestere"]);
+// the first picture must show the whole item on white: where the shop begins with a detail, the right one goes first
+equal([m.mainFirst(["https://c/a.jpg?v=1", "https://c/b.jpg?v=2", "https://c/d.jpg"], "b.jpg"), m.mainFirst(["https://c/a.jpg", "https://c/xb.jpg"], "b.jpg"), m.mainFirst(["https://c/a.jpg"], null)], [["https://c/b.jpg?v=2", "https://c/a.jpg?v=1", "https://c/d.jpg"], ["https://c/a.jpg", "https://c/xb.jpg"], ["https://c/a.jpg"]]);
+db = await setup([{key: "DETAIL", sizes: ["S"]}]);
+db.raw.exec("UPDATE products SET node = json_set(node, '$.media', json('{\"nodes\":[{\"image\":{\"url\":\"https://cdn/close.jpg?v=1\"}},{\"image\":{\"url\":\"https://cdn/whole.jpg?v=1\"}}]}')); INSERT INTO product_pictures (product_id, main, at) VALUES ('gid://shopify/Product/1', 'whole.jpg', 0)");
+await round(db, "plan");
+equal([sentBodies.DETAIL_S.main_product_image_locator[0].media_location, sentBodies.DETAIL_S.other_product_image_locator_1[0].media_location], ["https://cdn/whole.jpg?v=1", "https://cdn/close.jpg?v=1"]);
 // and what only the picture or the maker's site shows: the colour, the measures
 db = await setup([{key: "BAG", title: "Borsone Paradise", type: "Borsoni e Valigie", sizes: ["Unica"]}]);
 await round(db, "plan");
@@ -215,9 +221,9 @@ equal([calls, run.valid, sentBodies.FAM_46.child_parent_sku_relationship[0].pare
 // ---- after the creation: what became of each page, and how many more may go out ---------------------------------------------
 const IT = "APJ6JRA9NG5V4", MIN = 60_000, HOUR = 60 * MIN, answer = (asin, status, issues = []) => ({summaries: [{marketplaceId: IT, asin, status}], issues});
 const blocked = (code, message = "x") => [{code, severity: "ERROR", message, enforcements: {actions: [{action: "LISTING_SUPPRESSED"}]}}];
-equal([[200, answer("B0A", ["BUYABLE"], blocked("1")), 11 * MIN], [200, answer("B0A", [], blocked("8560")), 11 * MIN], [200, answer("B0A", [], blocked("8560")), HOUR], [200, answer("B0A", [], blocked("100632")), HOUR], [200, answer(undefined, []), HOUR], [200, answer(undefined, []), 7 * HOUR], [200, answer("B0A", ["DISCOVERABLE"]), HOUR], [200, answer("B0A", ["DISCOVERABLE"]), 7 * HOUR], [404, {}, HOUR], [404, {}, 7 * HOUR], [500, {}, HOUR]]
+equal([[200, answer("B0A", ["BUYABLE"], blocked("1")), 11 * MIN], [200, answer("B0A", ["BUYABLE"], blocked("18644")), HOUR], [200, answer("B0A", [], blocked("8560")), 11 * MIN], [200, answer("B0A", [], blocked("8560")), HOUR], [200, answer("B0A", [], blocked("100632")), HOUR], [200, answer(undefined, []), HOUR], [200, answer(undefined, []), 7 * HOUR], [200, answer("B0A", ["DISCOVERABLE"]), HOUR], [200, answer("B0A", ["DISCOVERABLE"]), 7 * HOUR], [404, {}, HOUR], [404, {}, 7 * HOUR], [500, {}, HOUR]]
   .map(([s, b, age]) => { const w = m.whatBecame(s, b, IT, age); return w && `${w.state}${w.detail ? ` ${w.detail}` : ""}`; }),
-  ["live", "waiting 8560 | x", "problem 8560 | x", "repair 100632 | x", "waiting in_work", "problem no_page", "waiting page_made", "live not_on_sale_now", "waiting not_found", "problem not_found", null]);
+  ["live", "problem 18644 | x", "waiting 8560 | x", "problem 8560 | x", "repair 100632 | x", "waiting in_work", "problem no_page", "waiting page_made", "live not_on_sale_now", "waiting not_found", "problem not_found", null]);
 db = await setup(Array.from({length: 9}, (_, i) => ({key: `W${i}`, sizes: ["S", "M"]})));
 answers = {};
 let clockNow = NOW, live = () => answer("B0NEW00001", ["BUYABLE"]), looked = [];

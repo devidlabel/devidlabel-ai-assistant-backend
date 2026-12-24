@@ -17,6 +17,8 @@ const FIRST = 10, FOR_EACH_LIVE = 3, ENOUGH_TO_JUDGE = 5;
 const SETTLES_AFTER = 40 * MINUTE, SHOULD_BE_THERE = 6 * HOUR, FOLLOWED_FOR = 14 * DAY;
 /** Problems the repair step answers by itself. On an offer they are expected (the page is not ours); a page of ours carries the answers already. */
 const REPAIRED_LATER = new Set(["100632", "8115", "90220", "90248"]);
+/** The page is there but Amazon keeps it out of the search, for its main picture or for its parent's: on sale, and seen by nobody. */
+const KEPT_OUT = new Set(["18644", "18918", "19056", "18559"]);
 
 export type OpenedKind = "new_page" | "new_offer";
 export type OpenedState = "waiting" | "live" | "repair" | "problem";
@@ -51,7 +53,7 @@ export function whatBecame(status: number, body: Record<string, unknown>, market
   const { statuses, issues } = readDiagnosis(body, marketplaceId);
   const summary = (Array.isArray(body.summaries) ? body.summaries as Array<Record<string, unknown>> : []).find(s => s.marketplaceId === marketplaceId);
   const asin = typeof summary?.asin === "string" && summary.asin ? summary.asin : null;
-  if (statuses.includes("BUYABLE")) return { state: "live", detail: null, asin };
+  if (statuses.includes("BUYABLE") && !issues.some(i => KEPT_OUT.has(i.code))) return { state: "live", detail: null, asin };
   if (issues.length > 0) {
     const codes = [...new Set(issues.map(i => i.code))], detail = `${codes.join(",")} | ${issues[0].message}`.slice(0, 300);
     return { state: age < SETTLES_AFTER ? "waiting" : codes.every(c => REPAIRED_LATER.has(c)) ? "repair" : "problem", detail, asin };

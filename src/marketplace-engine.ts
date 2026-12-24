@@ -8,6 +8,7 @@ import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { readContacts } from "./marketplace-amazon-contacts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
+import { readHiddenOffers } from "./marketplace-amazon-hidden.js";
 import { openNewOffers } from "./marketplace-amazon-new-offers.js";
 import { followOpened } from "./marketplace-amazon-opened.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
@@ -171,6 +172,11 @@ export const ENGINE_STEPS: readonly Step[] = [
     ready: c => catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
     run: async c => checkAmazonMarket(c.db, market, await (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchOf(c), c.now),
   })),
+  {
+    // On sale and out of the search: a report of its own, asked for four times a day and looked for more often.
+    name: "amazon_hidden", everyMs: 20 * MINUTE, heavy: false, ready: async c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && await freshStep(c, "amazon_IT", 6 * HOUR),
+    run: async c => readHiddenOffers(c.db, await (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchOf(c), c.now),
+  },
   {
     name: "amazon_zero_guard", everyMs: 15 * MINUTE, heavy: false, maxBackoffMs: 30 * MINUTE,
     ready: c => zeroGuardMode(c.env) !== "off" && c.catalog !== null && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
