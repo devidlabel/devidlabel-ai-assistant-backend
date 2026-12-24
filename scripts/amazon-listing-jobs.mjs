@@ -311,6 +311,24 @@ async function runCatalogBrand(job) {
   return { sum, res };
 }
 
+// The words and sizes on the pages of our own brand, for the articles named: { marketplace, skus, mode: PREVIEW | PREVIEW_THEN_LIVE }.
+// Amazon checks each page first; prices, quantities, pictures and contacts are not sent. A call that gets no answer is not repeated.
+async function runOwnPages(job) {
+  const res = [], sum = {}, live = job.mode === "PREVIEW_THEN_LIVE", skus = [...new Set(job.skus || [])];
+  for (let i = 0; i < skus.length; i += 8) {
+    const group = skus.slice(i, i + 8);
+    let out;
+    try {
+      const r = await fetch(BASE + "/internal/amazon/own-pages", { method: "POST", headers: { Authorization: "Bearer " + T, "Content-Type": "application/json" }, body: JSON.stringify({ marketplace: job.marketplace, skus: group, mode: live ? "LIVE" : "PREVIEW", ...(live ? { confirm: "INVIA" } : {}) }) });
+      const x = await r.json();
+      out = x.ok ? x.result.res : group.map((sku) => ({ sku, st: "error", detail: x.error || "http_" + r.status }));
+    } catch (e) { out = group.map((sku) => ({ sku, st: "no_answer" })); }
+    for (const r of out) { res.push(r); sum[r.st] = (sum[r.st] || 0) + 1; }
+    await sleep(300);
+  }
+  return { sum, res };
+}
+
 async function runEligibleDump() {
   const sh = await shopifyEligible();
   const rows = [...sh.values()].map((v) => ({ s: v.sku, v: v.vendor, t: v.product_type, b: v.barcode, p: v.price, c: v.compare_at_price, sh: v.season_handle, sn: v.season_name, q: v.inventory_quantity, ap: amazonPrice(v) }));
@@ -329,7 +347,7 @@ for (const job of q.jobs || []) {
   const out = job.kind === "get" && /^\/internal\/(shopify\/scopes|marketplace\/status|marketplace\/cutover|amazon\/marketplaces|marketplace\/amazon(\?probe=rdt)?|marketplace\/spartoo(\?probe=orders&hours=\d{1,3}(&status=\d{1,3})?)?|marketplace\/spartoo-feed(\?limit=\d{1,4}(&after=[A-Za-z0-9+/=_-]{1,400})?(&compare=1)?|\?bulk=(start|status|read)(&compare=1)?)?)$/.test(job.path || "") ? { sum: {}, res: [await (async () => { const r = await fetch(BASE + job.path, { headers: { Authorization: "Bearer " + T } }); return { http: r.status, body: await r.json().catch(() => null) }; })()] }
     : job.kind === "schema" ? { sum: {}, res: [await post("/internal/amazon/create-listing", { mode: "SCHEMA", productType: job.product_type, filter: job.filter || "." })] }
     : job.kind === "patch" || job.kind === "put" ? await runListing(job)
-    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : job.kind === "eligible_dump" ? await runEligibleDump() : await runRead(job);
+    : job.kind === "match_offers" ? await runMatchOffers(job) : job.kind === "catalog_brand" ? await runCatalogBrand(job) : job.kind === "own_pages" ? await runOwnPages(job) : job.kind === "eligible_dump" ? await runEligibleDump() : await runRead(job);
   fs.writeFileSync(file, JSON.stringify({ job, finished_at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...out }));
   console.log(job.id, JSON.stringify(out.sum, null, 1));
   if (process.env.PUSH_EACH === "1") {

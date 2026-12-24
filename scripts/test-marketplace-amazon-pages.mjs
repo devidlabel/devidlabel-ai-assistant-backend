@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Pages are built only from facts the shop has, checked by Amazon first, and created only when switched on. Synthetic data.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-opened.ts'; export {KINDS, colourSaid} from './src/marketplace-amazon-page-words.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export * from './src/marketplace-parallel.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-page.ts'; export * from './src/marketplace-amazon-new-pages.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-opened.ts'; export * from './src/marketplace-amazon-own-pages.ts'; export {shadeOf} from './src/marketplace-amazon-page-words.ts'; export {KINDS, colourSaid} from './src/marketplace-amazon-page-words.ts'; export {firstColour} from './src/marketplace-amazon-page-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export * from './src/marketplace-parallel.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -85,9 +85,9 @@ equal(m.buildPage({...knit, images: []}, [v("S")], brand, "IT"), {refused: "no_i
 const own = m.buildPage(p("Helsinki - Maglia Scollo V - Grigio", "Maglieria", "100% lana", {vendor: "Devid Label", gender: "Uomo"}), [v("S", {barcode: null})], m.brandOf("Devid Label"), "IT").items[0];
 equal([g(own, "supplier_declared_has_product_identifier_exemption"), g(own, "country_of_origin")], [true, "IT"], "our own goods have no codes: Amazon exempted them");
 const ours = (title, market) => g(m.buildPage(p(title, "Bermuda", "Bermuda", {vendor: "Devid Label", gender: "Uomo", model: "DLDAV"}), [v("44", {barcode: null, sku: "DL_X 1 SABBIA_44"})], m.brandOf("Devid Label"), market).items[0], "item_name");
-equal([ours("Biarritz - Bermuda in Denim - Light Wash", "ES"), ours("DSQ - Bermuda Cargo - Cotone", "ES"), ours("Culebra - Bermuda Cargo - Essential", "IT")], ["Devid Label Pantalón corto Hombre Biarritz Light Wash, Beige, IT 44", "Devid Label Pantalón corto Hombre Bermuda Cargo, Beige, IT 44", "Devid Label Pantaloncini Uomo Culebra Essential, Beige, 44"], "our own names, never another maker's");
+equal([ours("Biarritz - Bermuda in Denim - Light Wash", "ES"), ours("DSQ - Bermuda Cargo - Cotone", "ES"), ours("Culebra - Bermuda Cargo - Essential", "IT")], ["Devid Label Bermudas vaqueras Hombre Biarritz Light Wash, Arena, IT 44", "Devid Label Bermudas cargo Hombre, Arena, IT 44", "Devid Label Bermuda Cargo Uomo Culebra Essential, Sabbia, 44"], "our own names, never another maker's");
 const army = m.buildPage(p("Salina - Bermuda in Cotone - Essential", "Bermuda", "Interno delle tasche con stampa fantasia, perfetto con il blu e il bianco", {vendor: "Devid Label", gender: "Uomo"}), [v("44", {barcode: null, sku: "DL_MTR 16031 ARMY_44"})], m.brandOf("Devid Label"), "ES").items[0];
-equal([g(army, "color"), g(m.buildPage(p("Helsinki - Maglia Scollo V - Lana Cashmere", "Maglieria", "Colore: grigio", {vendor: "Devid Label", gender: "Uomo"}), [v("S", {barcode: null, sku: "DL_HEL_S"})], m.brandOf("Devid Label"), "DE").items[0], "item_name")], ["Verde", "Devid Label Pullover Herren Helsinki, Grau, S"], "the colour is in our SKU; a material is not a name");
+equal([g(army, "color"), g(m.buildPage(p("Helsinki - Maglia Scollo V - Lana Cashmere", "Maglieria", "Colore: grigio", {vendor: "Devid Label", gender: "Uomo"}), [v("S", {barcode: null, sku: "DL_HEL_S"})], m.brandOf("Devid Label"), "DE").items[0], "item_name")], ["Verde militar", "Devid Label Pullover mit V-Ausschnitt Herren Helsinki, Grau, S"], "the colour is in our SKU, with the name we give it; a material is not a name");
 equal(m.colourOf(p("Bikini Top Guiana 18", "Costumi", "Il top bikini marrone con profili panna. Le impunture e rifiniture color panna creano contrasto", {colour: "Multi"})), "brown");
 const pack = m.buildPage(p("Thong Brief Tri-Pack Multicolore", "Intimo", "Perizoma"), [v("S")], brand, "FR").items[0];
 equal([g(pack, "number_of_items"), g(pack, "item_name")], [3, "MC2 Saint Barth String Femme Thong Brief Tri-Pack, Multicolore, S"]);
@@ -212,13 +212,65 @@ check(seen.length <= 5 && seen.slice(0, 4).join() === "1,2,3,4", "stops handing 
 let clock = 0; const turn = m.turnstile(250, () => clock, async ms => { clock += ms; });
 await turn(); await turn(); await turn();
 equal(clock, 500);
-// a new size joins the family on sale and numbers itself the same way
-db = await setup([{key: "FAM", vendor: "Devid Label", title: "Culebra Sabbia", type: "Bermuda", sizes: ["50", "46"], market: "ES"}]);
-db.raw.prepare("UPDATE amazon_listings SET status = 'Active', problem = NULL, asin = 'B0SIBLING1' WHERE sku = 'FAM_50'").run();
-db.raw.prepare("DELETE FROM amazon_new_offers WHERE sku = 'FAM_50'").run();
-answers = {};
-run = await round(db, "plan");
-equal([calls, run.valid, sentBodies.FAM_46.child_parent_sku_relationship[0].parent_sku, sentBodies.FAM_46.bottoms_size[0].size], [["read FAM_50", "read B0SIBLING1", "check FAM_46"], 1, "FAMILY", "numeric_40"]);
+// a new size joins the family on sale and numbers itself the same way; on our own pages it is the family that is put right
+for (const [vendor, size] of [["MC2 Saint Barth", "numeric_40"], ["Devid Label", "numeric_42"]]) {
+  db = await setup([{key: "FAM", vendor, title: "Culebra Sabbia", type: "Bermuda", sizes: ["50", "46"], market: "ES"}]);
+  db.raw.prepare("UPDATE amazon_listings SET status = 'Active', problem = NULL, asin = 'B0SIBLING1' WHERE sku = 'FAM_50'").run();
+  db.raw.prepare("DELETE FROM amazon_new_offers WHERE sku = 'FAM_50'").run();
+  answers = {};
+  run = await round(db, "plan");
+  equal([calls, run.valid, sentBodies.FAM_46.child_parent_sku_relationship[0].parent_sku, sentBodies.FAM_46.bottoms_size[0].size], [["read FAM_50", "read B0SIBLING1", "check FAM_46"], 1, "FAMILY", size]);
+}
+
+// ---- the pages of our own brand, put right in each country --------------------------------------------------------------
+const article = (title, type, sku, size, text = "100% cotone", gender = "Uomo") => (market, over = {}) => m.buildPage(p(title, type, text, {vendor: "Devid Label", gender, ...over}), [v(size, {barcode: null, sku})], m.brandOf("Devid Label"), market).items[0].attributes;
+const word = (a, key) => a[key][0].value ?? a[key][0].size;
+const chino = article("Stanford - Pantalone Chino - Classic", "Pantaloni", "DL_CHINO_IMP_ESS1030-COL108_48", "48");
+equal(["IT", "DE", "FR", "ES"].map(k => [word(chino(k), "item_name"), word(chino(k), "bottoms_size"), chino(k).color[0].standardized_values[0]]), [
+  ["Devid Label Pantaloni Chino Uomo Stanford Classic, Cammello, 48", "numeric_48", "Beige"], ["Devid Label Chinohose Herren Stanford Classic, Camel, IT 48", "numeric_48", "Beige"],
+  ["Devid Label Pantalon chino Homme Stanford Classic, Camel, IT 48", "numeric_42", "Beige"], ["Devid Label Pantalón chino Hombre Stanford Classic, Camel, IT 48", "numeric_42", "Beige"]], "a man's 48 is 48 in Germany and 42 in France and Spain");
+equal(word(m.buildPage(p("Stanford - Pantalone Chino - Classic", "Pantaloni", "", {vendor: "Devid Label", gender: "Uomo"}), [v("48", {barcode: null, sku: "DL_X_NERO_48"})], m.brandOf("Devid Label"), "DE", {sizeShift: -6}).items[0].attributes, "bottoms_size"), "numeric_48", "never the women's number Amazon had made of it");
+equal([["DL_DL006_22815_OTTANIO_SCURO_M", "green"], ["DL_CHINO ESS1030 CDZ_46", "blue"], ["DL_COURMAYER_19304-NEWTABACCO_48", "brown"], ["DL_DL011_22817_GRIGIO_BLU_S", "blue"], ["DL_MIRTOS_14004-GRIGIOSC_48", "grey"], ["DL_SIVIGLIA VI SCURO_M", "purple"], ["DL_COURMAYEUR_VEL_TESTA_DI_MORO_48", "brown"], ["DL_COVENT NERO_M", undefined], ["DL_ALASSIO MT25110 BLUNAVY_L", "blue"]]
+  .filter(([sku, colour]) => m.shadeOf(sku)?.colour !== colour), [], "the colour our SKU says");
+equal([article("Bergen - Maglia Girocollo - Misto Lana e Cashmere", "Maglieria", "DL_ML913_DENIM_M", "M")("DE"), article("Stockholm - Maglia Girocollo Tubolare - 100% Lana Merinos", "Maglieria", "DL_ML921_PIOMBO_M", "M")("FR"), article("Bristol - Camicia a Quadri - Button Down", "Camicie e bluse", "DL_DL-327_NERO_M", "M")("ES"), article("Mosca - T-shirt Scollo V - Taglio Vivo", "T-shirt e polo", "DL_MOSCA CIPRIA_M", "M")("DE"), article("Lipari - Maglia Girocollo - Lino e Viscosa", "T-shirt e polo", "DL_L002_BLU_M", "M")("DE")].map(a => word(a, "item_name")),
+  ["Devid Label Rundhalspullover Herren Bergen, Jeansblau, M", "Devid Label Pull col rond Homme Stockholm, Gris plomb, M", "Devid Label Camisa de cuadros Hombre Bristol Button Down, Negro, M", "Devid Label T-Shirt mit V-Ausschnitt Herren Mosca, Puderrosa, M", "Devid Label T-Shirt Herren Lipari, Blau, M"], "names without the leftovers of a composition, or of a text in Italian");
+equal(word(article("Como - Sneaker in Nappa e Camoscio - Premium", "Sneakers", "DL_DLS RIPOR LILLA_37 EU", "37 EU", "Pelle", "Donna")("DE", {colour: "Bianco"}), "color"), "Weiß", "on our sneakers the SKU names the heel tab");
+const velvet = article("Courmayeur – Pantalone Cargo in Velluto", "Pantaloni", "DL_COURMAYEUR_VEL_BLU_48", "48", "Consiglio taglia: il Courmayeur in velluto veste circa una taglia in più rispetto al Courmayeur Strong. 97% cotone 3% elastan")("FR");
+check(velvet.bullet_point.some(b => /taille italienne 48.*française 42.*une taille au-dessus/.test(b.value)) && velvet.product_description[0].value.includes("une taille au-dessus"), "what our text says about the fit");
+
+const ownShop = async () => {
+  const db = memoryD1(); await m.ensureEngineSchema(db);
+  for (const [i, [vendor, title, type, skus]] of [["Devid Label", "Stanford - Pantalone Chino - Classic", "Pantaloni", ["DL_CH-COL108_46", "DL_CH-COL108_48"]], ["Devid Label", "Llorente - Giacca in Jersey - Soft", "Giacche e cappotti", ["DL_LLORENTE CORDA_M"]], ["K-Way", "Jacko", "Giacche e cappotti", ["DL_NOT_OURS_M"]]].entries()) {
+    const id = `gid://shopify/Product/${i + 1}`;
+    await db.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, '', 0, ?2)").bind(id, JSON.stringify({title, vendor, productType: type, descriptionHtml: "<p>97% cotone, 3% elastan</p>", psc1: {value: "Uomo"}})).run();
+    for (const [n, sku] of skus.entries()) await db.prepare("INSERT INTO variants (id, product_id, title, sku, barcode, price, compare_at, qty, product_updated_at, position, changed_at) VALUES (?1, ?2, ?3, ?4, NULL, '100', '100', 1, '', ?5, 0)").bind(`gid://shopify/ProductVariant/${i}${n}`, id, sku.split("_").pop(), sku, n).run();
+  }
+  await db.prepare("INSERT INTO amazon_page_check (asin, sku, market, kind, verdict, checked_at) VALUES ('B0BLAZER01', 'DL_LLORENTE CORDA_M', 'IT', 'BLAZER', 'ok', 0), ('B0CHINO001', 'DL_CH-COL108_48', 'IT', 'PANTS', 'ok', 0)").run();
+  return db;
+};
+db = await ownShop();
+const ALL = ["DL_CH-COL108_46", "DL_CH-COL108_48", "DL_LLORENTE CORDA_M", "DL_NOT_OURS_M"], sentOwn = [], waits = [];
+let busyOnce = true;
+const amazon = async (input, init) => {
+  const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop()), check = url.searchParams.get("mode") === "VALIDATION_PREVIEW", body = JSON.parse(init.body);
+  equal([init.method, init.redirect, url.searchParams.get("marketplaceIds"), body.patches.every(x => x.op === "replace")], ["PATCH", "manual", "A1PA6795UKMFR9", true]);
+  if (busyOnce) { busyOnce = false; return Response.json({}, {status: 429}); }
+  sentOwn.push([check ? "check" : "write", sku, body]);
+  if (sku.endsWith("_46")) return Response.json({status: "INVALID", issues: [{code: "90220", severity: "ERROR", message: "x", attributeNames: ["closure"]}]});
+  return Response.json({status: check ? "VALID" : "ACCEPTED", submissionId: "s1", issues: []});
+};
+const deps = {token: async () => "t", seller: "A1SELLERFIXTURE", fetchImpl: amazon, now: () => 5, sleep: async ms => { waits.push(ms); }};
+let done = await m.writeOwnPages(db, {market: "DE", skus: ALL, live: false}, deps);
+equal([done.sum, sentOwn.map(x => x.slice(0, 2)), waits.slice(0, 2)], [{skipped: 2, invalid: 1, valid: 1}, [["check", "DL_CH-COL108_46"], ["check", "DL_CH-COL108_48"]], [260, 1500]], "a check writes nothing");
+equal(Object.fromEntries(done.res.filter(r => r.st === "skipped").map(r => [r.sku, r.detail])), {"DL_NOT_OURS_M": "not_ours_or_sold_out", "DL_LLORENTE CORDA_M": "page_is_BLAZER"}, "only our brand, and only pages of the kind we would write");
+sentOwn.length = 0;
+done = await m.writeOwnPages(db, {market: "DE", skus: ALL, live: true}, deps);
+equal([done.sum, sentOwn.map(x => x.slice(0, 2))], [{skipped: 2, invalid: 1, accepted: 1}, [["check", "DL_CH-COL108_46"], ["check", "DL_CH-COL108_48"], ["write", "DL_CH-COL108_48"]]], "what Amazon finds wrong is not written");
+equal(db.raw.prepare("SELECT at, market, sku, kind, to_qty, to_price, status, submission_id FROM amazon_writes").all().map(x => ({...x})), [{at: 5, market: "DE", sku: "DL_CH-COL108_48", kind: "own_page", to_qty: null, to_price: null, status: "accepted", submission_id: "s1"}]);
+const paths = sentOwn.at(-1)[2].patches.map(x => x.path.split("/").pop());
+equal([["item_name", "bullet_point", "product_description", "color", "bottoms_size", "target_gender", "department"].filter(k => !paths.includes(k)), paths.filter(k => /price|offer|fulfil|availability|image|gpsr|dsa|parent|variation|identifier|asin|origin|^brand$|^manufacturer$/.test(k))], [[], []], "the words of the page and its size, never price, quantity, codes, family, pictures or contacts");
+const ask = (body, headers = {Authorization: "Bearer k"}, method = "POST") => m.handleAmazonOwnPagesRequest(new Request("https://x.test/internal/amazon/own-pages", {method, headers, ...(method === "POST" ? {body: JSON.stringify(body)} : {})}), {DAILY_PULSE_ACCESS_TOKEN: "k", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", MARE_MARKETPLACE_DB: db});
+equal(await Promise.all([ask({}, {}), ask({}, {Authorization: "Bearer k"}, "GET"), ask({marketplace: "UK", skus: ["DL_A"], mode: "PREVIEW"}), ask({marketplace: "DE", skus: ["KWAY_A"], mode: "PREVIEW"}), ask({marketplace: "DE", skus: Array.from({length: 11}, (_, i) => `DL_${i}`), mode: "PREVIEW"}), ask({marketplace: "DE", skus: ["DL_A"], mode: "LIVE"}), ask({marketplace: "DE", skus: ["DL_A"]})].map(async r => (await r).status)), [401, 405, 400, 400, 400, 400, 400], "only with the key, for our own articles, ten at a time, and writing has to be confirmed");
 
 // ---- after the creation: what became of each page, and how many more may go out ---------------------------------------------
 const IT = "APJ6JRA9NG5V4", MIN = 60_000, HOUR = 60 * MIN, answer = (asin, status, issues = []) => ({summaries: [{marketplaceId: IT, asin, status}], issues});

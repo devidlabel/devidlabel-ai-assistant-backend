@@ -134,6 +134,51 @@ export function firstColour(text: string): ColourName | null {
   return found.length >= 3 && text.split("/").length >= 3 ? "multi" : found[0].name;
 }
 export const isColourWord = (word: string): boolean => COLOUR_WORDS.slice(0, PATTERN_AT).some(([re]) => re.test(word));
+/**
+ * What our own brand calls its colours, as its SKUs write them, and the plain colour each belongs to: more exact than
+ * "beige" or "blue" and never "multicolour" for a plain garment. Where another language has no usual name, the plain one.
+ */
+export const SHADES: ReadonlyArray<readonly [RegExp, Words, ColourName]> = [
+  [/TESTA DI MORO|\bMORO\b/, ["Moro", "Dunkelbraun", "Marron foncé", "Marrón oscuro"], "brown"], [/MILITAR[EY]|\bARMY\b|VERDEARMY/, ["Verde militare", "Militärgrün", "Vert militaire", "Verde militar"], "green"],
+  [/VERDE SCURO/, ["Verde scuro", "Dunkelgrün", "Vert foncé", "Verde oscuro"], "green"], [/VERDE ACQUA/, ["Verde acqua", "Aquagrün", "Vert d'eau", "Verde agua"], "green"], [/VERDEPOLVERE/, ["Verde polvere", "Graugrün", "Vert gris", "Verde grisáceo"], "green"],
+  [/SMERALDO/, ["Verde smeraldo", "Smaragdgrün", "Vert émeraude", "Verde esmeralda"], "green"], [/SALVIA/, ["Salvia", "Salbeigrün", "Vert sauge", "Verde salvia"], "green"], [/OTTANIO/, ["Ottanio", "Petrol", "Bleu canard", "Verde petróleo"], "green"],
+  [/TABACCO/, ["Tabacco", "Tabakbraun", "Marron tabac", "Marrón tabaco"], "brown"], [/NOCCIOLA/, ["Nocciola", "Haselnussbraun", "Noisette", "Avellana"], "brown"], [/FANGO/, ["Fango", "Schlammbraun", "Marron taupe", "Marrón topo"], "brown"],
+  [/COCCO/, ["Marrone scuro", "Dunkelbraun", "Marron foncé", "Marrón oscuro"], "brown"], [/RUGGINE/, ["Ruggine", "Rostbraun", "Rouille", "Marrón óxido"], "brown"],
+  [/CAMEL\b|CAMMELLO|COL108/, ["Cammello", "Camel", "Camel", "Camel"], "beige"], [/CALCE/, ["Beige calce", "Hellbeige", "Beige clair", "Beige claro"], "beige"], [/LIGHT BEIGE/, ["Beige chiaro", "Hellbeige", "Beige clair", "Beige claro"], "beige"],
+  [/\bCORDA\b/, ["Beige corda", "Beige", "Beige", "Beige"], "beige"], [/BISCOTTO/, ["Beige biscotto", "Beige", "Beige", "Beige"], "beige"], [/SABBIA|\bSAND\b/, ["Sabbia", "Sand", "Sable", "Arena"], "beige"],
+  [/TORTORA/, ["Tortora", "Taupe", "Taupe", "Taupe"], "beige"], [/PANNA/, ["Panna", "Cremeweiß", "Crème", "Crema"], "beige"], [/GESSO/, ["Bianco gesso", "Kreideweiß", "Blanc craie", "Blanco tiza"], "white"], [/GHIACCIO/, ["Bianco ghiaccio", "Weiß", "Blanc", "Blanco"], "white"],
+  [/CARTADAZUCCHERO|\bCDZ\b/, ["Carta da zucchero", "Graublau", "Bleu gris", "Azul grisáceo"], "blue"], [/\bAVIO\b/, ["Blu avio", "Stahlblau", "Bleu acier", "Azul acero"], "blue"], [/ACMARINA/, ["Acqua marina", "Aquamarin", "Aigue-marine", "Aguamarina"], "light_blue"],
+  [/GRIGIO BLU/, ["Grigio blu", "Graublau", "Gris bleu", "Gris azulado"], "blue"], [/NAVY/, ["Blu navy", "Marineblau", "Bleu marine", "Azul marino"], "blue"], [/BLU ROYAL/, ["Blu royal", "Königsblau", "Bleu roi", "Azul royal"], "blue"],
+  [/\bNOTTE\b/, ["Blu notte", "Nachtblau", "Bleu nuit", "Azul noche"], "blue"], [/\bDENIM\b/, ["Blu denim", "Jeansblau", "Bleu denim", "Azul denim"], "blue"],
+  [/CELESTE/, ["Celeste", "Himmelblau", "Bleu ciel", "Celeste"], "light_blue"], [/AZZURRO/, ["Azzurro", "Hellblau", "Bleu clair", "Azul claro"], "light_blue"],
+  [/ANTRACITE/, ["Antracite", "Anthrazit", "Anthracite", "Antracita"], "grey"], [/GRIGIO ?SC(?:URO)?\b/, ["Grigio scuro", "Dunkelgrau", "Gris foncé", "Gris oscuro"], "grey"], [/PIOMBO/, ["Grigio piombo", "Bleigrau", "Gris plomb", "Gris plomo"], "grey"],
+  [/MATTONE/, ["Mattone", "Ziegelrot", "Rouge brique", "Rojo ladrillo"], "red"], [/MARSALA/, ["Marsala", "Weinrot", "Lie-de-vin", "Burdeos"], "burgundy"],
+  [/SENAPE/, ["Senape", "Senfgelb", "Jaune moutarde", "Amarillo mostaza"], "yellow"], [/\bOCRA\b/, ["Ocra", "Ockergelb", "Jaune ocre", "Amarillo ocre"], "yellow"],
+  [/ROSA ANTICO/, ["Rosa antico", "Altrosa", "Vieux rose", "Rosa viejo"], "pink"], [/CIPRIA/, ["Rosa cipria", "Puderrosa", "Rose poudré", "Rosa empolvado"], "pink"], [/LIGHTROSE/, ["Rosa chiaro", "Hellrosa", "Rose clair", "Rosa claro"], "pink"], [/BEGONIA/, ["Rosa begonia", "Rosa", "Rose", "Rosa"], "pink"],
+  [/TRAMONTO/, ["Arancio tramonto", "Orange", "Orange", "Naranja"], "orange"], [/CANTALUPO/, ["Arancio cantalupo", "Orange", "Orange", "Naranja"], "orange"], [/\bVI(?:OLA)? SCURO/, ["Viola scuro", "Dunkelviolett", "Violet foncé", "Morado oscuro"], "purple"],
+];
+export function shadeOf(sku: string): { name: Words; colour: ColourName } | null {
+  const text = sku.toUpperCase().replace(/[_-]+/g, " "), found = SHADES.find(([re]) => re.test(text));
+  return found ? { name: found[1], colour: found[2] } : null;
+}
+/** What our own articles are, as the middle of their titles says it ("Oxford - Pantalone con Pences - Comfort"). First match wins; what is not here keeps the plain name of its kind. */
+export const OWN_KINDS: ReadonlyArray<readonly [RegExp, Words]> = [
+  [/pantalone chino/i, ["Pantaloni Chino", "Chinohose", "Pantalon chino", "Pantalón chino"]], [/pantalone carpenter/i, ["Pantaloni Carpenter", "Carpenter-Hose", "Pantalon carpenter", "Pantalón carpenter"]],
+  [/pantalone con pences/i, ["Pantaloni con Pences", "Bundfaltenhose", "Pantalon à pinces", "Pantalón con pinzas"]], [/pantalone.* velluto rocciatore/i, ["Pantaloni in Velluto", "Cordhose", "Pantalon en velours côtelé", "Pantalón de pana"]],
+  [/pantalone cargo in velluto/i, ["Pantaloni Cargo in Velluto", "Cargohose", "Pantalon cargo en velours", "Pantalón cargo"]],
+  [/bermuda cargo/i, ["Bermuda Cargo", "Cargo-Bermudashorts", "Bermuda cargo", "Bermudas cargo"]], [/bermuda carpenter/i, ["Bermuda Carpenter", "Carpenter-Bermudashorts", "Bermuda carpenter", "Bermudas carpenter"]],
+  [/bermuda con pences/i, ["Bermuda con Pences", "Bundfalten-Bermudashorts", "Bermuda à pinces", "Bermudas con pinzas"]], [/bermuda in corduroy/i, ["Bermuda in Velluto a Coste", "Cord-Bermudashorts", "Bermuda en velours côtelé", "Bermudas de pana"]],
+  [/bermuda in denim/i, ["Bermuda di Jeans", "Jeans-Bermudashorts", "Bermuda en jean", "Bermudas vaqueras"]], [/bermuda/i, ["Bermuda", "Bermudashorts", "Bermuda", "Bermudas"]],
+  [/camicia a quadri/i, ["Camicia a Quadri", "Kariertes Hemd", "Chemise à carreaux", "Camisa de cuadros"]], [/overshirt a quadri/i, ["Overshirt a Quadri", "Kariertes Overshirt", "Surchemise à carreaux", "Sobrecamisa de cuadros"]], [/overshirt/i, ["Overshirt", "Overshirt", "Surchemise", "Sobrecamisa"]],
+  [/giacca in jersey/i, ["Giacca in Jersey", "Jersey-Sakko", "Blazer en jersey", "Americana de punto"]], [/polo in maglia/i, ["Polo in Maglia", "Strickpolo", "Polo en maille", "Polo de punto"]], [/polo in spugna/i, ["Polo in Spugna", "Frottee-Poloshirt", "Polo en éponge", "Polo de rizo"]],
+  [/maglia girocollo manica corta/i, ["Maglia a Manica Corta", "Strick-T-Shirt", "T-shirt en maille", "Camiseta de punto"]], [/maglia scollo v/i, ["Maglia con Scollo a V", "Pullover mit V-Ausschnitt", "Pull col V", "Jersey de cuello de pico"]],
+  [/maglia traforata/i, ["Maglia Traforata", "Lochstrickpullover", "Pull ajouré", "Jersey calado"]], [/maglia zip con cappuccio/i, ["Maglia con Zip e Cappuccio", "Strickjacke mit Kapuze", "Gilet zippé à capuche", "Chaqueta de punto con capucha"]], [/maglia in spugna/i, ["T-shirt in Spugna", "Frottee-T-Shirt", "T-shirt en éponge", "Camiseta de rizo"]],
+  [/serafino in puro lino/i, ["Maglia Serafino in Lino", "Leinen-Henley-Shirt", "T-shirt tunisien en lin", "Camiseta panadera de lino"]], [/serafino/i, ["T-shirt Serafino", "Henley-T-Shirt", "T-shirt tunisien", "Camiseta panadera"]],
+  [/t-shirt manica lunga/i, ["T-shirt a Manica Lunga", "Langarmshirt", "T-shirt manches longues", "Camiseta de manga larga"]], [/t-shirt.* scollo (?:a )?v\b/i, ["T-shirt con Scollo a V", "T-Shirt mit V-Ausschnitt", "T-shirt col V", "Camiseta de cuello de pico"]],
+  [/t-shirt.* con taschino/i, ["T-shirt con Taschino", "T-Shirt mit Brusttasche", "T-shirt à poche", "Camiseta con bolsillo"]], [/t-shirt in puro lino/i, ["T-shirt in Lino", "Leinen-T-Shirt", "T-shirt en lin", "Camiseta de lino"]],
+];
+const KNITWEAR_CREW: Words = ["Maglia Girocollo", "Rundhalspullover", "Pull col rond", "Jersey de cuello redondo"];
+export const ownKind = (title: string, type: string): Words | null => OWN_KINDS.find(([re]) => re.test(title))?.[1] ?? (type === "SWEATER" && /maglia girocollo/i.test(title) ? KNITWEAR_CREW : null);
 /** Words that say a colour belongs to a part, or to what the product is worn with: "con profili panna", "scritta rossa". */
 const A_PART = /(?:profil|dettagl|bord|scritt|ricam|stamp|logo|insert|foder|intern|suol|manic|tracoll|cucitur|impuntur|finitur|\bzip|cernier|botton|lacc|pois|patch|accent|contrast|\bfilo\b|fiocc|cintur|collett|polsin|etichett|grafic|frasi?\b|abbina|indoss|\bcon (?:un |i |il |la |le )?(?:jeans|denim|pantalon|gonn|camici|stival|sandal|top|capi))[^.\n]{0,28}$/i;
 /** "Colore: panna", "nei toni del marrone", "color bianco panna": what the text states about the product, not about a trim. */
@@ -221,7 +266,7 @@ export const DETAILS: readonly Detail[] = [
 ];
 
 /** Generic words of an Italian model name that mean nothing abroad (names such as "Hunter" or "Bonneval" stay). */
-export const ITALIAN_WORDS = /^(?:a|ad|al|alla|allo|ai|con|senza|da|dal|di|del|della|e|ed|in|per|su|un|una|uno|il|lo|la|le|i|gli|donna|uomo|unisex|giacca|giaccone|giubbotto|piumino|gilet|cappotto|pellicc\w*|eco|maglia|maglione|felpa|pantalon[ei]|pantaloncini|jeans|camicia|gonna|abito|vestito|costume|borsa|borsetta|borsone|pochette|zaino|portafoglio|portacarte|cappell\w*|cuffia|berretto|sciarpa|calz[ae]|sneakers?|sandal[oi]|stival\w*|telo|mare|sci|viaggio|tracolla|portafoglio|lung[oa]|cort[oa]|lucid[oa]|legger[oa]|ultra|imbottit[oa]|imbottitura|cappuccio|collo|cintura|trapezio|piedi|ampio|lavorazione|trecce|righe|mezza|doppia|elastico|logato|logo|curvo|classic[oa]|lana|cotone|lino|pelle|ecopelle|orsetto|flanella|stampa|cocco|tasche|palazzo|ibrida|taglia|collezione|maculat[oa]|animalier|nera?|nero|bianc[oa]|blu|rosso|verde|grigi[oa]|marrone|rosa|viola)$/i;
+export const ITALIAN_WORDS = /^(?:a|ad|al|alla|allo|ai|con|senza|da|dal|di|del|della|e|ed|in|per|su|un|una|uno|il|lo|la|le|i|gli|donna|uomo|unisex|giacca|giaccone|giubbotto|piumino|gilet|cappotto|pellicc\w*|eco|maglia|maglione|felpa|pantalon[ei]|pantaloncini|jeans|camicia|gonna|abito|vestito|costume|borsa|borsetta|borsone|pochette|zaino|portafoglio|portacarte|cappell\w*|cuffia|berretto|sciarpa|calz[ae]|sneakers?|sandal[oi]|stival\w*|telo|mare|sci|viaggio|tracolla|portafoglio|lung[oa]|cort[oa]|lucid[oa]|legger[oa]|ultra|imbottit[oa]|imbottitura|cappuccio|collo|cintura|trapezio|piedi|ampio|lavorazione|trecce|righe|mezza|doppia|elastico|logato|logo|curvo|classic[oa]|lana|cotone|lino|taglio|vivo|fiammata|mist[oa]|pelle|ecopelle|orsetto|flanella|stampa|cocco|tasche|palazzo|ibrida|taglia|collezione|maculat[oa]|animalier|nera?|nero|bianc[oa]|blu|rosso|verde|grigi[oa]|marrone|rosa|viola)$/i;
 
 export const TEXTS = {
   intro: ["{brand} {kind} {gender}{model}: prodotto originale nel colore {colour}.", "{brand} {kind} für {gender}{model}: Originalprodukt in der Farbe {colour}.", "{brand} {kind} {gender}{model} : produit d'origine, coloris {colour}.", "{brand} {kind} {gender}{model}: producto original en color {colour}."],
@@ -232,6 +277,8 @@ export const TEXTS = {
   size: ["TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.", "GRÖSSE: Wählen Sie Ihre übliche Größe und vergleichen Sie sie vor dem Kauf mit der Größentabelle.", "TAILLE : choisissez votre taille habituelle et comparez-la au guide des tailles avant l'achat.", "TALLA: elige tu talla habitual y compárala con la guía de tallas antes de comprar."],
   /** One size at a time: what the label says and what it is here. */
   italian_to_local: ["TAGLIA: {it} italiana.", "GRÖSSE: italienische Größe {it}, entspricht etwa der deutschen Größe {local}. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.", "TAILLE : taille italienne {it}, soit environ une taille française {local}. Comparez vos mesures au guide des tailles avant l'achat.", "TALLA: talla italiana {it}, equivale aproximadamente a la talla española {local}. Compara tus medidas con la guía de tallas antes de comprar."],
+  /** When our own text says that it fits larger than usual. */
+  fits_large: [" Questo modello veste circa una taglia in più.", " Dieses Modell fällt etwa eine Größe größer aus.", " Ce modèle taille environ une taille au-dessus.", " Este modelo talla aproximadamente una talla más."],
   one_size: ["TAGLIA UNICA.", "EINHEITSGRÖSSE.", "TAILLE UNIQUE.", "TALLA ÚNICA."],
   original: ["ORIGINALE {brand}: articolo nuovo, con cartellino ed etichette del marchio.", "ORIGINAL {brand}: neue Ware mit Etiketten der Marke.", "ORIGINAL {brand} : article neuf, avec les étiquettes de la marque.", "ORIGINAL {brand}: artículo nuevo, con las etiquetas de la marca."],
   care: ["Seguire le istruzioni riportate sull'etichetta", "Pflegehinweise auf dem Etikett beachten", "Suivre les instructions de l'étiquette", "Seguir las instrucciones de la etiqueta"],
