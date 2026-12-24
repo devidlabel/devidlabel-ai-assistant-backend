@@ -77,6 +77,8 @@ equal(db.raw.prepare("SELECT kind, status FROM amazon_writes ORDER BY kind").all
 equal(db.raw.prepare("SELECT sku, state, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "DONE", state: "sent", detail: null}, {sku: "GONE", state: "gone", detail: null}, {sku: "NEW", state: "sent", detail: null}, {sku: "ODD", state: "refused", detail: "4000001"}]);
 equal((await round(db, "on")).waiting, 0, "each offer once a week");
 check(db.raw.prepare("SELECT read_at FROM amazon_diagnosis WHERE sku = 'NEW'").get().read_at < NOW - 2 * 86_400_000, "asked again soon");
+run = await round(db, "on", {now: () => NOW + 25 * 3_600_000, deadline: NOW + 26 * 3_600_000});
+equal([run.waiting, [...sent].sort()], [2, ["DONE", "NEW"]], "the contacts every day, until the maker's record counts");
 
 // ---- our data contradict the page: its words are taken over, or everything we send is dropped, the contacts too -----------
 const words = (key, ours, theirs) => ({code: "8541", severity: "ERROR", message: `The item_id provided matches ASIN B0FS1RKMY4: '${key}' (Merchant: [de_DE: "${ours}"] / Amazon: [it_IT: "${theirs}"])`});
