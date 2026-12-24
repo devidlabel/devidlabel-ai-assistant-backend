@@ -1,0 +1,4664 @@
+{
+ "nota": "Verifica senza scrittura: serve a sapere se Amazon accetterebbe pagine nuove di queste marche. Paese di origine e quantita sono segnaposto.",
+ "items": [
+  {
+   "sku": "COL_11000026_8VX_99_46",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Colmar Originals",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Colmar Originals",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Ultra Leggero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "11000026_8VX_99",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "11000026_8VX_99",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "100% Poliammide",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Poliammide",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Colmar Originals gilet uomo Ultra Leggero: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Poliammide.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: imbottitura calda, tessuto idrorepellente, tasche laterali, materiali riciclati.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Colmar Originals: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Leggero da indossare, facile da abbinare, pronto a seguirti tra una stagione e l'altra. Questo gilet Colmar Originals da uomo in nero aggiunge uno strato di comfort senza appesantire la silhouette: sopra una maglia nelle giornate fresche o sotto il cappotto quando la temperatura scende.</p><p>Il design essenziale e la finitura tecnica lo rendono una scelta versatile per la città, i viaggi e il tempo libero.</p><p>Dettagli che fanno la differenza</p><p>Imbottitura in ovatta leggera e tessuto esterno idrorepellente</p><p>Chiusura frontale con zip e tasche laterali con zip</p><p>Tessuto 100% riciclato secondo Colmar</p><p>Vestibilità regular e grado di calore leggero</p><p>Materiali e composizione</p><p>Esterno e fodera: 100% poliammide. Imbottitura: 100% poliestere.</p><p>Vestibilità</p><p>Taglio regular. Per scegliere la misura più adatta, consulta la guida alle taglie Colmar.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "gilet uomo nero poliammide",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Gilet",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Gilet",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Poliammide",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "infoedatabreach@mmcol.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "amministrazionemmc@legalmail.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "water_repellent",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/col_11000026_8vx_99-2.jpg?v=1793376765",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Colmar Originals Gilet Uomo Ultra Leggero, Nero, 46",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8055963256034",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 159,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 143.1
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 114.48
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 186.03
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DSC_25IDS55157_ROSA_BUBBLE-ST_BIANCA_L",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Disclaimer",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Disclaimer",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Bubble Glitter",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "25IDS55157_ROSA_BUBBLE-ST_BIANCA",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "25IDS55157_ROSA_BUBBLE-ST_BIANCA",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Disclaimer piumino donna Bubble Glitter: prodotto originale nel colore rosa.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: cappuccio, imbottitura calda.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Disclaimer: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Piumino donna Disclaimer rosa con cappuccio staccabile e logo bianco glitter. Caldo, trendy e dal carattere urban chic.</p><p>Il piumino donna Disclaimer rosa è un capo iconico e femminile, pensato per chi ama distinguersi con stile anche nei mesi più freddi. La tonalità delicata del rosa si abbina al logo Disclaimer bianco con profili glitterati , creando un contrasto luminoso e fashion. Il cappuccio staccabile rende il piumino pratico e versatile, adattandosi sia a look casual sia a outfit più ricercati.</p><p>Realizzato con imbottitura calda e confortevole, è ideale per la stagione invernale: un mix perfetto tra comfort, glamour e spirito urban .</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "piumino donna rosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Piumino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Piumino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@modaeffe.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.modaeffe.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/disclaimer-piumino-donna-rosa-bubble-glitter-dsc-25ids55157-rosa-bubble-st-bianca-foto-01.jpg?v=1787829562",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Disclaimer Piumino Donna Bubble Glitter, Rosa, L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosa",
+      "standardized_values": [
+       "Rosa"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8301029728404",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 199,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 99.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 79.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 129.35
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UGB1509T0790DD00002006",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Distretto 12",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Distretto 12",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Carlos",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "F6UGB1509T0790DD00002006",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "F6UGB1509T0790DD00002006",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "44% Viscosa, 35% Poliestere, 21% Lana vergine",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Viscosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Lana vergine",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Distretto 12 cappotto uomo Carlos: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 44% Viscosa, 35% Poliestere, 21% Lana vergine.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Distretto 12: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Peacoat Carlos Cacha di Distretto 12 . Peacoat Distretto 12 Carlos in lana cotta stretch accoppiata. Vestibilità regular, costruzione sfoderata doppiopetto, tasche a filetto e dettagli interni tecnici.</p><p>Caratteristiche e dettagli</p><p>Modello: Carlos</p><p>Colore: Cacha</p><p>Vestibilità e dettagli: Vestibilità regular, costruzione sfoderata doppiopetto, tasche a filetto e dettagli interni tecnici.</p><p>Composizione: 44% viscosa, 35% poliestere, 21% lana vergine</p><p>Collezione: Autunno/Inverno 2026–2027</p><p>Esplora anche gli altri capi Distretto 12 per creare abbinamenti e completi coordinati.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappotto uomo beige viscosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappotto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappotto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Viscosa",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "cs@distretto12.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "cs@distretto12.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_4779-dimensionigrandi.png?v=1792417748",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "x_l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Distretto 12 Cappotto Uomo Carlos, Beige, XL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8055309515252",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 379,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 341.1
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 272.88
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 443.43
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GST_D25219-D388_H526_33",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "G-STAR",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "G-STAR",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Rovic Zip 3d Loose",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "D25219-D388_H526",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "D25219-D388_H526",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "70% Cotone, 30% Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "G-STAR pantaloni cargo uomo Rovic Zip 3d Loose: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 70% Cotone, 30% Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: materiali riciclati.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE G-STAR: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>I pantaloni cargo G-star Rovic Zip 3D Loose offrono una vita bassa e una vestibilità comoda, con un esclusivo design 3D con dettagli zip.</p><p>Chiusura con cerniera e bottone</p><p>Molteplici tasche cargo</p><p>Elementi di progettazione 3D</p><p>Cuciture rinforzate</p><p>Materiali</p><p>70% cotone, 30% cotone riciclato</p><p>Tessuto cotone</p><p>Dettaglio colore</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantaloni cargo uomo beige cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni Cargo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni Cargo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "support@g-star.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "support@g-star.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/g-star-cargo-rovic-zip-3d-loose-overdye-desert-palm-gd-gst-d25219-d388-h526-foto-01.jpg?v=1787830072",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "waist",
+      "waist_size": "numeric_33",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "G-STAR Pantaloni Cargo Uomo Rovic Zip 3d Loose, Beige, W33",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8721135961258",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 170,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 85
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 68
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 110.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GOB_105-0216 RED_Taglia unica",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Goorin Bros.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Goorin Bros.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Pescatora Buffalo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "105-0216 RED",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "105-0216 RED",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Goorin Bros. cappello da pescatore uomo Pescatora Buffalo: prodotto originale nel colore rosso.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Goorin Bros.: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Cappello Goorin Bros Buff Buffalo Bucket con fascia elastica che elimina il sudore per mantenerti asciutto e comodo tutto il giorno.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappello da pescatore uomo rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappello da Pescatore",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappello da Pescatore",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "support@goorin.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "customerservice@313distribution.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/goorin-bros-cappello-a-pescatora-buffalo-red-gob-105-0216-red-foto-01.jpg?v=1787827901",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "headwear_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Goorin Bros. Cappello da Pescatore Uomo Pescatora Buffalo, Rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "standardized_values": [
+       "Rosso"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "7427277372563",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 49.9,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 24.95
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 19.96
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 32.44
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MNG_A002VU_ME001_40",
+   "productType": "DRESS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Manila Grace",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Manila Grace",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Maniche 3/4",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "A002VU_ME001",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "A002VU_ME001",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "64% Viscosa, 31% Poliammide, 5% Elastan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Viscosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Poliammide",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Elastan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Manila Grace abito donna Maniche 3/4: prodotto originale nel colore grigio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 64% Viscosa, 31% Poliammide, 5% Elastan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Manila Grace: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Abito tubino Manila Grace dalla linea pulita e strutturata, con scollo squadrato impreziosito da un cut-out centrale e maniche a tre quarti. La vestibilità aderente valorizza la silhouette con un’impronta elegante e contemporanea.</p><p>Caratteristiche principali</p><p>Codice articolo: A002VU</p><p>Colore: Meteorite</p><p>Materiale: Viscosa</p><p>Composizione: 64% viscosa, 31% poliammide, 5% elastan; fodera 68% acetato, 32% poliestere</p><p>Vestibilità: Slim</p><p>Origine: Cina</p><p>Stagione: Autunno/Inverno 2026-2027</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "abito donna grigio viscosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Abito",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Abito",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Viscosa",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "customer@manilagrace.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.manilagrace.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Viscosa",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_length_description": [
+     {
+      "value": "Vedi immagini",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/W6JA002VUME001_02.png?v=1789821692",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Manila Grace Abito Donna Maniche 3/4, Grigio, 40",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grigio",
+      "standardized_values": [
+       "Grigio"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052670489700",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 189,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 170.1
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 136.08
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 221.13
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_25ICM30074_NERO-PINK_WINGS_M",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Wings",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "25ICM30074_NERO-PINK_WINGS",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "25ICM30074_NERO-PINK_WINGS",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "County Of Milan pantaloni jogger donna Wings: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: coulisse in vita, vestibilità ampia.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE County Of Milan: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Pantalone in felpa nera da donna County of Milan con stampa ali multicolor sul fondo.</p><p>Il pantalone in felpa da donna Marcelo Burlon – County of Milan unisce comfort e stile in chiave urban-luxury. Realizzato in morbido cotone, presenta vita elasticizzata con coulisse regolabile e fondo gamba con stampa ali multicolor, uno dei simboli iconici del brand. La vestibilità rilassata lo rende perfetto per outfit streetwear e casual, ideale da abbinare a felpe oversize o t-shirt del brand per un look coordinato. Un capo versatile e distintivo, pensato per chi ama la moda con carattere.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantaloni jogger donna nero cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantaloni Jogger",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantaloni Jogger",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Felpa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Elastico",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Oversize",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/marcelo-burlon-county-of-milan-pantalone-donna-in-felpa-nero-pink-wings-mbu-25icm30074-nero-pink-wings-foto-01.jpg?v=1787828858",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "m",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "County Of Milan Pantaloni Jogger Donna Wings, Nero, M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052337024077",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 129,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 64.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 51.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 83.85
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW67903_BISCOTTO_38",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Montereggi",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Montereggi",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Amaris",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "FW67903_BISCOTTO",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "FW67903_BISCOTTO",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "78% Poliestere, 16% Viscosa, 6% Elastan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Viscosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Elastan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Montereggi giacca donna Amaris: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 78% Poliestere, 16% Viscosa, 6% Elastan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Montereggi: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Giubbotto Amaris Biscotto di Montereggi , collezione Autunno/Inverno 2026-2027. La tonalità biscotto caratterizza questo capospalla da donna, da abbinare ai colori neutri e naturali del guardaroba stagionale.</p><p>Dettagli del prodotto</p><p>Modello: Amaris</p><p>Codice articolo: FW67903</p><p>Colore: Biscotto</p><p>Composizione: 78% poliestere, 16% rayon, 6% elastan</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "giacca donna beige poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Poliestere",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "orfatti@orfatti.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://shop.orfatti.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_4475-dimensionigrandi.png?v=1791891896",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Montereggi Giacca Donna Amaris, Beige, 38",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "0509001001004",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 277,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 249.3
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 199.44
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 324.09
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOU_MUFW531019K_IRBLK_40_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Mou",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Mou",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Eskimo Bounce Wool",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "MUFW531019K_IRBLK",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "MUFW531019K_IRBLK",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Mou sneaker donna Eskimo Bounce Wool: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Lana.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Mou: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Eskimo Bounce Sneaker MOU AI25 in pelle di montone con dettagli all’uncinetto e tessuto plaid iridescente. Suola EVA & gomma ultraleggera. Altezza: 15 cm.</p><p>La Eskimo Bounce Sneaker MOU si rinnova per l’Autunno-Inverno 2025 con un elegante tessuto ispirato al plaid che illumina l’iconica silhouette con un effetto iridescente. Ogni paio è realizzato artigianalmente in vera pelle di montone , materiale caldo e traspirante che assicura benessere durante tutta la giornata.</p><p>Gli inconfondibili dettagli in lana all’uncinetto rappresentano la firma del brand, mentre la suola in EVA & gomma garantisce un equilibrio ideale tra leggerezza, ammortizzazione e durata nel tempo. L’altezza di 15 cm offre una protezione maggiore dal freddo e un look deciso e contemporaneo.</p><p>Un modello progettato per chi vuole unire comfort tecnico e estetica urban di alto livello.</p><p>Dettagli prodotto</p><p>• Vera pelle di montone</p><p>• Tessuto iridesc</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna nero lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Lana",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "moucustomerservices@artcrafts.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "moucustomerservices@artcrafts.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Gomma",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mou-eskimo-bounce-sneaker-wool-irblk-mou-mufw531019k-irblk-foto-01.jpg?v=1787833573",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Mou Sneaker Donna Eskimo Bounce Wool, Nero, 40",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8057277988779",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 250,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 125
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 162.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "BL00COZ11130002",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Palm Angels",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Palm Angels",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Classic Logo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "BL00COZ11130002",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "BL00COZ11130002",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "100% Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Palm Angels cappellino da baseball unisex Classic Logo: prodotto originale nel colore bianco.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: logo ricamato.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Palm Angels: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Il cappellino Palm Angels Classic Logo bianco interpreta lo streetwear contemporaneo con una linea baseball essenziale e il logo del brand ricamato a contrasto nero sul davanti. Realizzato in 100% cotone , completa con personalità outfit casual, denim e look urbani sia maschili sia femminili.</p><p>La chiusura posteriore regolabile consente di adattare la vestibilità: un accessorio versatile da indossare durante tutta la stagione.</p><p>Brand: Palm Angels</p><p>Modello: Classic Logo</p><p>Colore: bianco</p><p>Dettaglio: logo ricamato a contrasto sul davanti</p><p>Composizione: 100% cotone</p><p>Taglia: unica, regolabile</p><p>Reparto: unisex</p><p>Stagione: Autunno/Inverno 2026-2027</p><p>Codice modello: Z1113</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappellino da baseball unisex bianco cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.palmangels.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.palmangels.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_3822-dimensionigrandi.png?v=1791534197",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "headwear_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Palm Angels Cappellino da Baseball Unisex Classic Logo, Bianco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "standardized_values": [
+       "Bianco"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "9910071687653",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 63,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 56.7
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 45.36
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 73.71
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RLU_449P04707001_RED",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Polo Ralph Lauren",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Polo Ralph Lauren",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Holiday Bear Sock",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "449P04707001_RED",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "449P04707001_RED",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Misto lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Polo Ralph Lauren calze uomo Holiday Bear Sock: prodotto originale nel colore rosso.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Misto lana.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Polo Ralph Lauren: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Calza lunga Ralph Lauren in misto lana con iconico Polo Bear che scia. Modello a costine, confortevole e caldo.</p><p>Questa calza Ralph Lauren celebra uno dei simboli più amati del brand: il Polo Bear, qui raffigurato in versione sciistica per un look stagionale divertente e distintivo. Il modello è realizzato in misto lana per garantire calore e morbidezza nelle giornate più fredde. Il fusto a costine assicura una vestibilità comoda e stabile per tutto il giorno.</p><p>Un accessorio premium che aggiunge personalità al guardaroba invernale, perfetto come idea regalo o per chi desidera un dettaglio iconico firmato Ralph Lauren anche nei look più casual.</p><p>Dettagli prodotto</p><p>Single pack: 1 paio</p><p>Motivo Polo Bear che scia</p><p>Modello alto (calza lunga)</p><p>Lavorazione a costine</p><p>Comfort termico e traspirabilità</p><p>Ideale per uso quotidiano invernale</p><p>Composizione</p><p>59% Lana</p><p>25%</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "calze uomo rosso lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Calze",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Calze",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Lana",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.ralphlauren.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.ralphlauren.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Maglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/polo-ralph-lauren-holiday-bear-sock-single-red-rlu-449p04707001-red-foto-01.jpg?v=1787827617",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Polo Ralph Lauren Calze Uomo Holiday Bear Sock, Rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "standardized_values": [
+       "Rosso"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "3616854104299",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 30,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 30
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 24
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 39
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RNS_12870_BEIGE",
+   "productType": "BACKPACK",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Rains",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Rains",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Valera Bucket Backpack Mini W3",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "12870_BEIGE",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "12870_BEIGE",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Poliuretano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Poliuretano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Rains zaino donna Valera Bucket Backpack Mini W3: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Poliuretano.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: tessuto impermeabile, tasca interna.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DIMENSIONI: 28 x 22 x 11 cm.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Il Valera Bucket Backpack Mini di Rains in colore Beige è uno zaino impermeabile da 6,8 L, compatto e morbido nelle forme. Perfetto per la città e per chi cerca uno stile casual e funzionale.</p><p>Caratteristiche principali</p><p>Capacità 6,8 L – dimensioni: A 28 cm x L 22 cm x P 11 cm</p><p>Chiusura con fibbia, patta e coulisse per massima protezione</p><p>Scomparto principale con tasca interna portaoggetti</p><p>Spallacci imbottiti e regolabili per comfort quotidiano</p><p>Pannello posteriore in mesh imbottito per traspirabilità</p><p>Estetica morbida e arrotondata con look contemporaneo</p><p>Realizzato in PU impermeabile Rains con rivestimento interno morbido</p><p>Conclusione</p><p>Uno zaino compatto e resistente, che unisce design minimal e comodità, perfetto per piccoli sposta</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "zaino donna beige poliuretano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Zaino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Zaino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Poliuretano",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "www.rains.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "mail@rains.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Coulisse",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "waterproof",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "size": [
+     {
+      "value": "Taglia unica",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 2,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Spallacci",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_depth_width_height": [
+     {
+      "depth": {
+       "value": 11,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 28,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 22,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "storage_volume": [
+     {
+      "value": 7,
+      "unit": "liters",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/rains-valera-bucket-backpack-mini-w3-beige-rns-12870-beige-foto-01.png?v=1787830939",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Rains Zaino Donna Valera Bucket Backpack Mini W3, Beige",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "5715793002913",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 119.9,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 59.95
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 47.96
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 77.94
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_M1052_000519_970_007_29",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Replay",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Replay",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Waine",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "M1052_000519_970_007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "M1052_000519_970_007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Replay jeans uomo Waine: prodotto originale nel colore blu.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Denim.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Replay: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Jeans da uomo Replay modello Wayne in denim blu, vestibilità regular tapered, lavaggio used. Un classico casual dal comfort moderno.</p><p>Il jeans da uomo Replay modello Wayne è un’icona di stile casual reinterpretata con dettagli contemporanei. Realizzato in denim blu di alta qualità, presenta un lavaggio used che dona un look autentico e vissuto, perfetto per chi ama un’estetica urbana senza rinunciare alla raffinatezza. La vestibilità regular tapered garantisce comfort e libertà di movimento, stringendosi leggermente verso il fondo per un fit attuale e versatile. Il design è arricchito da cuciture a contrasto e dai dettagli caratteristici Replay che lo rendono immediatamente riconoscibile. Ideale da abbinare a t-shirt e sneakers per un outfit informale o a camicie e giacche per un look più ricercato.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "jeans uomo blu denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Jeans",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Jeans",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Denim",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "replayjeans.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@replay.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_wash": [
+     {
+      "value": "Scuro",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/replay-jeans-waine-dark-blue-rpy-m1052-000519-970-007-foto-01.jpg?v=1787832422",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "waist",
+      "waist_size": "numeric_29",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Replay Jeans Uomo Waine, Blu, W29",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blu",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8053816282612",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 149,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 74.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 59.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 96.85
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "VTD-JSY-RPL-M2-M",
+   "productType": "SWEATER",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Verb to do",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Verb to do",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Vision Mission",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "VTD-JSY-RPL-M2",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "VTD-JSY-RPL-M2",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Lana, Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Verb to do maglione donna Vision Mission: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Lana, Poliestere.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: materiali riciclati.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Verb to do: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Maglia Boxy Vision & Mission M2 Marrone e Blu . Vision & Mission M2 unisce righe marroni e blu a un messaggio che parla di idee, obiettivi e personalità. La maglia Verb To Do presenta una silhouette boxy contemporanea, una texture morbida e un carattere grafico perfetto per chi ama dare un significato anche ai capi più quotidiani.</p><p>Vestibilità boxy e idee di abbinamento</p><p>Il disegno a righe crea contrasto senza appesantire il look: abbinala a denim scuro, cargo nei toni neutri o pantaloni panna. La linea boxy accompagna il movimento e funziona sia da sola sia sotto un cappotto essenziale. La costruzione boxy offre un volume contemporaneo senza rinunciare alla praticità di una maglia da indossare ogni giorno.</p><p>Composizione: lana e poliestere riciclato</p><p>Verb To Do abbina una quota di lana a fibre tecniche e riciclate per ottenere morbidezza, calore e una struttura piacevole al tatto. La composizione dichiarata per questo specifico modello è 8% lana, 21% nylon, 59% poliestere riciclato, 11% PES (poliestere) e 1% elastan .</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "maglione donna marrone lana",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Maglione",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Maglione",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Lana",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@verbtodo.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@verbtodo.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Maglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sleeve": [
+     {
+      "type": [
+       {
+        "value": "Maniche lunghe",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/aw26jerseys_9.png?v=1794053681",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "m",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Verb to do Maglione Donna Vision Mission, Marrone, M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8436602728196",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 99.9,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 89.91
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 71.93
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 116.88
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

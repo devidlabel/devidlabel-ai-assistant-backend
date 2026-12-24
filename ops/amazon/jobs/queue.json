@@ -17763,6 +17763,15 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/verifica-conflitti-DE.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-it-verifica-marche",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/gpsr-fix/verifica-marche-IT.json",
+      "err_len": 420
     }
   ]
 }
