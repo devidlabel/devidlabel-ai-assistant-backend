@@ -26738,6 +26738,22 @@
         "waist",
         "fit_type"
       ]
+    },
+    {
+      "id": "2026-12-25-it-taglia-uomo-senza",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/prova-taglia-uomo-senza-IT.json",
+      "err_len": 900
+    },
+    {
+      "id": "2026-12-25-it-taglia-uomo-con",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/prova-taglia-uomo-con-IT.json",
+      "err_len": 900
     }
   ]
 }

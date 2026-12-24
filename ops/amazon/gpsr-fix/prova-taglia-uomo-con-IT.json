@@ -1,0 +1,37 @@
+{
+ "nota": "Prova a vuoto: taglia dei pantaloni uomo con corporatura e altezza, come oggi.",
+ "items": [
+  {
+   "sku": "DL_CHINO_IMP_ESS1030-COL108_48",
+   "productType": "PANTS",
+   "attributes": {
+    "bottoms_size": [
+     {
+      "size": "numeric_48",
+      "size_system": "as6",
+      "size_class": "numeric",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "bottoms_size": [
+     {
+      "size": "numeric_48",
+      "size_system": "as6",
+      "size_class": "numeric",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
