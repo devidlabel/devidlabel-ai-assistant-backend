@@ -873,6 +873,12 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Superga: contatto europeo ufficiale trovato e registrato (vedi `gpsr-fix/contacts.json`).
   - Per ChatGPT/Codex: prima di preparare schede o correzioni a mano guardare `amazon_pages` e `amazon_repairs`; quello che c'e' gia' lo fa il motore. Niente lotti LIVE su questi SKU senza scriverlo qui.
   - Prossimi passi: (1) si' di Davide alla PR #496; (2) passaggio del feed Spartoo; (3) permesso in piu' dell'app Shopify per i link BRT; (4) approvazioni marca in Seller Central; (5) passaggio di Amazon.
+- 2026-12-24 13:25 CET, Claude, IT/DE/FR/ES, motore marketplace: foto e contatti sulle offerte in vendita ACCESI (via libera di Davide in chat alle 12:54, in produzione dalle 13:02, PR #509).
+  - `MARKETPLACE_AMAZON_SHOW = "on"`: le 205 correzioni di foto, colore o misura sono partite tutte entro le 13:18, nessuna rifiutata. Dalla PR #510, se mancano foto e colore partono insieme; se Amazon cambia motivo l'offerta viene ripresa subito.
+  - `MARKETPLACE_AMAZON_CONTACTS = "on"`: circa 100 offerte ogni cinque minuti, prima quelle con la nostra email, poi per valore. Controllate 31 offerte dopo il primo giro: tutte ancora in vendita. Finisce nel pomeriggio.
+  - PR #508: sulle offerte ferme i contatti gia' mandati ripartono ogni giorno e non ogni settimana. Le schede produttore in Seller Central ora sono tutte "Valido" (Superga, Mou, Verb to do, Goorin comprese): rimandati i contatti di 151 offerte ferme alle 12:57 e alle 13:02.
+  - PR #511: le offerte nuove su pagine esistenti nascono con i contatti del marchio. Prima 23 erano state rifiutate per 100632 (Distretto 12 e MC2).
+  - Per ChatGPT/Codex: non scrivere a mano contatti, foto principali, colori o misure delle scarpe sulle offerte in vendita. Per fermare tutto: `MARKETPLACE_KILL_SWITCH = "true"`.
 - 2026-12-24 12:50 CET, Claude, IT/DE/FR/ES, motore marketplace: offerte in vendita ma nascoste, e contatti che mancano. Tutto in sola prova, aspetta il si' di Davide.
   - In produzione: PR #505 (foto mandate dove non era mai arrivata la nostra), #506 (niente GIF animate, misure di scarpe con il genere che DE e FR accettano), #507 (contatti del marchio sulle offerte in vendita).
   - Nascoste (rapporto delle 09:12): 347 offerte in vendita fuori dalla ricerca. Amazon ha gia' controllato e accetta 205 correzioni di foto, colore o misura. 22 articoli aspettano una foto dell'articolo da solo (scheda "Senza modella" del foglio di Davide). Si accendono con `MARKETPLACE_AMAZON_SHOW = "on"`.
