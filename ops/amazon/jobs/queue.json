@@ -18357,6 +18357,14 @@
         "100632"
       ],
       "err_len": 260
+    },
+    {
+      "id": "2026-12-24-it-contatti-perche",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-IT.json",
+      "err_len": 1100
     }
   ]
 }
