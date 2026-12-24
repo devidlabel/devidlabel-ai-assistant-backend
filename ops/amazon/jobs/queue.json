@@ -26492,6 +26492,118 @@
         "item_name",
         "brand"
       ]
+    },
+    {
+      "id": "2026-12-25-it-multi-campione",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_SHO4_NE",
+        "DL_PC5_BL"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "bullet_point",
+        "product_description",
+        "generic_keyword",
+        "style",
+        "color_map",
+        "model_name",
+        "part_number",
+        "variation_theme",
+        "child_parent_sku_relationship",
+        "parentage_level",
+        "pattern"
+      ]
+    },
+    {
+      "id": "2026-12-25-de-multi-campione",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_SHO4_NE",
+        "DL_PC5_BL"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "bullet_point",
+        "product_description",
+        "generic_keyword",
+        "style",
+        "color_map",
+        "model_name",
+        "part_number",
+        "variation_theme",
+        "child_parent_sku_relationship",
+        "parentage_level",
+        "pattern"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-multi-campione",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_SHO4_NE",
+        "DL_PC5_BL"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "bullet_point",
+        "product_description",
+        "generic_keyword",
+        "style",
+        "color_map",
+        "model_name",
+        "part_number",
+        "variation_theme",
+        "child_parent_sku_relationship",
+        "parentage_level",
+        "pattern"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-multi-campione",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "DL_CHINO_IMP_ESS1030-COL108_48",
+        "DL_ML922_PIOMBO_M",
+        "DL_MOSCA TABACCO_M",
+        "DL_COURMAYER_19304-MILITARY_48",
+        "DL_SHO4_NE",
+        "DL_PC5_BL"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "bullet_point",
+        "product_description",
+        "generic_keyword",
+        "style",
+        "color_map",
+        "model_name",
+        "part_number",
+        "variation_theme",
+        "child_parent_sku_relationship",
+        "parentage_level",
+        "pattern"
+      ]
     }
   ]
 }
