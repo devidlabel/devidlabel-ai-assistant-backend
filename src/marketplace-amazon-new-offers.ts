@@ -1,11 +1,14 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import { isOwnBrand } from "./marketplace-amazon-brands.js";
-import { AMAZON_MARKETS, wantedOffers, type AmazonMarket } from "./marketplace-amazon-rules.js";
+import { AMAZON_MARKETS, wantedOffers, type AmazonMarket, type OfferPrice } from "./marketplace-amazon-rules.js";
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
 import { roomFor, stuckBrands } from "./marketplace-amazon-opened.js";
 import { pagesMode } from "./marketplace-amazon-pages-mode.js";
+import { alignElsewhere, CLASH, clashesIn, clashText, otherItem, oursFrom, sameBrand } from "./marketplace-amazon-words.js";
+
+export { sameBrand };
 
 /**
  * Products with stock that have no offer yet in a country. For each one it finds out what is needed: an offer on a page
@@ -32,19 +35,6 @@ export function ean13(value: string | null): string | null {
 }
 export const validEan13 = (value: string | null): boolean => ean13(value) !== null;
 
-const words = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-/** A wrong barcode leads to somebody else's product: the brand of the page has to be recognisably the same. */
-export function sameBrand(vendor: string, pageBrand: string): boolean {
-  const a = words(vendor), b = words(pageBrand), ja = a.join(""), jb = b.join("");
-  if (!ja || !jb) return false;
-  if (ja === jb) return true;
-  const [short, long, parts] = ja.length <= jb.length ? [ja, jb, b] : [jb, ja, a];
-  if (short.length >= 5 && long.includes(short)) return true;
-  // Short names ("Mou", "K-Way") only as whole words, or "Bob" would match "Bobux".
-  for (let i = 0; i < parts.length; i++) for (let n = i + 1, joined = ""; n <= parts.length; n++) { joined += parts[n - 1]; if (joined === short) return true; if (joined.length >= short.length) break; }
-  return a.some(w => w.length >= 5 && b.includes(w));
-}
-
 type Deps = { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number };
 async function call(fetchImpl: typeof fetch, token: string, url: string, init: RequestInit = {}): Promise<{ status: number; body: Json }> {
   try {
@@ -53,6 +43,16 @@ async function call(fetchImpl: typeof fetch, token: string, url: string, init: R
     try { body = await response.json() as Json; } catch { /* the status says enough */ }
     return { status: response.status, body };
   } catch { return { status: 0, body: {} }; }
+}
+
+/** An offer on a page Amazon has already: the page, the condition, the price and the quantity, and nothing about the item itself. */
+export function offerOn(market: AmazonMarket, asin: string, qty: number, price: OfferPrice): Json {
+  const id = AMAZON_EU_MARKETPLACES[market], amount = (n: number) => [{ schedule: [{ value_with_tax: n }] }];
+  return { productType: "PRODUCT", requirements: "LISTING_OFFER_ONLY", attributes: {
+    merchant_suggested_asin: [{ value: asin, marketplace_id: id }], condition_type: [{ value: "new_new", marketplace_id: id }],
+    fulfillment_availability: [{ fulfillment_channel_code: "DEFAULT", quantity: qty, marketplace_id: id }],
+    purchasable_offer: [{ marketplace_id: id, currency: "EUR", audience: "ALL", our_price: amount(price.price), minimum_seller_allowed_price: amount(price.min), maximum_seller_allowed_price: amount(price.max) }],
+  } };
 }
 
 /** Pages Amazon has for each barcode in one country, with their brand. */
@@ -83,10 +83,10 @@ async function pagesHere(fetchImpl: typeof fetch, token: string, market: AmazonM
   return status === 200 ? new Set(list(body.items).filter(i => list(i.summaries).some(s => s.marketplaceId === id)).map(i => String(i.asin))) : null;
 }
 
-export type NewOffersRun = { waiting: number; checked: number; left: number; ready: number; would_open: number; sent: number; refused: number; stopped: string | null };
+export type NewOffersRun = { waiting: number; checked: number; left: number; ready: number; would_open: number; sent: number; refused: number; /** Held up by what our offer says in another country, put right there. */ aligned: number; stopped: string | null };
 
 export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_PAGES?: string }, deps: Deps): Promise<NewOffersRun> {
-  const run: NewOffersRun = { waiting: 0, checked: 0, left: 0, ready: 0, would_open: 0, sent: 0, refused: 0, stopped: null }, started = deps.now(), until = Math.min(deps.deadline, started + RUN_MS);
+  const run: NewOffersRun = { waiting: 0, checked: 0, left: 0, ready: 0, would_open: 0, sent: 0, refused: 0, aligned: 0, stopped: null }, started = deps.now(), until = Math.min(deps.deadline, started + RUN_MS);
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
   if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
   const { fetchImpl } = deps;
@@ -170,18 +170,25 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
     if (deps.now() >= until) { run.stopped ??= "time_over"; break; }
     const want = offers.get(r.sku);
     if (!want?.price || want.qty <= 0) continue; // sold in the meantime
-    const id = AMAZON_EU_MARKETPLACES[r.market], amount = (n: number) => [{ schedule: [{ value_with_tax: n }] }];
-    const url = `${HOST}/listings/2021-08-01/items/${encodeURIComponent(seller)}/${encodeURIComponent(r.sku)}?marketplaceIds=${id}&issueLocale=it_IT`;
-    const body = JSON.stringify({ productType: "PRODUCT", requirements: "LISTING_OFFER_ONLY", attributes: {
-      merchant_suggested_asin: [{ value: r.asin, marketplace_id: id }], condition_type: [{ value: "new_new", marketplace_id: id }],
-      fulfillment_availability: [{ fulfillment_channel_code: "DEFAULT", quantity: want.qty, marketplace_id: id }],
-      purchasable_offer: [{ marketplace_id: id, currency: "EUR", audience: "ALL", our_price: amount(want.price.price), minimum_seller_allowed_price: amount(want.price.min), maximum_seller_allowed_price: amount(want.price.max) }],
-    } });
+    const itemUrl = (market: AmazonMarket, query: string) => `${HOST}/listings/2021-08-01/items/${encodeURIComponent(seller)}/${encodeURIComponent(r.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[market]}${query}`;
+    const url = itemUrl(r.market, "&issueLocale=it_IT"), body = JSON.stringify(offerOn(r.market, r.asin, want.qty, want.price));
     const preview = await call(fetchImpl, await auth(), `${url}&mode=VALIDATION_PREVIEW`, { method: "PUT", body });
     const errors = [...new Set(list(preview.body.issues).filter(i => i.severity === "ERROR").map(i => String(i.code)))];
     if (preview.status !== 200 || preview.body.status !== "VALID" || errors.length > 0) {
       if (preview.status === 0 || preview.status === 429 || preview.status >= 500) { run.stopped = `amazon_http_${preview.status}`; break; }
-      run.refused++; await save(r, "refused", r.asin, (errors.join(",") || `http_${preview.status}`).slice(0, 80)); continue;
+      let why = errors.join(",") || `http_${preview.status}`;
+      if (errors.length === 1 && errors[0] === CLASH) {
+        // What clashes is written on our offer in another country: once that one is right, this one can be opened.
+        const message = clashText(preview.body), other = otherItem(clashesIn(message), r.vendor ?? "", await oursFrom(db, r.sku));
+        if (other) why = `${CLASH}: ${other}`;
+        else {
+          const there = await alignElsewhere(db, async (market, _sku, query, patch) => call(fetchImpl, await auth(), itemUrl(market, query), patch ? { method: "PATCH", body: JSON.stringify(patch) } : {}), { sku: r.sku, vendor: r.vendor ?? "", market: r.market, message, now: deps.now, live: true });
+          if (there.busy !== null) { run.stopped = `amazon_http_${there.busy}`; break; }
+          if (there.markets.length) { run.aligned++; continue; } // it stays ready: the next round finds it in order
+          why = `${CLASH}: ${there.stuck ?? Object.keys(clashesIn(message)).join("+")}`;
+        }
+      }
+      run.refused++; await save(r, "refused", r.asin, why.slice(0, 80)); continue;
     }
     const sent = await call(fetchImpl, await auth(), url, { method: "PUT", body }), accepted = sent.status === 200 && sent.body.status === "ACCEPTED";
     await db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, from_qty, to_qty, from_price, to_price, status, submission_id) VALUES (?1, ?2, ?3, 'new_offer', NULL, ?4, NULL, ?5, ?6, ?7)")

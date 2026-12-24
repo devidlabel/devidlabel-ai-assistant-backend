@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Only the missing attribute, only once, never on an offer Amazon removed for its trademark. Synthetic data, no network.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-repair.ts'; export * from './src/marketplace-amazon-brands.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-repair.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-words.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -22,7 +22,9 @@ const good = {gpsr_manufacturer_reference: [{gpsr_manufacturer_email_address: "i
 let r = m.repairPatches("DE", "Refrigiwear", "100632", false, {}, null);
 equal([r.fixes, paths(r)], [["gpsr"], ["gpsr_manufacturer_reference", "dsa_responsible_party_address", "gpsr_safety_attestation"]]);
 equal(r.patches[0].value, [{gpsr_manufacturer_email_address: "info@refrigiwear.com", marketplace_id: "A1PA6795UKMFR9"}]);
-equal(m.repairPatches("DE", "Refrigiwear", "100632", false, good, null), {fixes: [], patches: [], waiting: ["gpsr_already_sent"]}, "nothing to add: Amazon has to decide");
+r = m.repairPatches("DE", "Refrigiwear", "100632", false, good, null);
+equal([r.fixes, paths(r), r.waiting], [["gpsr_again"], ["gpsr_manufacturer_reference", "dsa_responsible_party_address", "gpsr_safety_attestation"], []], "right already: said once more, for Amazon to look again");
+equal(m.repairPatches("DE", "Refrigiwear", "100632,18304", false, good, null), {fixes: [], patches: [], waiting: ["gpsr_already_sent"]}, "not while the brand itself is closed to us");
 equal(m.repairPatches("DE", "Unknown brand", "100632", false, {}, null).waiting, ["no_contact"]);
 equal(paths(m.repairPatches("ES", "4B12", "100632", false, {...good, gpsr_manufacturer_reference: [{gpsr_manufacturer_email_address: "devidlabel@hotmail.it"}]}, null)).slice(0, 2), ["gpsr_manufacturer_reference", "dsa_responsible_party_address"], "a contact of ours left on another brand is replaced");
 equal(paths(m.repairPatches("DE", "K-Way", "8115", false, {}, null)), ["condition_type"]);
@@ -67,12 +69,12 @@ const rows = [{sku: "NEW"}, {sku: "DONE"}, {sku: "GONE"}, {sku: "ODD"}, {sku: "T
 let db = await setup(rows);
 equal([(await round(db, "off")).waiting, sent], [0, []]);
 let run = await round(db, "plan");
-equal([run.waiting, run.would_fix, run.refused, run.nothing_to_send, run.sent, sent], [4, 1, 1, 1, 0, []], "plan only asks: a new problem in Amazon's check stops the correction, trademark complaints are never touched");
+equal([run.waiting, run.would_fix, run.refused, run.nothing_to_send, run.sent, sent], [4, 2, 1, 0, 0, []], "plan only asks: a new problem in Amazon's check stops the correction, trademark complaints are never touched");
 equal((await round(db, "plan")).waiting, 0, "each answer is kept: the next round goes on with the others");
 run = await round(db, "on");
-equal([run.waiting, run.sent, run.refused, sent], [1, 1, 0, ["NEW"]], "what was found good is sent at once");
-equal(db.raw.prepare("SELECT kind, status FROM amazon_writes").all().map(x => ({...x})), [{kind: "repair_gpsr", status: "accepted"}]);
-equal(db.raw.prepare("SELECT sku, state, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "DONE", state: "nothing_to_send", detail: "gpsr_already_sent"}, {sku: "GONE", state: "gone", detail: null}, {sku: "NEW", state: "sent", detail: null}, {sku: "ODD", state: "refused", detail: "4000001"}]);
+equal([run.waiting, run.sent, run.refused, [...sent].sort()], [2, 2, 0, ["DONE", "NEW"]], "what was found good is sent at once");
+equal(db.raw.prepare("SELECT kind, status FROM amazon_writes ORDER BY kind").all().map(x => ({...x})), [{kind: "repair_gpsr", status: "accepted"}, {kind: "repair_gpsr_again", status: "accepted"}]);
+equal(db.raw.prepare("SELECT sku, state, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "DONE", state: "sent", detail: null}, {sku: "GONE", state: "gone", detail: null}, {sku: "NEW", state: "sent", detail: null}, {sku: "ODD", state: "refused", detail: "4000001"}]);
 equal((await round(db, "on")).waiting, 0, "each offer once a week");
 check(db.raw.prepare("SELECT read_at FROM amazon_diagnosis WHERE sku = 'NEW'").get().read_at < NOW - 2 * 86_400_000, "asked again soon");
 
@@ -86,6 +88,71 @@ clash = {TWO: a => (said(a, "item_name") !== "Saint Barth Pochette" ? [words("it
   SOMEBODY: () => [{code: "8541", severity: "ERROR", message: "'brand' (Merchant: [de_DE: \"MC2 Saint Barth\"] / Amazon: [de_DE: \"Somebody Else\"])"}], STUBBORN: a => [words("item_name", said(a, "item_name"), `${said(a, "item_name")}x`)]};
 db = await setup([{sku: "TWO", vendor: "MC2 Saint Barth", codes: "100632,8541"}, {sku: "SOMEBODY", vendor: "MC2 Saint Barth", codes: "100632,8541"}, {sku: "STUBBORN", vendor: "MC2 Saint Barth", codes: "100632,8541"}, {sku: "SHUT", vendor: "Polo Ralph Lauren", codes: "18304,8541"}]);
 run = await round(db, "on");
-equal([sent, asked.filter(s => s === "TWO").length, written.TWO.map(p => [p.path, p.value[0].value])], [["TWO"], 2, [["/attributes/item_name", "Saint Barth Pochette"], ["/attributes/color", "Grau"]]], "what it names first, then what it names next; a colour in the words of the country");
-equal(db.raw.prepare("SELECT sku, state, fixes, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "SHUT", state: "nothing_to_send", fixes: "", detail: null}, {sku: "SOMEBODY", state: "nothing_to_send", fixes: "", detail: "gpsr_already_sent,words_unknown"}, {sku: "STUBBORN", state: "refused", fixes: "words", detail: "8541: item_name"}, {sku: "TWO", state: "sent", fixes: "words", detail: "gpsr_already_sent"}], "another brand's page is left alone, and so is a brand closed to us");
+equal([sent, asked.filter(s => s === "TWO").length, written.TWO.slice(3).map(p => [p.path, p.value[0].value])], [["TWO"], 3, [["/attributes/item_name", "Saint Barth Pochette"], ["/attributes/color", "Grau"]]], "what it names first, then what it names next; a colour in the words of the country");
+equal(db.raw.prepare("SELECT sku, state, fixes, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "SHUT", state: "nothing_to_send", fixes: "", detail: null}, {sku: "SOMEBODY", state: "refused", fixes: "gpsr_again", detail: "8541: other_brand"}, {sku: "STUBBORN", state: "refused", fixes: "gpsr_again,words", detail: "8541: item_name"}, {sku: "TWO", state: "sent", fixes: "gpsr_again,words", detail: null}], "another brand's page is left alone, and so is a brand closed to us");
+
+// ---- what the messages say, as Amazon writes them -------------------------------------------------------------------------
+const german = 'entspricht der ASIN B0HM771V7H (...): „{color.standardized_values,color.value}“ steht im Konflikt mit den Werten „{color.value,color.standardized_values}“ im Amazon-Katalog (Händler [it_IT: standardized_values "Multicolore", value "Multicolore"] / Amazon [it_IT: value "Marrone Tabacco", standardized_values "undefined", fr_BE: value "Marron tabac", standardized_values "Noir", en_GB: value "Tobacco Brown", standardized_values "Black" und 7 andere Variante(n) es_ES, en_IE]). Geh bitte wie folgt vor';
+const italian = 'è in conflitto con “item_name” valori nel catalogo Amazon: “{item_name.alternate_representations,item_name.value}” è in conflitto con “item_name” valori nel catalogo Amazon (Venditore [it_IT: alternate_representations "{type:modular,value:"Sneaker Sanchia"}", value "Sneaker Sanchia | Taglia EU 38", it_IT: alternate_representations "undefined", value "Sneaker Sanchia"]/Amazon [it_IT: "Flower Mountain Sneakers Sanchia Donna, Verde fango, 37.5 EU"]). Per risolvere';
+equal(m.clashesIn(german), {color: {ours: {it_IT: ["Multicolore"]}, theirs: {it_IT: {value: "Marrone Tabacco", standard: null}, fr_BE: {value: "Marron tabac", standard: "Noir"}, en_GB: {value: "Tobacco Brown", standard: "Black"}}}});
+equal(m.clashesIn(italian), {item_name: {ours: {it_IT: ["Sneaker Sanchia | Taglia EU 38", "Sneaker Sanchia"]}, theirs: {it_IT: {value: "Flower Mountain Sneakers Sanchia Donna, Verde fango, 37.5 EU", standard: null}}}});
+equal(Object.keys(m.clashesIn(`'item_name' (Merchant [it_IT: "A"]/Amazon [it_IT: "B"]), 'customer_id' (Merchant ["1"]/Amazon ["1"])`)), ["item_name", "customer_id"]);
+const tobacco = m.clashesIn(german).color;
+equal([m.wordFor("color", tobacco, "IT"), m.wordFor("color", tobacco, "DE")], [{value: "Marrone Tabacco", standardized_values: ["Marrone"]}, {value: "Braun", standardized_values: ["Braun"]}], "its own word where it gives one, the plain colour elsewhere");
+equal([m.wordFor("manufacturer", {ours: {}, theirs: {it_IT: {value: "St. Barth S.R.L.", standard: null}}}, "DE"), m.wordFor("item_name", m.clashesIn(italian).item_name, "DE"), m.wordFor("item_name", m.clashesIn(italian).item_name, "DE", true)?.value.slice(0, 6)], [{value: "St. Barth S.R.L."}, null, "Flower"], "a name is the same everywhere, a text is not");
+equal(["38 EU", "37.5 EU", "Replay Pantalon W000H.000.800G03 24", "Doudoune pour homme, bleu, L", "Taglia Unica", "Default Title", "2XL", "Trail Sbl Land Orange - 44 EU"].map(m.lastSize), ["38", "37.5", "24", "L", null, null, "XXL", "44"]);
+const page = (color, title) => ({...(color ? {color: {ours: {}, theirs: {it_IT: {value: color, standard: null}}}} : {}), ...(title ? {item_name: {ours: {}, theirs: {it_IT: {value: title, standard: null}}}} : {})});
+equal([m.otherItem(page("Nero"), "MC2 Saint Barth", {colours: ["white"], size: null}), m.otherItem(page("Beige"), "MC2 Saint Barth", {colours: ["white"], size: null}), m.otherItem(page("Marrone Tabacco"), "MC2 Saint Barth", {colours: ["multi"], size: null}), m.otherItem(page("Senape scuro"), "MC2 Saint Barth", {colours: [], size: null})], ["other_colour", null, null, null]);
+equal([m.otherItem(page(null, "Sneakers Sanchia, 37.5 EU"), "Flower Mountain", {colours: [], size: "38"}), m.otherItem(page(null, "Pantalon homme, 42"), "Peuterey", {colours: [], size: "48"}), m.otherItem(page(null, "Doudoune, L"), "Peuterey", {colours: [], size: "XL"}), m.otherItem(page(null, "Jacken beige, 54"), "Peuterey", {colours: [], size: "S"})], ["other_size", null, "other_size", null], "a French 42 is an Italian 48; letters and numbers are not compared");
+
+// ---- the words that clash are on our offer in another country ----------------------------------------------------------------
+const LOC = {IT: "it_IT", DE: "de_DE", FR: "fr_FR", ES: "es_ES", GB: "en_GB"}, ID = {IT: "APJ6JRA9NG5V4", DE: "A1PA6795UKMFR9", FR: "A13V1IB3VIYZZH", ES: "A1RKKUPIHCS9HS"};
+let time, offers, pages, live;
+const text = (market, value) => [{value, language_tag: LOC[market], marketplace_id: ID[market]}];
+/** One attribute at a time, with every offer of ours that says something else than the page: what Amazon does. */
+const held = (sku, market, after) => {
+  for (const [key, theirs] of Object.entries(pages[sku] ?? {})) {
+    const ours = Object.entries({...offers[sku], [market]: after}).flatMap(([mk, a]) => { const v = a[key]?.[0]?.value; return v && v !== theirs[LOC[mk]] ? [`${LOC[mk]}: value "${v}"`] : []; });
+    if (ours.length) return [{code: "8541", severity: "ERROR", message: `ASIN B0HM771V7H “${key}” (Venditore [${ours.join(", ")}]/Amazon [${Object.entries(theirs).map(([l, v]) => `${l}: value "${v}"`).join(", ")}]).`}];
+  }
+  return [];
+};
+const amazon = async (input, init = {}) => {
+  const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop()), market = Object.keys(ID).find(k => ID[k] === url.searchParams.get("marketplaceIds")), mine = offers[sku]?.[market];
+  if (init.method === "GET") return mine ? Response.json({summaries: [{marketplaceId: ID[market], productType: "SWEATER"}], attributes: mine, issues: held(sku, market, mine)}) : Response.json({}, {status: 404});
+  const body = JSON.parse(init.body), after = init.method === "PUT" ? body.attributes : {...mine, ...Object.fromEntries(body.patches.map(p => [p.path.split("/").pop(), p.value]))};
+  const wrong = [...(after.brand?.[0].value.includes("Burlon") ? [{code: "5665", severity: "ERROR"}] : []), ...held(sku, market, after)];
+  if (url.searchParams.get("mode")) return Response.json({status: "INVALID", issues: [...(market === "IT" ? [] : [{code: "100632", severity: "ERROR"}]), ...wrong]});
+  offers[sku][market] = after; live.push([init.method, market, sku, init.method === "PUT" ? body : Object.fromEntries(body.patches.map(p => [p.path.split("/").pop(), p.value[0].value ?? p.value[0].gpsr_manufacturer_email_address]))]);
+  return Response.json({status: "ACCEPTED", submissionId: "s"});
+};
+const go = mode => { live = []; return m.repairAmazonOffers(db, {MARKETPLACE_AMAZON_REPAIR: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {token: async () => "t", fetchImpl: amazon, now: () => time, sleep: async () => {}, deadline: time + 60_000, workers: 1}); };
+const product = async (sku, vendor, title, colour, size) => { await db.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, '', 0, ?2)").bind(sku, JSON.stringify({vendor, title, publishedAt: "2026-01-01", descriptionHtml: "", color: {reference: {field: {value: colour}}}, season: null})).run(); await db.prepare("INSERT INTO variants (id, product_id, title, sku, barcode, price, compare_at, qty, product_updated_at, position, changed_at) VALUES (?1, ?1, ?2, ?1, '8057338516699', '100', '100', 2, '', 0, 0)").bind(sku, size).run(); };
+const state = sku => ({...db.raw.prepare("SELECT state, fixes, detail FROM amazon_repairs WHERE market = 'DE' AND sku = ?").get(sku)});
+const contacts = {gpsr_manufacturer_reference: "info@mc2saintbarth.com", dsa_responsible_party_address: "http://www.mc2saintbarth.com", gpsr_safety_attestation: true};
+time = NOW;
+db = await setup([{sku: "CAR", vendor: "MC2 Saint Barth", codes: "100632,5995,8541"}, {sku: "HAT", vendor: "MC2 Saint Barth", codes: "100632,8541"}, {sku: "UK", vendor: "MC2 Saint Barth", codes: "100632,8541"}]);
+await product("CAR", "MC2 Saint Barth", "Maglione Heron Car Landscape", "Vari", "M"); await product("HAT", "MC2 Saint Barth", "Cuffia Wengen Yuppies", "Bianco", "Taglia Unica"); await product("UK", "MC2 Saint Barth", "Cuffia Wengen", "Bianco", "Taglia Unica");
+pages = {CAR: {color: {it_IT: "Marrone Tabacco", de_DE: "Tabakbraun"}, manufacturer: {it_IT: "St. Barth S.R.L.", de_DE: "St. Barth S.R.L."}}, HAT: {color: {it_IT: "Nero", de_DE: "Schwarz"}}, UK: {item_name: {en_GB: "White Beanie"}}};
+offers = {CAR: {IT: {color: text("IT", "Multicolore"), manufacturer: text("IT", "MC2 Saint Barth")}, DE: {manufacturer: text("DE", "MC2 Saint Barth")}}, HAT: {IT: {color: text("IT", "Bianco")}, DE: {}}, UK: {GB: {item_name: text("GB", "Wengen Beanie")}, DE: {}}};
+run = await go("plan");
+equal([run.aligned, run.refused, live, state("CAR").state], [1, 2, [], "planned"], "plan: nothing is written, in no country");
+run = await go("on");
+equal([run.aligned, run.refused, live], [1, 0, [["PATCH", "IT", "CAR", {color: "Marrone Tabacco", manufacturer: "St. Barth S.R.L."}]]], "the Italian offer takes the page's words, those it names next too");
+equal([state("CAR"), state("HAT").detail, state("UK").detail], [{state: "waiting", fixes: "words_there", detail: "words: color IT"}, "8541: other_colour", "8541: item_name en_GB"], "a black page for a white hat is for a person to look at; so is an offer in a country we do not write to");
+equal(offers.CAR.IT.color, [{value: "Marrone Tabacco", standardized_values: ["Marrone"], language_tag: "it_IT", marketplace_id: ID.IT}]);
+time += 10 * 60_000; equal((await go("on")).waiting, 0, "Amazon needs a while to take note");
+time += 25 * 60_000; run = await go("on");
+equal([run.sent, live, state("CAR").state], [1, [["PATCH", "DE", "CAR", {...contacts, manufacturer: "St. Barth S.R.L."}]], "sent"], "then the German one goes through, contacts and all");
+
+// ---- an offer with its own idea of the page becomes a plain offer on the page that exists ---------------------------------------
+time = NOW;
+db = await setup([{sku: "WINGS", vendor: "Marcelo Burlon - County Of Milan", codes: "100632,5665"}, {sku: "SHUT", vendor: "Marcelo Burlon - County Of Milan", codes: "5665,18299"}]);
+await product("WINGS", "Marcelo Burlon - County Of Milan", "Felpa Wings Nera", "Nero", "M"); db.raw.exec("UPDATE amazon_listings SET asin = 'B0HTZW6H1Y' WHERE sku = 'WINGS'"); db.raw.exec("UPDATE amazon_listings SET asin = 'B0HTZW6H1Z' WHERE sku = 'SHUT'");
+pages = {}; offers = {WINGS: {DE: {brand: text("DE", "Marcelo Burlon - County Of Milan"), color: text("DE", "Bianco")}}, SHUT: {DE: {brand: text("DE", "Marcelo Burlon - County Of Milan")}}};
+run = await go("on");
+equal([run.sent, run.nothing_to_send, live.map(x => x.slice(0, 3)), live[0][3].requirements, Object.keys(live[0][3].attributes).sort()], [1, 1, [["PUT", "DE", "WINGS"]], "LISTING_OFFER_ONLY", ["condition_type", "fulfillment_availability", "merchant_suggested_asin", "purchasable_offer"]], "no brand name, no barcode, nothing about the item; not where the brand is closed to us");
+equal([live[0][3].attributes.merchant_suggested_asin[0].value, live[0][3].attributes.fulfillment_availability[0].quantity, state("WINGS"), db.raw.prepare("SELECT codes FROM amazon_diagnosis WHERE sku = 'WINGS'").get().codes], ["B0HTZW6H1Y", 2, {state: "sent", fixes: "offer_only", detail: null}, "100632"]);
+time += 31 * 60_000; run = await go("on");
+equal([run.sent, live, state("WINGS").fixes], [1, [["PATCH", "DE", "WINGS", {gpsr_manufacturer_reference: "https://www.marceloburlon.eu", dsa_responsible_party_address: "https://www.marceloburlon.eu", gpsr_safety_attestation: true}]], "gpsr"], "and half an hour later who makes it");
 console.log(`marketplace amazon repair: ${checks} checks passed`);

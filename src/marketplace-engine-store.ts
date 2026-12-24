@@ -47,8 +47,9 @@ export const ENGINE_SCHEMA = [
      market TEXT NOT NULL, sku TEXT NOT NULL, state TEXT NOT NULL, fixes TEXT, detail TEXT, at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
   `CREATE TABLE IF NOT EXISTS amazon_pages (
      market TEXT NOT NULL, sku TEXT NOT NULL, vendor TEXT NOT NULL, state TEXT NOT NULL, detail TEXT, asin TEXT, checked_at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
-  // What the suppliers' own lists say about an item and the shop does not hold yet. Private: `source` names the document.
-  `CREATE TABLE IF NOT EXISTS product_facts (sku TEXT PRIMARY KEY, origin TEXT, composition TEXT, source TEXT NOT NULL, at INTEGER NOT NULL)`,
+  // What the suppliers' own lists, the makers' sites or the pictures say about an item and the shop does not hold yet.
+  // Private: `source` names the document. The colour in the shop's words ("Beige"), the measures in centimetres ("30 x 20 x 10").
+  `CREATE TABLE IF NOT EXISTS product_facts (sku TEXT PRIMARY KEY, origin TEXT, composition TEXT, source TEXT NOT NULL, at INTEGER NOT NULL, colour TEXT, measures TEXT)`,
   `CREATE TABLE IF NOT EXISTS amazon_opened (
      market TEXT NOT NULL, sku TEXT NOT NULL, kind TEXT NOT NULL, sent_at INTEGER NOT NULL, state TEXT NOT NULL, detail TEXT, asin TEXT, looked_at INTEGER, PRIMARY KEY (market, sku))`,
   `CREATE TABLE IF NOT EXISTS amazon_order_facts (

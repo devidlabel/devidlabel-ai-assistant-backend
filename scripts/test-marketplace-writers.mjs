@@ -342,7 +342,7 @@ const newFetch = strict(async (url, init = {}) => {
 });
 const ndeps = {token: async () => "t", fetchImpl: newFetch, now: () => NOW, sleep: async () => {}, deadline: NOW + 1e6};
 let opened = await m.openNewOffers(db, flows({}), ndeps);
-equal(opened, {waiting: 11, checked: 11, left: 0, ready: 2, would_open: 2, sent: 0, refused: 0, stopped: null}, "closed: only finds out");
+equal(opened, {waiting: 11, checked: 11, left: 0, ready: 2, would_open: 2, sent: 0, refused: 0, aligned: 0, stopped: null}, "closed: only finds out");
 equal({...db.raw.prepare("SELECT state, asin, reason FROM amazon_new_offers WHERE sku = 'ONLYIT'").get()}, {state: "no_page", asin: "B0ONLYIT01", reason: "not_in_this_country"}, "a page that is only in Italy has to be made here too: an offer on it would be dropped");
 equal([{...db.raw.prepare("SELECT state, asin, reason FROM amazon_new_offers WHERE sku = 'OURS'").get()}, JSON.stringify(seen).includes("B0OURS0001")], [{state: "no_page", asin: "B0OURS0001", reason: "own_page"}, false], "our own brand: the whole page is made in each country, without asking");
 equal(Object.fromEntries(db.raw.prepare("SELECT sku, state, asin FROM amazon_new_offers WHERE sku NOT IN ('ONLYIT', 'OURS')").all().map(r => [r.sku, [r.state, r.asin]])), {SIB: ["ready", "B0SIBLING1"], EANOK: ["ready", "B0COLMAR01"], OTHER: ["other_brand", null], TWO: ["several_pages", null], NONE: ["no_page", null], BARE: ["no_barcode", null], ASK: ["approval", "B0KWAY0001"], NO: ["not_allowed", "B0KWAY0002"], SPR: ["not_opened_here", null]});
@@ -369,6 +369,22 @@ equal([opened.ready, opened.sent], [0, 0], "three of the brand kept off sale and
 lost(1, "live");
 opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]), ndeps);
 equal([opened.ready, opened.sent], [1, 1], "one on sale is enough to go on");
+// held up by the words on our offer in another country: they are put right there, and the offer waits its turn
+db.raw.exec("UPDATE amazon_new_offers SET state = 'ready', reason = NULL WHERE sku = 'EANOK'; DELETE FROM amazon_writes");
+const home = {sku: "EANOK", color: "Multicolore"}, patched = [];
+const heldFetch = strict(async (url, init = {}) => {
+  const u = new URL(url), q = u.searchParams, italian = q.get("marketplaceIds") === "APJ6JRA9NG5V4";
+  if (!italian) return newFetch(url, init).then(r => (home.color === "Blu notte" || !q.get("mode") ? r : Response.json({status: "INVALID", issues: [{code: "8541", severity: "ERROR", message: `ASIN B0COLMAR01 “{color.value}” (Vendedor [it_IT: value "${home.color}"] / Amazon [it_IT: value "Blu notte", es_ES: value "Azul noche"]).`}]})));
+  if ((init.method ?? "GET") === "GET") return Response.json({summaries: [{marketplaceId: "APJ6JRA9NG5V4", productType: "COAT"}], attributes: {color: [{value: home.color, language_tag: "it_IT", marketplace_id: "APJ6JRA9NG5V4"}]}, issues: []});
+  const [patch] = JSON.parse(init.body).patches;
+  if (!q.get("mode")) { patched.push([init.method, patch.path, patch.value[0].value, patch.value[0].standardized_values]); home.color = patch.value[0].value; }
+  return Response.json({status: q.get("mode") ? "VALID" : "ACCEPTED", submissionId: "there", issues: []});
+});
+const liveCatalog = flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]);
+opened = await m.openNewOffers(db, liveCatalog, {...ndeps, fetchImpl: heldFetch});
+equal([opened.aligned, opened.sent, opened.refused, patched, db.raw.prepare("SELECT state FROM amazon_new_offers WHERE sku = 'EANOK'").get().state], [1, 0, 0, [["PATCH", "/attributes/color", "Blu notte", ["Blu"]]], "ready"], "the Italian offer takes the page's colour");
+opened = await m.openNewOffers(db, liveCatalog, {...ndeps, fetchImpl: heldFetch});
+equal([opened.sent, db.raw.prepare("SELECT market, kind FROM amazon_writes ORDER BY id").all().map(r => Object.values(r))], [1, [["IT", "words_there"], ["ES", "new_offer"]]], "and the next round opens the Spanish one");
 db.raw.exec("UPDATE amazon_listings SET problem = NULL WHERE sku = 'SIB'");
 await m.openNewOffers(db, flows({}), ndeps);
 equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_new_offers WHERE sku = 'SIB'").get().n, 0, "the offer exists now: forgotten");
