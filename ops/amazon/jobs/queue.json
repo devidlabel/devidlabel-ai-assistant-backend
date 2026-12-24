@@ -18030,6 +18030,24 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/verifica-county-DE.json",
       "err_len": 700
+    },
+    {
+      "id": "2026-12-24-de-county-offerta",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/verifica-county-offerta-DE.json",
+      "err_len": 900
+    },
+    {
+      "id": "2026-12-24-fr-county-offerta",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/verifica-county-offerta-FR.json",
+      "err_len": 900
     }
   ]
 }

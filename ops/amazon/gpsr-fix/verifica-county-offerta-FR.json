@@ -1,0 +1,210 @@
+{
+ "nota": "Verifica senza scrittura: la stessa offerta di Spagna, appoggiata alla pagina che esiste gia.",
+ "items": [
+  {
+   "sku": "MBU_26ICM30214_NERO_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZW6H1Y",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 84.15
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_26ECM30167_BEIGE_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HV11H92V",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 67.5
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F5CAMASI032_040_XL",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZZK7PZ",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 135
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_26ICM30221_NERO_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZVF32K",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 68.31
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F5CAMASI032_110_S",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTZQ52X5",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 135
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
