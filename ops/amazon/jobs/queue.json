@@ -19445,6 +19445,39 @@
         "8300193552440",
         "8300193548337"
       ]
+    },
+    {
+      "id": "2026-12-24-de-red-sox-nome",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/red-sox-nome-pagina-DE.json",
+      "err_len": 600,
+      "allow_codes": [
+        "100632"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-red-sox-nome",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/red-sox-nome-pagina-FR.json",
+      "err_len": 600,
+      "allow_codes": [
+        "100632"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-red-sox-nome",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/red-sox-nome-pagina-ES.json",
+      "err_len": 600,
+      "allow_codes": [
+        "100632"
+      ]
     }
   ]
 }

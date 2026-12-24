@@ -1,0 +1,233 @@
+{
+ "nota": "Red Sox Appeal: la pagina Amazon con lo stesso codice a barre porta il nome REDETIME (calze) o Red (cappelli), produttore REDE. Si usa il nome della pagina, insieme ai contatti.",
+ "items": [
+  {
+   "sku": "RSX_67167G2_903B4_-_ASSNERO",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "REDETIME",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "REDE",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_67167G2_903D6_-_ASSLATTE",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "REDETIME",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "REDE",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_62484G_V4763_-_GENZIANA",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "REDETIME",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "REDE",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_64226G_V1311_-_COBALTO",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "REDETIME",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "REDE",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_RF30055_V5266_-_ITS_YOU_NERO",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Red",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "REDE",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_RF30055_V5267_-_ITS_YOU_BURRO",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Red",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "REDE",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "info@rede.it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}
