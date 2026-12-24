@@ -1,0 +1,69 @@
+{
+ "nota": "Il colore scritto non era quello della foto e del prodotto.",
+ "items": [
+  {
+   "sku": "MC2_ALI0002_02226I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "color": [
+     {
+      "value": "Weiß",
+      "standardized_values": [
+       "Weiß"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2018694-08-3B26_42_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2018694-08-3B26_43_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2018694-08-3B26_44_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

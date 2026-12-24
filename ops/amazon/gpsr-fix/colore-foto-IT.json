@@ -1,0 +1,117 @@
+{
+ "nota": "Il colore scritto non era quello della foto e del prodotto.",
+ "items": [
+  {
+   "sku": "MC2_ALI0002_02226I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "color": [
+     {
+      "value": "Bianco",
+      "standardized_values": [
+       "Bianco"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2018694-08-3B26_42_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Verde militare",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2018694-08-3B26_43_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Verde militare",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2018694-08-3B26_44_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Verde militare",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "ECO_MCWGAJKMORA00048W26_021_S",
+   "productType": "COAT",
+   "attributes": {
+    "color": [
+     {
+      "value": "Bianco",
+      "standardized_values": [
+       "Bianco"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Viola",
+      "standardized_values": [
+       "Viola"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Viola",
+      "standardized_values": [
+       "Viola"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

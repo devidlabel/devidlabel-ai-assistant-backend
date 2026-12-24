@@ -1,0 +1,53 @@
+{
+ "nota": "Il colore scritto non era quello della foto e del prodotto.",
+ "items": [
+  {
+   "sku": "MC2_ALI0002_02226I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "color": [
+     {
+      "value": "Blanc",
+      "standardized_values": [
+       "Blanc"
+      ],
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Violet",
+      "standardized_values": [
+       "Violet"
+      ],
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "color": [
+     {
+      "value": "Violet",
+      "standardized_values": [
+       "Violet"
+      ],
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}

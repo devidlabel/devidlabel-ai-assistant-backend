@@ -39190,6 +39190,38 @@
         "VTD_SCF-RPL-M7",
         "VTD_SCF-RPL-R5"
       ]
+    },
+    {
+      "id": "2026-12-25-it-colore-foto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-IT.json",
+      "err_len": 600
+    },
+    {
+      "id": "2026-12-25-de-colore-foto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-DE.json",
+      "err_len": 600
+    },
+    {
+      "id": "2026-12-25-fr-colore-foto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-FR.json",
+      "err_len": 600
+    },
+    {
+      "id": "2026-12-25-es-colore-foto",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/colore-foto-ES.json",
+      "err_len": 600
     }
   ]
 }
