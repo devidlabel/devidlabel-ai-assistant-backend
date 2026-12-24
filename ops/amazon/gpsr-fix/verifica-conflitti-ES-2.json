@@ -1,0 +1,137 @@
+{
+ "nota": "Verifica senza scrittura: serve a leggere per intero che cosa contraddice la pagina.",
+ "items": [
+  {
+   "sku": "MOR_BOR MAR_Taglia unica",
+   "productType": "APPAREL_BELT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F6CMMATH040_412_S",
+   "productType": "APPAREL",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_ALI0002_02226I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_W000H_000_800_G03_C01D_24_L30",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_VANMI001_00761I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_CYS0001_07842L_XS",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00027M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910CL305NSZ",
+   "productType": "SUITCASE",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_RF30055_V5266_-_ITS_YOU_NERO",
+   "productType": "HAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}

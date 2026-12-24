@@ -1,0 +1,161 @@
+{
+ "nota": "Verifica senza scrittura: serve a leggere per intero che cosa contraddice la pagina.",
+ "items": [
+  {
+   "sku": "MC2_CYS0001_07842L_XS",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SLO0018_00095L_XL",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910CL305NSZ",
+   "productType": "SUITCASE",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910CL290NSZ",
+   "productType": "APPAREL",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_M0914_00Q_141_252_C009_33_L32",
+   "productType": "PANTS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2020101-70-4D53_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_ALI0002_02226I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0001_00626M_M",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_VANMI001_00761I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOR_BOR MAR_Taglia unica",
+   "productType": "APPAREL_BELT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_LEH00014_08627L_L",
+   "productType": "SWIMWEAR",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

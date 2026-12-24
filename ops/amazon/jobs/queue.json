@@ -17909,6 +17909,38 @@
         "RSX_67167G2_903B4_-_ASSNERO",
         "MC2_WENG001_00420I"
       ]
+    },
+    {
+      "id": "2026-12-24-it-conflitti-2",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-IT-2.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-de-conflitti-2",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-DE-2.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-fr-conflitti-2",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-FR-2.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-es-conflitti-2",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-ES-2.json",
+      "err_len": 1200
     }
   ]
 }
