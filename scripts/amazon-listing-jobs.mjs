@@ -286,6 +286,14 @@ async function runCatalogBrand(job) {
       for (const it of r.items || []) { const k = mk + ":" + (it.brand || "(vuoto)"); sum[k] = (sum[k] || 0) + 1; }
       await sleep(700);
     }
+    // By page: our own goods have no barcode.
+    const asins = [...new Set(job.asins || [])];
+    for (let i = 0; i < asins.length; i += 20) {
+      const r = await getJson("/internal/amazon/catalog-brand", { marketplace: mk, asins: asins.slice(i, i + 20).join(",") });
+      res.push({ mk, q: "asins:" + asins.slice(i, i + 20).length, ...r });
+      const k = mk + ":" + (r.error ? "errore" : "lette"); sum[k] = (sum[k] || 0) + (r.error ? 1 : (r.items || []).length);
+      await sleep(700);
+    }
     // By style code, one page of results each: { ref, kw, brands? }.
     for (const s of job.searches || []) {
       const r = await getJson("/internal/amazon/catalog-brand", { marketplace: mk, keywords: s.kw, ...(s.brands ? { brands: s.brands } : {}), pages: String(job.pages || 1) });

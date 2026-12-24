@@ -29,7 +29,20 @@ assert.deepEqual(found.items, [{ asin: "B000000001", brand: "4B12", manufacturer
 asked.length = 0;
 await readAmazonCatalogBrands(env, "IT", { eans: ["8050000000001"] });
 assert.equal(asked.length, 3, "three pages at most, as before");
-for (const wrong of [{}, { keywords: "x", pages: 0 }, { keywords: "x", pages: 9 }, { eans: ["8050000000001"], brands: "4B12" }, { keywords: "x", brands: "b".repeat(121) }]) await assert.rejects(readAmazonCatalogBrands(env, "IT", wrong));
+// By page: how the page itself holds the size, in one country.
+asked.length = 0;
+const real = globalThis.fetch;
+globalThis.fetch = async input => {
+  const url = new URL(String(input));
+  if (url.hostname === "api.amazon.com") return Response.json({ access_token: "t", expires_in: 3600 });
+  asked.push(Object.fromEntries(url.searchParams));
+  return Response.json({ numberOfResults: 1, items: [{ asin: "B0HTVXXJ8V", summaries: [{ marketplaceId: "A1PA6795UKMFR9", brand: "Devid Label", itemName: "Stanford Hose, 38", size: "38" }], attributes: { bottoms_size: [{ size: "numeric_38", size_system: "as3" }], purchasable_offer: [{ our_price: 1 }] } }] });
+};
+const pages = await readAmazonCatalogBrands(env, "DE", { asins: ["B0HTVXXJ8V"] });
+assert.deepEqual([asked[0].identifiers, asked[0].identifiersType, asked[0].includedData], ["B0HTVXXJ8V", "ASIN", "summaries,identifiers,attributes"]);
+assert.deepEqual(pages.items, [{ asin: "B0HTVXXJ8V", brand: "Devid Label", manufacturer: "", title: "Stanford Hose, 38", eans: [], size: "38", sizes: { bottoms_size: [{ size: "numeric_38", size_system: "as3" }] } }]);
+globalThis.fetch = real;
+for (const wrong of [{ asins: ["x"] }, { asins: Array(21).fill("B0HTVXXJ8V") }, { asins: ["B0HTVXXJ8V"], eans: ["8050000000001"] }, { asins: ["B0HTVXXJ8V"], brands: "4B12" }, {}, { keywords: "x", pages: 0 }, { keywords: "x", pages: 9 }, { eans: ["8050000000001"], brands: "4B12" }, { keywords: "x", brands: "b".repeat(121) }]) await assert.rejects(readAmazonCatalogBrands(env, "IT", wrong));
 // The reading of our own offers: other attributes only by name, never what we have or what it costs.
 const batch = join(mkdtempSync(join(tmpdir(), "gpsr-batch-")), "m.mjs");
 execSync(`npx esbuild src/amazon-gpsr-batch-handler.ts --bundle --format=esm --platform=neutral --outfile=${batch} --log-level=error`);
