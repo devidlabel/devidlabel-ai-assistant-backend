@@ -19545,6 +19545,510 @@
       "allow_codes": [
         "100632"
       ]
+    },
+    {
+      "id": "2026-12-24-cerca-modello-it-1",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT"
+      ],
+      "pages": 1,
+      "searches": [
+        {
+          "ref": "0",
+          "kw": "4B12 HYPER-D122"
+        },
+        {
+          "ref": "1",
+          "kw": "4B12 HYPER-U114"
+        },
+        {
+          "ref": "2",
+          "kw": "4B12 HYPER-U116"
+        },
+        {
+          "ref": "3",
+          "kw": "4B12 HYPER-U122"
+        },
+        {
+          "ref": "4",
+          "kw": "4B12 KYLE-U111"
+        },
+        {
+          "ref": "5",
+          "kw": "4B12 PLAYNEWSKY-D217"
+        },
+        {
+          "ref": "6",
+          "kw": "4B12 PLAYNEWSKY-D221"
+        },
+        {
+          "ref": "7",
+          "kw": "American Needle SMU674A-BOWI"
+        },
+        {
+          "ref": "8",
+          "kw": "American Needle SMU679A-MHL"
+        },
+        {
+          "ref": "9",
+          "kw": "Bob BRISTOL PRINT69"
+        },
+        {
+          "ref": "10",
+          "kw": "Bob PAGE133 T133"
+        },
+        {
+          "ref": "11",
+          "kw": "Colmar Originals 1271 2ZO"
+        },
+        {
+          "ref": "12",
+          "kw": "Colmar Originals 2189 4ZO"
+        },
+        {
+          "ref": "13",
+          "kw": "Colmar Originals 2211 4ZO"
+        },
+        {
+          "ref": "14",
+          "kw": "Colmar Originals 2233 2YO"
+        },
+        {
+          "ref": "15",
+          "kw": "Colmar Originals 9257 9ZX"
+        },
+        {
+          "ref": "16",
+          "kw": "Colmar Originals 9265R 9ZX"
+        },
+        {
+          "ref": "17",
+          "kw": "Distretto 12 C5UTS1564T0731"
+        },
+        {
+          "ref": "18",
+          "kw": "Distretto 12 CPUGA1595T0154"
+        },
+        {
+          "ref": "19",
+          "kw": "Distretto 12 CPUPA1585T0154"
+        },
+        {
+          "ref": "20",
+          "kw": "Fessura TRA002 LIME ORANGE"
+        },
+        {
+          "ref": "21",
+          "kw": "Fessura TRA002 MILK ICE"
+        },
+        {
+          "ref": "22",
+          "kw": "Front Street 8 35595"
+        },
+        {
+          "ref": "23",
+          "kw": "Front Street 8 37081"
+        },
+        {
+          "ref": "24",
+          "kw": "Front Street 8 37134"
+        },
+        {
+          "ref": "25",
+          "kw": "Front Street 8 37197"
+        },
+        {
+          "ref": "26",
+          "kw": "Front Street 8 37200"
+        },
+        {
+          "ref": "27",
+          "kw": "Front Street 8 37251"
+        },
+        {
+          "ref": "28",
+          "kw": "Front Street 8 37309"
+        },
+        {
+          "ref": "29",
+          "kw": "Front Street 8 38139"
+        },
+        {
+          "ref": "30",
+          "kw": "Front Street 8 38172"
+        },
+        {
+          "ref": "31",
+          "kw": "Front Street 8 38175"
+        },
+        {
+          "ref": "32",
+          "kw": "Front Street 8 38181"
+        },
+        {
+          "ref": "33",
+          "kw": "Front Street 8 38230"
+        },
+        {
+          "ref": "34",
+          "kw": "Front Street 8 38236"
+        },
+        {
+          "ref": "35",
+          "kw": "Front Street 8 38323"
+        },
+        {
+          "ref": "36",
+          "kw": "Front Street 8 38329"
+        },
+        {
+          "ref": "37",
+          "kw": "Front Street 8 38435"
+        },
+        {
+          "ref": "38",
+          "kw": "Goorin Bros 101-1431"
+        },
+        {
+          "ref": "39",
+          "kw": "Goorin Bros 101-1433"
+        },
+        {
+          "ref": "40",
+          "kw": "Goorin Bros 101-1782"
+        },
+        {
+          "ref": "41",
+          "kw": "Goorin Bros 101-1862"
+        },
+        {
+          "ref": "42",
+          "kw": "Goorin Bros 101-2249"
+        },
+        {
+          "ref": "43",
+          "kw": "Goorin Bros 101-2250"
+        },
+        {
+          "ref": "44",
+          "kw": "Goorin Bros 101-2589"
+        },
+        {
+          "ref": "45",
+          "kw": "Goorin Bros 107-0059"
+        },
+        {
+          "ref": "46",
+          "kw": "Hunter UAS3401RCF"
+        },
+        {
+          "ref": "47",
+          "kw": "Hunter WFS1000RMA"
+        },
+        {
+          "ref": "48",
+          "kw": "Hunter WFS2078RMA"
+        },
+        {
+          "ref": "49",
+          "kw": "Hunter WFT1000RMA"
+        },
+        {
+          "ref": "50",
+          "kw": "Jeja Eau De Parfum Chloris 100Ml"
+        },
+        {
+          "ref": "51",
+          "kw": "Jeja Eau De Parfum Ocean 100Ml"
+        },
+        {
+          "ref": "52",
+          "kw": "Jeja Eau De Parfum Vivid 100Ml"
+        },
+        {
+          "ref": "53",
+          "kw": "Juicy Couture VEJB70001"
+        },
+        {
+          "ref": "54",
+          "kw": "Juicy Couture VIJB70776"
+        },
+        {
+          "ref": "55",
+          "kw": "Juicy Couture VIJD70781"
+        },
+        {
+          "ref": "56",
+          "kw": "Juicy Couture VIJH70698"
+        },
+        {
+          "ref": "57",
+          "kw": "Juicy Couture VIJH70699"
+        },
+        {
+          "ref": "58",
+          "kw": "Juicy Couture VIJH80457"
+        },
+        {
+          "ref": "59",
+          "kw": "Juicy Couture VIJJ40740"
+        },
+        {
+          "ref": "60",
+          "kw": "Juicy Couture VIJP70695"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-cerca-modello-it-2",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT"
+      ],
+      "pages": 1,
+      "searches": [
+        {
+          "ref": "61",
+          "kw": "K-Way K3123TW K89"
+        },
+        {
+          "ref": "62",
+          "kw": "K-Way K3123TW USY"
+        },
+        {
+          "ref": "63",
+          "kw": "MC2 Saint Barth KALE003 08241L"
+        },
+        {
+          "ref": "64",
+          "kw": "Montereggi FW67950"
+        },
+        {
+          "ref": "65",
+          "kw": "Palm Angels PLA1UMBSP01TR"
+        },
+        {
+          "ref": "66",
+          "kw": "Palm Angels PLA1UMBSP08BI"
+        },
+        {
+          "ref": "67",
+          "kw": "Palm Angels PLA1UMBTR01TR"
+        },
+        {
+          "ref": "68",
+          "kw": "Palm Angels PLA1UMBTR11BI"
+        },
+        {
+          "ref": "69",
+          "kw": "Palm Angels PLA1UMBTS01SI"
+        },
+        {
+          "ref": "70",
+          "kw": "Palm Angels PLA1UMWTS04TR"
+        },
+        {
+          "ref": "71",
+          "kw": "Peuterey PED5884 01181967"
+        },
+        {
+          "ref": "72",
+          "kw": "Rains 13330 Mystique"
+        },
+        {
+          "ref": "73",
+          "kw": "Rains 15580 Mystique"
+        },
+        {
+          "ref": "74",
+          "kw": "REDE 64068KIT"
+        },
+        {
+          "ref": "75",
+          "kw": "REDE 64084KIT"
+        },
+        {
+          "ref": "76",
+          "kw": "REDE 67301KIT"
+        },
+        {
+          "ref": "77",
+          "kw": "REDE REDKIT7"
+        },
+        {
+          "ref": "78",
+          "kw": "REDE 62367DS"
+        },
+        {
+          "ref": "79",
+          "kw": "REDE RF10097"
+        },
+        {
+          "ref": "80",
+          "kw": "REDE RF10151"
+        },
+        {
+          "ref": "81",
+          "kw": "REDE RF20074"
+        },
+        {
+          "ref": "82",
+          "kw": "REDE RF25131"
+        },
+        {
+          "ref": "83",
+          "kw": "Refrigiwear G81500 NY9136"
+        },
+        {
+          "ref": "84",
+          "kw": "Replay M1037 899 262"
+        },
+        {
+          "ref": "85",
+          "kw": "Replay M1037 795 28B"
+        },
+        {
+          "ref": "86",
+          "kw": "Replay W000H 800 G03"
+        },
+        {
+          "ref": "87",
+          "kw": "Tavus Milano 26211"
+        },
+        {
+          "ref": "88",
+          "kw": "Tavus Milano 26251"
+        },
+        {
+          "ref": "89",
+          "kw": "Tavus Milano 26260"
+        },
+        {
+          "ref": "90",
+          "kw": "Tavus Milano 26261"
+        },
+        {
+          "ref": "91",
+          "kw": "Tavus Milano 26262"
+        },
+        {
+          "ref": "92",
+          "kw": "Tavus Milano 26263"
+        },
+        {
+          "ref": "93",
+          "kw": "Tavus Milano 26286"
+        },
+        {
+          "ref": "94",
+          "kw": "Tavus Milano 26296"
+        },
+        {
+          "ref": "95",
+          "kw": "Tavus Milano 26314"
+        },
+        {
+          "ref": "96",
+          "kw": "Tooco Cappellino Ricamo Sunsets & Palm Trees Earth"
+        },
+        {
+          "ref": "97",
+          "kw": "Tooco Cappellino Ricamo Sunsets & Palm Trees Off White"
+        },
+        {
+          "ref": "98",
+          "kw": "Tooco Denim 5 Tasche Regular Dark Blue"
+        },
+        {
+          "ref": "99",
+          "kw": "Tooco Costume Uomo Stampa Etnica Lombok Cream"
+        },
+        {
+          "ref": "100",
+          "kw": "Tooco Costume Uomo Stampa Etnica Sudan Brown"
+        },
+        {
+          "ref": "101",
+          "kw": "Tooco Costume Uomo Stampa Etnica Tobacco Brown"
+        },
+        {
+          "ref": "102",
+          "kw": "Tooco Pantalone In Velluto Con Elastico In Vita Cream"
+        },
+        {
+          "ref": "103",
+          "kw": "Tooco Overshirt In Velluto Cream"
+        },
+        {
+          "ref": "104",
+          "kw": "Tooco Polo A Manica Lunga Solo Cream"
+        },
+        {
+          "ref": "105",
+          "kw": "Tooco Polo A Manica Lunga Con Bottoni Solo Grey"
+        },
+        {
+          "ref": "106",
+          "kw": "Tooco Polo A Manica Lunga Con Bottoni Solo Navy"
+        },
+        {
+          "ref": "107",
+          "kw": "Tooco Camicia Bowling Etnica Sudan"
+        },
+        {
+          "ref": "108",
+          "kw": "Tooco Camicia Bowling Etnica Tobacco Brown"
+        },
+        {
+          "ref": "109",
+          "kw": "Tooco Camicia Bowling Chambray Bandana"
+        },
+        {
+          "ref": "110",
+          "kw": "Tooco Camicia Texana Con Ricamo Etnico Su Tasche"
+        },
+        {
+          "ref": "111",
+          "kw": "Tooco T-Shirt Con Ricamo Sex Pasta & Wine"
+        },
+        {
+          "ref": "112",
+          "kw": "Tooco T-Shirt Con Ricamo Sunsets & Palm Trees"
+        },
+        {
+          "ref": "113",
+          "kw": "Tooco T-Shirt Con Stampa Drinks & Sunset"
+        },
+        {
+          "ref": "114",
+          "kw": "Tooco T-Shirt Con Stampa Endless Summer"
+        },
+        {
+          "ref": "115",
+          "kw": "Vision Of Super VS006TE"
+        },
+        {
+          "ref": "116",
+          "kw": "Vision Of Super VS007SW"
+        },
+        {
+          "ref": "117",
+          "kw": "Vision Of Super VS007TE"
+        },
+        {
+          "ref": "118",
+          "kw": "Vision Of Super VS008TE"
+        },
+        {
+          "ref": "119",
+          "kw": "Vision Of Super VS030TR"
+        },
+        {
+          "ref": "120",
+          "kw": "Vision Of Super VS039SW"
+        }
+      ]
     }
   ]
 }
