@@ -25182,6 +25182,42 @@
       "allow_codes": [
         "100632"
       ]
+    },
+    {
+      "id": "2026-12-24-de-titolo-peuterey-2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/titolo-pagina-peuterey-DE.json",
+      "err_len": 1500,
+      "allow_codes": [
+        "100632",
+        "8541"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-titolo-peuterey-2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/titolo-pagina-peuterey-ES.json",
+      "err_len": 1500,
+      "allow_codes": [
+        "100632",
+        "8541"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-titolo-peuterey-2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/titolo-pagina-peuterey-FR.json",
+      "err_len": 1500,
+      "allow_codes": [
+        "100632",
+        "8541"
+      ]
     }
   ]
 }
