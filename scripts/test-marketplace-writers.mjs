@@ -356,7 +356,8 @@ opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "CANARY"}, [], {"
 equal([opened.sent, opened.would_open, seen.map(c => [c[0], c[2].mode ?? "live"])], [1, 1, [["PUT", "VALIDATION_PREVIEW"], ["PUT", "live"]]], "Amazon checks it first, then it is sent");
 equal(seen[1][3], {productType: "PRODUCT", requirements: "LISTING_OFFER_ONLY", attributes: {merchant_suggested_asin: [{value: "B0SIBLING1", marketplace_id: "A1RKKUPIHCS9HS"}], condition_type: [{value: "new_new", marketplace_id: "A1RKKUPIHCS9HS"}],
   fulfillment_availability: [{fulfillment_channel_code: "DEFAULT", quantity: 3, marketplace_id: "A1RKKUPIHCS9HS"}],
-  purchasable_offer: [{marketplace_id: "A1RKKUPIHCS9HS", currency: "EUR", audience: "ALL", our_price: [{schedule: [{value_with_tax: 139}]}], minimum_seller_allowed_price: [{schedule: [{value_with_tax: 111.2}]}], maximum_seller_allowed_price: [{schedule: [{value_with_tax: 180.7}]}]}]}});
+  purchasable_offer: [{marketplace_id: "A1RKKUPIHCS9HS", currency: "EUR", audience: "ALL", our_price: [{schedule: [{value_with_tax: 139}]}], minimum_seller_allowed_price: [{schedule: [{value_with_tax: 111.2}]}], maximum_seller_allowed_price: [{schedule: [{value_with_tax: 180.7}]}]}],
+  gpsr_manufacturer_reference: [{gpsr_manufacturer_email_address: "info@basicnet.it", marketplace_id: "A1RKKUPIHCS9HS"}], dsa_responsible_party_address: [{value: "info@basicnet.it", marketplace_id: "A1RKKUPIHCS9HS"}], gpsr_safety_attestation: [{value: true, marketplace_id: "A1RKKUPIHCS9HS"}]}}, "with the brand's contacts from the start");
 equal({...db.raw.prepare("SELECT sku, kind, to_qty, to_price, status FROM amazon_writes ORDER BY id DESC LIMIT 1").get()}, {sku: "SIB", kind: "new_offer", to_qty: 3, to_price: 139, status: "accepted"});
 previewErrors = ["100232"]; seen.length = 0;
 opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]), ndeps);
@@ -369,6 +370,11 @@ equal([opened.ready, opened.sent], [0, 0], "three of the brand kept off sale and
 lost(1, "live");
 opened = await m.openNewOffers(db, flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]), ndeps);
 equal([opened.ready, opened.sent], [1, 1], "one on sale is enough to go on");
+db.raw.exec("UPDATE amazon_new_offers SET state = 'ready', reason = NULL WHERE sku = 'EANOK'"); previewErrors = ["100632"];
+equal((await m.openNewOffers(db, flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]), ndeps)).sent, 1, "Amazon misses the contacts it has not had yet: they are in the offer");
+db.raw.exec("UPDATE amazon_new_offers SET state = 'ready', reason = NULL WHERE sku = 'EANOK'"); previewErrors = ["100632", "100232"];
+equal([(await m.openNewOffers(db, flows({"amazon:ES:catalog": "LIVE"}, ["amazon:ES:catalog"]), ndeps)).sent, db.raw.prepare("SELECT reason FROM amazon_new_offers WHERE sku = 'EANOK'").get().reason], [0, "100232"], "nothing else is let through");
+previewErrors = [];
 // held up by the words on our offer in another country: they are put right there, and the offer waits its turn
 db.raw.exec("UPDATE amazon_new_offers SET state = 'ready', reason = NULL WHERE sku = 'EANOK'; DELETE FROM amazon_writes");
 const home = {sku: "EANOK", color: "Multicolore"}, patched = [];

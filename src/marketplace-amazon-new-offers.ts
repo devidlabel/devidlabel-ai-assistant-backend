@@ -1,5 +1,5 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
-import { isOwnBrand } from "./marketplace-amazon-brands.js";
+import { brandOf, isOwnBrand, type AmazonBrand } from "./marketplace-amazon-brands.js";
 import { AMAZON_MARKETS, wantedOffers, type AmazonMarket, type OfferPrice } from "./marketplace-amazon-rules.js";
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
@@ -54,6 +54,14 @@ export function offerOn(market: AmazonMarket, asin: string, qty: number, price: 
     purchasable_offer: [{ marketplace_id: id, currency: "EUR", audience: "ALL", our_price: amount(price.price), minimum_seller_allowed_price: amount(price.min), maximum_seller_allowed_price: amount(price.max) }],
   } };
 }
+
+/** Amazon's word for "nobody says who makes this and who answers for it". */
+const NO_CONTACTS = "100632";
+/** Who makes the goods and who answers for them: an offer without them is stopped sooner or later. */
+const contactsOf = (market: AmazonMarket, brand: AmazonBrand): Json => {
+  const id = AMAZON_EU_MARKETPLACES[market];
+  return { gpsr_manufacturer_reference: [{ gpsr_manufacturer_email_address: brand.maker, marketplace_id: id }], dsa_responsible_party_address: [{ value: brand.person, marketplace_id: id }], gpsr_safety_attestation: [{ value: true, marketplace_id: id }] };
+};
 
 /** Pages Amazon has for each barcode in one country, with their brand. */
 export async function pagesByEan(fetchImpl: typeof fetch, token: string, market: AmazonMarket, eans: readonly string[]): Promise<Map<string, Array<{ asin: string; brand: string }>> | null> {
@@ -171,10 +179,12 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
     const want = offers.get(r.sku);
     if (!want?.price || want.qty <= 0) continue; // sold in the meantime
     const itemUrl = (market: AmazonMarket, query: string) => `${HOST}/listings/2021-08-01/items/${encodeURIComponent(seller)}/${encodeURIComponent(r.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[market]}${query}`;
-    const url = itemUrl(r.market, "&issueLocale=it_IT"), body = JSON.stringify(offerOn(r.market, r.asin, want.qty, want.price));
+    const brand = brandOf(r.vendor), offer = offerOn(r.market, r.asin, want.qty, want.price);
+    const url = itemUrl(r.market, "&issueLocale=it_IT"), body = JSON.stringify(brand ? { ...offer, attributes: { ...offer.attributes as Json, ...contactsOf(r.market, brand) } } : offer);
     const preview = await call(fetchImpl, await auth(), `${url}&mode=VALIDATION_PREVIEW`, { method: "PUT", body });
-    const errors = [...new Set(list(preview.body.issues).filter(i => i.severity === "ERROR").map(i => String(i.code)))];
-    if (preview.status !== 200 || preview.body.status !== "VALID" || errors.length > 0) {
+    // The check goes by what Amazon knows of the page before our contacts are in: once they are, it looks again.
+    const said = [...new Set(list(preview.body.issues).filter(i => i.severity === "ERROR").map(i => String(i.code)))], errors = said.filter(code => !(brand && code === NO_CONTACTS));
+    if (preview.status !== 200 || errors.length > 0 || (preview.body.status !== "VALID" && said.length === 0)) {
       if (preview.status === 0 || preview.status === 429 || preview.status >= 500) { run.stopped = `amazon_http_${preview.status}`; break; }
       let why = errors.join(",") || `http_${preview.status}`;
       if (errors.length === 1 && errors[0] === CLASH) {
