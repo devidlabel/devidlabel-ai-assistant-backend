@@ -255,10 +255,10 @@ equal([run.sent, live, was("WINGS").fixes], [1, [["PATCH", "ES", "WINGS", {gpsr_
   const held = {DL_S: at("2a.jpg"), DL_M: at("2a.jpg"), "P-2": at("2a.jpg"), BAG: at("3a.jpg")};
   const round = mode => { log = []; return m.showHiddenOffers(store, {MARKETPLACE_AMAZON_SHOW: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {token: async () => "t", now: () => clock, sleep: async () => {}, deadline: clock + 60_000, workers: 1, fetchImpl: async (input, init = {}) => {
     const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop());
-    if (init.method === "GET") return Response.json({summaries: [{marketplaceId: url.searchParams.get("marketplaceIds"), productType: "COAT"}], attributes: held[sku] ?? {}, relationships: /^DL_/.test(sku) ? [{relationships: [{parentSkus: ["P-2"]}]}] : []});
+    if (init.method === "GET") return Response.json({summaries: [{marketplaceId: url.searchParams.get("marketplaceIds"), productType: "COAT"}], attributes: held[sku] ?? {}, relationships: /^DL_/.test(sku) ? [{relationships: [{parentSkus: ["P-2"]}]}] : [], issues: sku === "BOTH" ? [{code: "90220", severity: "ERROR", attributeNames: ["color"]}, {code: "90220", severity: "ERROR", attributeNames: ["fabric_type"]}, {code: "18448", severity: "WARNING", attributeNames: ["unit_count"]}] : []});
     const body = JSON.parse(init.body), preview = url.searchParams.get("mode") === "VALIDATION_PREVIEW";
     check(body.patches.every(p => p.op === "replace" && /_image_locator|\/color$|footwear_size|unit_count/.test(p.path)), "only what is missing on the page: never price, quantity, texts or contacts");
-    log.push(`${preview ? "check" : "send"} ${sku} ${body.patches[0].value[0].media_location.split("/").pop().split("?")[0]}`);
+    log.push(`${preview ? "check" : "send"} ${sku} ${body.patches[0].value[0].media_location?.split("/").pop().split("?")[0] ?? body.patches[0].path.split("/").pop()}`);
     return Response.json(sku === "ODD" ? {status: "INVALID", issues: [{code: "5461", severity: "ERROR"}]} : {status: preview ? "VALID" : "ACCEPTED", submissionId: "s"});
   }}); };
   const asked = ["check COL_1 1a.jpg", "check P-2 2b.jpg", "check DL_M 2b.jpg", "check DL_S 2b.jpg", "check ODD 6a.jpg"];
@@ -272,6 +272,11 @@ equal([run.sent, live, was("WINGS").fixes], [1, [["PATCH", "ES", "WINGS", {gpsr_
   clock += 3_600_000;
   await store.prepare("INSERT INTO product_pictures (product_id, main, at) VALUES ('gid://shopify/Product/3', '3b.jpg', ?1)").bind(clock - 1).run();
   equal([(await round("on")).sent, log], [1, ["check BAG 3b.jpg", "send BAG 3b.jpg"]], "a picture picked since: tried at once");
+  await put(8, "BOTH", "Colmar Originals", NONE);
+  equal([(await round("on")).sent, log, store.raw.prepare("SELECT fixes FROM amazon_shown WHERE sku = 'BOTH'").get().fixes], [1, ["check BOTH 8a.jpg", "send BOTH 8a.jpg"], "picture,colour"], "the list names one reason: what else is missing goes along, once and for all");
+  equal((await round("on")).waiting, 0);
+  await store.prepare("UPDATE amazon_hidden SET issue = ?1, since = ?2 WHERE sku = 'COL_1'").bind("'[color]' is required but missing.", clock + 1).run(); clock += 60_000;
+  equal([(await round("on")).sent, log], [1, ["check COL_1 color", "send COL_1 color"]], "another reason by now: looked at again at once");
 }
 
 console.log(`marketplace amazon repair: ${checks} checks passed`);

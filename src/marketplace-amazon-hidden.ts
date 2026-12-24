@@ -6,7 +6,8 @@ import { lastReport, saveReport, type D1Like } from "./marketplace-engine-store.
 /**
  * Offers that are on sale and that nobody sees: Amazon leaves their page out of the search until something on it is put
  * right, most often the main picture. Its listings report calls them active all the same, so this one is asked for apart.
- * Read-only: it asks for the report, keeps the offers with stock and the reason Amazon gives for each.
+ * Read-only: it asks for the report, keeps the offers with stock, the reason Amazon gives for each and since when it is
+ * that one: once the picture is there, Amazon may come up with the colour.
  */
 const ASK_AGAIN_MS = 6 * 3_600_000;
 type Kept = { report_created_at: number; hidden: number; with_stock: number; reasons: Record<string, number> };
@@ -42,7 +43,7 @@ async function one(db: D1Like, market: AmazonMarket, token: string, fetchImpl: t
     db.prepare("DELETE FROM amazon_hidden WHERE market = ?1 AND sku NOT IN (SELECT value FROM json_each(?2))").bind(market, JSON.stringify(rows.map(r => r.sku))),
     ...jsonChunks(rows).map(chunk => db.prepare(
       `INSERT INTO amazon_hidden (market, sku, asin, reason, issue, since) SELECT ?2, json_extract(value, '$.sku'), json_extract(value, '$.asin'), json_extract(value, '$.reason'), json_extract(value, '$.issue'), ?3 FROM json_each(?1) WHERE true
-       ON CONFLICT (market, sku) DO UPDATE SET asin = excluded.asin, reason = excluded.reason, issue = excluded.issue`).bind(chunk, market, at)),
+       ON CONFLICT (market, sku) DO UPDATE SET asin = excluded.asin, reason = excluded.reason, issue = excluded.issue, since = CASE WHEN amazon_hidden.issue IS NOT excluded.issue THEN excluded.since ELSE amazon_hidden.since END`).bind(chunk, market, at)),
   ]);
   const reasons: Record<string, number> = {};
   for (const r of mine) reasons[inShort(r)] = (reasons[inShort(r)] ?? 0) + 1;
