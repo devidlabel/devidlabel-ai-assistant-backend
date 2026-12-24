@@ -77,8 +77,16 @@ equal(db.raw.prepare("SELECT kind, status FROM amazon_writes ORDER BY kind").all
 equal(db.raw.prepare("SELECT sku, state, detail FROM amazon_repairs ORDER BY sku").all().map(x => ({...x})), [{sku: "DONE", state: "sent", detail: null}, {sku: "GONE", state: "gone", detail: null}, {sku: "NEW", state: "sent", detail: null}, {sku: "ODD", state: "refused", detail: "4000001"}]);
 equal((await round(db, "on")).waiting, 0, "each offer once a week");
 check(db.raw.prepare("SELECT read_at FROM amazon_diagnosis WHERE sku = 'NEW'").get().read_at < NOW - 2 * 86_400_000, "asked again soon");
-run = await round(db, "on", {now: () => NOW + 25 * 3_600_000, deadline: NOW + 26 * 3_600_000});
-equal([run.waiting, [...sent].sort()], [2, ["DONE", "NEW"]], "the contacts every day, until the maker's record counts");
+const later = hours => ({now: () => NOW + hours * 3_600_000, deadline: NOW + (hours + 1) * 3_600_000});
+equal([(await round(db, "on", later(25))).waiting, sent], [0, []], "Amazon looks at the contacts for days: not said again the next day");
+run = await round(db, "on", later(97));
+equal([run.waiting, [...sent].sort()], [2, ["DONE", "NEW"]], "the contacts again after four days, while the offer stands still");
+// What was missing first hid the contacts: once Amazon says so they go at once. Contacts that are there already wait.
+db = await setup([{sku: "COLOUR"}, {sku: "THERE"}, {sku: "NOT_READ_YET"}]);
+for (const [sku, detail, at] of [["COLOUR", null, NOW - 5 * 3_600_000], ["THERE", "gpsr_already_sent", NOW - 5 * 3_600_000], ["NOT_READ_YET", null, NOW]]) await db.prepare("INSERT INTO amazon_repairs (market, sku, state, fixes, detail, at) VALUES ('DE', ?1, 'sent', 'condition,colour', ?2, ?3)").bind(sku, detail, at).run();
+run = await round(db, "on");
+equal([run.waiting, sent, db.raw.prepare("SELECT fixes FROM amazon_repairs WHERE sku = 'COLOUR'").get().fixes], [1, ["COLOUR"], "gpsr"], "contacts that turn out to be missing after another correction");
+equal((await round(db, "on")).waiting, 0, "and only once");
 
 // ---- our data contradict the page: its words are taken over, or everything we send is dropped, the contacts too -----------
 const words = (key, ours, theirs) => ({code: "8541", severity: "ERROR", message: `The item_id provided matches ASIN B0FS1RKMY4: '${key}' (Merchant: [de_DE: "${ours}"] / Amazon: [it_IT: "${theirs}"])`});

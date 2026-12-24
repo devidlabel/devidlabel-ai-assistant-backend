@@ -45,8 +45,8 @@ const TRADEMARK = /\b(?:18516|18146|18669)\b/;
 const CLOSED = /\b(?:5461|18299|18304|18570|18749|100550)\b/;
 /** The offer says more than an offer should: a brand name or a barcode that Amazon does not accept for the page. */
 const OWN_PAGE = /\b(?:5665|8566|8572)\b/;
-/** A correction in another country takes some minutes to be seen; half an hour is safe. */
-const SOON = 30 * 60_000, WEEK = 7 * DAY;
+/** A correction in another country takes some minutes to be seen; half an hour is safe. Contacts are looked at for days. */
+const SOON = 30 * 60_000, WEEK = 7 * DAY, CONTACTS_AGAIN = 4 * DAY;
 
 type Json = Record<string, unknown>;
 type Patch = { op: "replace"; path: string; value: unknown };
@@ -102,16 +102,18 @@ export async function repairAmazonOffers(
   const run: RepairRun = { mode, ...none, contacts: { mode: mode === "off" ? "off" : contactsMode(env), ...none }, stopped: null };
   if (mode === "off") return run;
   // Each offer is looked at again a week after the last attempt: Amazon takes hours, sometimes days, to put it back on sale.
-  // A correction found good while only checking is due as soon as the step may send it. Contacts are said again every day
-  // while the offer stands still: they count only once the maker's record is valid, and nobody tells us when that is.
+  // A correction found good while only checking is due as soon as the step may send it. Contacts are said again after four
+  // days: Seller Central shows them "being checked" for days, and sending them every day may start that over. Contacts that
+  // turn out to be missing after another correction (a colour, a condition) do not wait for the week to pass.
   const stopped = ((await db.prepare(
     `SELECT 0 AS on_sale, d.market, d.sku, l.vendor, COALESCE(l.asin, (SELECT o.asin FROM amazon_listings o WHERE o.market IN ('IT', 'DE', 'FR', 'ES') AND o.sku = l.sku AND o.asin IS NOT NULL LIMIT 1)) AS asin, d.codes, d.issues,
             (SELECT p.node FROM variants v JOIN products p ON p.id = v.product_id WHERE v.sku = d.sku LIMIT 1) AS node
      FROM amazon_diagnosis d JOIN amazon_listings l ON l.market = d.market AND l.sku = d.sku LEFT JOIN amazon_repairs r ON r.market = d.market AND r.sku = d.sku
-     WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1 OR (r.state = 'planned' AND ?2 = 'on') OR (r.state = 'sent' AND r.fixes LIKE 'gpsr%' AND r.at < ?3))
+     WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1 OR (r.state = 'planned' AND ?2 = 'on') OR (r.state = 'sent' AND r.fixes LIKE 'gpsr%' AND r.at < ?3)
+         OR (r.state = 'sent' AND r.fixes NOT LIKE 'gpsr%' AND COALESCE(r.detail, '') = '' AND d.codes LIKE '%100632%' AND d.read_at > r.at))
        AND (d.codes LIKE '%100632%' OR d.codes LIKE '%8115%' OR d.codes LIKE '%90248%' OR d.codes LIKE '%8541%' OR d.codes LIKE '%5665%' OR d.codes LIKE '%8566%' OR d.codes LIKE '%8572%' OR (d.codes LIKE '%90220%' AND d.issues LIKE '%"color"%'))
      ORDER BY l.want_qty * l.want_price DESC, d.market, d.sku`,
-  ).bind(started - WEEK, mode, started - DAY).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
+  ).bind(started - WEEK, mode, started - CONTACTS_AGAIN).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
   const onSale = run.contacts.mode === "off" ? [] : (await db.prepare(
     `SELECT 1 AS on_sale, c.market, c.sku, l.vendor, l.asin, '${FIXABLE.gpsr}' AS codes, NULL AS issues, NULL AS node
      FROM amazon_contacts c JOIN amazon_listings l ON l.market = c.market AND l.sku = c.sku LEFT JOIN amazon_repairs r ON r.market = c.market AND r.sku = c.sku
