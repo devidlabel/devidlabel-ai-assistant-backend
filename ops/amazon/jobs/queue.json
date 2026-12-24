@@ -38662,6 +38662,30 @@
         "B0HXLXRYJH",
         "B0HXLZ3K4H"
       ]
+    },
+    {
+      "id": "2026-12-25-de-taglia-estero-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/taglia-estero-prova-DE.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-25-fr-taglia-estero-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/taglia-estero-prova-FR.json",
+      "err_len": 700
+    },
+    {
+      "id": "2026-12-25-es-taglia-estero-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/taglia-estero-prova-ES.json",
+      "err_len": 700
     }
   ]
 }

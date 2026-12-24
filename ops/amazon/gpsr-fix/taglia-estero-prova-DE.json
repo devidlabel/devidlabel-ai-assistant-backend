@@ -1,0 +1,1385 @@
+{
+ "nota": "Pantaloni nostri: taglia, titolo, colore e testi del Paese al posto di quelli convertiti da Amazon (prova su un modello).",
+ "items": [
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Baumwolle, 3% Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "DETAILS: Seitentaschen, schmale Passform.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "GRÖSSE: italienische Größe 44, entspricht etwa der deutschen Größe 44. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.</p><p>ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.</p><p>DETAILS: Seitentaschen, schmale Passform.</p><p>GRÖSSE: italienische Größe 44, entspricht etwa der deutschen Größe 44. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.</p><p>ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.</p>",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cargohose herren grün baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Pflegehinweise auf dem Etikett beachten",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Baumwolle",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Gewebt",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       },
+       {
+        "value": "Knöpfe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Mittlere Bundhöhe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Schmal zulaufend",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_44",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Cargohose Herren Courmayeur Strong, Militärgrün, IT 44",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Baumwolle, 3% Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "DETAILS: Seitentaschen, schmale Passform.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "GRÖSSE: italienische Größe 46, entspricht etwa der deutschen Größe 46. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.</p><p>ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.</p><p>DETAILS: Seitentaschen, schmale Passform.</p><p>GRÖSSE: italienische Größe 46, entspricht etwa der deutschen Größe 46. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.</p><p>ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.</p>",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cargohose herren grün baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Pflegehinweise auf dem Etikett beachten",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Baumwolle",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Gewebt",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       },
+       {
+        "value": "Knöpfe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Mittlere Bundhöhe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Schmal zulaufend",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Cargohose Herren Courmayeur Strong, Militärgrün, IT 46",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Baumwolle, 3% Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "DETAILS: Seitentaschen, schmale Passform.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "GRÖSSE: italienische Größe 48, entspricht etwa der deutschen Größe 48. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.</p><p>ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.</p><p>DETAILS: Seitentaschen, schmale Passform.</p><p>GRÖSSE: italienische Größe 48, entspricht etwa der deutschen Größe 48. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.</p><p>ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.</p>",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cargohose herren grün baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Pflegehinweise auf dem Etikett beachten",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Baumwolle",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Gewebt",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       },
+       {
+        "value": "Knöpfe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Mittlere Bundhöhe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Schmal zulaufend",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Cargohose Herren Courmayeur Strong, Militärgrün, IT 48",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Baumwolle, 3% Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "DETAILS: Seitentaschen, schmale Passform.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "GRÖSSE: italienische Größe 50, entspricht etwa der deutschen Größe 50. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.</p><p>ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.</p><p>DETAILS: Seitentaschen, schmale Passform.</p><p>GRÖSSE: italienische Größe 50, entspricht etwa der deutschen Größe 50. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.</p><p>ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.</p>",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cargohose herren grün baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Pflegehinweise auf dem Etikett beachten",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Baumwolle",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Gewebt",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       },
+       {
+        "value": "Knöpfe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Mittlere Bundhöhe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Schmal zulaufend",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_50",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Cargohose Herren Courmayeur Strong, Militärgrün, IT 50",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Baumwolle, 3% Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "DETAILS: Seitentaschen, schmale Passform.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "GRÖSSE: italienische Größe 52, entspricht etwa der deutschen Größe 52. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.</p><p>ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.</p><p>DETAILS: Seitentaschen, schmale Passform.</p><p>GRÖSSE: italienische Größe 52, entspricht etwa der deutschen Größe 52. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.</p><p>ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.</p>",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cargohose herren grün baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Pflegehinweise auf dem Etikett beachten",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Baumwolle",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Gewebt",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       },
+       {
+        "value": "Knöpfe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Mittlere Bundhöhe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Schmal zulaufend",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_52",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Cargohose Herren Courmayeur Strong, Militärgrün, IT 52",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_54",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Baumwolle, 3% Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "material": [
+     {
+      "value": "Baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "Elasthan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "DETAILS: Seitentaschen, schmale Passform.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "GRÖSSE: italienische Größe 54, entspricht etwa der deutschen Größe 54. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     },
+     {
+      "value": "ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label Cargohose für Herren Courmayeur Strong: Originalprodukt in der Farbe Militärgrün.</p><p>ZUSAMMENSETZUNG: 97% Baumwolle, 3% Elasthan.</p><p>DETAILS: Seitentaschen, schmale Passform.</p><p>GRÖSSE: italienische Größe 54, entspricht etwa der deutschen Größe 54. Bitte vergleichen Sie Ihre Maße vor dem Kauf mit der Größentabelle.</p><p>ORIGINAL Devid Label: neue Ware mit Etiketten der Marke.</p>",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cargohose herren grün baumwolle",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cargohose",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Pflegehinweise auf dem Etikett beachten",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Baumwolle",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Gewebt",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Reißverschluss",
+        "language_tag": "de_DE"
+       },
+       {
+        "value": "Knöpfe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Mittlere Bundhöhe",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Schmal zulaufend",
+        "language_tag": "de_DE"
+       }
+      ],
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_54",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Cargohose Herren Courmayeur Strong, Militärgrün, IT 54",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Militärgrün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

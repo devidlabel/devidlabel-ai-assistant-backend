@@ -1,0 +1,1385 @@
+{
+ "nota": "Pantaloni nostri: taglia, titolo, colore e testi del Paese al posto di quelli convertiti da Amazon (prova su un modello).",
+ "items": [
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_44",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Algodón, 3% Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "material": [
+     {
+      "value": "Algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "COMPOSICIÓN: 97% Algodón, 3% Elastano.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "DETALLES: bolsillos laterales, corte ajustado.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "TALLA: talla italiana 44, equivale aproximadamente a la talla española 38. Compara tus medidas con la guía de tallas antes de comprar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.</p><p>COMPOSICIÓN: 97% Algodón, 3% Elastano.</p><p>DETALLES: bolsillos laterales, corte ajustado.</p><p>TALLA: talla italiana 44, equivale aproximadamente a la talla española 38. Compara tus medidas con la guía de tallas antes de comprar.</p><p>ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.</p>",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantalón cargo hombre verde algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Hombre",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Estándar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguir las instrucciones de la etiqueta",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Algodón",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tejido",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cremallera",
+        "language_tag": "es_ES"
+       },
+       {
+        "value": "Botones",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Talle medio",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Pierna cónica",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantalón cargo Hombre Courmayeur Strong, Verde militar, IT 44",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_46",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Algodón, 3% Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "material": [
+     {
+      "value": "Algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "COMPOSICIÓN: 97% Algodón, 3% Elastano.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "DETALLES: bolsillos laterales, corte ajustado.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "TALLA: talla italiana 46, equivale aproximadamente a la talla española 40. Compara tus medidas con la guía de tallas antes de comprar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.</p><p>COMPOSICIÓN: 97% Algodón, 3% Elastano.</p><p>DETALLES: bolsillos laterales, corte ajustado.</p><p>TALLA: talla italiana 46, equivale aproximadamente a la talla española 40. Compara tus medidas con la guía de tallas antes de comprar.</p><p>ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.</p>",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantalón cargo hombre verde algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Hombre",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Estándar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguir las instrucciones de la etiqueta",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Algodón",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tejido",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cremallera",
+        "language_tag": "es_ES"
+       },
+       {
+        "value": "Botones",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Talle medio",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Pierna cónica",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantalón cargo Hombre Courmayeur Strong, Verde militar, IT 46",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_48",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Algodón, 3% Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "material": [
+     {
+      "value": "Algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "COMPOSICIÓN: 97% Algodón, 3% Elastano.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "DETALLES: bolsillos laterales, corte ajustado.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "TALLA: talla italiana 48, equivale aproximadamente a la talla española 42. Compara tus medidas con la guía de tallas antes de comprar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.</p><p>COMPOSICIÓN: 97% Algodón, 3% Elastano.</p><p>DETALLES: bolsillos laterales, corte ajustado.</p><p>TALLA: talla italiana 48, equivale aproximadamente a la talla española 42. Compara tus medidas con la guía de tallas antes de comprar.</p><p>ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.</p>",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantalón cargo hombre verde algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Hombre",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Estándar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguir las instrucciones de la etiqueta",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Algodón",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tejido",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cremallera",
+        "language_tag": "es_ES"
+       },
+       {
+        "value": "Botones",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Talle medio",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Pierna cónica",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantalón cargo Hombre Courmayeur Strong, Verde militar, IT 48",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_50",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Algodón, 3% Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "material": [
+     {
+      "value": "Algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "COMPOSICIÓN: 97% Algodón, 3% Elastano.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "DETALLES: bolsillos laterales, corte ajustado.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "TALLA: talla italiana 50, equivale aproximadamente a la talla española 44. Compara tus medidas con la guía de tallas antes de comprar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.</p><p>COMPOSICIÓN: 97% Algodón, 3% Elastano.</p><p>DETALLES: bolsillos laterales, corte ajustado.</p><p>TALLA: talla italiana 50, equivale aproximadamente a la talla española 44. Compara tus medidas con la guía de tallas antes de comprar.</p><p>ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.</p>",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantalón cargo hombre verde algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Hombre",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Estándar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguir las instrucciones de la etiqueta",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Algodón",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tejido",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cremallera",
+        "language_tag": "es_ES"
+       },
+       {
+        "value": "Botones",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Talle medio",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Pierna cónica",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_44",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantalón cargo Hombre Courmayeur Strong, Verde militar, IT 50",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_52",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Algodón, 3% Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "material": [
+     {
+      "value": "Algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "COMPOSICIÓN: 97% Algodón, 3% Elastano.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "DETALLES: bolsillos laterales, corte ajustado.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "TALLA: talla italiana 52, equivale aproximadamente a la talla española 46. Compara tus medidas con la guía de tallas antes de comprar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.</p><p>COMPOSICIÓN: 97% Algodón, 3% Elastano.</p><p>DETALLES: bolsillos laterales, corte ajustado.</p><p>TALLA: talla italiana 52, equivale aproximadamente a la talla española 46. Compara tus medidas con la guía de tallas antes de comprar.</p><p>ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.</p>",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantalón cargo hombre verde algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Hombre",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Estándar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguir las instrucciones de la etiqueta",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Algodón",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tejido",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cremallera",
+        "language_tag": "es_ES"
+       },
+       {
+        "value": "Botones",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Talle medio",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Pierna cónica",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantalón cargo Hombre Courmayeur Strong, Verde militar, IT 52",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_COURMAYER_19304-MILITARY_54",
+   "productType": "PANTS",
+   "attributes": {
+    "model_name": [
+     {
+      "value": "Courmayeur Strong",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "COURMAYER_19304-MILITARY",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "97% Algodón, 3% Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "material": [
+     {
+      "value": "Algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "Elastano",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "COMPOSICIÓN: 97% Algodón, 3% Elastano.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "DETALLES: bolsillos laterales, corte ajustado.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "TALLA: talla italiana 54, equivale aproximadamente a la talla española 48. Compara tus medidas con la guía de tallas antes de comprar.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     },
+     {
+      "value": "ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Devid Label pantalón cargo hombre Courmayeur Strong: producto original en color verde militar.</p><p>COMPOSICIÓN: 97% Algodón, 3% Elastano.</p><p>DETALLES: bolsillos laterales, corte ajustado.</p><p>TALLA: talla italiana 54, equivale aproximadamente a la talla española 48. Compara tus medidas con la guía de tallas antes de comprar.</p><p>ORIGINAL Devid Label: artículo nuevo, con las etiquetas de la marca.</p>",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "pantalón cargo hombre verde algodón",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Hombre",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Estándar",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "style": [
+     {
+      "value": "Pantalón cargo",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguir las instrucciones de la etiqueta",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Algodón",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tejido",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cremallera",
+        "language_tag": "es_ES"
+       },
+       {
+        "value": "Botones",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Talle medio",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Pierna cónica",
+        "language_tag": "es_ES"
+       }
+      ],
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Devid Label Pantalón cargo Hombre Courmayeur Strong, Verde militar, IT 54",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde militar",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}
