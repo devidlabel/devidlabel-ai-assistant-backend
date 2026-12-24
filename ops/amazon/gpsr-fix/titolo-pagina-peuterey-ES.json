@@ -1,0 +1,24 @@
+{
+ "nota": "Peuterey Keke: il titolo dell'offerta va scritto come sulla pagina Amazon, che e' lo stesso articolo (stesso EAN).",
+ "items": [
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Peuterey Chaqueta de plumón para hombre, azul oscuro, cuello alto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.peuterey.com/it",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "nota": "Peuterey Keke: il titolo dell'offerta va scritto come sulla pagina Amazon, che e' lo stesso articolo (stesso EAN).",
+ "items": [
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Peuterey Doudoune pour homme, bleu foncé, col montant, gris anthracite, L",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.peuterey.com/it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}
