@@ -38710,6 +38710,25 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/taglia-estero-prova-ES.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-25-it-dopo-prova-1",
+      "kind": "catalog_brand",
+      "marketplace": "IT",
+      "markets": [
+        "IT",
+        "DE",
+        "FR",
+        "ES"
+      ],
+      "asins": [
+        "B0HTWN2S35",
+        "B0HTWNJDY9",
+        "B0HTWZF49W",
+        "B0HTWZZ8L1",
+        "B0HTX36D4X",
+        "B0HTX7SSRJ"
+      ]
     }
   ]
 }
