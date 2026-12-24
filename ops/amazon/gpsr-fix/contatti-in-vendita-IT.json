@@ -1,0 +1,95 @@
+{
+ "nota": "Offerte in vendita di marche di terzi: il contatto deve essere quello della marca.",
+ "items": [
+  {
+   "sku": "MC2_HER0005_00138M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SHBM0001_00505I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_VAMI021_01460I",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_VANI048_00468M",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_VANMD001_01778L",
+   "productType": "HANDBAG",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

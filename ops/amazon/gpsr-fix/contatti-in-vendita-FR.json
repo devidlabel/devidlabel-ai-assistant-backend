@@ -1,0 +1,77 @@
+{
+ "nota": "Offerte in vendita di marche di terzi: il contatto deve essere quello della marca.",
+ "items": [
+  {
+   "sku": "SPR_910B8206NSZ",
+   "productType": "BACKPACK",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B8251NSZ",
+   "productType": "BACKPACK",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B8406NSZ",
+   "productType": "BACKPACK",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B8817NSZ",
+   "productType": "BACKPACK",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}

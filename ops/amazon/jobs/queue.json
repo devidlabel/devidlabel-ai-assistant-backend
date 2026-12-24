@@ -18313,6 +18313,50 @@
       "marketplace": "FR",
       "spec": "ops/amazon/gpsr-fix/foto-principale-FR.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-24-it-contatti-in-vendita",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-IT.json",
+      "allow_codes": [
+        "100632"
+      ],
+      "err_len": 260
+    },
+    {
+      "id": "2026-12-24-de-contatti-in-vendita",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-DE.json",
+      "allow_codes": [
+        "100632"
+      ],
+      "err_len": 260
+    },
+    {
+      "id": "2026-12-24-fr-contatti-in-vendita",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-FR.json",
+      "allow_codes": [
+        "100632"
+      ],
+      "err_len": 260
+    },
+    {
+      "id": "2026-12-24-es-contatti-in-vendita",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-ES.json",
+      "allow_codes": [
+        "100632"
+      ],
+      "err_len": 260
     }
   ]
 }
