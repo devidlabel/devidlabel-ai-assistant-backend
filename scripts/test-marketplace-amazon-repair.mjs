@@ -147,12 +147,15 @@ equal([run.sent, live, state("CAR").state], [1, [["PATCH", "DE", "CAR", {...cont
 
 // ---- an offer with its own idea of the page becomes a plain offer on the page that exists ---------------------------------------
 time = NOW;
-db = await setup([{sku: "WINGS", vendor: "Marcelo Burlon - County Of Milan", codes: "100632,5665"}, {sku: "SHUT", vendor: "Marcelo Burlon - County Of Milan", codes: "5665,18299"}]);
-await product("WINGS", "Marcelo Burlon - County Of Milan", "Felpa Wings Nera", "Nero", "M"); db.raw.exec("UPDATE amazon_listings SET asin = 'B0HTZW6H1Y' WHERE sku = 'WINGS'"); db.raw.exec("UPDATE amazon_listings SET asin = 'B0HTZW6H1Z' WHERE sku = 'SHUT'");
-pages = {}; offers = {WINGS: {DE: {brand: text("DE", "Marcelo Burlon - County Of Milan"), color: text("DE", "Bianco")}}, SHUT: {DE: {brand: text("DE", "Marcelo Burlon - County Of Milan")}}};
+const wings = "Marcelo Burlon - County Of Milan", plain = "ES";
+db = await setup([{sku: "WINGS", vendor: wings, codes: "100632,5665", market: plain}, {sku: "SHUT", vendor: wings, codes: "5665,18299", market: plain}, {sku: "WINGS", vendor: wings, codes: "100632,5665"}]);
+await product("WINGS", wings, "Felpa Wings Nera", "Nero", "M"); db.raw.exec("UPDATE amazon_listings SET asin = 'B0HTZW6H1Y' WHERE sku = 'WINGS'"); db.raw.exec("UPDATE amazon_listings SET asin = 'B0HTZW6H1Z' WHERE sku = 'SHUT'");
+const named = market => ({brand: text(market, wings), color: text(market, "Bianco")}), was = sku => ({...db.raw.prepare("SELECT state, fixes, detail FROM amazon_repairs WHERE market = 'ES' AND sku = ?").get(sku)});
+pages = {}; offers = {WINGS: {ES: named("ES"), DE: named("DE")}, SHUT: {ES: named("ES")}};
 run = await go("on");
-equal([run.sent, run.nothing_to_send, live.map(x => x.slice(0, 3)), live[0][3].requirements, Object.keys(live[0][3].attributes).sort()], [1, 1, [["PUT", "DE", "WINGS"]], "LISTING_OFFER_ONLY", ["condition_type", "fulfillment_availability", "merchant_suggested_asin", "purchasable_offer"]], "no brand name, no barcode, nothing about the item; not where the brand is closed to us");
-equal([live[0][3].attributes.merchant_suggested_asin[0].value, live[0][3].attributes.fulfillment_availability[0].quantity, state("WINGS"), db.raw.prepare("SELECT codes FROM amazon_diagnosis WHERE sku = 'WINGS'").get().codes], ["B0HTZW6H1Y", 2, {state: "sent", fixes: "offer_only", detail: null}, "100632"]);
+equal([run.sent, run.nothing_to_send, live.map(x => x.slice(0, 3)), live[0][3].requirements, Object.keys(live[0][3].attributes).sort()], [1, 2, [["PUT", "ES", "WINGS"]], "LISTING_OFFER_ONLY", ["condition_type", "fulfillment_availability", "merchant_suggested_asin", "purchasable_offer"]], "no brand name, no barcode, nothing about the item; not where the brand is closed to us");
+equal(state("WINGS").detail, "old_name_put_back", "nor in Germany and France, where the current writer puts the refused name back");
+equal([live[0][3].attributes.merchant_suggested_asin[0].value, live[0][3].attributes.fulfillment_availability[0].quantity, was("WINGS"), db.raw.prepare("SELECT codes FROM amazon_diagnosis WHERE sku = 'WINGS' AND market = 'ES'").get().codes], ["B0HTZW6H1Y", 2, {state: "sent", fixes: "offer_only", detail: null}, "100632"]);
 remembers = ["5665"]; time += 31 * 60_000; run = await go("on");
-equal([run.sent, live, state("WINGS").fixes], [1, [["PATCH", "DE", "WINGS", {gpsr_manufacturer_reference: "https://www.marceloburlon.eu", dsa_responsible_party_address: "https://www.marceloburlon.eu", gpsr_safety_attestation: true}]], "gpsr"], "and half an hour later who makes it, even if Amazon still remembers the old brand name");
+equal([run.sent, live, was("WINGS").fixes], [1, [["PATCH", "ES", "WINGS", {gpsr_manufacturer_reference: "https://www.marceloburlon.eu", dsa_responsible_party_address: "https://www.marceloburlon.eu", gpsr_safety_attestation: true}]], "gpsr"], "and half an hour later who makes it, even if Amazon still remembers the old brand name");
 console.log(`marketplace amazon repair: ${checks} checks passed`);

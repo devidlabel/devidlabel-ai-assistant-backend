@@ -1,5 +1,5 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
-import { brandOf, type AmazonBrand } from "./marketplace-amazon-brands.js";
+import { brandOf, oldNamePutBack, type AmazonBrand } from "./marketplace-amazon-brands.js";
 import { roomFor, stuckBrands } from "./marketplace-amazon-opened.js";
 import { buildPage, type PageItem, type PageVariant } from "./marketplace-amazon-page.js";
 import { amazonSellerSku, wantedOffers, type AmazonMarket, type WantedOffer } from "./marketplace-amazon-rules.js";
@@ -29,8 +29,8 @@ const RUN_MS = 110_000, PRODUCTS_PER_RUN = 120, WORKERS = 4, CALL_EVERY_MS = 250
 /** Answers that concern the brand in that country, not the product: a person has to ask Amazon. */
 const BRAND_CODES = new Set(["5461", "5665", "100550", "18299", "18304", "18570", "18749"]);
 const TRADEMARK = "('18516', '18146')";
-/** Not opened: Sprayground in Italy (Davide's choice); County Of Milan abroad until the current writer, which sends a brand name Amazon refuses, is gone. */
-const NOT_OPENED: Partial<Record<AmazonMarket, RegExp>> = { IT: /^sprayground$/i, DE: /^marcelo burlon/i, FR: /^marcelo burlon/i, ES: /^marcelo burlon/i };
+/** Not opened: Sprayground in Italy (Davide's choice). */
+const NOT_OPENED: Partial<Record<AmazonMarket, RegExp>> = { IT: /^sprayground$/i };
 
 type Json = Record<string, unknown>;
 type Work = { market: AmazonMarket; product_id: string; vendor: string; node: string; /** Some of its sizes were found correct already and only wait to be created. */ ready: number };
@@ -91,7 +91,7 @@ export async function createNewPages(
   ).bind(started - 14 * DAY, mode, started - DAY).all<Work>()).results ?? [];
   let { room } = mode === "on" ? await roomFor(db, "new_page", started) : { room: 0 };
   const stuck = await stuckBrands(db, started);
-  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && !stuck.has(`${w.market}|${w.vendor}`) && brandOf(w.vendor) && (!w.ready || room > 0));
+  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && !oldNamePutBack(w.vendor, w.market) && !stuck.has(`${w.market}|${w.vendor}`) && brandOf(w.vendor) && (!w.ready || room > 0));
   run.waiting = open.length;
   if (open.length === 0) return run;
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";

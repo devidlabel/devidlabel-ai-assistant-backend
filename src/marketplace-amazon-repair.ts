@@ -1,5 +1,5 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
-import { brandOf } from "./marketplace-amazon-brands.js";
+import { brandOf, oldNamePutBack } from "./marketplace-amazon-brands.js";
 import { offerOn } from "./marketplace-amazon-new-offers.js";
 import { colourOf } from "./marketplace-amazon-page.js";
 import { COLOURS, LOCALES, say } from "./marketplace-amazon-page-words.js";
@@ -144,6 +144,7 @@ export async function repairAmazonOffers(
     run.read++;
     const has = (live.body.attributes ?? {}) as Json, vendor = r.vendor ?? "", closed = CLOSED.test(r.codes);
 
+    if (OWN_PAGE.test(r.codes) && oldNamePutBack(r.vendor, r.market)) { run.nothing_to_send++; await save(r, "nothing_to_send", [], "old_name_put_back"); return; }
     if (OWN_PAGE.test(r.codes) && !closed && r.asin && brandOf(r.vendor)) {
       const want = (await (offers ??= loadOfferSources(db).then(all => wantedOffers(all).offers))).get(r.sku);
       if (!want?.price || want.qty <= 0) return; // sold in the meantime
