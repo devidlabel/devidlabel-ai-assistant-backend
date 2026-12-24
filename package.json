@@ -39,7 +39,7 @@
     "test:marketplace-cutover": "node scripts/test-marketplace-cutover.mjs",
     "test:marketplace-spartoo": "node scripts/test-marketplace-spartoo.mjs",
     "test:marketplace-spartoo-feed": "node scripts/test-marketplace-spartoo-feed.mjs",
-    "test:marketplace-engine": "node scripts/test-marketplace-spartoo-rules.mjs && node scripts/test-marketplace-engine.mjs && node scripts/test-marketplace-orders-watch.mjs && node scripts/test-marketplace-amazon-zero-guard.mjs && node scripts/test-marketplace-amazon-repair.mjs && node scripts/test-marketplace-amazon-pages.mjs && node scripts/test-marketplace-writers.mjs",
+    "test:marketplace-engine": "node scripts/test-marketplace-spartoo-rules.mjs && node scripts/test-marketplace-engine.mjs && node scripts/test-marketplace-orders-watch.mjs && node scripts/test-marketplace-amazon-zero-guard.mjs && node scripts/test-marketplace-amazon-repair.mjs && node scripts/test-marketplace-amazon-pages.mjs && node scripts/test-marketplace-amazon-page-check.mjs && node scripts/test-marketplace-writers.mjs",
     "test:marketplace-core-ledger": "node scripts/test-marketplace-core-ledger-runtime.mjs",
     "test:amazon-orders-readonly": "node scripts/test-amazon-orders-readonly.mjs",
     "test:amazon-channable-order-identity-audit": "node scripts/test-amazon-channable-order-identity-audit.mjs",

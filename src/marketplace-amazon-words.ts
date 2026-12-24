@@ -86,8 +86,8 @@ export function takeWords(attributes: Json, vendor: string, market: AmazonMarket
 // ---- is the page about our item? ------------------------------------------------------------------------------------
 /** Colours two people may name differently for the same thing. */
 const NEAR: ReadonlyArray<readonly ColourName[]> = [["white", "beige", "grey", "silver"], ["beige", "brown", "gold", "orange"], ["grey", "black", "blue"], ["red", "burgundy", "pink", "orange"], ["burgundy", "purple", "pink", "brown"], ["blue", "light_blue", "turquoise", "purple"], ["turquoise", "green"], ["green", "beige", "yellow"], ["yellow", "gold", "orange"]];
-const near = (a: ColourName, b: ColourName) => a === b || a === "multi" || b === "multi" || NEAR.some(f => f.includes(a) && f.includes(b));
-const coloursIn = (text: string): ColourName[] => [...new Set(COLOUR_WORDS.filter(([re]) => re.test(text)).map(([, name]) => name))];
+export const near = (a: ColourName, b: ColourName) => a === b || a === "multi" || b === "multi" || NEAR.some(f => f.includes(a) && f.includes(b));
+export const coloursIn = (text: string): ColourName[] => [...new Set(COLOUR_WORDS.filter(([re]) => re.test(text)).map(([, name]) => name))];
 /** "38 EU", "M", "Pantalon W000H.000 24", "Doudoune pour homme, bleu, L": the size at the end, if there is one. */
 export function lastSize(text: string): string | null {
   const m = /(?:^|[\s,(/-])(XXS|XS|S|M|L|XL|XXL|XXXL|[2-4]XL|\d{2}(?:[.,]5)?)\)?(?:\s*(?:EU|IT|FR|DE|ES))?\)?\s*$/.exec(text.trim());
