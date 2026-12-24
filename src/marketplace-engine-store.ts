@@ -48,6 +48,8 @@ export const ENGINE_SCHEMA = [
   // Offers whose page Amazon keeps out of its search: on sale on paper, seen by nobody.
   `CREATE TABLE IF NOT EXISTS amazon_hidden (
      market TEXT NOT NULL, sku TEXT NOT NULL, asin TEXT, reason TEXT, issue TEXT, since INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
+  `CREATE TABLE IF NOT EXISTS amazon_shown (
+     market TEXT NOT NULL, sku TEXT NOT NULL, state TEXT NOT NULL, fixes TEXT, detail TEXT, at INTEGER NOT NULL, PRIMARY KEY (market, sku))`,
   // The picture that shows the whole item on white, where it is not the first one of the shop: `main` is its file name.
   `CREATE TABLE IF NOT EXISTS product_pictures (product_id TEXT PRIMARY KEY, main TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS amazon_contacts (

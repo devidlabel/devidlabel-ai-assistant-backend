@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Only the missing attribute, only once, never on an offer Amazon removed for its trademark. Synthetic data, no network.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-repair.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-words.ts'; export * from './src/marketplace-amazon-contacts.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-repair.ts'; export * from './src/marketplace-amazon-brands.ts'; export * from './src/marketplace-amazon-words.ts'; export * from './src/marketplace-amazon-contacts.ts'; export * from './src/marketplace-amazon-shown.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -185,6 +185,60 @@ equal([run.sent, live, was("WINGS").fixes], [1, [["PATCH", "ES", "WINGS", {gpsr_
   equal([(({read, left, stopped}) => ({read, left, stopped}))(await look()), seen.splice(0).length], [{read: 0, left: 2, stopped: "amazon_http_429"}, 1], "stops at once when Amazon is busy");
   await store.prepare("UPDATE amazon_listings SET problem = 'not_active' WHERE sku = 'DEAR'").run(); answer = 200;
   equal((await look()).so_far, {right: 1}, "off sale: forgotten");
+}
+
+// ---- on sale and hidden from the search ----------------------------------------------------------------------------------
+{
+  equal([m.showMode({}), m.showMode({MARKETPLACE_AMAZON_SHOW: "plan"}), m.showMode({MARKETPLACE_AMAZON_SHOW: "on"}), m.showMode({MARKETPLACE_AMAZON_SHOW: "on", MARKETPLACE_KILL_SWITCH: "true"})], ["off", "plan", "on", "plan"]);
+  const NONE = "The main image is missing or incorrect. Please submit a compliant image to lift the suppression.", WHITE = "Your main product image must have a pure white background.", MODEL = "We believe the main image has a human model for a non-clothing product", PARENT = "This ASIN is suppressed due to problems with its parent ASIN B0PARENT01.";
+  equal([NONE, `${WHITE} | ${PARENT}`, MODEL, "'[color]' is required but missing. | '[footwear_size]' is required but missing.", "'[unit_count]' is required but missing.", "Something new"].map(m.complaintsOf), [["no_picture"], ["wrong_picture", "parent"], ["wrong_picture"], ["color", "footwear_size"], ["unit_count"], ["other"]]);
+  const item = {title: "Felpa Vital Orsetto Nero", descriptionHtml: "<p>Felpa da donna</p>", colour: null, gender: "Donna", images: ["https://c/one.jpg?v=1", "https://c/two.jpg?v=1", "https://c/three.jpg"], main: null}, at = file => ({main_product_image_locator: [{media_location: `https://c/${file}`}]});
+  const fix = (complaints, attributes = {}, over = {}, size = "M", market = "DE") => m.showPatches(market, complaints, size, {productType: "SWEATSHIRT", attributes}, {...item, ...over});
+  let r = fix(["no_picture"]);
+  equal([r.fixes, Object.keys(r.attributes), r.attributes.main_product_image_locator, r.wanting], [["picture"], ["main_product_image_locator", "other_product_image_locator_1", "other_product_image_locator_2"], [{media_location: "https://c/one.jpg?v=1", marketplace_id: "A1PA6795UKMFR9"}], []], "none at all: ours, in the shop's order");
+  equal([fix(["no_picture"], at("one.jpg")).wanting, fix(["wrong_picture"], at("one.jpg")).wanting, fix(["wrong_picture"]).wanting, fix(["no_picture"], {}, {images: []}).wanting], [["needs_another_picture"], ["needs_another_picture"], ["needs_another_picture"], ["no_image"]], "never the one Amazon refused, never a guess");
+  r = fix(["wrong_picture"], at("one.jpg?v=9"), {main: "two.jpg"});
+  equal([r.fixes, r.attributes.main_product_image_locator[0].media_location, r.attributes.other_product_image_locator_1[0].media_location], [["picture"], "https://c/two.jpg?v=1", "https://c/one.jpg?v=1"], "the one a person picked goes first");
+  equal([fix(["wrong_picture"], at("two.jpg"), {main: "two.jpg"}).wanting, fix(["parent"], at("one.jpg")).wanting], [["already_there"], []]);
+  r = fix(["color", "footwear_size", "unit_count"], {}, {title: "Sneaker Yamano Nero", descriptionHtml: "<p>Sneaker da uomo</p>", gender: "Uomo"}, "41.5 EU", "FR");
+  equal([r.fixes, r.attributes.color[0].value, r.attributes.footwear_size[0].size, r.attributes.footwear_size[0].gender, r.attributes.unit_count[0].type.value], [["colour", "size", "pieces"], "Noir", "numeric_41_point_5", "men", "unité"]);
+  equal([fix(["color"], {color: [{value: "Schwarz"}]}).fixes, fix(["color"], {}, {title: "Felpa Vital", colour: null, descriptionHtml: ""}).wanting, fix(["footwear_size"], {}, {}, "Unica").wanting], [[], ["colour_unknown"], ["size_unknown"]], "what is there stays, what the shop does not say is not made up");
+
+  const store = memoryD1();
+  await m.ensureEngineSchema(store);
+  const put = async (n, sku, vendor, issue, {market = "IT", text = "<p>Maglia da uomo</p>", size = "M", problem = null} = {}) => {
+    const id = `gid://shopify/Product/${n}`, node = {title: "Maglia Nera", vendor, descriptionHtml: text, media: {nodes: ["a", "b"].map(x => ({image: {url: `https://c/${n}${x}.jpg?v=1`}}))}};
+    await store.prepare("INSERT OR IGNORE INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, '', 0, ?2)").bind(id, JSON.stringify(node)).run();
+    await store.prepare("INSERT OR IGNORE INTO variants (id, product_id, title, sku, qty, product_updated_at, changed_at) VALUES (?1, ?2, ?3, ?4, 1, '', 0)").bind(`v${sku}`, id, size, sku).run();
+    await store.prepare("INSERT INTO amazon_listings (market, sku, status, qty, want_qty, want_price, vendor, problem, seen_at) VALUES (?1, ?2, 'Active', 1, 1, ?3, ?4, ?5, 0)").bind(market, sku, 200 - n, vendor, problem).run();
+    await store.prepare("INSERT INTO amazon_hidden (market, sku, issue, since) VALUES (?1, ?2, ?3, 0)").bind(market, sku, issue).run();
+  };
+  await put(1, "COL_1", "Colmar Originals", NONE);
+  await put(2, "DL_S", "Devid Label", `${WHITE} | ${PARENT}`, {size: "S"}); await put(2, "DL_M", "Devid Label", PARENT);
+  await put(3, "BAG", "MC2 Saint Barth", MODEL); await put(4, "FUR", "Peuterey", NONE, {text: "<p>Bordo in pelliccia naturale</p>"}); await put(5, "MBU", "Marcelo Burlon - County Of Milan", NONE, {market: "DE"});
+  await put(6, "ODD", "Replay", NONE); await put(7, "OFF", "Replay", NONE, {problem: "not_active"});
+  await store.prepare("INSERT INTO product_pictures (product_id, main, at) VALUES ('gid://shopify/Product/2', '2b.jpg', 1)").run();
+  let clock = NOW, log = [];
+  const held = {DL_S: at("2a.jpg"), DL_M: at("2a.jpg"), "P-2": at("2a.jpg"), BAG: at("3a.jpg")};
+  const round = mode => { log = []; return m.showHiddenOffers(store, {MARKETPLACE_AMAZON_SHOW: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {token: async () => "t", now: () => clock, sleep: async () => {}, deadline: clock + 60_000, workers: 1, fetchImpl: async (input, init = {}) => {
+    const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop());
+    if (init.method === "GET") return Response.json({summaries: [{marketplaceId: url.searchParams.get("marketplaceIds"), productType: "COAT"}], attributes: held[sku] ?? {}, relationships: /^DL_/.test(sku) ? [{relationships: [{parentSkus: ["P-2"]}]}] : []});
+    const body = JSON.parse(init.body), preview = url.searchParams.get("mode") === "VALIDATION_PREVIEW";
+    check(body.patches.every(p => p.op === "replace" && /_image_locator|\/color$|footwear_size|unit_count/.test(p.path)), "only what is missing on the page: never price, quantity, texts or contacts");
+    log.push(`${preview ? "check" : "send"} ${sku} ${body.patches[0].value[0].media_location.split("/").pop().split("?")[0]}`);
+    return Response.json(sku === "ODD" ? {status: "INVALID", issues: [{code: "5461", severity: "ERROR"}]} : {status: preview ? "VALID" : "ACCEPTED", submissionId: "s"});
+  }}); };
+  const asked = ["check COL_1 1a.jpg", "check P-2 2b.jpg", "check DL_M 2b.jpg", "check DL_S 2b.jpg", "check ODD 6a.jpg"];
+  equal([await round("off"), log], [{mode: "off", waiting: 0, read: 0, would_fix: 0, sent: 0, refused: 0, for_a_person: 0, stopped: null}, []]);
+  equal([await round("plan"), log], [{mode: "plan", waiting: 7, read: 5, would_fix: 3, sent: 0, refused: 1, for_a_person: 3, stopped: null}, asked], "plan: Amazon only checks; the parent once for all its sizes; real fur and names put back by others are left alone");
+  equal([(await round("plan")).waiting, log], [0, []], "each answer is kept");
+  equal(store.raw.prepare("SELECT sku, state, detail FROM amazon_shown ORDER BY sku").all().map(x => ({...x})), [{sku: "BAG", state: "for_a_person", detail: "needs_another_picture"}, {sku: "COL_1", state: "planned", detail: null}, {sku: "DL_M", state: "planned", detail: null}, {sku: "DL_S", state: "planned", detail: null}, {sku: "FUR", state: "for_a_person", detail: "animal_fur"}, {sku: "MBU", state: "for_a_person", detail: "old_name_put_back"}, {sku: "ODD", state: "refused", detail: "5461"}]);
+  const run = await round("on");
+  equal([run.waiting, run.sent, log.filter(x => x.startsWith("send"))], [3, 3, ["send COL_1 1a.jpg", "send P-2 2b.jpg", "send DL_M 2b.jpg", "send DL_S 2b.jpg"]], "what was found good is sent");
+  equal(store.raw.prepare("SELECT kind, COUNT(*) AS n FROM amazon_writes GROUP BY kind ORDER BY kind").all().map(x => ({...x})), [{kind: "show_parent", n: 1}, {kind: "show_picture", n: 3}]);
+  clock += 3_600_000;
+  await store.prepare("INSERT INTO product_pictures (product_id, main, at) VALUES ('gid://shopify/Product/3', '3b.jpg', ?1)").bind(clock - 1).run();
+  equal([(await round("on")).sent, log], [1, ["check BAG 3b.jpg", "send BAG 3b.jpg"]], "a picture picked since: tried at once");
 }
 
 console.log(`marketplace amazon repair: ${checks} checks passed`);
