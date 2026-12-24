@@ -18870,6 +18870,52 @@
         "GOB_101-2686-PEN_ONE",
         "MC2_VANI050_00478M"
       ]
+    },
+    {
+      "id": "2026-12-24-de-controllo-terzo-giro",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "D12_F6DPA1747T0607DD00002202",
+        "D12_F6UPA1678T0607DD32002005",
+        "COL_22000020_2YO_636_40",
+        "KWAY_K5122RW_USY_M",
+        "MC2_SEEF005_00372M_XL"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-controllo-terzo-giro",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "D12_F6UPA1678T0607DD32002003",
+        "D12_F6DPA1747T0607DD00002204",
+        "COL_22000020_2YO_636_44"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-controllo-terzo-giro",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "COL_22000020_2YO_636_40",
+        "COL_12000023_3JQ_68_46",
+        "MC2_SLO0009_00097L_XL",
+        "KWAY_K5122RW_USY_M"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-controllo-terzo-giro",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_RAFC001_00421L",
+        "MC2_KYLA005_00251M_M",
+        "MC2_KYLA005_00251M_S",
+        "MC2_KYLA005_00251M_XS",
+        "DL_DL011_22817_GRIGIO_BLU_L",
+        "COL_12000053R_4ZP_68_54"
+      ]
     }
   ]
 }
