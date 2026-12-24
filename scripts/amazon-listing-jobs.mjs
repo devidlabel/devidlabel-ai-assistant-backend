@@ -3,7 +3,7 @@
 // Kinds:
 //   patch   -> /internal/amazon/create-listing, method PATCH (only the attributes in the spec)
 //   put     -> /internal/amazon/create-listing, method PUT (requirements LISTING or LISTING_OFFER_ONLY)
-//   inspect -> /internal/amazon/gpsr-batch mode INSPECT (attributes + all issues)
+//   inspect -> /internal/amazon/gpsr-batch mode INSPECT (attributes + all issues; keys: other attributes to show, by name)
 //   diag    -> /internal/amazon/gpsr-batch mode DIAG (status + error codes)
 // mode PREVIEW validates only; mode LIVE writes (confirm INVIA added here).
 import fs from "node:fs";
@@ -131,7 +131,7 @@ async function runRead(job) {
   const skus = job.skus || loadItems(job).map((x) => x.sku);
   const res = [];
   for (let i = 0; i < skus.length; i += 25) {
-    const j = await post("/internal/amazon/gpsr-batch", { mode: job.kind === "inspect" ? "INSPECT" : "DIAG", marketplace: job.marketplace || "IT", skus: skus.slice(i, i + 25) });
+    const j = await post("/internal/amazon/gpsr-batch", { mode: job.kind === "inspect" ? "INSPECT" : "DIAG", marketplace: job.marketplace || "IT", skus: skus.slice(i, i + 25), ...(job.keys ? { keys: job.keys } : {}) });
     if (j && j.results) res.push(...j.results); else res.push(...skus.slice(i, i + 25).map((sku) => ({ sku, err: "no_response" })));
   }
   const sum = {};

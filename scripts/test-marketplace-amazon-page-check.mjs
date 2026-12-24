@@ -11,13 +11,13 @@ const equal = (actual, expected, message) => {assert.deepEqual(actual, expected,
 const check = (value, message) => {assert(value, message); checks++;};
 
 // ---- sizes --------------------------------------------------------------------------------------------------
-equal(["38 EU", "EU 38", "38.5 EU", "38,5", "46", "0", "XXL", "2XL", "XXS", "3XS", "3X", "M", "m", "S/M", "M - L", "Taglia unica", "Default Title", "Taglia Unica", "One Size", "29W / 32L", "W29/L32", "29W x 32L", "W29", "54 cm x 34 cm x 22 cm", "38 2/3 EU", "Nero", "", null].map(m.readSize), [
+equal(["38 EU", "EU 38", "38.5 EU", "38,5", "46", "0", "XXL", "2XL", "XXS", "3XS", "3X", "M", "m", "S/M", "M - L", "Taglia unica", "Default Title", "Taglia Unica", "One Size", "29W / 32L", "W29/L32", "29W x 32L", "W29", "29/30", "43/44 EU", "54 cm x 34 cm x 22 cm", "38 2/3 EU", "Nero", "", null].map(m.readSize), [
   {number: 38}, {number: 38}, {number: 38.5}, {number: 38.5}, {number: 46}, {number: 0}, {letters: "2XL"}, {letters: "2XL"}, {letters: "2XS"}, {letters: "3XS"}, null, {letters: "M"}, {letters: "M"}, {letters: "S/M"}, {letters: "M/L"},
-  {one: true}, {one: true}, {one: true}, {one: true}, {number: 29}, {number: 29}, {number: 29}, {number: 29}, null, null, null, null, null], "sizes as shops and pages write them");
+  {one: true}, {one: true}, {one: true}, {one: true}, {number: 29}, {number: 29}, {number: 29}, {number: 29}, {number: 29, to: 30}, {number: 43, to: 44}, null, null, null, null, null], "sizes as shops and pages write them");
 const apart = (a, b, shoes = false) => m.sizesApart(m.readSize(a), m.readSize(b), shoes);
-equal([["M", "M"], ["XXL", "2XL"], ["S/M", "M"], ["42", "36"], ["48", "42"], ["42", "38"], ["46", "S"], ["44", "L"], ["1", "M"], ["Taglia unica", "One Size"], ["M", null], ["M", "Nero"]].map(p => apart(...p)), Array(12).fill(false), "the same size, or nothing to say");
-equal([["M", "L"], ["46", "48"], ["0", "3XS"], ["1", "2XS"], ["50", "S"], ["Taglia unica", "L"], ["M", "One Size"], ["S/M", "L/XL"]].map(p => apart(...p)), Array(8).fill(true), "another size");
-equal([apart("38 EU", "38 EU", true), apart("40 EU", "36 EU", true), apart("38 EU", "38.5 EU", true)], [false, true, true], "shoes carry the same number everywhere");
+equal([["M", "M"], ["XXL", "2XL"], ["S/M", "M"], ["42", "36"], ["48", "42"], ["42", "38"], ["46", "S"], ["44", "L"], ["1", "M"], ["Taglia unica", "One Size"], ["Taglia unica", "L"], ["Taglia Unica", "30-31"], ["29", "29/30"], ["M", null], ["M", "Nero"]].map(p => apart(...p)), Array(15).fill(false), "the same size, or nothing to say");
+equal([["M", "L"], ["46", "48"], ["0", "3XS"], ["1", "2XS"], ["50", "S"], ["M", "One Size"], ["S/M", "L/XL"], ["XL", "M-L"]].map(p => apart(...p)), Array(8).fill(true), "another size");
+equal([apart("38 EU", "38 EU", true), apart("40 EU", "36 EU", true), apart("38 EU", "38.5 EU", true), apart("44", "43/44 EU", true), apart("43 EU", "43/44", true), apart("42 EU", "43/44", true)], [false, true, true, false, false, true], "shoes carry the same number everywhere");
 
 // ---- one page against one article ----------------------------------------------------------------------------
 const ours = {vendor: "MC2 Saint Barth", title: "Maglione Blu Elder", size: "M", category: "Maglieria", colour: "Blu"};
@@ -29,8 +29,11 @@ equal(verdict({}, {brand: "Casio"}), {verdict: "other_brand", detail: "MC2 Saint
 equal(verdict({}, {brand: null}).verdict, "ok", "a page without a brand says nothing");
 equal(verdict({}, {size: "L"}), {verdict: "other_size", detail: "M | L"});
 equal(verdict({vendor: "Sprayground", title: "Jetstream Brown Carry-on Luggage", size: "Default Title", category: "Borsoni e Valigie"}, {brand: "SPRAYGROUND", title: "SHABBAT", size: null, colour: "Bianco"}), {verdict: "other_title", detail: "SHABBAT"}, "a page about something else, with our barcode on it");
+equal(m.judge({...ours, vendor: "Sprayground", title: "Marsupio Boujee Strap", category: "Pochette e Borselli", size: null, colour: null, asin: "B0F228J5XF"}, {brand: "SPRAYGROUND", title: "Savvy Nouveau Bandolero Crossbody", size: null, colour: null}).verdict, "ok", "the maker has another name for it, and a person has compared the two");
 equal(verdict({title: "Elder"}, {title: "Maglia girocollo"}).verdict, "ok", "one word of the category is enough");
 equal(verdict({}, {colour: "Rosso"}), {verdict: "other_colour", detail: "blue | Rosso"});
+equal(verdict({title: "Maglione Elder", colour: "Bianco", text: "<p>Maglione da uomo blu navy, da indossare con jeans.</p>"}, {colour: "Blu Navy"}).verdict, "ok", "what the description says of the colour comes before the shop's filter");
+equal(verdict({title: "Stockholm - Maglia", colour: "Marrone", text: "<p>Proposta nella variante Nocciola, da portare con il denim.</p>"}, {colour: "Blu denim"}), {verdict: "other_colour", detail: "brown | Blu denim"}, "jeans worn with it are not its colour");
 equal([verdict({}, {colour: "Turchese"}).verdict, verdict({}, {colour: "Multicolore"}).verdict, verdict({title: "Maglione Elder", colour: null}, {colour: "Rosso"}).verdict], ["ok", "ok", "ok"], "colours two people name differently, or one we do not know");
 
 // ---- the round -----------------------------------------------------------------------------------------------
@@ -78,7 +81,7 @@ status = 200; now += 600_000; db.raw.prepare("UPDATE amazon_listings SET want_qt
 equal([asked, db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_page_check").get().n, alert().resolved], [[], 0, true], "what is no longer offered is forgotten");
 busy = 1; for (let i = 0; i < 260; i++) await add(`MANY-${i}`, `B1${String(i).padStart(8, "0")}`);
 run = await round();
-equal([asked.length, run.read, run.waiting, run.stopped], [13, 240, 20, "time_over"], "a dozen searches a round, one of them asked twice");
+equal([asked.length, run.read, run.waiting, run.stopped], [13, 240, 20, "next_round"], "a dozen searches a round, one of them asked twice");
 run = await round();
 equal([asked.length, run.waiting, run.stopped], [1, 0, null]);
 
