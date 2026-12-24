@@ -873,6 +873,12 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Superga: contatto europeo ufficiale trovato e registrato (vedi `gpsr-fix/contacts.json`).
   - Per ChatGPT/Codex: prima di preparare schede o correzioni a mano guardare `amazon_pages` e `amazon_repairs`; quello che c'e' gia' lo fa il motore. Niente lotti LIVE su questi SKU senza scriverlo qui.
   - Prossimi passi: (1) si' di Davide alla PR #496; (2) passaggio del feed Spartoo; (3) permesso in piu' dell'app Shopify per i link BRT; (4) approvazioni marca in Seller Central; (5) passaggio di Amazon.
+- 2026-12-24 14:20 CET, Claude, Spartoo e Amazon: stato del passaggio.
+  - Spartoo: dal 24 dicembre prova il nostro feed su un suo account di test. L'account vero legge ancora il feed di Channable. Riscontro lunedi' 28, cambio di link nella stessa settimana. Fino ad allora ordini, tracking e stock Spartoo restano su Channable (`MARKETPLACE_CUTOVER_MODES` vuoto).
+  - Come riconoscere il cambio nella cronologia integrazioni di Spartoo: con Channable circa 68 prodotti risultano non validi (genere e categoria), con il nostro feed zero.
+  - Dopo il cambio: 48 ore di sola osservazione, poi il si' di Davide per ordini, tracking e stock. I saldi francesi (`<sales>`) partono da soli il 6 gennaio alle 05:00.
+  - Spartoo conferma che testi e dati cambiati nel feed aggiornano da soli le schede gia' online, tranne le foto.
+  - Amazon, PR #512: le offerte che il rapporto dava per nascoste ma che nel frattempo sono tornate in ricerca vengono chiuse come `sent_before`, senza un altro invio.
 - 2026-12-24 13:25 CET, Claude, IT/DE/FR/ES, motore marketplace: foto e contatti sulle offerte in vendita ACCESI (via libera di Davide in chat alle 12:54, in produzione dalle 13:02, PR #509).
   - `MARKETPLACE_AMAZON_SHOW = "on"`: le 205 correzioni di foto, colore o misura sono partite tutte entro le 13:18, nessuna rifiutata. Dalla PR #510, se mancano foto e colore partono insieme; se Amazon cambia motivo l'offerta viene ripresa subito.
   - `MARKETPLACE_AMAZON_CONTACTS = "on"`: circa 100 offerte ogni cinque minuti, prima quelle con la nostra email, poi per valore. Controllate 31 offerte dopo il primo giro: tutte ancora in vendita. Finisce nel pomeriggio.
