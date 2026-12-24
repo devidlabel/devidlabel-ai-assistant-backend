@@ -25686,6 +25686,46 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/colore-giusto-ES.json",
       "err_len": 400
+    },
+    {
+      "id": "2026-12-24-it-colore-giusto-vero",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-IT.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-de-colore-giusto-vero",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-DE.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-fr-colore-giusto-vero",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-FR.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-es-colore-giusto-vero",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/colore-giusto-ES.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-it-titolo-giusto-prova",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/titolo-giusto-IT.json",
+      "err_len": 1500
     }
   ]
 }

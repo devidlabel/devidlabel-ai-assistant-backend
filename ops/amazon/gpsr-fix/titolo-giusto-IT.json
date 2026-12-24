@@ -1,0 +1,122 @@
+{
+ "nota": "Per questi nove Amazon non lascia cambiare il colore della pagina: almeno il titolo dice quello giusto.",
+ "items": [
+  {
+   "sku": "GML_FW2617056_IVOIRE_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Grace & Mila T-Shirt Girocollo Amoris Ivoire - Avorio - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_S6CMMABE005_110_S",
+   "productType": "SHORTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "County Of Milan Bermuda In Felpa Outline Wings - Nero - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_S6CMMABE005_110_M",
+   "productType": "SHORTS",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "County Of Milan Bermuda In Felpa Outline Wings - Nero - M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Verde British - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Verde British - L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00055M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Verde British - XL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_S",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Rosso Syrah - S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Rosso Syrah - L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_BLUN001_00058M_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Maglia Girocollo Blunt Mouline Rosso Syrah - XL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
