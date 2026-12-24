@@ -26604,6 +26604,40 @@
         "parentage_level",
         "pattern"
       ]
+    },
+    {
+      "id": "2026-12-25-it-multi-altri-paesi",
+      "kind": "catalog_brand",
+      "marketplace": "IT",
+      "markets": [
+        "IT",
+        "DE",
+        "FR",
+        "ES"
+      ],
+      "pages": 1,
+      "searches": [
+        {
+          "ref": "stanford",
+          "kw": "Devid Label Stanford",
+          "brands": "Devid Label"
+        },
+        {
+          "ref": "reykjavik",
+          "kw": "Devid Label Reykjavik",
+          "brands": "Devid Label"
+        },
+        {
+          "ref": "courmayeur",
+          "kw": "Devid Label Courmayeur",
+          "brands": "Devid Label"
+        },
+        {
+          "ref": "mosca",
+          "kw": "Devid Label Mosca",
+          "brands": "Devid Label"
+        }
+      ]
     }
   ]
 }
