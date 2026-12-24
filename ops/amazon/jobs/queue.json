@@ -18521,6 +18521,30 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-IT-3.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-fr-prova-taglia-women",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/prova-taglia-FR-women.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-fr-prova-taglia-unisex",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/prova-taglia-FR-unisex.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-de-prova-valigia",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/prova-valigia-DE.json",
+      "err_len": 1200
     }
   ]
 }
