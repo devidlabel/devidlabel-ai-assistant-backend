@@ -102,15 +102,16 @@ export async function repairAmazonOffers(
   const run: RepairRun = { mode, ...none, contacts: { mode: mode === "off" ? "off" : contactsMode(env), ...none }, stopped: null };
   if (mode === "off") return run;
   // Each offer is looked at again a week after the last attempt: Amazon takes hours, sometimes days, to put it back on sale.
-  // A correction found good while only checking is due as soon as the step may send it.
+  // A correction found good while only checking is due as soon as the step may send it. Contacts are said again every day
+  // while the offer stands still: they count only once the maker's record is valid, and nobody tells us when that is.
   const stopped = ((await db.prepare(
     `SELECT 0 AS on_sale, d.market, d.sku, l.vendor, COALESCE(l.asin, (SELECT o.asin FROM amazon_listings o WHERE o.market IN ('IT', 'DE', 'FR', 'ES') AND o.sku = l.sku AND o.asin IS NOT NULL LIMIT 1)) AS asin, d.codes, d.issues,
             (SELECT p.node FROM variants v JOIN products p ON p.id = v.product_id WHERE v.sku = d.sku LIMIT 1) AS node
      FROM amazon_diagnosis d JOIN amazon_listings l ON l.market = d.market AND l.sku = d.sku LEFT JOIN amazon_repairs r ON r.market = d.market AND r.sku = d.sku
-     WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1 OR (r.state = 'planned' AND ?2 = 'on'))
+     WHERE l.problem = 'not_active' AND l.want_qty > 0 AND (r.at IS NULL OR r.at < ?1 OR (r.state = 'planned' AND ?2 = 'on') OR (r.state = 'sent' AND r.fixes LIKE 'gpsr%' AND r.at < ?3))
        AND (d.codes LIKE '%100632%' OR d.codes LIKE '%8115%' OR d.codes LIKE '%90248%' OR d.codes LIKE '%8541%' OR d.codes LIKE '%5665%' OR d.codes LIKE '%8566%' OR d.codes LIKE '%8572%' OR (d.codes LIKE '%90220%' AND d.issues LIKE '%"color"%'))
      ORDER BY l.want_qty * l.want_price DESC, d.market, d.sku`,
-  ).bind(started - WEEK, mode).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
+  ).bind(started - WEEK, mode, started - DAY).all<Row>()).results ?? []).filter(r => !TRADEMARK.test(r.codes));
   const onSale = run.contacts.mode === "off" ? [] : (await db.prepare(
     `SELECT 1 AS on_sale, c.market, c.sku, l.vendor, l.asin, '${FIXABLE.gpsr}' AS codes, NULL AS issues, NULL AS node
      FROM amazon_contacts c JOIN amazon_listings l ON l.market = c.market AND l.sku = c.sku LEFT JOIN amazon_repairs r ON r.market = c.market AND r.sku = c.sku
