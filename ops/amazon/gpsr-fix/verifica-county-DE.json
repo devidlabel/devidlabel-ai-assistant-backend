@@ -1,0 +1,191 @@
+{
+ "nota": "Verifica senza scrittura: con il nome della marca che Amazon conosce.",
+ "items": [
+  {
+   "sku": "MBU_26ICM30214_NERO_L",
+   "productType": "SWEATSHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_26ECM30167_BEIGE_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F5CAMASI032_040_XL",
+   "productType": "SHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_COMAF261022UNICA0964",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F6CMMAHS037_412_M",
+   "productType": "SWEATSHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_26ICM30221_NERO_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "County Of Milan",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

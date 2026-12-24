@@ -18022,6 +18022,14 @@
         "MBU_F6CMMAHS037_412_M",
         "MBU_26ICM30221_NERO_L"
       ]
+    },
+    {
+      "id": "2026-12-24-de-county-verifica",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-county-DE.json",
+      "err_len": 700
     }
   ]
 }
