@@ -18681,6 +18681,65 @@
       "marketplace": "FR",
       "spec": "ops/amazon/gpsr-fix/prova-parole-FR.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-de-controllo-dopo-accensione",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "PEU_PEU598101182061NER_NER_L",
+        "MC2_COL0051_04508M",
+        "SPR_910B9920NSZ",
+        "MC2_SHBM0001_00505I",
+        "COL_12000053R_4ZP_99_48",
+        "DL_DL011_22817_GRIGIO_BLU_M",
+        "COL_22000020_2YO_636_40",
+        "COL_12000053R_4ZP_68_48",
+        "COL_11000050_8ZR_378_52"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-controllo-dopo-accensione",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "PEU_PEU598101182061NER_NER_L",
+        "MC2_COL0051_04508M",
+        "KWAY_K21516W_USY_XXL",
+        "COL_12000071_2ZO_378_50",
+        "COL_12000053R_4ZP_99_48",
+        "COL_22000020_2YO_636_40",
+        "COL_12000023_3JQ_68_46",
+        "FWM_2017818-56-3D21_38_EU"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-controllo-dopo-accensione",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "PEU_PEU598101182061NER_NER_L",
+        "SPR_910W9939NSZ",
+        "COL_12000071_2ZO_378_50",
+        "KWAY_K5122RW_USY_M",
+        "COL_22000020_2YO_636_44",
+        "COL_20000014_1JX_624_44"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-controllo-dopo-accensione",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_VANI050_00478M",
+        "MC2_HER0024_02930M_L",
+        "MC2_SIK0001 00245H_M",
+        "KWAY_K8161DW_USY_L",
+        "MC2_HER0024_03342M_L",
+        "COL_22000020_2YO_636_40",
+        "COL_20000011_2JY_624_42",
+        "COL_12000053R_4ZP_68_50"
+      ]
     }
   ]
 }
