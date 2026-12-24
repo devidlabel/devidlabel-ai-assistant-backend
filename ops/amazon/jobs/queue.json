@@ -18570,6 +18570,25 @@
       "kind": "schema",
       "product_type": "PANTS",
       "filter": "unit_count"
+    },
+    {
+      "id": "2026-12-24-it-contatti-nostri-lettura-4",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_GMY0001_00098M_M",
+        "MC2_GMY0001_00098M_S",
+        "MC2_GMY0001_00098M_XS",
+        "MC2_LEZ0001_01205L_L",
+        "MC2_RAFC001_00421L",
+        "MC2_KYLA005_00251M_M",
+        "MC2_KYLA005_00251M_S",
+        "MC2_KYLA005_00251M_XS",
+        "MC2_ALI0034_00499I",
+        "MC2_HER0001_00626M_M",
+        "MC2_MDH001_01086L_S",
+        "MC2_MDH001_01086L_XS"
+      ]
     }
   ]
 }
