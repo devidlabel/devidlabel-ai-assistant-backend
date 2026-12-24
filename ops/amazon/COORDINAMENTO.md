@@ -873,7 +873,7 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Superga: contatto europeo ufficiale trovato e registrato (vedi `gpsr-fix/contacts.json`).
   - Per ChatGPT/Codex: prima di preparare schede o correzioni a mano guardare `amazon_pages` e `amazon_repairs`; quello che c'e' gia' lo fa il motore. Niente lotti LIVE su questi SKU senza scriverlo qui.
   - Prossimi passi: (1) si' di Davide alla PR #496; (2) passaggio del feed Spartoo; (3) permesso in piu' dell'app Shopify per i link BRT; (4) approvazioni marca in Seller Central; (5) passaggio di Amazon.
-- 2026-12-24 16:50 CET, Claude, IT/DE/FR/ES, motore marketplace: controllo del pomeriggio.
+- 2026-12-24 16:30 CET, Claude, IT/DE/FR/ES, motore marketplace: controllo del pomeriggio.
   - In vendita alle 16:20: IT 2.750, DE 2.663, FR 2.578, ES 2.697 su 3.868 articoli con stock. Ferme 102/208/282/128.
   - Contatti del marchio: mandati a 2.912 offerte in vendita, 8 trattenute dal controllo. Nessuna offerta toccata risulta ferma; rilette dal vivo 63 offerte, una per marca e paese: tutte BUYABLE.
   - Nascoste: da 347 a 172. 127 aspettano una foto nuova (24 articoli, foglio di Davide), 31 sono corrette e attendono il prossimo rapporto, 10 vanno all'assistenza Amazon, 4 hanno pelliccia vera e non si toccano.
