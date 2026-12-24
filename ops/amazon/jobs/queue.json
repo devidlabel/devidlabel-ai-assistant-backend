@@ -26065,6 +26065,25 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/verifica-misura-como-IT.json",
       "err_len": 3000
+    },
+    {
+      "id": "2026-12-24-pagine-como-paesi",
+      "kind": "catalog_brand",
+      "markets": [
+        "IT",
+        "DE",
+        "FR",
+        "ES"
+      ],
+      "eans": [
+        "7427277378008",
+        "7427277378039",
+        "8054043585040",
+        "8057338827382",
+        "8051689706709",
+        "3701147455544",
+        "0195029063836"
+      ]
     }
   ]
 }
