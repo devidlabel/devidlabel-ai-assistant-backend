@@ -286,6 +286,13 @@ async function runCatalogBrand(job) {
       for (const it of r.items || []) { const k = mk + ":" + (it.brand || "(vuoto)"); sum[k] = (sum[k] || 0) + 1; }
       await sleep(700);
     }
+    // By style code, one page of results each: { ref, kw, brands? }.
+    for (const s of job.searches || []) {
+      const r = await getJson("/internal/amazon/catalog-brand", { marketplace: mk, keywords: s.kw, ...(s.brands ? { brands: s.brands } : {}), pages: String(job.pages || 1) });
+      res.push({ mk, ref: s.ref, q: "kw:" + s.kw, ...r });
+      const k = mk + ":" + (r.error ? "errore" : (r.items || []).length ? "trovato" : "niente"); sum[k] = (sum[k] || 0) + 1;
+      await sleep(600);
+    }
     for (const kw of job.keywords || []) {
       const r = await getJson("/internal/amazon/catalog-brand", { marketplace: mk, keywords: kw });
       res.push({ mk, q: "kw:" + kw, ...r });
