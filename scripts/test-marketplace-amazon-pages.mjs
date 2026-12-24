@@ -261,14 +261,20 @@ const amazon = async (input, init) => {
 };
 const deps = {token: async () => "t", seller: "A1SELLERFIXTURE", fetchImpl: amazon, now: () => 5, sleep: async ms => { waits.push(ms); }};
 let done = await m.writeOwnPages(db, {market: "DE", skus: ALL, live: false}, deps);
-equal([done.sum, sentOwn.map(x => x.slice(0, 2)), waits.slice(0, 2)], [{skipped: 2, invalid: 1, valid: 1}, [["check", "DL_CH-COL108_46"], ["check", "DL_CH-COL108_48"]], [260, 1500]], "a check writes nothing");
-equal(Object.fromEntries(done.res.filter(r => r.st === "skipped").map(r => [r.sku, r.detail])), {"DL_NOT_OURS_M": "not_ours_or_sold_out", "DL_LLORENTE CORDA_M": "page_is_BLAZER"}, "only our brand, and only pages of the kind we would write");
+equal([done.sum, sentOwn.map(x => x.slice(0, 2)), waits.slice(0, 2)], [{skipped: 1, invalid: 1, valid: 2}, [["check", "DL_CH-COL108_46"], ["check", "DL_CH-COL108_48"], ["check", "DL_LLORENTE CORDA_M"]], [260, 1500]], "a check writes nothing");
+equal(Object.fromEntries(done.res.filter(r => r.st === "skipped").map(r => [r.sku, r.detail])), {"DL_NOT_OURS_M": "not_ours_or_sold_out"}, "only our brand");
+await db.prepare("UPDATE amazon_page_check SET kind = 'NECKTIE' WHERE asin = 'B0BLAZER01'").run();
 sentOwn.length = 0;
 done = await m.writeOwnPages(db, {market: "DE", skus: ALL, live: true}, deps);
 equal([done.sum, sentOwn.map(x => x.slice(0, 2))], [{skipped: 2, invalid: 1, accepted: 1}, [["check", "DL_CH-COL108_46"], ["check", "DL_CH-COL108_48"], ["write", "DL_CH-COL108_48"]]], "what Amazon finds wrong is not written");
+equal(done.res.find(r => r.sku === "DL_LLORENTE CORDA_M").detail, "page_is_NECKTIE", "only pages of the kind we would write");
+await db.prepare("UPDATE amazon_page_check SET kind = 'BLAZER' WHERE asin = 'B0BLAZER01'").run();
 equal(db.raw.prepare("SELECT at, market, sku, kind, to_qty, to_price, status, submission_id FROM amazon_writes").all().map(x => ({...x})), [{at: 5, market: "DE", sku: "DL_CH-COL108_48", kind: "own_page", to_qty: null, to_price: null, status: "accepted", submission_id: "s1"}]);
 const paths = sentOwn.at(-1)[2].patches.map(x => x.path.split("/").pop());
 equal([["item_name", "bullet_point", "product_description", "color", "bottoms_size", "target_gender", "department"].filter(k => !paths.includes(k)), paths.filter(k => /price|offer|fulfil|availability|image|gpsr|dsa|parent|variation|identifier|asin|origin|^brand$|^manufacturer$/.test(k))], [[], []], "the words of the page and its size, never price, quantity, codes, family, pictures or contacts");
+equal((await m.ownPageWords(db, "DE", ["DL_LLORENTE CORDA_M"])).items.map(i => i.productType), ["BLAZER"], "a jersey jacket may stand on the blazers' shelf");
+await db.prepare("UPDATE products SET node = json_set(node, '$.descriptionHtml', '<p>In cotone</p>') WHERE id = 'gid://shopify/Product/1'").run();
+equal(await Promise.all(["ES", "FR"].map(async k => (await m.ownPageWords(db, k, ["DL_CH-COL108_48"])).items.map(i => i.attributes.fabric_type?.[0].value ?? null))), [[null], ["Coton"]], "Spain takes a fabric only with its percentages: otherwise what is there stays");
 const ask = (body, headers = {Authorization: "Bearer k"}, method = "POST") => m.handleAmazonOwnPagesRequest(new Request("https://x.test/internal/amazon/own-pages", {method, headers, ...(method === "POST" ? {body: JSON.stringify(body)} : {})}), {DAILY_PULSE_ACCESS_TOKEN: "k", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", MARE_MARKETPLACE_DB: db});
 equal(await Promise.all([ask({}, {}), ask({}, {Authorization: "Bearer k"}, "GET"), ask({marketplace: "UK", skus: ["DL_A"], mode: "PREVIEW"}), ask({marketplace: "DE", skus: ["KWAY_A"], mode: "PREVIEW"}), ask({marketplace: "DE", skus: Array.from({length: 11}, (_, i) => `DL_${i}`), mode: "PREVIEW"}), ask({marketplace: "DE", skus: ["DL_A"], mode: "LIVE"}), ask({marketplace: "DE", skus: ["DL_A"]})].map(async r => (await r).status)), [401, 405, 400, 400, 400, 400, 400], "only with the key, for our own articles, ten at a time, and writing has to be confirmed");
 
