@@ -6,6 +6,7 @@ import { repairAmazonOffers, repairMode } from "./marketplace-amazon-repair.js";
 import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
 import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
+import { readContacts } from "./marketplace-amazon-contacts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
 import { openNewOffers } from "./marketplace-amazon-new-offers.js";
 import { followOpened } from "./marketplace-amazon-opened.js";
@@ -260,6 +261,10 @@ export const ENGINE_STEPS: readonly Step[] = [
     // Pages for the products Amazon does not have: built from the shop's data and checked by Amazon before anything is created.
     name: "amazon_new_pages", everyMs: 5 * MINUTE, heavy: false, ready: async c => pagesMode(c.env) !== "off" && catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID && await freshStep(c, "amazon_new_offers", HOUR),
     run: c => createNewPages(c.db, c.env, { query: createEngineShopify(c.env, c.deps).query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },  {
+    // Only reads: who the offers on sale of other brands say makes the goods.
+    name: "amazon_contacts", everyMs: 5 * MINUTE, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
+    run: c => readContacts(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
 ];
 
