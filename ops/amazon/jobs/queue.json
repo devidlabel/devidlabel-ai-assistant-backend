@@ -18124,6 +18124,23 @@
         "GST_D26999-D776_H465_34",
         "RSX_67167G2_903B4_-_ASSNERO"
       ]
+    },
+    {
+      "id": "2026-12-24-de-county-verifica-3",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/county-prova-contatti-DE.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-24-de-county-ispeziona-3",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MBU_26ICM30214_NERO_L",
+        "MBU_F5CAMASI032_040_XL"
+      ]
     }
   ]
 }
