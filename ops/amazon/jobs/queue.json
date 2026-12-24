@@ -18141,6 +18141,30 @@
         "MBU_26ICM30214_NERO_L",
         "MBU_F5CAMASI032_040_XL"
       ]
+    },
+    {
+      "id": "2026-12-24-it-restano",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "MC2_ALI0002_02842I",
+        "MC2_BLUN001_00027M_L",
+        "MC2_CBMID003_00405M",
+        "MC2_HER0001_00626M_M",
+        "D12_F6DPA1747T0607DD00002204"
+      ]
+    },
+    {
+      "id": "2026-12-24-de-restano",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MC2_VANMI001_00761I",
+        "MC2_SHBM0002_00509I",
+        "MC2_VANMD001_00777I",
+        "MC2_MRL0013_08627L_L"
+      ]
     }
   ]
 }
