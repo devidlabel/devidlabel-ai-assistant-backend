@@ -1,0 +1,101 @@
+{
+ "nota": "Verifica senza scrittura: serve a leggere per intero che cosa contraddice la pagina.",
+ "items": [
+  {
+   "sku": "MC2_BLUN001_00027M_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617049_ECRU_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SLO0010_00109L_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_EMI0001_09069L_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_WENG027_00039I",
+   "productType": "HAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_CYS0001_07842L_XS",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_HER0001_00626M_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

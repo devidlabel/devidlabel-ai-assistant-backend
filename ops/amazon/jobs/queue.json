@@ -17755,6 +17755,14 @@
       "requirements": "LISTING_OFFER_ONLY",
       "spec": "ops/amazon/gpsr-fix/prova-solo-offerta-IT.json",
       "err_len": 400
+    },
+    {
+      "id": "2026-12-24-de-verifica-conflitti",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-DE.json",
+      "err_len": 1200
     }
   ]
 }
