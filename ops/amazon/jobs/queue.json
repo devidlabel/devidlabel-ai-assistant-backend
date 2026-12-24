@@ -26236,6 +26236,41 @@
         "item_name",
         "brand"
       ]
+    },
+    {
+      "id": "2026-12-24-it-taglie-simili",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "KWAY_K8133DW_AL7_M",
+        "KWAY_K8133DW_AL7_S",
+        "KWAY_K8133DW_AL8_L",
+        "RLU_714844759001_BLACK_M",
+        "RLU_714844759001_BLACK_XXL",
+        "RLU_714844759002_NAVY_L",
+        "RLU_714844759003_GREY_M",
+        "RLU_714844759004_WHITE_XXL"
+      ],
+      "keys": [
+        "apparel_size",
+        "shirt_size",
+        "size",
+        "item_name"
+      ]
+    },
+    {
+      "id": "2026-12-24-de-taglie-simili",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "KWAY_K8133DW_AL7_XL"
+      ],
+      "keys": [
+        "apparel_size",
+        "shirt_size",
+        "size",
+        "item_name"
+      ]
     }
   ]
 }
