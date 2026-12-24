@@ -26295,6 +26295,30 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/misura-gml-IT.json",
       "err_len": 2500
+    },
+    {
+      "id": "2026-12-24-it-misura-kway2",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-kway-IT.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-it-misura-ralph2",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-ralph-IT.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-it-misura-gml2",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-gml-IT.json",
+      "err_len": 2500
     }
   ]
 }
