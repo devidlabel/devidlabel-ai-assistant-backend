@@ -63,7 +63,7 @@ equal([g(abroad("DE"), "merchant_suggested_asin"), abroad("DE").attributes.appar
 check(abroad("FR").attributes.bullet_point.some(b => /taille italienne 42, soit environ une taille française 38/.test(b.value)) && /taille italienne 42/.test(g(abroad("FR"), "product_description")), "the text says both numbers");
 equal(abroad("FR", {sizeShift: 0}).attributes.apparel_size[0].size, "numeric_42", "a family that shows Italian numbers goes on showing them");
 const jeans = p("Jeans Grover Blu", "Jeans", "Jeans dritti in denim", {vendor: "K-Way", gender: "Uomo"}), w32 = m.buildPage(jeans, [v("32", {origin: "TN"})], kway, "ES").items[0];
-equal([w32.attributes.bottoms_size[0], g(w32, "item_name").split(", ").pop(), w32.attributes.leg[0].style[0].value, g(w32, "fabric_wash")], [{size_system: "as4", size_class: "waist", waist_size: "numeric_32", marketplace_id: "A1RKKUPIHCS9HS"}, "W32", "Pierna recta", "Ver las fotos"], "inches are the same everywhere");
+equal([w32.attributes.bottoms_size[0], g(w32, "item_name").split(", ").pop(), w32.attributes.leg[0].style[0].value, g(w32, "fabric_wash")], [{size_system: "as4", size_class: "waist", waist_size: "numeric_32", body_type: "regular", height_type: "regular", marketplace_id: "A1RKKUPIHCS9HS"}, "W32", "Pierna recta", "Ver las fotos"], "inches are the same everywhere");
 const w32l34 = m.buildPage(jeans, [v("32", {origin: "TN", sku: "KWAY_X_32_L34"})], kway, "FR").items[0];
 equal([w32l34.attributes.bottoms_size[0].waist_size, w32l34.attributes.bottoms_size[0].inseam_size, g(w32l34, "item_name").split(", ").pop()], ["numeric_32", "numeric_34", "W32 L34"]);
 const trousers = m.buildPage(p("Pantalone Mirtos Beige", "Pantaloni", "Pantalone in cotone", {vendor: "K-Way", gender: "Uomo"}), [v("50", {origin: "TN"})], kway, "IT").items[0];
@@ -97,12 +97,13 @@ equal(m.readAnswer(200, {status: "INVALID", issues: [{severity: "ERROR", code: "
 // the message as Amazon writes it, in the four languages
 const inGerman = "Die angegebene item_id entspricht der ASIN B0FX36QTFG, aber einige Daten widersprechen: „{color.standardized_values,color.value}“ steht im Konflikt mit den Werten „{color.value,color.standardized_values}“ im Amazon-Katalog (Händler [it_IT: standardized_values \"Bianco\", value \"Bianco\", de_DE: standardized_values \"Weiß\", value \"Weiß\"] / Amazon [it_IT: value \"Grigio Chiaro\", standardized_values \"undefined\", en_GB: value \"Bright Grey (Ral 7035)\", standardized_values \"Grey\"]). Geh bitte wie folgt vor";
 const inFrench = "correspond à l'ASIN B0G2CWW45Z : « item_name » (Marchand : [it_IT: \"Hunter Jacket Sea Turtle\", fr_FR: \"RefrigiWear Doudoune, Bleu, XXL\" et 1 autre(s)]/Amazon : [it_IT: \"RefrigiWear Giubbotti Uomo\", en_GB: \"RefrigiWear Men's Jackets\"]), « customer_id » (Marchand : [\"263\"]/Amazon : [\"263\"]). Pour résoudre";
-equal([m.pageSays(inGerman, "de_DE"), m.pageSays(inGerman, "it_IT"), m.pageSays(inFrench, "fr_FR"), m.pageSays("nothing here", "it_IT")], [{color: "Bright Grey (Ral 7035)"}, {color: "Grigio Chiaro"}, {item_name: "RefrigiWear Men's Jackets", customer_id: "263"}, {}]);
-const twin = m.readAnswer(200, {status: "INVALID", issues: [{severity: "ERROR", code: "8541", attributeNames: ["color"], message: inGerman}]}, "de_DE");
-equal([twin.page, twin.ok], [{asin: "B0FX36QTFG", says: {color: "Bright Grey (Ral 7035)"}}, false]);
-const theirs = m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "DE", {color: "Bright Grey (Ral 7035)", customer_id: "263"});
+const answerTo = (message, market) => m.readAnswer(200, {status: "INVALID", issues: [{severity: "ERROR", code: "8541", attributeNames: ["color"], message}]}, market);
+equal([answerTo(inGerman, "DE").detail, answerTo(inGerman, "IT").detail, answerTo(inFrench, "FR").detail, answerTo("nothing here", "IT").page], ["8541:color {\"color\":\"Grau\"}", "8541:color {\"color\":\"Grigio Chiaro\"}", "8541:color {\"item_name\":\"RefrigiWear Men's Jackets\",\"customer_id\":\"263\"}", null]);
+const twin = answerTo(inGerman, "DE"), says = (key, value, language = "en_GB") => ({[key]: {ours: {}, theirs: {[language]: {value, standard: null}}}});
+equal([twin.page.asin, twin.page.clashes.color.ours, twin.ok], ["B0FX36QTFG", {it_IT: ["Bianco"], de_DE: ["Weiß"]}, false]);
+const theirs = m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "DE", {...says("color", "Bright Grey (Ral 7035)"), ...says("customer_id", "263")});
 equal([theirs.attributes.color[0].value, theirs.attributes.color[0].standardized_values, g(page.items[1], "color")], ["Grau", ["Grau"], "Marrone"], "its colour in our words for the country, on a copy");
-equal([m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", {brand: "Somebody Else"}), m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", {}), m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", {color: "Marrone"}), g(m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", {brand: "Mc2 Saint Barth"}), "brand")], [null, null, null, "Mc2 Saint Barth"], "another brand is another product; what we say already is not said again");
+equal([m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", says("brand", "Somebody Else")), m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", {}), m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", says("color", "Marrone")), g(m.inAmazonsWords(page.items[1], "MC2 Saint Barth", "IT", says("brand", "Mc2 Saint Barth")), "brand")], [null, null, null, "Mc2 Saint Barth"], "another brand is another product; what we say already is not said again");
 
 // ---- the round ------------------------------------------------------------------------------------------------------------
 const NOW = Date.parse("2026-12-23T19:00:00Z");
@@ -138,17 +139,19 @@ const fetchImpl = async (input, init = {}) => {
 const query = async (_q, {ids}) => ({nodes: ids.map(id => ({id, inventoryItem: {countryCodeOfOrigin: null}}))});
 const round = (db, mode) => { calls = []; return m.createNewPages(db, {MARKETPLACE_AMAZON_PAGES: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {query, token: async () => "t", fetchImpl, now: () => NOW, sleep: async () => {}, deadline: NOW + 300_000, workers: 1}); };
 answers = {CLOSED: {code: "5461", message: "x"}, TWIN: {code: "8541", attributeNames: ["model_name"], message: "ASIN B0G2CPZCLS"},
-  WORDS: a => (a.color[0].value === "Bianco" ? null : {code: "8541", attributeNames: ["color"], message: "ASIN B0G2CPZCLT: '{color.value}' conflicts with 'color' (Merchant: [it_IT: value \"Nero\"] / Amazon: [en_GB: value \"White\"])"}), BAD: {code: "90220", attributeNames: ["closure"], message: "x"}};
-const rows = [{key: "GOOD"}, {key: "CLOSED", vendor: "Refrigiwear", title: "Maglia Nera"}, {key: "CLOSED2", vendor: "Refrigiwear"}, {key: "TWIN", sizes: ["S"]}, {key: "WORDS", sizes: ["S"]}, {key: "BAD", sizes: ["S"]}, {key: "COMPLAINT", complaint: "100632,18516"}, {key: "SPR", vendor: "Sprayground"}, {key: "COM", vendor: "Marcelo Burlon - County Of Milan", market: "DE"}, {key: "NOBARCODE", state: "no_barcode"}, {key: "NOBRAND", vendor: "Nobody"}];
+  WORDS: a => (a.color[0].value === "Grigio" ? null : {code: "8541", attributeNames: ["color"], message: "ASIN B0G2CPZCLT: '{color.value}' conflicts with 'color' (Merchant: [it_IT: value \"Nero\"] / Amazon: [en_GB: value \"Dark Grey\"])"}),
+  WHITE: a => (a.color[0].value === "Bianco" ? null : {code: "8541", attributeNames: ["color"], message: "ASIN B0G2CPZCLU: '{color.value}' conflicts with 'color' (Merchant: [it_IT: value \"Nero\"] / Amazon: [en_GB: value \"White\"])"}), BAD: {code: "90220", attributeNames: ["closure"], message: "x"}};
+const rows = [{key: "GOOD"}, {key: "CLOSED", vendor: "Refrigiwear", title: "Maglia Nera"}, {key: "CLOSED2", vendor: "Refrigiwear"}, {key: "TWIN", sizes: ["S"]}, {key: "WORDS", sizes: ["S"]}, {key: "WHITE", sizes: ["S"]}, {key: "BAD", sizes: ["S"]}, {key: "COMPLAINT", complaint: "100632,18516"}, {key: "SPR", vendor: "Sprayground"}, {key: "COM", vendor: "Marcelo Burlon - County Of Milan", market: "DE"}, {key: "NOBARCODE", state: "no_barcode"}, {key: "NOBRAND", vendor: "Nobody"}];
 let db = await setup(rows);
 equal([(await round(db, "off")).waiting, calls], [0, []]);
 let run = await round(db, "plan");
 check(calls.every(c => c.startsWith("check ")), "plan: Amazon only checks");
 check(!calls.some(c => /COMPLAINT|SPR|COM_|NOBARCODE|NOBRAND/.test(c)), "never under a trademark complaint, never where a person said no, never without a known brand");
-equal([run.valid, run.created, run.exists, run.refused], [3, 0, 1, 1]);
+equal([run.valid, run.created, run.exists, run.refused], [3, 0, 1, 2]);
 const states = () => Object.fromEntries(db.raw.prepare("SELECT sku, state, detail FROM amazon_pages ORDER BY sku").all().map(x => [x.sku, x.detail ? `${x.state} ${x.detail}` : x.state]));
-equal(states(), {BAD_S: "refused 90220:closure | x", CLOSED2_M: "missing_fact origin_unknown", CLOSED2_S: "missing_fact origin_unknown", CLOSED_M: "missing_fact origin_unknown", CLOSED_S: "missing_fact origin_unknown", GOOD_M: "valid", GOOD_S: "valid", TWIN_S: "exists 8541:model_name", WORDS_S: "valid"});
-equal(sentBodies.WORDS_S.color[0].value, "Bianco", "asked again in Amazon's words");
+equal(states(), {BAD_S: "refused 90220:closure | x", CLOSED2_M: "missing_fact origin_unknown", CLOSED2_S: "missing_fact origin_unknown", CLOSED_M: "missing_fact origin_unknown", CLOSED_S: "missing_fact origin_unknown", GOOD_M: "valid", GOOD_S: "valid", TWIN_S: "exists 8541:model_name", WHITE_S: "refused other_colour: 8541:color {\"color\":\"Bianco\"}", WORDS_S: "valid"});
+equal([sentBodies.WORDS_S.color[0].value, sentBodies.WHITE_S.color[0].value], ["Grigio", "Nero"], "asked again in Amazon's words; not when its page shows another colour: the barcode may be wrong");
+equal(db.raw.prepare("SELECT state FROM amazon_new_offers WHERE sku = 'WHITE_S'").get().state, "no_page", "and no offer goes on that page");
 equal({...db.raw.prepare("SELECT state, asin FROM amazon_new_offers WHERE sku = 'TWIN_S'").get()}, {state: "ready", asin: "B0G2CPZCLS"}, "a page that exists goes to the step that opens offers");
 run = await round(db, "plan");
 equal([run.waiting, calls], [0, []], "each answer is kept");
@@ -159,7 +162,7 @@ db.raw.prepare("UPDATE products SET shop_updated_at = '' WHERE id = ?").run(bad)
 run = await round(db, "on");
 equal(calls, ["check P-1", "check GOOD_S", "check GOOD_M", "create P-1", "create GOOD_S", "create GOOD_M", "check WORDS_S", "check WORDS_S", "create WORDS_S"], "checked again, then created, the parent first");
 equal([run.created, db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_writes WHERE kind = 'new_page' AND status = 'accepted'").get().n], [3, 3]);
-equal(sentBodies.WORDS_S.color[0].value, "Bianco", "created in Amazon's words too");
+equal(sentBodies.WORDS_S.color[0].value, "Grigio", "created in Amazon's words too");
 // what the shop does not hold, the supplier's list may: the country, and the composition when our text gives none
 db = await setup([{key: "FACT", vendor: "Refrigiwear", sizes: ["S"]}]);
 answers = {};
@@ -168,6 +171,14 @@ equal(states(), {FACT_S: "missing_fact origin_unknown"});
 db.raw.exec("INSERT INTO product_facts (sku, origin, composition, source, at) VALUES ('FACT_S', 'MM', '65% cotone, 35% poliestere', 'listino', 0); DELETE FROM amazon_pages");
 await round(db, "plan");
 equal([states(), sentBodies.FACT_S.country_of_origin[0].value, sentBodies.FACT_S.fabric_type[0].value], [{FACT_S: "valid"}, "MM", "65% Cotone, 35% Poliestere"]);
+// and what only the picture or the maker's site shows: the colour, the measures
+db = await setup([{key: "BAG", title: "Borsone Paradise", type: "Borsoni e Valigie", sizes: ["Unica"]}]);
+await round(db, "plan");
+equal(states(), {BAG_Unica: "missing_fact colour_unknown"});
+db.raw.exec("INSERT INTO product_facts (sku, colour, measures, source, at) VALUES ('BAG_Unica', 'Beige', '50 x 30 x 25', 'foto', 0); DELETE FROM amazon_pages");
+await round(db, "plan");
+const cm = value => ({value, unit: "centimeters"});
+equal([states(), sentBodies.BAG_Unica.color[0].value, sentBodies.BAG_Unica.item_length_width_height[0], sentBodies.BAG_Unica.compartment[0].description[0].value, sentBodies.BAG_Unica.item_depth_width_height], [{BAG_Unica: "valid"}, "Beige", {length: cm(50), width: cm(25), height: cm(30), marketplace_id: "APJ6JRA9NG5V4"}, "Scomparto principale", undefined], "a duffel is measured its own way");
 // a brand Amazon does not open: nothing is created, and it is not asked again for two weeks
 db = await setup([{key: "CLOSED"}]);
 answers = {CLOSED: {code: "5461", message: "x"}};

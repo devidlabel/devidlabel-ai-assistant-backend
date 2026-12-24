@@ -47,4 +47,6 @@ const BRANDS: Record<string, AmazonBrand> = {
 };
 /** Pages of our own brand are ours in every country: they are made there, with their texts, not only offered on. */
 export const isOwnBrand = (vendor: string | null | undefined): boolean => (vendor ?? "").trim().toLowerCase() === "devid label";
+/** Where the current writer puts back, within the hour, a brand name Amazon refuses (tried on 2026-12-24): nothing is opened or written again there until it is gone. */
+export const oldNamePutBack = (vendor: string | null | undefined, market: string): boolean => /^marcelo burlon/i.test((vendor ?? "").trim()) && (market === "DE" || market === "FR");
 export const brandOf = (vendor: string | null | undefined): AmazonBrand | null => BRANDS[(vendor ?? "").trim().toLowerCase()] ?? null;
