@@ -20,7 +20,7 @@ const list = (v: unknown): Json[] => (Array.isArray(v) ? v.filter((x): x is Json
 const text = (v: unknown, max: number): string | null => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 
 // ---- sizes ----------------------------------------------------------------------------------------------------------
-export type PageSize = { one: true } | { letters: string } | { number: number };
+export type PageSize = { one: true } | { letters: string } | { number: number; to?: number };
 const LETTERS = /^(?:(\d)?(X{0,4})(S|L)|M)$/;
 const letters = (word: string): string | null => {
   const m = LETTERS.exec(word);
@@ -39,15 +39,19 @@ export function readSize(value: string | null | undefined): PageSize | null {
   const word = letters(bare);
   if (word) return { letters: word };
   const waist = /^W?\s?(\d{2})\s*W?\s*(?:[/X×-]\s*)?L?\s?(\d{2})\s*L?$/.exec(bare) ?? /^W\s?(\d{2})$/.exec(bare) ?? /^(\d{2})\s?W$/.exec(bare);
-  if (waist) return { number: Number(waist[1]) };
+  if (waist) { const from = Number(waist[1]), to = Number(waist[2]); return to > from && to - from <= 2 ? { number: from, to } : { number: from }; } // "43/44" on shoes, "29/30" on jeans: the caller knows which
   const number = /^(\d{1,2})(?:[.,](5))?$/.exec(bare);
   return number ? { number: Number(number[1]) + (number[2] ? 0.5 : 0) } : null;
 }
-/** Null when nothing can be said against it. Clothes carry another number abroad: four or six away is the same size. */
+/**
+ * False when nothing can be said against it. What we sell in one size cannot arrive in another, whatever the page calls it
+ * ("M" on a bag, "54" on a cap). Clothes carry another number abroad: four or six away is the same size.
+ */
 export function sizesApart(ours: PageSize | null, theirs: PageSize | null, shoes: boolean): boolean {
-  if (!ours || !theirs) return false;
-  if ("one" in ours || "one" in theirs) return !("one" in ours && "one" in theirs);
+  if (!ours || !theirs || "one" in ours) return false;
+  if ("one" in theirs) return true;
   if ("letters" in ours && "letters" in theirs) return ours.letters !== theirs.letters && !ours.letters.split("/").includes(theirs.letters) && !theirs.letters.split("/").includes(ours.letters);
+  if ("number" in ours && "number" in theirs && shoes && (ours.to || theirs.to)) return ours.number > (theirs.to ?? theirs.number) || theirs.number > (ours.to ?? ours.number);
   if ("number" in ours && "number" in theirs) { const apart = Math.abs(ours.number - theirs.number); return apart !== 0 && (shoes || (apart !== 4 && apart !== 6)); }
   // 46 against S, or 0 against 3XS: two scales. Only the usual pairs are the same, a man's or a woman's, and the 0-3 of the French makers.
   const [n, l] = "number" in ours ? [ours.number, (theirs as { letters: string }).letters] : [(theirs as { number: number }).number, (ours as { letters: string }).letters];
@@ -58,21 +62,23 @@ const SAME_SIZE: Readonly<Record<number, readonly string[]>> = {
 };
 
 // ---- the page against the article -----------------------------------------------------------------------------------
-export type Article = { vendor: string; title: string; size: string | null; category: string | null; colour: string | null };
+export type Article = { vendor: string; title: string; size: string | null; category: string | null; colour: string | null; text?: string | null };
 export type PageSeen = { brand: string | null; title: string | null; size: string | null; colour: string | null };
 export type PageVerdict = "ok" | "no_page" | "other_brand" | "other_size" | "other_title" | "other_colour" | "shared";
 /** What a person has to look at first: each of these can send the wrong goods to a buyer. */
 export const WRONG: readonly PageVerdict[] = ["other_brand", "other_size", "other_title", "shared"];
+/** Pages with a name of their own that a person has compared: same barcode, same measures, the maker calls the article differently abroad. */
+const LOOKED_AT: ReadonlySet<string> = new Set(["B0F228J5XF", "B0BGXRBRZR"]);
 const words = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3);
 
-export function judge(ours: Article, page: PageSeen | null): { verdict: PageVerdict; detail: string | null } {
+export function judge(ours: Article & { asin?: string }, page: PageSeen | null): { verdict: PageVerdict; detail: string | null } {
   if (!page) return { verdict: "no_page", detail: null };
   if (page.brand && !sameBrand(ours.vendor, page.brand)) return { verdict: "other_brand", detail: `${ours.vendor} | ${page.brand}` };
   if (sizesApart(readSize(ours.size), readSize(page.size), /sneaker|scarp|stival|sandal|pantofol/i.test(ours.category ?? ""))) return { verdict: "other_size", detail: `${ours.size} | ${page.size}` };
   // A page that names neither the brand nor anything we call the article by.
   const known = new Set(words(`${ours.vendor} ${ours.title} ${ours.category ?? ""}`));
-  if (page.title && !words(page.title).some(w => known.has(w)) && !words(page.title).some(w => w.length >= 5 && [...known].some(k => k.length >= 5 && (k.startsWith(w.slice(0, 5)) || w.startsWith(k.slice(0, 5)))))) return { verdict: "other_title", detail: page.title };
-  const named = coloursIn(ours.title), one = named.length ? null : colourOf({ title: ours.title, descriptionHtml: "", colour: ours.colour }), mine: ColourName[] = named.length ? named : one ? [one] : [], theirs = coloursIn(page.colour ?? "");
+  if (page.title && !LOOKED_AT.has(ours.asin ?? "") && !words(page.title).some(w => known.has(w)) && !words(page.title).some(w => w.length >= 5 && [...known].some(k => k.length >= 5 && (k.startsWith(w.slice(0, 5)) || w.startsWith(k.slice(0, 5)))))) return { verdict: "other_title", detail: page.title };
+  const named = coloursIn(ours.title), one = named.length ? null : colourOf({ title: ours.title, descriptionHtml: ours.text ?? "", colour: ours.colour }), mine: ColourName[] = named.length ? named : one ? [one] : [], theirs = coloursIn(page.colour ?? "");
   if (mine.length && theirs.length && !mine.some(a => theirs.some(b => near(a, b)))) return { verdict: "other_colour", detail: `${mine.join("+")} | ${page.colour}` };
   return { verdict: "ok", detail: null };
 }
@@ -83,14 +89,14 @@ export type PageCheckRun = { waiting: number; read: number; wrong: number; colou
 export async function checkPages(db: D1Like, deps: { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number }): Promise<PageCheckRun> {
   const run: PageCheckRun = { waiting: 0, read: 0, wrong: 0, colours: 0, without_page: 0, stopped: null }, started = deps.now(), until = Math.min(deps.deadline, started + RUN_MS);
   // One page is the same in every country: it is read once, in Italian where the offer is there. Naming the countries lets the database use its key.
-  const due = (await db.prepare(
-    `SELECT v.sku, l.asin, SUBSTR(MIN(CASE l.market WHEN 'IT' THEN '1IT' WHEN 'ES' THEN '2ES' WHEN 'DE' THEN '3DE' ELSE '4FR' END), 2) AS market, v.title AS size, p.title, p.vendor, p.product_type AS category, json_extract(p.node, '$.color.reference.field.value') AS colour
-     FROM variants v JOIN products p ON p.id = v.product_id JOIN amazon_listings l ON l.market IN ('IT', 'DE', 'FR', 'ES') AND l.sku = v.sku
+  const WAITING = `FROM variants v JOIN products p ON p.id = v.product_id JOIN amazon_listings l ON l.market IN ('IT', 'DE', 'FR', 'ES') AND l.sku = v.sku
      LEFT JOIN amazon_page_check c ON c.asin = l.asin AND c.sku = v.sku
-     WHERE v.qty > 0 AND l.asin IS NOT NULL AND l.want_qty > 0 AND (c.checked_at IS NULL OR c.checked_at < CASE WHEN c.verdict IN (SELECT value FROM json_each(?3)) THEN ?2 ELSE ?1 END)
-     GROUP BY v.sku, l.asin ORDER BY MAX(c.checked_at IS NOT NULL), market, v.sku`,
-  ).bind(started - AGAIN_AFTER, started - WRONG_AGAIN_AFTER, JSON.stringify([...WRONG, "no_page"])).all<Due>()).results ?? [];
-  run.waiting = due.length;
+     WHERE v.qty > 0 AND l.asin IS NOT NULL AND l.want_qty > 0 AND (c.checked_at IS NULL OR c.checked_at < CASE WHEN c.verdict IN (SELECT value FROM json_each(?3)) THEN ?2 ELSE ?1 END)`, since = [started - AGAIN_AFTER, started - WRONG_AGAIN_AFTER, JSON.stringify([...WRONG, "no_page"])] as const;
+  run.waiting = (await db.prepare(`SELECT COUNT(DISTINCT v.sku || ' ' || l.asin) AS n ${WAITING}`).bind(...since).first<{ n: number }>())?.n ?? 0;
+  const due = run.waiting === 0 ? [] : (await db.prepare(
+    `SELECT v.sku, l.asin, SUBSTR(MIN(CASE l.market WHEN 'IT' THEN '1IT' WHEN 'ES' THEN '2ES' WHEN 'DE' THEN '3DE' ELSE '4FR' END), 2) AS market, v.title AS size, p.title, p.vendor, p.product_type AS category, json_extract(p.node, '$.color.reference.field.value') AS colour, json_extract(p.node, '$.descriptionHtml') AS text
+     ${WAITING} GROUP BY v.sku, l.asin ORDER BY MAX(c.checked_at IS NOT NULL), market, v.sku LIMIT ${CALLS_PER_RUN * PER_CALL}`,
+  ).bind(...since).all<Due>()).results ?? [];
   if (due.length > 0) {
     const token = await deps.token();
     let calls = 0;
@@ -132,6 +138,7 @@ export async function checkPages(db: D1Like, deps: { token: () => Promise<string
       }
       if (run.stopped) break;
     }
+    if (!run.stopped && run.waiting > 0) run.stopped = "next_round";
   }
   // What is no longer offered there is forgotten; two of our articles on one page cannot both be right.
   const STILL = "EXISTS (SELECT 1 FROM amazon_listings l JOIN variants v ON v.sku = l.sku WHERE l.market IN ('IT', 'DE', 'FR', 'ES') AND l.sku = amazon_page_check.sku AND l.asin = amazon_page_check.asin AND l.want_qty > 0 AND v.qty > 0)";

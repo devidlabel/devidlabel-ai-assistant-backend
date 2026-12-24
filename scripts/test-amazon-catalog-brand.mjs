@@ -30,4 +30,16 @@ asked.length = 0;
 await readAmazonCatalogBrands(env, "IT", { eans: ["8050000000001"] });
 assert.equal(asked.length, 3, "three pages at most, as before");
 for (const wrong of [{}, { keywords: "x", pages: 0 }, { keywords: "x", pages: 9 }, { eans: ["8050000000001"], brands: "4B12" }, { keywords: "x", brands: "b".repeat(121) }]) await assert.rejects(readAmazonCatalogBrands(env, "IT", wrong));
+// The reading of our own offers: other attributes only by name, never what we have or what it costs.
+const batch = join(mkdtempSync(join(tmpdir(), "gpsr-batch-")), "m.mjs");
+execSync(`npx esbuild src/amazon-gpsr-batch-handler.ts --bundle --format=esm --platform=neutral --outfile=${batch} --log-level=error`);
+const { handleAmazonGpsrBatchRequest } = await import(pathToFileURL(batch).href);
+globalThis.fetch = async (input, init = {}) => {
+  if (new URL(String(input)).hostname === "api.amazon.com") return Response.json({ access_token: "t", expires_in: 3600 });
+  assert.equal(init.method ?? "GET", "GET", "only read");
+  return Response.json({ summaries: [{ status: ["BUYABLE"], productType: "SHOES" }], issues: [], attributes: { item_name: [{ value: "Como" }], footwear_size: [{ size: "numeric_40" }], bullet_point: [{ value: "Nappa" }], purchasable_offer: [{ our_price: 1 }], fulfillment_availability: [{ quantity: 1 }] } });
+};
+const read = async keys => (await (await handleAmazonGpsrBatchRequest(new Request("https://x.test/internal/amazon/gpsr-batch", { method: "POST", headers: { Authorization: "Bearer k", "Content-Type": "application/json" }, body: JSON.stringify({ mode: "INSPECT", marketplace: "IT", skus: ["A"], ...(keys ? { keys } : {}) }) }), { ...env, DAILY_PULSE_ACCESS_TOKEN: "k", AMAZON_SP_API_SELLER_ID: "A1B2C3D4E5F6G7" })).json()).results.map(r => Object.keys(r.attrs));
+assert.deepEqual(await read(), [["item_name"]]);
+assert.deepEqual(await read(["footwear_size", "purchasable_offer", "fulfillment_availability", "NOT VALID"]), [["item_name", "footwear_size"]]);
 console.log("amazon catalog brand: ok");
