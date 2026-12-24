@@ -18181,6 +18181,15 @@
         "MC2_BLUN001_00027M_L",
         "KANGOL_K3477_CP202_M"
       ]
+    },
+    {
+      "id": "2026-12-24-it-senza-codice",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING",
+      "spec": "ops/amazon/gpsr-fix/verifica-senza-codice-IT.json",
+      "err_len": 330
     }
   ]
 }

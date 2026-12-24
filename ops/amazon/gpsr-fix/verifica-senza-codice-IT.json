@@ -1,0 +1,6946 @@
+{
+ "nota": "Verifica senza scrittura: che cosa risponde Amazon per marche senza codice a barre. Origine e quantita sono segnaposto.",
+ "items": [
+  {
+   "sku": "4B12_HYPER-D122_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "4B12",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "4B12",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Hyper",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "HYPER-D122",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "HYPER-D122",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "4B12 sneaker donna Hyper: prodotto originale nel colore multicolore.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Pelle.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE 4B12: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker 4B12 Hyper D122 da donna in pelle con inserti glitter e talloncino maculato in cavallino. Stile deciso e femminile.</p><p>La sneaker 4B12 Hyper da donna nella variante D122 unisce eleganza e carattere in un unico modello. Realizzata in pelle con inserti glitterati, regala luminosità e personalità a ogni look. Il talloncino posteriore in cavallino maculato aggiunge un dettaglio animalier di grande tendenza, che esalta il design moderno della linea Hyper. La suola in gomma garantisce stabilità e leggerezza, mentre l’interno foderato in pelle assicura comfort e traspirabilità. Una sneaker dal carattere glam, perfetta per chi ama distinguersi con dettagli unici senza rinunciare alla comodità quotidiana.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna multicolore pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Pelle",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Pelle",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Gomma",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/4b12-hyper-d122-4b12-hyper-d122-foto-01.jpg?v=1787832844",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "4B12 Sneaker Donna Hyper, Multicolore, 38",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Multicolore",
+      "standardized_values": [
+       "Multicolore"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 104.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 104.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 83.60000000000001
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 135.85
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "AMN_SMU674A-BOWI BLK_Taglia unica",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "American Needle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "American Needle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Bowie Ballpark",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "SMU674A-BOWI BLK",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "SMU674A-BOWI BLK",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "100% Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "American Needle cappellino da baseball uomo Bowie Ballpark: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: logo ricamato.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE American Needle: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Cappellino in twill lavato mimetico con lati in rete e pannelli posteriori. Strutturato a 5 pannelli con visiera curva e chiusura snapback regolabile, questo cappellino presenta logo ricamato sul davanti.</p><p>Composizione: 100% Cotone</p><p>Codice:</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappellino da baseball uomo nero cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/american-needle-cappellino-bowie-ballpark-nero-amn-smu674a-bowi-blk-foto-01.jpg?v=1787832316",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "headwear_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "American Needle Cappellino da Baseball Uomo Bowie Ballpark, Nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 27.93,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 27.93
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 22.344
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 36.309
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "BOB_A26BRISTOL_PRINT69_BLU_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Bob",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Bob",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Stampata Reversibile",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "A26BRISTOL_PRINT69_BLU",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "A26BRISTOL_PRINT69_BLU",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Bob maglione uomo Stampata Reversibile: prodotto originale nel colore blu.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: girocollo.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Bob: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Maglia Bob da uomo girocollo reversibile , con la stampa “Walk of Life” sul lato principale. Vestibilità regolare, filato morbido e design versatile.</p><p>La maglia Bob Uomo girocollo reversibile è un capo iconico che riflette lo spirito creativo del brand. Realizzata in filato leggero e confortevole , permette di scegliere tra due look: il lato con la stampa “Walk of Life” dal carattere deciso e distintivo, oppure il lato più sobrio e minimal.</p><p>Con la sua vestibilità regolare , è facile da indossare in ogni occasione casual, donando sempre un tocco di originalità. Una maglia che unisce comodità, creatività e personalità , perfetta per completare outfit urban e contemporanei.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "maglione uomo blu",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Maglione",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Maglione",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Maglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "neck": [
+     {
+      "neck_style": [
+       {
+        "value": "Girocollo",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sleeve": [
+     {
+      "type": [
+       {
+        "value": "Maniche lunghe",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/bob-maglia-girocollo-stampata-reversibile-bob-a26bristol-print69-blu-foto-01.jpg?v=1787831355",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Bob Maglione Uomo Stampata Reversibile, Blu, L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blu",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 69.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 69.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 55.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 90.35000000000001
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_1271_2ZO_68_54",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Colmar Originals",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Colmar Originals",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Lucido Cappuccio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "1271_2ZO_68",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "1271_2ZO_68",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Colmar Originals piumino uomo Lucido Cappuccio: prodotto originale nel colore blu.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Tessuto tecnico.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: cappuccio, imbottitura calda, tessuto idrorepellente, tasche laterali, tasca interna, finiture a coste.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Colmar Originals: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Uno stile contemporaneo e raffinato. Il piumino Colmar Originals blu lucido unisce comfort, calore e design distintivo, perfetto per l’inverno urbano.</p><p>Il piumino Colmar Originals uomo nella variante blu lucido rappresenta un equilibrio perfetto tra estetica e funzionalità.</p><p>Realizzato in tessuto 100% riciclato , combina performance tecniche e attenzione all’ambiente grazie al trattamento idrorepellente ecosostenibile , che protegge dalla pioggia leggera.</p><p>La finitura lucida dona profondità e brillantezza al colore, conferendo al capo un look moderno e versatile, ideale sia per il tempo libero che per la città.</p><p>Il cappuccio fisso con coulisse regolabile , i polsini elasticizzati e la coulisse sul fondo garantiscono una vestibilità confortevole e una protezione efficace dal freddo.</p><p>Le tasche laterali con zip e la tasca interna aggiungono praticità e funzionalità, mentre l’ imbottitu</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "piumino uomo blu tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Piumino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Piumino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto tecnico",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "water_repellent",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/colmar-originals-piumino-lucido-con-cappuccio-col-1271-2zo-68-foto-01.jpg?v=1787827886",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_54",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Colmar Originals Piumino Uomo Lucido Cappuccio, Blu, 54",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blu",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 239.4,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 239.4
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 191.52
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 311.22
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_C5UTS1564T0731DD000035_BIANCO_M",
+   "productType": "SHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Distretto 12",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Distretto 12",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "D12 T-Active",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "C5UTS1564T0731DD000035_BIANCO",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "C5UTS1564T0731DD000035_BIANCO",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Distretto 12 polo uomo D12 T-Active: prodotto originale nel colore bianco.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Tessuto tecnico.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Distretto 12: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Polo uomo Distretto12 realizzata in tessuto jersey active super stretch , caratterizzata da cuciture termosaldate, colletto regolare e apertura frontale a tre bottoni . Il tessuto tecnico garantisce leggerezza, freschezza e massima libertà di movimento , rendendo il capo ideale per un utilizzo quotidiano dinamico e confortevole.</p><p>La polo uomo Distretto12 in jersey active stretch è un capo tecnico dal design pulito e contemporaneo, pensato per garantire comfort, leggerezza e libertà di movimento.</p><p>Realizzata in tessuto jersey active , presenta una mano morbida, fresca e super stretch , che assicura una vestibilità confortevole e una grande adattabilità ai movimenti. La combinazione di poliammide ed elastan offre resistenza, elasticità e una piacevole sensazione di freschezza sulla pelle.</p><p>Il modello presenta un colletto regolare con apertura frontale a tre bottoni , elemento classico che rende la polo versatile e a</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "polo uomo bianco tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Polo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Polo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto tecnico",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Jersey",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "neck": [
+     {
+      "neck_style": [
+       {
+        "value": "Polo",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "collar_style": [
+     {
+      "value": "Polo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/distretto-12-polo-d12-t-active-bianco-d12-c5uts1564t0731dd000035-bianco-foto-01.jpg?v=1787833895",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shirt_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "m",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Distretto 12 Polo Uomo D12 T-Active, Bianco, M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Bianco",
+      "standardized_values": [
+       "Bianco"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 44.95,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 44.95
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 35.96
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 58.435
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FSA_TRA002 02 LIME-ORANGE_41 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Fessura",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Fessura",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Trail SBL E-10 Lime",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "TRA002 02 LIME-ORANGE_41 EU",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "TRA002 02 LIME-ORANGE_41 EU",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Fessura sneaker uomo Trail SBL E-10 Lime: prodotto originale nel colore giallo.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Fessura: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>La SBL-E10 anche detta \"door to trail\", nella variante bianco latte con dettagli color ghiaccio, è una calzatura ibrida che coniuga le caratteristiche classiche di una sneaker con l'appeal dell'off-road: è pensata per conquistare qualsiasi tipo di terreno.</p><p>Che tu stia affrontando le strade bianche, gli intricati sentieri di montagna o semplicemente il caos urbano, questa trail sneaker è progettata per garantire un'esperienza di camminata senza pari.</p><p>Il progetto FESSURA TRAIL SBL prende ispirazione dal percorso E10 che arriva sulla vetta del Monte Sibilla (2173m). La storia di questa montagna ha da sempre evocato fantastiche leggende legate alla sua grotta, inaccessibile e avvolta dal mistero.</p><p>Codice:</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker uomo giallo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Non specificato",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/fessura-sneaker-trail-sbl-e-10-lime-orange-fsa-tra002-02-lime-orange-foto-01.jpg?v=1787832832",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_41",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "men",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Fessura Sneaker Uomo Trail SBL E-10 Lime, Giallo, 41",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Giallo",
+      "standardized_values": [
+       "Giallo"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 79.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 79.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 63.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 103.35000000000001
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FST_35595_COGNAC_M",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Front Street",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Front Street",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Corduroy Croped Blazer",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "35595_COGNAC",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "35595_COGNAC",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Velluto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Velluto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Front Street giacca donna Corduroy Croped Blazer: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Velluto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Front Street: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Giacca corta da donna in velluto a coste cammello con bottone singolo e dettagli decorativi.</p><p>La giacca corta da donna in velluto a coste è un capo raffinato e moderno, perfetto da abbinare al pantalone coordinato per un look dallo stile deciso. Realizzata in velluto a coste color cammello, presenta revers classici, chiusura a un bottone e fondo a taglio vivo per un effetto contemporaneo. L’applicazione decorativa multicolor sul petto aggiunge un tocco artigianale e distintivo. Un modello versatile che può essere indossato anche su denim o gonne per creare outfit casual chic e originali.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "giacca donna beige velluto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Velluto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/front-street-corduroy-croped-blazer-cognac-fst-35595-cognac-foto-01.jpg?v=1787830458",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "m",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Front Street Giacca Donna Corduroy Croped Blazer, Beige, M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 133.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 133.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 106.80000000000001
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 173.55
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GOB_101-1431-BLK_Taglia unica",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Goorin Bros.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Goorin Bros.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Squad",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "101-1431-BLK",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "101-1431-BLK",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "57% Poliestere, 43% Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Goorin Bros. cappellino da baseball uomo Squad: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 57% Poliestere, 43% Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Goorin Bros.: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Cappello trucker by Goorin Bros. - Chiusura a snap - One size - Patch Squad ul davanti - Composizione: 57% poliestere 43% cotone</p><p>Codice: 101-1431-BLK</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappellino da baseball uomo nero poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Poliestere",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/goorin-bros-cappello-da-baseball-squad-gob-101-1431-blk-foto-01.jpg?v=1787829488",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "headwear_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Goorin Bros. Cappellino da Baseball Uomo Squad, Nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 31.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 31.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 25.200000000000003
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 40.95
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "HUN_UAS3401RCF-NVY_L",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Hunter",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Hunter",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Calzino Short Boot Sock",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "UAS3401RCF-NVY",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "UAS3401RCF-NVY",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Hunter calze donna Calzino Short Boot Sock: prodotto originale nel colore blu.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: materiali riciclati.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Hunter: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Calzini corti per stivali con polsini in pile riciclato</p><p>Ridisegnati con la modellatura del piede sinistro e destro, questi calzini neri per stivali offrono la vestibilità e il comfort migliori e si adattano facilmente all'interno dello stivale Wellington corto originale. Presentano polsini e gamba ripiegabili realizzati in poliestere riciclato post-consumo e il logo Hunter Original.</p><p>Codice: UAS3401RCF-NVY</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "calze donna blu",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Calze",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Calze",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Maglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/hunter-calzino-short-boot-sock-navy-hun-uas3401rcf-nvy-foto-01.jpg?v=1787830706",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Hunter Calze Donna Calzino Short Boot Sock, Blu, L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blu",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 31.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 31.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 25.200000000000003
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 40.95
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "JUI_VEJB70001WJZJ32_M",
+   "productType": "SWEATSHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Juicy Couture",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Juicy Couture",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Robertson",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "VEJB70001WJZJ32",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "VEJB70001WJZJ32",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Velluto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Velluto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Juicy Couture felpa con zip donna Robertson: prodotto originale nel colore grigio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Velluto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: cappuccio regolabile, tasche laterali, logo ricamato.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Juicy Couture: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Felpa donna Juicy Couture modello Robertson , realizzata in morbido velluto stretch , con zip frontale , cappuccio regolabile e logo tono su tono.</p><p>La felpa Robertson firmata Juicy Couture è un’icona dello stile sporty-chic californiano. Realizzata in velluto elasticizzato di alta qualità , avvolge con morbidezza e dona un look raffinato anche nei momenti di relax. Presenta chiusura con zip , cappuccio con coulisse , tasche frontali e il logo Juicy ricamato tono su tono sul petto. Il fit regolare e il tessuto luminoso rendono questa felpa perfetta da abbinare ai pantaloni coordinati per un total look in perfetto stile Juicy .</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "felpa con zip donna grigio velluto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Felpa con Zip",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Felpa con Zip",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Velluto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Felpa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Coulisse",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sleeve": [
+     {
+      "type": [
+       {
+        "value": "Maniche lunghe",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/juicy-couture-felpa-full-zip-modello-robertson-grigia-jui-vejb70001wjzj32-foto-01.jpg?v=1787832184",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "m",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Juicy Couture Felpa con Zip Donna Robertson, Grigio, M",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grigio",
+      "standardized_values": [
+       "Grigio"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 58.75,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 58.75
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 47
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 76.375
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "KWAY_K3123TW_K89_XXXL",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "K-Way",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "K-Way",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Valen Stretch Nylon Jersey",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "K3123TW_K89",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "K3123TW_K89",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "K-Way gilet uomo Valen Stretch Nylon Jersey: prodotto originale nel colore blu.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Poliestere.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: cappuccio, tessuto impermeabile, protezione dal vento, tessuto traspirante, vestibilità slim, materiali riciclati.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE K-Way: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Gilet uomo Blue Depth in tessuto stretch impermeabile 10.000 mm, antivento e traspirante con cappuccio a scomparsa. Slim fit, leggero e tecnico, ideale per mezza stagione o come strato intermedio.</p><p>Il Valen Stretch Dot Blue Depth è un gilet tecnico da uomo progettato per offrire protezione e libertà di movimento nelle stagioni intermedie e nei climi variabili.</p><p>Realizzato in poliestere elasticizzato riciclato , è impermeabile fino a 10.000 mm di colonna d’acqua , antivento e traspirante. Il trattamento DWR (Durable Water Repellent) migliora la resistenza alla pioggia leggera, mentre le cuciture termonastrate aumentano la protezione dall’umidità.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "gilet uomo blu poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Gilet",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Gilet",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Poliestere",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "waterproof",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Slim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/k-way-gilet-valen-stretch-nylon-jersey-blue-depth-kway-k3123tw-k89-foto-01.jpg?v=1787833401",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "3x_l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "K-Way Gilet Uomo Valen Stretch Nylon Jersey, Blu, XXXL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Blu",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 135,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 135
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 108
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 175.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_KALE003_08241L_S",
+   "productType": "SHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "MC2 Saint Barth",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "MC2 Saint Barth",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Kalea",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "KALE003_08241L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "KALE003_08241L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "MC2 Saint Barth camicia uomo Kalea: prodotto originale nel colore multicolore.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE MC2 Saint Barth: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Rivoluziona il tuo concetto di guardaroba estivo con la Camicia Kalea Crochet , un pezzo d'alto design firmato MC2 Saint Barth che fonde l'estetica vintage degli anni '70 con la freschezza dello stile hawaiano contemporaneo. Realizzata in una morbida maglina di cotone con una sofisticata lavorazione all'uncinetto, questa camicia si distingue per la sua texture tridimensionale e la capacità di donare una sensazione di leggerezza e comfort assoluto sulla pelle.</p><p>Il design è caratterizzato da un vivace motivo a righe multicolore (Crochet Stripes) che evoca i tramonti tropicali e le atmosfere rilassate della vita resort. La costruzione curata presenta un rever regular e un'apertura frontale con bottoni coordinati, offrendo un equilibrio perfetto tra ricercatezza stilistica</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "camicia uomo multicolore cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Camicia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Camicia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "neck": [
+     {
+      "neck_style": [
+       {
+        "value": "Colletto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "collar_style": [
+     {
+      "value": "Colletto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/mc2-saint-barth-camicia-hawaiian-kalea-in-crochet-stripes-v-33-mc2-kale003-08241l-foto-01.jpg?v=1787833756",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shirt_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "s",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "MC2 Saint Barth Camicia Uomo Kalea, Multicolore, S",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Multicolore",
+      "standardized_values": [
+       "Multicolore"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 74.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 74.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 59.6
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 96.85000000000001
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW67950_VERDE_MILITARE_42",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Montereggi",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Montereggi",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Ogee",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "FW67950_VERDE_MILITARE",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "FW67950_VERDE_MILITARE",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "70% Poliestere, 30% Poliuretano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Poliuretano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Montereggi giacca donna Ogee: prodotto originale nel colore verde.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 70% Poliestere, 30% Poliuretano.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Montereggi: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Giubbotto Ogee Verde Militare di Montereggi , collezione Autunno/Inverno 2026-2027. Un modello corto d'ispirazione aviator, con chiusura a zip, collo ampio e avvolgente, pannellature e dettagli che sottolineano la costruzione del capo.</p><p>Il verde militare rafforza il carattere utility del modello e mette in evidenza il contrasto tra la superficie esterna e l'interno morbido.</p><p>Dettagli</p><p>Modello: Ogee</p><p>Codice articolo: FW67950</p><p>Colore: Verde Militare</p><p>Composizione: 70% poliestere, 30% poliuretano</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "giacca donna verde poliestere",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Poliestere",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2593-dimensionigrandi.png?v=1789384051",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Montereggi Giacca Donna Ogee, Verde, 42",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Verde",
+      "standardized_values": [
+       "Verde"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 299.7,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 299.7
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 239.76
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 389.61
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PLA1UMBSP01TR-ASSOCO-L",
+   "productType": "UNDERPANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Palm Angels",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Palm Angels",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "3-Pack",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "PLA1UMBSP01TR-ASSOCO",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "PLA1UMBSP01TR-ASSOCO",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "95% Cotone, 5% Elastan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Elastan",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Palm Angels slip uomo 3-Pack: prodotto originale nel colore multicolore.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 95% Cotone, 5% Elastan.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Palm Angels: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Brief TRIPACK Palm Angels nel colore Assorted : slip uomo in tripack dal taglio essenziale, pensato per chi cerca intimo pratico, pulito e piacevole da indossare ogni giorno.</p><p>La scelta del colore Assorted valorizza un'estetica decisa e facile da inserire nel guardaroba, perfetta per chi vuole sentirsi impeccabile anche nei dettagli più essenziali.</p><p>Realizzato in cotone stretch 95% cotone, 5% elastan , questo modello offre una sensazione piacevole sulla pelle e una vestibilità pensata per accompagnare il ritmo della giornata con naturalezza e comfort.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "slip uomo multicolore cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Slip",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Slip",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 3,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "unit_count": [
+     {
+      "value": 3,
+      "type": {
+       "value": "unità",
+       "language_tag": "it_IT"
+      },
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Jersey",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Elastico",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottom_style": [
+     {
+      "value": "Slip",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/palm-angels-3-pack-slip-bianco-blu-nero-pla1umbsp01tr-assoco-foto-01.jpg?v=1787833721",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Palm Angels Slip Uomo 3-Pack, Multicolore, L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Multicolore",
+      "standardized_values": [
+       "Multicolore"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 41.93,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 41.93
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 33.544000000000004
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 54.509
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PEU_PED588401181967NER_NER_42",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Peuterey",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Peuterey",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Takan MQN 05 Fur Long",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "PED588401181967NER_NER",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "PED588401181967NER_NER",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Peuterey parka donna Takan MQN 05 Fur Long: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Peuterey: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Peuterey Takan MQN 05 Fur Long è un parka lungo da donna in colore Nero , selezionato per la collezione Autunno/Inverno 2026-2027 di Devid Label.</p><p>Parka lungo da donna della linea Takan, con design adatto a un guardaroba invernale.</p><p>Caratteristiche del modello</p><p>Modello: Takan MQN 05 Fur Long</p><p>Colore: Nero</p><p>Codice Peuterey: PED5884 01181967 NER</p><p>Reparto: Donna</p><p>Scopri la selezione Peuterey di Devid Label.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "parka donna nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Parka",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Parka",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/Screenshot2026-10-17alle12.34.png?v=1792235197",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Peuterey Parka Donna Takan MQN 05 Fur Long, Nero, 42",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 1035,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 1035
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 828
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 1345.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RNS_13330_MYS",
+   "productType": "BACKPACK",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Rains",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Rains",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Rolltop Rucksack Mini",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "13330_MYS",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "13330_MYS",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Rains zaino uomo Rolltop Rucksack Mini: prodotto originale nel colore multicolore.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Tessuto tecnico.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: tessuto impermeabile.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DIMENSIONI: 50 x 10 x 27 cm.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Il Rolltop Rucksack Mini nella variante Mystique fa parte della nuova collezione Rains Autunno / Inverno 2026-2027 . Rolltop Rucksack Mini interpreta il celebre zaino rolltop Rains in un formato più compatto, ideale per gli spostamenti a piedi o in bici.</p><p>Caratteristiche principali</p><p>Brand: Rains</p><p>Modello: Rolltop Rucksack Mini</p><p>Colore: Mystique</p><p>Capacità: 13 L</p><p>Dimensioni: 50 x 10 x 27 cm</p><p>Compatibilità laptop: 13\"</p><p>Codice articolo Rains: 13330175</p><p>Stagione: Autunno / Inverno 2026-2027</p><p>Dettagli funzionali</p><p>tessuto PU impermeabile signature</p><p>chiusura rolltop con moschettone</p><p>scomparto principale</p><p>pannello posteriore air-mesh</p><p>colonna d'acqua 8000 mm</p><p>Accessorio dal design nordico essenziale, pensato per un utilizzo quoti</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "zaino uomo multicolore tessuto tecnico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Zaino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Zaino",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto tecnico",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Moschettone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "waterproof",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "size": [
+     {
+      "value": "Taglia unica",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Spallacci",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_depth_width_height": [
+     {
+      "depth": {
+       "value": 27,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 50,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 10,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "storage_volume": [
+     {
+      "value": 14,
+      "unit": "liters",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/devidlabel-rains-rolltop-rucksack-mini-mystique.png?v=1789034844",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Rains Zaino Uomo Rolltop Rucksack Mini, Multicolore",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Multicolore",
+      "standardized_values": [
+       "Multicolore"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 89.91,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 89.91
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 71.928
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 116.883
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RED_64068KIT V0021 _Taglia unica",
+   "productType": "SOCKS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Red Sox",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Red Sox",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "x Amarelli Calza e Liquirizia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "64068KIT V0021 ",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "64068KIT V0021 ",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Red Sox calze uomo x Amarelli Calza e Liquirizia: prodotto originale nel colore rosso.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Red Sox: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Cofanetto regalo con un paio di calze lunghe Red Sox Appeal a fantasia cravatta e una confezione di liquirizia Amarelli. Un’idea regalo perfetta per gli appassionati della liquirizia pura.</p><p>Codice: 64068KIT V0021</p><p>Il cofanetto Red Sox Appeal x Amarelli è pensato per chi desidera un regalo elegante, unico e dal gusto premium. La confezione include una calza lunga da uomo con una particolare fantasia a cravatta, realizzata in filato confortevole e traspirante, perfetta per aggiungere un tocco di stile al look quotidiano.</p><p>A completare il kit, una confezione di liquirizia Amarelli, storica eccellenza italiana conosciuta per l’inconfondibile gusto intenso. Una combinazione originale e ricercata, ideale per stupire con una proposta raffinata e fuori dal comune.</p><p>Dettagli prodotto</p><p>Kit regalo ufficiale Red Sox Appeal x Amarelli</p><p>1 calza lunga da uomo fantasia cravatta</p><p>1 confezione di liquirizia Amarelli</p><p>Taglia calza: unica uomo</p><p>Confezione reg</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "calze uomo rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Calze",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Calze",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Maglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/red-sox-kit-red-x-amarelli-calza-e-liquirizia-red-64068kit-v0021-foto-01.jpg?v=1787830297",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Red Sox Calze Uomo x Amarelli Calza e Liquirizia, Rosso",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "standardized_values": [
+       "Rosso"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 17.5,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 17.5
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 14
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 22.75
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RFR_G81500_NY9136_G06000_XXL",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Refrigiwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Refrigiwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Original Imbottitura Primaloft",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "G81500_NY9136_G06000",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "G81500_NY9136_G06000",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Nylon, Pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Nylon",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "Pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Refrigiwear parka uomo Original Imbottitura Primaloft: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Nylon, Pelle.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: imbottitura PrimaLoft, tessuto idrorepellente.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Refrigiwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Il Parka Original RefrigiWear® è il capo più iconico del brand: nato nel Meat Packing District di New York, combina stile autentico, protezione estrema e comfort termico grazie all’imbottitura Primaloft® Rise 170gr e al tessuto tecnico nylon Oxford anti-urto .</p><p>Il RefrigiWear® Original Parka Uomo rappresenta l’essenza pura del marchio e la sua storia leggendaria.</p><p>Ispirato al modello indossato dagli operai delle celle frigorifere di New York, questo parka unisce heritage autentico e tecnologia moderna , offrendo calore, resistenza e stile senza compromessi.</p><p>Realizzato con guscio esterno in nylon Oxford anti-urto e idrorepellente , fodera interna in nylon taffetà e imbottitura termica Primaloft® Rise da 170g , garantisce isolamento termico eccellente e massima protezione dal vento e dal freddo .</p><p>I dettagli iconici — la cintura regolabile in vita , la tasca</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "parka uomo nero nylon",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Parka",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Parka",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Nylon",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "water_repellent",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/refrigiwear-parka-uomo-refrigiwear-original-imbottitura-primaloft-170gr-rfr-g81500-ny9136-g06000-foto-01.jpg?v=1787831969",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "xx_l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Refrigiwear Parka Uomo Original Imbottitura Primaloft, Nero, XXL",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 263.4,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 263.4
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 210.72
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 342.41999999999996
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_M1037_000_899_262_C099_30_L32",
+   "productType": "PANTS",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Replay",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Replay",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Lanny Relaxed-Tapered",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "M1037_000_899_262_C099_30_L32",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "M1037_000_899_262_C099_30_L32",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Replay jeans uomo Lanny Relaxed-Tapered: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Denim.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: coulisse in vita.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Replay: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Lanny Relaxed-Tapered Jeans Touch Denim da uomo nella variante Black , collezione Replay Autunno/Inverno 2026-2027 . Il modello Lanny combina un'impostazione rilassata nella parte alta con una gamba progressivamente più affusolata, creando un equilibrio tra comfort e linea contemporanea.</p><p>La costruzione prevede vita regolare con coulisse , cavallo più profondo in stile low-crotch, maggiore agio sulla coscia e fondo tapered. Il tessuto della linea Touch è un denim stretch di cotone da 10 oz , selezionato per la mano particolarmente morbida.</p><p>La base nera viene sottoposta a black overdye e successivo dark stone wash , che conferiscono profondità al colore e un aspetto pulito ma vissuto. La finitura soft enfatizza ulteriormente la morbidezza del denim.</p><p>Caratteristiche principali</p><p>Modello: Lanny</p><p>Vestibilità: relaxed tapered</p><p>Vita: regolare con</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "jeans uomo nero denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Jeans",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Jeans",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Denim",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Denim",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Bottoni",
+        "language_tag": "it_IT"
+       },
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "rise": [
+     {
+      "style": [
+       {
+        "value": "Vita media",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_wash": [
+     {
+      "value": "Scuro",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leg": [
+     {
+      "style": [
+       {
+        "value": "Affusolata",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/upload-1791381199381.png?v=1791400852",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as6",
+      "size_class": "waist_inseam",
+      "waist_size": "numeric_30",
+      "inseam_size": "numeric_32",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Replay Jeans Uomo Lanny Relaxed-Tapered, Nero, W30 L32",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 125.1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 125.1
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100.08
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 162.63
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "TAV_26211SKY_L",
+   "productType": "COAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Tavus Milano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Tavus Milano",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Reversibile in Pelliccia Sintetica",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "26211SKY",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "26211SKY",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Ecopelliccia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Ecopelliccia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Tavus Milano giacca donna Reversibile in Pelliccia Sintetica: prodotto originale nel colore azzurro.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Ecopelliccia.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Tavus Milano: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Due modi di interpretare lo stesso look: questa giacca reversibile da donna in pelliccia sintetica unisce la texture soffice effetto eco-fur nella tonalità Sky al lato liscio effetto suede. Il collo ampio a revers valorizza entrambi i lati, per passare da un outfit più ricercato a uno essenziale.</p><p>Modello: giacca reversibile, due lati indossabili.</p><p>Colore: Sky, azzurro cielo con finiture a contrasto.</p><p>Linea: giacca con collo a revers e silhouette avvolgente.</p><p>Come indossarla: con denim, pantaloni e maglieria della stagione fredda.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "giacca donna azzurro ecopelliccia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Giacca",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Ecopelliccia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Cerniera",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_4920-dimensionigrandi.png?v=1792414939",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Tavus Milano Giacca Donna Reversibile in Pelliccia Sintetica, Azzurro, L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Azzurro",
+      "standardized_values": [
+       "Blu"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 190.8,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 190.8
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 152.64000000000001
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 248.04000000000002
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "TOC_A_NDC_SUN_&PALM_ERTH_ONE",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Tooco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Tooco",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Ricamo Sunsets Palm Trees",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "A_NDC_SUN_&PALM_ERTH_ONE",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "A_NDC_SUN_&PALM_ERTH_ONE",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Tooco cappellino da baseball uomo Ricamo Sunsets Palm Trees: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Tooco: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Cappellino Ricamo Sunsets & Palm Trees Earth è un cappellino uomo Tooco dal mood casual e contemporaneo, pensato per completare i look primavera estate con un accento distintivo. Il ricamo Sunsets & Palm Trees e la tonalità Earth aggiungono personalità al prodotto, rendendolo ideale per tempo libero, travelwear e outfit urban estivi.</p><p>Dettaglio distintivo: cappellino con ricamo frontale dal forte impatto visivo.</p><p>Utilizzo: ideale per città, vacanze, mare e momenti outdoor.</p><p>Stile: accessorio versatile da abbinare a t-shirt, costumi e camicie leggere.</p><p>Mood: casual premium con identità contemporanea e immediatamente riconoscibile.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappellino da baseball uomo nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Tessuto",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/tooco-cappellino-ricamo-sunsets-e-palm-trees-earth-toc-a-ndc-sun-e-palm-erth-one-foto-01.jpg?v=1787833609",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "headwear_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Tooco Cappellino da Baseball Uomo Ricamo Sunsets Palm Trees, Nero",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 19.95,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 19.95
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 15.96
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 25.935
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "VOS_VS006TE-03_STONE_WASH_L",
+   "productType": "SHIRT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Vision Of Super",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Vision Of Super",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Stone Wash",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "VS006TE-03_STONE_WASH",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "VS006TE-03_STONE_WASH",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Vision Of Super t-shirt uomo Stone Wash: prodotto originale nel colore rosso.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: girocollo, patch con logo.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Vision Of Super: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>T-shirt Vision of Super da uomo in cotone bordeaux lavato , con cuore tono su tono ricamato sul girocollo e patch logo Vision of Super rosso sul retro. Vestibilità regular e stile casual contemporaneo.</p><p>La t-shirt Vision of Super Uomo in variante bordeaux washed è un capo essenziale arricchito da dettagli distintivi. Realizzata in cotone morbido con trattamento lavato , offre comfort e una vestibilità regular, ideale per l’uso quotidiano.</p><p>Il cuore tono su tono ricamato sul girocollo rende la maglietta riconoscibile ma discreta, mentre sul retro è presente la patch Vision of Super in tessuto rosso , firma inconfondibile del brand.</p><p>Perfetta da abbinare a look casual e streetwear, questa t-shirt aggiunge un tocco di identità e originalità al guardaroba maschile.</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "t-shirt uomo rosso cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "T-shirt",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "T-shirt",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Jersey",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fit_type": [
+     {
+      "value": "Regular",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "neck": [
+     {
+      "neck_style": [
+       {
+        "value": "Girocollo",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "collar_style": [
+     {
+      "value": "Girocollo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sleeve": [
+     {
+      "type": [
+       {
+        "value": "Maniche corte",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/vision-of-super-stone-wash-red-tee-with-embroidered-hearth-on-the-neck-and-patch-on-back-stone-wash-vos-vs006te-03-stone-wash-foto-01.jpg?v=1787831454",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shirt_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "l",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Vision Of Super T-shirt Uomo Stone Wash, Rosso, L",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosso",
+      "standardized_values": [
+       "Rosso"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 35,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 35
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 28
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 45.5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_has_product_identifier_exemption": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
