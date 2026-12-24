@@ -39254,6 +39254,54 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/colore-foto-ES.json",
       "err_len": 600
+    },
+    {
+      "id": "2026-12-25-it-dopo-colore-foto",
+      "kind": "diag",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "ECO_MCWGAJKMORA00048W26_021_S",
+        "FWM_2018694-08-3B26_42_EU",
+        "FWM_2018694-08-3B26_43_EU",
+        "FWM_2018694-08-3B26_44_EU",
+        "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+        "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU"
+      ]
+    },
+    {
+      "id": "2026-12-25-de-dopo-colore-foto",
+      "kind": "diag",
+      "marketplace": "DE",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "FWM_2018694-08-3B26_42_EU",
+        "FWM_2018694-08-3B26_43_EU",
+        "FWM_2018694-08-3B26_44_EU"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-dopo-colore-foto",
+      "kind": "diag",
+      "marketplace": "FR",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+        "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-dopo-colore-foto",
+      "kind": "diag",
+      "marketplace": "ES",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "FWM_2018694-08-3B26_42_EU",
+        "FWM_2018694-08-3B26_43_EU",
+        "FWM_2018694-08-3B26_44_EU",
+        "FSA_TRAIL_SBL_10_VIOLET-LIME_38_EU",
+        "FSA_TRAIL_SBL_10_VIOLET-LIME_40_EU"
+      ]
     }
   ]
 }
