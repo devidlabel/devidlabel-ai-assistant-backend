@@ -18081,6 +18081,15 @@
       "requirements": "LISTING_OFFER_ONLY",
       "spec": "ops/amazon/gpsr-fix/county-prova-DE.json",
       "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-county-dopo",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MBU_26ICM30214_NERO_L",
+        "MBU_F5CAMASI032_040_XL"
+      ]
     }
   ]
 }
