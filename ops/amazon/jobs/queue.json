@@ -17941,6 +17941,33 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/verifica-conflitti-ES-2.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-de-verifica-offerte",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/verifica-offerte-DE.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-fr-verifica-offerte",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/verifica-offerte-FR.json",
+      "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-it-verifica-offerte",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/verifica-offerte-IT.json",
+      "err_len": 1200
     }
   ]
 }

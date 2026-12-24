@@ -1,0 +1,128 @@
+{
+ "nota": "Verifica senza scrittura: serve a leggere perche Amazon rifiuta l'offerta su una pagina che esiste gia.",
+ "items": [
+  {
+   "sku": "ECO_MCMGAKNBAYON0666W26_361_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HGMK9361",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 98.9
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SLO0009_00097L_XL",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0GVHZVHKS",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 152.9
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_LEZ0001_01205L_L",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0H2QVBN3V",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 141.9
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

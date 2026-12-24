@@ -1,0 +1,251 @@
+{
+ "nota": "Verifica senza scrittura: serve a leggere perche Amazon rifiuta l'offerta su una pagina che esiste gia.",
+ "items": [
+  {
+   "sku": "D12_F6DPA1747T0607DD00002204",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTVRLXRH",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 147.51
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002706",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTVPD7J2",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 147.51
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002006",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HTVTRRQD",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 147.51
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SEEF005_00372M_XL",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HRZYS5ZR",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 207.9
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_VANI050_00478M",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HM3T3X31",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 196.9
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910B7463NSZ",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0F228J5XF",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 115.5
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
