@@ -26428,6 +26428,70 @@
         "8053816827219",
         "8055037946731"
       ]
+    },
+    {
+      "id": "2026-12-25-it-colore-nostro",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "ECO_MCWGAJKMORA00048W26_021_S",
+        "FWM_2018694-08-3B26_42_EU",
+        "FWM_2018694-08-3B26_43_EU",
+        "FWM_2018694-08-3B26_44_EU"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "brand",
+        "size"
+      ]
+    },
+    {
+      "id": "2026-12-25-de-colore-nostro",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "FWM_2018694-08-3B26_42_EU",
+        "FWM_2018694-08-3B26_43_EU",
+        "FWM_2018694-08-3B26_44_EU"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "brand"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-colore-nostro",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "MC2_ALI0002_02226I"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "brand"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-colore-nostro",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "MC2_ALI0002_02226I",
+        "ECO_MCWGAJKMORA00048W26_021_S",
+        "FWM_2018694-08-3B26_42_EU",
+        "FWM_2018694-08-3B26_43_EU",
+        "FWM_2018694-08-3B26_44_EU"
+      ],
+      "keys": [
+        "color",
+        "item_name",
+        "brand"
+      ]
     }
   ]
 }
