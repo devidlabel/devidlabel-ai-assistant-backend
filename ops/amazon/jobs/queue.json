@@ -25095,6 +25095,46 @@
         "MOU_SW661000N/TEA_37",
         "MOU_SW661000N/TEA_38"
       ]
+    },
+    {
+      "id": "2026-12-24-de-verifica-taglie-grace",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-taglie-grace-DE.json",
+      "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-es-verifica-taglie-grace",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/verifica-taglie-grace-ES.json",
+      "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-de-verifica-titolo-peuterey",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-titolo-peuterey-DE.json",
+      "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-es-verifica-titolo-peuterey",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/verifica-titolo-peuterey-ES.json",
+      "err_len": 4000
+    },
+    {
+      "id": "2026-12-24-fr-verifica-titolo-peuterey",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/verifica-titolo-peuterey-FR.json",
+      "err_len": 4000
     }
   ]
 }

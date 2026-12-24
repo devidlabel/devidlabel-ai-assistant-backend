@@ -1,0 +1,17 @@
+{
+ "nota": "Solo prova: legge per intero il conflitto sul titolo.",
+ "items": [
+  {
+   "sku": "PEU_PEU593901182061215_215_L",
+   "productType": "COAT",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.peuterey.com/it",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}
