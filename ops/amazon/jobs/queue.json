@@ -19478,6 +19478,22 @@
       "allow_codes": [
         "100632"
       ]
+    },
+    {
+      "id": "2026-12-24-de-red-sox-parole",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/red-sox-nome-pagina-DE.json",
+      "err_len": 3000
+    },
+    {
+      "id": "2026-12-24-fr-red-sox-parole",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/red-sox-nome-pagina-FR.json",
+      "err_len": 3000
     }
   ]
 }
