@@ -1,0 +1,173 @@
+{
+ "nota": "Sola verifica: serve il testo intero dei conflitti con la scheda Amazon.",
+ "items": [
+  {
+   "sku": "FWM_2020101-70-4D53_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2020101-70-4D53_39_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "FWM_2020101-70-4D53_40_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_CHARF01_01797I",
+   "productType": "CHARM",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_SLO0018_00095L_XL",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_62484G_V4763_-_GENZIANA",
+   "productType": "SOCKS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_64226G_V1311_-_COBALTO",
+   "productType": "SOCKS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_64558G_V0590",
+   "productType": "TIGHTS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_67167G2_903B4_-_ASSNERO",
+   "productType": "SOCKS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_67167G2_903D6_-_ASSLATTE",
+   "productType": "SOCKS",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_RF30055_V5266_-_ITS_YOU_NERO",
+   "productType": "HAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RSX_RF30055_V5267_-_ITS_YOU_BURRO",
+   "productType": "HAT",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "RPY_UK00AU_000_7246IG_C00H_XL",
+   "productType": "SWEATER",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "SPR_910CL290NSZ",
+   "productType": "APPAREL",
+   "attributes": {
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}

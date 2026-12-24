@@ -1,0 +1,86 @@
+{
+ "nota": "Mou Eva One-Piece Slide: misura della scarpa, che mancava fuori dall'Italia.",
+ "items": [
+  {
+   "sku": "MOU_SW661000N/TEA_38",
+   "productType": "SANDAL",
+   "attributes": {
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOU_SW661000N/TEA_39",
+   "productType": "SANDAL",
+   "attributes": {
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_39",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MOU_SW661000N/TEA_40",
+   "productType": "SANDAL",
+   "attributes": {
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "color": [
+     {
+      "value": "Grün",
+      "standardized_values": [
+       "Grün"
+      ],
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

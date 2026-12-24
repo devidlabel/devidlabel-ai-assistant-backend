@@ -19342,6 +19342,63 @@
         "VTD_SCF-RPL-M7",
         "VTD_SCF-RPL-R5"
       ]
+    },
+    {
+      "id": "2026-12-24-de-mou-misura",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/mou-misura-DE.json",
+      "err_len": 500,
+      "allow_codes": [
+        "100632"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-mou-misura",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/mou-misura-FR.json",
+      "err_len": 500,
+      "allow_codes": [
+        "100632"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-mou-misura",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/mou-misura-ES.json",
+      "err_len": 500,
+      "allow_codes": [
+        "100632"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-conflitti-fermi",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-fermi-IT.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-de-conflitti-fermi",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-fermi-DE.json",
+      "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-es-conflitti-fermi",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/verifica-conflitti-fermi-ES.json",
+      "err_len": 1500
     }
   ]
 }
