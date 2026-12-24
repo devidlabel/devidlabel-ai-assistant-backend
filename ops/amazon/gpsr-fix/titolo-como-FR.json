@@ -1,0 +1,31 @@
+{
+ "nota": "Como, sneaker nostre: titolo come sulla pagina, cosi' Amazon accetta la nostra misura.",
+ "items": [
+  {
+   "sku": "DL_DLS RIPOR LILLA_37 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Baskets en Nappa et daim, Blanc, 37 EU",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DLS RIPOR LILLA_40 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Baskets en Nappa et daim, Blanc, 40 EU",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  }
+ ]
+}

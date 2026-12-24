@@ -1,0 +1,31 @@
+{
+ "nota": "Como, sneaker nostre: titolo come sulla pagina, cosi' Amazon accetta la nostra misura.",
+ "items": [
+  {
+   "sku": "DL_DLS RIPOR LILLA_37 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Sneaker aus Nappaleder und Wildleder, Weiß, 37 EU",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DLS RIPOR LILLA_40 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "item_name": [
+     {
+      "value": "Sneaker aus Nappaleder und Wildleder, Weiß, 40 EU",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}

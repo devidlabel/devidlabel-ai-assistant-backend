@@ -26108,6 +26108,36 @@
         "8058891077979",
         "8058891063835"
       ]
+    },
+    {
+      "id": "2026-12-24-de-titolo-como",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/titolo-como-DE.json",
+      "err_len": 900,
+      "allow_codes": [
+        "8541"
+      ]
+    },
+    {
+      "id": "2026-12-24-fr-titolo-como",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/titolo-como-FR.json",
+      "err_len": 900,
+      "allow_codes": [
+        "8541"
+      ]
+    },
+    {
+      "id": "2026-12-24-it-misura-como",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/misura-como-IT.json",
+      "err_len": 900
     }
   ]
 }

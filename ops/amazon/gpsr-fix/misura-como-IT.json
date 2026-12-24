@@ -1,0 +1,39 @@
+{
+ "nota": "Como, sneaker nostre: la pagina italiana dice 40 EU per il 37 e 39 EU per il 40. Rimando la misura giusta.",
+ "items": [
+  {
+   "sku": "DL_DLS RIPOR LILLA_37 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "footwear_size": [
+     {
+      "size": "numeric_37",
+      "gender": "women",
+      "size_system": "eu_footwear_size_system",
+      "age_group": "adult",
+      "width": "medium",
+      "size_class": "numeric",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "DL_DLS RIPOR LILLA_40 EU",
+   "productType": "SHOES",
+   "attributes": {
+    "footwear_size": [
+     {
+      "size": "numeric_40",
+      "gender": "women",
+      "size_system": "eu_footwear_size_system",
+      "age_group": "adult",
+      "width": "medium",
+      "size_class": "numeric",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
