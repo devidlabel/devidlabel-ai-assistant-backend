@@ -18090,6 +18090,17 @@
         "MBU_26ICM30214_NERO_L",
         "MBU_F5CAMASI032_040_XL"
       ]
+    },
+    {
+      "id": "2026-12-24-de-county-contatti",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "allow_codes": [
+        "100632"
+      ],
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/county-prova-contatti-DE.json",
+      "err_len": 300
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+ "nota": "I contatti del produttore sulle due offerte riscritte.",
+ "items": [
+  {
+   "sku": "MBU_26ICM30214_NERO_L",
+   "productType": "SWEATSHIRT",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MBU_F5CAMASI032_040_XL",
+   "productType": "SHIRT",
+   "attributes": {
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "https://www.marceloburlon.eu",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  }
+ ]
+}
