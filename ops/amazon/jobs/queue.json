@@ -17658,6 +17658,52 @@
       "id": "2026-12-23-get-shopify-scopes-3",
       "kind": "get",
       "path": "/internal/shopify/scopes"
+    },
+    {
+      "id": "2026-12-24-it-inspect-gpsr",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "RPY_UK00AS_000_7246IG_C07W_S",
+        "RPY_M0914_00Q_141_252_C009_33_L32",
+        "RPY_UK00AV_000_7246IG_C07W_L",
+        "S6144RW***APK38****",
+        "FWM_2020101-70-4D53_38_EU",
+        "GST_D26999-D776_H465_34",
+        "MTR_FW47550 993 DOUBLE 38_40",
+        "GOB_137-0043-BLK_L",
+        "VTD_SCF-RPL-M7",
+        "MOU_SW661000N/TEA_37",
+        "MC2_CHARF01_01797I"
+      ]
+    },
+    {
+      "id": "2026-12-24-de-inspect-gpsr",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MBU_F6CMMAHS122_412_M",
+        "SPR_910D9911NSZ",
+        "GOB_137-0043-BLK_L",
+        "GOB_137-0043-BLK_M",
+        "KANGOL_K3477_CP202_M",
+        "MOU_SW661000N/TEA_37",
+        "S6144RW***APK38****",
+        "MTR_FW47550 993 DOUBLE 38_40",
+        "VTD_SCF-RPL-M7",
+        "DL_TIMO PATCH MILITARY_48"
+      ]
+    },
+    {
+      "id": "2026-12-24-es-inspect-approved",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "D12_F6UGB1509T0499DD00000305",
+        "FSA_TRAIL_SBL_07_BLACK-LAND_44_EU",
+        "VTD_SCF-RPL-M7",
+        "KANGOL_K3523_BK001_UN"
+      ]
     }
   ]
 }
