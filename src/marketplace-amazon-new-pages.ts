@@ -1,7 +1,7 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
 import { brandOf, type AmazonBrand } from "./marketplace-amazon-brands.js";
 import { sameBrand } from "./marketplace-amazon-new-offers.js";
-import { roomFor } from "./marketplace-amazon-opened.js";
+import { roomFor, stuckBrands } from "./marketplace-amazon-opened.js";
 import { buildPage, type PageItem, type PageVariant } from "./marketplace-amazon-page.js";
 import { COLOURS, firstColour, LOCALES, say } from "./marketplace-amazon-page-words.js";
 import { amazonSellerSku, wantedOffers, type AmazonMarket, type WantedOffer } from "./marketplace-amazon-rules.js";
@@ -112,7 +112,8 @@ export async function createNewPages(
      GROUP BY n.market, v.product_id ORDER BY value DESC`,
   ).bind(started - 14 * DAY, mode, started - DAY).all<Work>()).results ?? [];
   let { room } = mode === "on" ? await roomFor(db, "new_page", started) : { room: 0 };
-  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && brandOf(w.vendor) && (!w.ready || room > 0));
+  const stuck = await stuckBrands(db, started);
+  const open = due.filter(w => !disputed.has(w.product_id) && !NOT_OPENED[w.market]?.test(w.vendor) && !stuck.has(`${w.market}|${w.vendor}`) && brandOf(w.vendor) && (!w.ready || room > 0));
   run.waiting = open.length;
   if (open.length === 0) return run;
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";

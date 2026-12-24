@@ -3,7 +3,7 @@ import { AMAZON_MARKETS, wantedOffers, type AmazonMarket } from "./marketplace-a
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
-import { roomFor } from "./marketplace-amazon-opened.js";
+import { roomFor, stuckBrands } from "./marketplace-amazon-opened.js";
 import { pagesMode } from "./marketplace-amazon-pages-mode.js";
 
 /**
@@ -74,6 +74,14 @@ export async function pagesByEan(fetchImpl: typeof fetch, token: string, market:
   return found;
 }
 
+/** Which of these pages exist in one country too. A page made in Italy is not in Germany until somebody makes it there: an offer on it is accepted and then dropped. */
+async function pagesHere(fetchImpl: typeof fetch, token: string, market: AmazonMarket, asins: readonly string[]): Promise<Set<string> | null> {
+  const id = AMAZON_EU_MARKETPLACES[market], url = new URL(`${HOST}/catalog/2022-04-01/items`);
+  for (const [k, v] of Object.entries({ marketplaceIds: id, identifiers: asins.join(","), identifiersType: "ASIN", includedData: "summaries", pageSize: "20" })) url.searchParams.set(k, v);
+  const { status, body } = await call(fetchImpl, token, url.toString());
+  return status === 200 ? new Set(list(body.items).filter(i => list(i.summaries).some(s => s.marketplaceId === id)).map(i => String(i.asin))) : null;
+}
+
 export type NewOffersRun = { waiting: number; checked: number; left: number; ready: number; would_open: number; sent: number; refused: number; stopped: string | null };
 
 export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_API_SELLER_ID?: string; MARKETPLACE_AMAZON_PAGES?: string }, deps: Deps): Promise<NewOffersRun> {
@@ -104,7 +112,15 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
 
   for (const market of AMAZON_MARKETS) {
     const mine = due.filter(r => r.market === market).slice(0, CHECK_PER_RUN);
-    const pages = new Map<string, { asin: string } | { state: NewOfferState }>();
+    const pages = new Map<string, { asin: string } | { state: NewOfferState; from?: string }>();
+    const known = mine.filter(r => r.sibling && !NOT_OPENED[market]?.test(r.vendor ?? ""));
+    for (let i = 0; i < known.length; i += EANS_PER_CALL) {
+      if (deps.now() >= until) break;
+      const at = deps.now(), group = known.slice(i, i + EANS_PER_CALL), here = await pagesHere(fetchImpl, await auth(), market, [...new Set(group.map(r => r.sibling as string))]);
+      if (!here) { run.stopped = "catalogue_not_readable"; break; }
+      for (const r of group) pages.set(r.sku, here.has(r.sibling as string) ? { asin: r.sibling as string } : { state: "no_page", from: r.sibling as string });
+      await deps.sleep(Math.max(0, 600 - (deps.now() - at)));
+    }
     const byEan = mine.filter(r => !r.sibling && !NOT_OPENED[market]?.test(r.vendor ?? "") && validEan13(r.barcode));
     for (let i = 0; i < byEan.length; i += EANS_PER_CALL) {
       if (deps.now() >= until) break;
@@ -121,11 +137,11 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
       if (at >= until) { run.stopped ??= "time_over"; break; }
       let asked = 0;
       await Promise.all(mine.slice(i, i + TOGETHER).map(async r => {
-        const page = r.sibling ? { asin: r.sibling } : pages.get(r.sku);
+        const page = pages.get(r.sku);
         if (NOT_OPENED[market]?.test(r.vendor ?? "")) { await save(r, "not_opened_here", null, null); }
-        else if (!page && !validEan13(r.barcode)) { await save(r, "no_barcode", null, null); }
+        else if (!page && !r.sibling && !validEan13(r.barcode)) { await save(r, "no_barcode", null, null); }
         else if (!page) return; // its search has not been made in this round
-        else if ("state" in page) { await save(r, page.state, null, null); }
+        else if ("state" in page) { await save(r, page.state, page.from ?? null, page.from ? "not_in_this_country" : null); }
         else {
           asked++;
           const { status, body } = await call(fetchImpl, await auth(), `${HOST}/listings/2021-08-01/restrictions?${new URLSearchParams({ asin: page.asin, sellerId: seller, marketplaceIds: AMAZON_EU_MARKETPLACES[market], conditionType: "new_new" })}`);
@@ -139,7 +155,8 @@ export async function openNewOffers(db: D1Like, env: CutoverEnv & { AMAZON_SP_AP
     }
   }
 
-  const ready = (await db.prepare(`SELECT n.market, n.sku, n.asin FROM amazon_new_offers n JOIN amazon_listings l ON l.market = n.market AND l.sku = n.sku WHERE n.state = 'ready' AND ${MISSING} ORDER BY l.want_qty * l.want_price DESC`).all<{ market: AmazonMarket; sku: string; asin: string }>()).results ?? [];
+  const stuck = await stuckBrands(db, started);
+  const ready = ((await db.prepare(`SELECT n.market, n.sku, n.asin, l.vendor FROM amazon_new_offers n JOIN amazon_listings l ON l.market = n.market AND l.sku = n.sku WHERE n.state = 'ready' AND ${MISSING} ORDER BY l.want_qty * l.want_price DESC`).all<{ market: AmazonMarket; sku: string; asin: string; vendor: string | null }>()).results ?? []).filter(r => !stuck.has(`${r.market}|${r.vendor}`));
   run.ready = ready.length;
   // Opening an offer where there is none does not step on the current writer: it takes the new offer over like the others.
   const ours = ready.filter(r => pagesMode(env) === "on" || decideWrite(env, { provider: "amazon", market: r.market, flow: "catalog" }, r.sku).allowed);
