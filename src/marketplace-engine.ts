@@ -35,6 +35,7 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *    tracking, flow by flow and country by country;
  *  - MARKETPLACE_AMAZON_PAGES "on": Amazon pages for products it does not have yet, once Amazon's own check is clean;
  *  - MARKETPLACE_AMAZON_REPAIR "on": missing safety contacts, condition or colour on offers Amazon keeps off sale;
+ *  - MARKETPLACE_AMAZON_CONTACTS "on": the brand's own contacts on offers on sale that hold none or another one;
  *  - MARKETPLACE_AMAZON_SHOW "on": the picture, colour or size missing on offers Amazon hides from its search;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
@@ -53,6 +54,7 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   MARKETPLACE_TRACKING_LINKS?: string;
   MARKETPLACE_AMAZON_REPAIR?: string;
   MARKETPLACE_AMAZON_PAGES?: string;
+  MARKETPLACE_AMAZON_CONTACTS?: string;
   MARKETPLACE_AMAZON_SHOW?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
@@ -252,7 +254,7 @@ export const ENGINE_STEPS: readonly Step[] = [
     run: c => diagnoseAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
   {
-    // After the diagnosis: puts right what we can answer ourselves on the offers Amazon keeps off sale.
+    // After the diagnosis: puts right what we can answer ourselves on the offers Amazon keeps off sale, then the contacts of those on sale.
     name: "amazon_repair", everyMs: 5 * MINUTE, heavy: false, ready: c => repairMode(c.env) !== "off" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => repairAmazonOffers(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
@@ -276,7 +278,7 @@ export const ENGINE_STEPS: readonly Step[] = [
     name: "amazon_new_pages", everyMs: 5 * MINUTE, heavy: false, ready: async c => pagesMode(c.env) !== "off" && catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID && await freshStep(c, "amazon_new_offers", HOUR),
     run: c => createNewPages(c.db, c.env, { query: createEngineShopify(c.env, c.deps).query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },  {
-    // Only reads: who the offers on sale of other brands say makes the goods.
+    // Only reads: who the offers on sale of other brands say makes the goods. The repair step puts right what it finds.
     name: "amazon_contacts", everyMs: 5 * MINUTE, heavy: false, ready: c => !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID,
     run: c => readContacts(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },

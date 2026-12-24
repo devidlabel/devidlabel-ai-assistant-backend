@@ -187,6 +187,36 @@ equal([run.sent, live, was("WINGS").fixes], [1, [["PATCH", "ES", "WINGS", {gpsr_
   equal((await look()).so_far, {right: 1}, "off sale: forgotten");
 }
 
+// ---- contacts on what is on sale: put right before Amazon stops it, and only when nothing at all is wrong ----------------------
+{
+  equal([m.contactsMode({}), m.contactsMode({MARKETPLACE_AMAZON_CONTACTS: "plan"}), m.contactsMode({MARKETPLACE_AMAZON_CONTACTS: "on"}), m.contactsMode({MARKETPLACE_AMAZON_CONTACTS: "on", MARKETPLACE_KILL_SWITCH: "true"})], ["off", "plan", "on", "plan"]);
+  const mc = "MC2 Saint Barth", county = "Marcelo Burlon - County Of Milan", store = memoryD1();
+  await m.ensureEngineSchema(store);
+  for (const [sku, vendor, state, market, problem, price] of [["PROOF", mc, "right", "IT", null, 10], ["EMPTY", mc, "none", "IT", null, 300], ["OURS", mc, "ours", "IT", "price", 20], ["DOUBT", mc, "none", "IT", null, 200], ["DONE", mc, "other", "IT", null, 100],
+    ["NOPROOF", "Replay", "none", "IT", null, 900], ["STOPPED", mc, "none", "IT", "not_active", 900], ["WINGS_IT", county, "right", "IT", null, 10], ["WINGS_DE", county, "none", "DE", null, 50]]) {
+    await store.prepare("INSERT INTO amazon_listings (market, sku, status, qty, want_qty, want_price, vendor, problem, seen_at) VALUES (?1, ?2, 'Active', 1, 1, ?3, ?4, ?5, 0)").bind(market, sku, price, vendor, problem).run();
+    await store.prepare("INSERT INTO amazon_contacts (market, sku, vendor, state, read_at) VALUES (?1, ?2, ?3, ?4, 0)").bind(market, sku, vendor, state).run();
+  }
+  const right = {gpsr_manufacturer_reference: [{gpsr_manufacturer_email_address: "info@mc2saintbarth.com"}], dsa_responsible_party_address: [{value: "http://www.mc2saintbarth.com"}]};
+  let log = [];
+  const go = (over = {}) => { log = []; return m.repairAmazonOffers(store, {MARKETPLACE_AMAZON_REPAIR: "on", MARKETPLACE_AMAZON_CONTACTS: "plan", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", ...over}, {token: async () => "t", now: () => NOW, sleep: async () => {}, deadline: NOW + 60_000, workers: 1, fetchImpl: async (input, init = {}) => {
+    const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop());
+    if (init.method === "GET") return Response.json({summaries: [{marketplaceId: url.searchParams.get("marketplaceIds"), productType: "COAT"}], attributes: sku === "DONE" ? right : sku === "OURS" ? {...right, gpsr_manufacturer_reference: [{gpsr_manufacturer_email_address: "devidlabel@hotmail.it"}]} : {}});
+    const body = JSON.parse(init.body), preview = url.searchParams.get("mode") === "VALIDATION_PREVIEW";
+    check(body.patches.every(p => /gpsr_manufacturer_reference|dsa_responsible_party_address|gpsr_safety_attestation/.test(p.path)) && !/devidlabel/.test(init.body), "only the brand's contacts");
+    log.push(`${preview ? "check" : "send"} ${sku} ${body.patches.length}`);
+    return Response.json(preview && sku === "DOUBT" ? {status: "INVALID", issues: [{code: "100632", severity: "ERROR"}]} : {status: preview ? "VALID" : "ACCEPTED", submissionId: "s"});
+  }}); };
+  const tally = r => [r.contacts.mode, r.contacts.waiting, r.contacts.would_fix, r.contacts.sent, r.contacts.refused, r.contacts.nothing_to_send], states = () => Object.fromEntries(store.raw.prepare("SELECT sku, state FROM amazon_contacts ORDER BY sku").all().map(x => [x.sku, x.state]));
+  equal([tally(await go({MARKETPLACE_AMAZON_CONTACTS: undefined})), log], [["off", 0, 0, 0, 0, 0], []]);
+  equal([tally(await go({MARKETPLACE_AMAZON_REPAIR: "off"})), log], [["off", 0, 0, 0, 0, 0], []], "never without the step it works in");
+  equal([tally(await go()), log], [["plan", 5, 2, 0, 1, 1], ["check OURS 2", "check EMPTY 3", "check DOUBT 3"]], "ours first, then by value; a brand whose contacts Amazon takes nowhere yet is left out, so is a name put back by others");
+  equal([states().DONE, states().EMPTY], ["right", "none"], "what is right by now is only noted");
+  equal([tally(await go({MARKETPLACE_AMAZON_CONTACTS: "on"})), log], [["on", 2, 0, 2, 0, 0], ["check OURS 2", "send OURS 2", "check EMPTY 3", "send EMPTY 3"]], "a contact that Amazon does not take is never sent to an offer that sells");
+  equal([states().OURS, states().EMPTY, states().DOUBT, store.raw.prepare("SELECT kind, COUNT(*) AS n FROM amazon_writes GROUP BY kind").all().map(x => ({...x}))], ["sent", "sent", "none", [{kind: "contact_gpsr", n: 2}]]);
+  equal(tally(await go({MARKETPLACE_AMAZON_CONTACTS: "on"}))[1], 0, "once");
+}
+
 // ---- on sale and hidden from the search ----------------------------------------------------------------------------------
 {
   equal([m.showMode({}), m.showMode({MARKETPLACE_AMAZON_SHOW: "plan"}), m.showMode({MARKETPLACE_AMAZON_SHOW: "on"}), m.showMode({MARKETPLACE_AMAZON_SHOW: "on", MARKETPLACE_KILL_SWITCH: "true"})], ["off", "plan", "on", "plan"]);
