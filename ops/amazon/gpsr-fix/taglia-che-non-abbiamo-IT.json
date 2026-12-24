@@ -2,18 +2,6 @@
  "nota": "La pagina Amazon vende una taglia che non abbiamo (la nostra e' un'altra): quantita' a zero, come le altre offerte senza merce, finche' la pagina non e' corretta.",
  "items": [
   {
-   "sku": "KWAY_K8133DW_AL7_XL",
-   "productType": "COAT",
-   "attributes": {
-    "fulfillment_availability": [
-     {
-      "fulfillment_channel_code": "DEFAULT",
-      "quantity": 0
-     }
-    ]
-   }
-  },
-  {
    "sku": "MC2_PEA0001_00446I_L",
    "productType": "SWEATER",
    "attributes": {

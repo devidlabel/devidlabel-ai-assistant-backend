@@ -26319,6 +26319,38 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/misura-gml-IT.json",
       "err_len": 2500
+    },
+    {
+      "id": "2026-12-24-it-taglia-che-non-abbiamo",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/taglia-che-non-abbiamo-IT.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-fr-taglia-che-non-abbiamo",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/taglia-che-non-abbiamo-FR.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-de-taglia-che-non-abbiamo",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/taglia-che-non-abbiamo-DE.json",
+      "err_len": 300
+    },
+    {
+      "id": "2026-12-24-es-taglia-che-non-abbiamo",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/taglia-che-non-abbiamo-ES.json",
+      "err_len": 300
     }
   ]
 }
