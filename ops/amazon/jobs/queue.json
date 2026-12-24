@@ -17746,6 +17746,15 @@
         "FSA_TRAIL_SBL_07_BLACK-LAND_44_EU",
         "VTD_SCF-RPL-M7"
       ]
+    },
+    {
+      "id": "2026-12-24-it-prova-solo-offerta",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "marketplace": "IT",
+      "requirements": "LISTING_OFFER_ONLY",
+      "spec": "ops/amazon/gpsr-fix/prova-solo-offerta-IT.json",
+      "err_len": 400
     }
   ]
 }

@@ -1,0 +1,182 @@
+{
+ "nota": "Prova senza scrittura: solo l'offerta, con i dati di sicurezza, su pagine che esistono gia. Prezzo e quantita sono segnaposto.",
+ "items": [
+  {
+   "sku": "MC2_ALI0002_02226I",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0FS1RKMY4",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_QUE0032_00648M_M",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HP1RG26S",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MC2_CBMIN001_01015M",
+   "productType": "PRODUCT",
+   "attributes": {
+    "merchant_suggested_asin": [
+     {
+      "value": "B0HN58GRV3",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "http://www.mc2saintbarth.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ]
+   }
+  }
+ ]
+}
