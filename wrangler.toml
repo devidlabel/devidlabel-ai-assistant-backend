@@ -22,10 +22,12 @@ MARKETPLACE_AMAZON_PAGES = "on"
 # Offers with stock that Amazon keeps off sale: sends the missing safety contacts (GPSR), condition or colour, nothing else.
 # off | plan (only counts) | on. On since 2026-12-23, asked by Davide.
 MARKETPLACE_AMAZON_REPAIR = "on"
-# Offers on sale that Amazon hides from its search (no main picture, colour or size missing). off | plan (Amazon only checks) | on
-MARKETPLACE_AMAZON_SHOW = "plan"
-# Offers on sale without the brand's own safety contacts. Works inside the repair step above. off | plan (Amazon only checks) | on
-MARKETPLACE_AMAZON_CONTACTS = "plan"
+# Offers on sale that Amazon hides from its search (no main picture, colour or size missing). off | plan (Amazon only checks) | on.
+# On since 2026-12-24, asked by Davide.
+MARKETPLACE_AMAZON_SHOW = "on"
+# Offers on sale without the brand's own safety contacts. Works inside the repair step above. off | plan (Amazon only checks) | on.
+# On since 2026-12-24, asked by Davide.
+MARKETPLACE_AMAZON_CONTACTS = "on"
 # Packlink leaves a broken BRT address on the shipments of site orders and Shopify sends no shipping email for them.
 # off | plan (only counts) | links (puts the address right) | links_and_email. Writing needs Davide's yes and one more app permission.
 MARKETPLACE_TRACKING_LINKS = "plan"
