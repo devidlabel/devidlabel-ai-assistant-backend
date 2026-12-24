@@ -1,8 +1,8 @@
 {
-  "run_id": 51298226427,
-  "artifact_name": "shopify-commerce-analytics-51298226427",
-  "generated_at": "2026-12-23T09:30:12.688Z",
+  "run_id": 51558676624,
+  "artifact_name": "shopify-commerce-analytics-51558676624",
+  "generated_at": "2026-12-24T09:47:02.749Z",
   "ok": true,
-  "complete": true,
+  "complete": false,
   "timezone": "Europe/Rome"
 }
