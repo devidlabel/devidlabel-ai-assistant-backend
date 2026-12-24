@@ -23,6 +23,16 @@
    "sku": "MC2_CB0006_01015M",
    "productType": "HANDBAG",
    "attributes": {
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
     "gpsr_manufacturer_reference": [
      {
       "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
@@ -41,6 +51,16 @@
    "sku": "MC2_COL0045_00468M",
    "productType": "HANDBAG",
    "attributes": {
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
     "gpsr_manufacturer_reference": [
      {
       "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",
@@ -59,6 +79,16 @@
    "sku": "MC2_COL0045_00470M",
    "productType": "HANDBAG",
    "attributes": {
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
     "gpsr_manufacturer_reference": [
      {
       "gpsr_manufacturer_email_address": "info@mc2saintbarth.com",

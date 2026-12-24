@@ -18513,6 +18513,14 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-ES-3.json",
       "err_len": 1200
+    },
+    {
+      "id": "2026-12-24-it-contatti-in-vendita-3",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/contatti-in-vendita-IT-3.json",
+      "err_len": 1200
     }
   ]
 }
