@@ -1,0 +1,101 @@
+{
+ "nota": "La pagina Amazon vende una taglia che non abbiamo (la nostra e' un'altra): quantita' a zero, come le altre offerte senza merce, finche' la pagina non e' corretta.",
+ "items": [
+  {
+   "sku": "MC2_PEA0001_00446I_L",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_CHOCOLAT_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617008_SABLE_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_0",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_1",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2617021_MARINE_2",
+   "productType": "SWEATER",
+   "attributes": {
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 0
+     }
+    ]
+   }
+  }
+ ]
+}
