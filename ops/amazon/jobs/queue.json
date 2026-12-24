@@ -25726,6 +25726,14 @@
       "marketplace": "IT",
       "spec": "ops/amazon/gpsr-fix/titolo-giusto-IT.json",
       "err_len": 1500
+    },
+    {
+      "id": "2026-12-24-it-titolo-giusto-vero",
+      "kind": "patch",
+      "mode": "PREVIEW_THEN_LIVE",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/titolo-giusto-IT.json",
+      "err_len": 600
     }
   ]
 }
