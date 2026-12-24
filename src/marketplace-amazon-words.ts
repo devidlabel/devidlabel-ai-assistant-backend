@@ -15,11 +15,13 @@ export const CLASH = "8541";
 const DAY = 86_400_000, HOUR = 3_600_000;
 
 const wordsOf = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+/** Brands the shop calls by one name and the maker's own pages by another: Red Sox Appeal is made by Rede. */
+const ALSO_CALLED: Readonly<Record<string, readonly string[]>> = { redsox: ["redetime", "rede", "red"] };
 /** A wrong barcode leads to somebody else's product: the brand of the page has to be recognisably the same. */
 export function sameBrand(vendor: string, pageBrand: string): boolean {
   const a = wordsOf(vendor), b = wordsOf(pageBrand), ja = a.join(""), jb = b.join("");
   if (!ja || !jb) return false;
-  if (ja === jb) return true;
+  if (ja === jb || ALSO_CALLED[ja]?.includes(jb)) return true;
   const [short, long, parts] = ja.length <= jb.length ? [ja, jb, b] : [jb, ja, a];
   if (short.length >= 5 && long.includes(short)) return true;
   // Short names ("Mou", "K-Way") only as whole words, or "Bob" would match "Bobux".

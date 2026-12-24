@@ -309,6 +309,7 @@ equal(m.businessInvoiceAlerts([{order_id: "1", market: "IT", name: "#96995", tot
 // ======== Amazon: products without an offer ==============================================================================================
 equal([["MC2 Saint Barth", "MC2 SAINT BARTH"], ["Distretto 12", "DISTRETTO12"], ["Puraai", "Pùraai"], ["Colmar Originals", "Colmar"], ["Roy Roger's Workwear", "Roy Roger's"], ["Polo Ralph Lauren", "Ralph Lauren"], ["Marcelo Burlon - County Of Milan", "County of Milan"], ["K-Way", "K-WAY France"], ["Mou", "MOU"], ["G-Star", "G-STAR RAW"],
   ["Bob", "Bobux"], ["Red Sox", "Sprayground"], ["Mou", "Mountain Peak"], ["Replay", ""], ["Hunter", "Hunt"]].map(([a, b]) => m.sameBrand(a, b)), [...Array(10).fill(true), ...Array(5).fill(false)]);
+equal([m.sameBrand("Red Sox", "REDETIME"), m.sameBrand("Red Sox", "Red"), m.sameBrand("Red Sox", "Boston Red"), m.sameBrand("Sprayground", "REDETIME")], [true, true, false, false], "the maker's own pages carry another name");
 equal(["090625468521", "792179835759", "8056326402518", " 8056326402518 "].map(m.ean13), ["0090625468521", "0792179835759", "8056326402518", "8056326402518"], "American codes are the same with a zero in front");
 equal(["8056326402518", "8056326402517", "7427277370000", "805632640251", null].map(m.validEan13), [true, false, false, false, false], "a code ending in zeros is a placeholder");
 db = await newDb();

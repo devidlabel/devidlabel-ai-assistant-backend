@@ -42,7 +42,7 @@ export async function handleAmazonReadonlyRequest(request: Request, env: Env): P
       const raw = url.searchParams.get("eans") || "";
       const keywords = url.searchParams.get("keywords") || "";
       return respond({ ok: true, read_only: true,
-        result: await readAmazonCatalogBrands(env, market as keyof typeof AMAZON_EU_MARKETPLACES, { eans: raw ? raw.split(",") : [], keywords }) });
+        result: await readAmazonCatalogBrands(env, market as keyof typeof AMAZON_EU_MARKETPLACES, { eans: raw ? raw.split(",") : [], keywords, brands: url.searchParams.get("brands") || "", ...(url.searchParams.has("pages") ? { pages: Number(url.searchParams.get("pages")) } : {}) }) });
     }
     if (url.pathname === "/internal/amazon/catalog-upcs") {
       const raw = url.searchParams.get("upcs") || "";

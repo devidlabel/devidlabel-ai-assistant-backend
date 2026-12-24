@@ -1,0 +1,33 @@
+// Read-only catalogue search by style code: what is asked of Amazon and what comes back.
+import assert from "node:assert/strict";
+import { execSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const out = join(mkdtempSync(join(tmpdir(), "catalog-brand-")), "m.mjs");
+execSync(`npx esbuild src/amazon-catalog-brand.ts --bundle --format=esm --platform=neutral --outfile=${out} --log-level=error`);
+const { readAmazonCatalogBrands } = await import(pathToFileURL(out).href);
+
+const asked = [];
+globalThis.fetch = async input => {
+  const url = new URL(String(input));
+  if (url.hostname === "api.amazon.com") return Response.json({ access_token: "t", expires_in: 3600 });
+  asked.push(Object.fromEntries(url.searchParams));
+  return Response.json({ numberOfResults: 40, pagination: { nextToken: "n" }, items: [{ asin: "B000000001",
+    summaries: [{ marketplaceId: "APJ6JRA9NG5V4", brand: "4B12", itemName: "4B12 Hyper", modelNumber: "HYPER-U114", partNumber: "U114", size: "40 EU", color: "Bianco", itemClassification: "BASE_PRODUCT" }],
+    identifiers: [{ marketplaceId: "APJ6JRA9NG5V4", identifiers: [{ identifierType: "EAN", identifier: "8050000000001" }, { identifierType: "SKU", identifier: "x" }] }] },
+    { asin: "B000000002", summaries: [{ marketplaceId: "APJ6JRA9NG5V4", brand: "4B12", itemClassification: "VARIATION_PARENT" }] }] });
+};
+const env = { AMAZON_SP_API_CLIENT_ID: "a", AMAZON_SP_API_CLIENT_SECRET: "b", AMAZON_SP_API_REFRESH_TOKEN: "c" };
+const found = await readAmazonCatalogBrands(env, "IT", { keywords: "HYPER-U114", brands: "4B12", pages: 1 });
+assert.equal(asked.length, 1, "one page when one is asked for");
+assert.deepEqual([asked[0].keywords, asked[0].brandNames, asked[0].identifiers], ["HYPER-U114", "4B12", undefined]);
+assert.deepEqual(found.items, [{ asin: "B000000001", brand: "4B12", manufacturer: "", title: "4B12 Hyper", eans: ["8050000000001"], model: "HYPER-U114", part: "U114", size: "40 EU", color: "Bianco" },
+  { asin: "B000000002", brand: "4B12", manufacturer: "", title: "", eans: [], kind: "VARIATION_PARENT" }]);
+asked.length = 0;
+await readAmazonCatalogBrands(env, "IT", { eans: ["8050000000001"] });
+assert.equal(asked.length, 3, "three pages at most, as before");
+for (const wrong of [{}, { keywords: "x", pages: 0 }, { keywords: "x", pages: 9 }, { eans: ["8050000000001"], brands: "4B12" }, { keywords: "x", brands: "b".repeat(121) }]) await assert.rejects(readAmazonCatalogBrands(env, "IT", wrong));
+console.log("amazon catalog brand: ok");
