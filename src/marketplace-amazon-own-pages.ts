@@ -36,9 +36,12 @@ export async function ownPageWords(db: D1Like, market: AmazonMarket, skus: reado
     if (!("items" in page)) { for (const r of mine) refused[r.sku] = String(page.refused); continue; }
     for (const r of page.refused) refused[r.sku] = r.reason;
     for (const item of page.items) {
-      const kind = mine.find(r => r.sku === item.sku)?.kind;
-      if (kind && kind !== item.productType) { refused[item.sku] = `page_is_${kind}`; continue; }
-      items.push({ ...item, attributes: Object.fromEntries(Object.entries(item.attributes).filter(([key]) => !LEAVE.test(key))) });
+      const kind = mine.find(r => r.sku === item.sku)?.kind, blazer = kind === "BLAZER" && item.productType === "COAT"; // the same facts, on a shelf of their own
+      if (kind && kind !== item.productType && !blazer) { refused[item.sku] = `page_is_${kind}`; continue; }
+      const attributes = Object.fromEntries(Object.entries(item.attributes).filter(([key]) => !LEAVE.test(key)));
+      // Spain only takes a fabric with its percentages (90004200): when our text does not give them, what is there stays.
+      if (market === "ES" && !/\d ?%/.test(JSON.stringify(attributes.fabric_type ?? ""))) delete attributes.fabric_type;
+      items.push({ sku: item.sku, productType: blazer ? "BLAZER" : item.productType, attributes });
     }
   }
   return { items, refused };

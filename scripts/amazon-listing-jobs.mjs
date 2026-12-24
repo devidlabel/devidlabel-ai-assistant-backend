@@ -314,18 +314,21 @@ async function runCatalogBrand(job) {
 // The words and sizes on the pages of our own brand, for the articles named: { marketplace, skus, mode: PREVIEW | PREVIEW_THEN_LIVE }.
 // Amazon checks each page first; prices, quantities, pictures and contacts are not sent. A call that gets no answer is not repeated.
 async function runOwnPages(job) {
-  const res = [], sum = {}, live = job.mode === "PREVIEW_THEN_LIVE", skus = [...new Set(job.skus || [])];
-  for (let i = 0; i < skus.length; i += 8) {
-    const group = skus.slice(i, i + 8);
-    let out;
-    try {
-      const r = await fetch(BASE + "/internal/amazon/own-pages", { method: "POST", headers: { Authorization: "Bearer " + T, "Content-Type": "application/json" }, body: JSON.stringify({ marketplace: job.marketplace, skus: group, mode: live ? "LIVE" : "PREVIEW", ...(live ? { confirm: "INVIA" } : {}) }) });
-      const x = await r.json();
-      out = x.ok ? x.result.res : group.map((sku) => ({ sku, st: "error", detail: x.error || "http_" + r.status }));
-    } catch (e) { out = group.map((sku) => ({ sku, st: "no_answer" })); }
-    for (const r of out) { res.push(r); sum[r.st] = (sum[r.st] || 0) + 1; }
-    await sleep(300);
-  }
+  const res = [], sum = {}, live = job.mode === "PREVIEW_THEN_LIVE", skus = [...new Set(job.skus || [])], groups = [];
+  for (let i = 0; i < skus.length; i += 8) groups.push(skus.slice(i, i + 8));
+  // Three groups at a time: Amazon takes five of these a second, and the engine writes too.
+  await Promise.all([0, 1, 2].map(async () => {
+    for (let group = groups.shift(); group; group = groups.shift()) {
+      let out;
+      try {
+        const r = await fetch(BASE + "/internal/amazon/own-pages", { method: "POST", headers: { Authorization: "Bearer " + T, "Content-Type": "application/json" }, body: JSON.stringify({ marketplace: job.marketplace, skus: group, mode: live ? "LIVE" : "PREVIEW", ...(live ? { confirm: "INVIA" } : {}) }) });
+        const x = await r.json();
+        out = x.ok ? x.result.res : group.map((sku) => ({ sku, st: "error", detail: x.error || "http_" + r.status }));
+      } catch (e) { out = group.map((sku) => ({ sku, st: "no_answer" })); }
+      for (const r of out) { res.push(r); sum[r.st] = (sum[r.st] || 0) + 1; }
+      await sleep(300);
+    }
+  }));
   return { sum, res };
 }
 
