@@ -3,9 +3,9 @@
   "warnings": [
     "youtube_read_only"
   ],
-  "generated_at": "2026-12-24T12:01:38.736Z",
-  "source_commit": "e700fc8ea5cf9d332a74b7a3010c4d87f393f942",
-  "workflow_run_id": 51580345615,
+  "generated_at": "2026-12-24T12:17:56.486Z",
+  "source_commit": "6b7c891529ad2eec705a3e13cd88037dbff86a89",
+  "workflow_run_id": 51582946245,
   "worker_url": "https://devidlabel-ai-assistant-backend.devidlabel.workers.dev",
   "verification": {
     "worker_deployed": "success",
