@@ -137,25 +137,29 @@ export const isColourWord = (word: string): boolean => COLOUR_WORDS.slice(0, PAT
 /**
  * What our own brand calls its colours, as its SKUs write them, and the plain colour each belongs to: more exact than
  * "beige" or "blue" and never "multicolour" for a plain garment. Where another language has no usual name, the plain one.
+ * Compared with the photographs of all 302 products on 2026-12-25: some codes mean another colour than they seem to ("VI
+ * SCURO" is a dark green, "BEGONIA" a fuchsia, "OTTANIO" a turquoise), and one name can cover two (see the first lines).
  */
 export const SHADES: ReadonlyArray<readonly [RegExp, Words, ColourName]> = [
+  [/SIVIGLIA VI SCURO/, ["Verde scuro", "Dunkelgrün", "Vert foncé", "Verde oscuro"], "green"], [/MOSCA LIGHT BEIGE/, ["Beige chiaro", "Vanille", "Vanille", "Vainilla"], "beige"], [/MOSCA CIPRIA/, ["Rosa cipria", "Altrosa", "Vieux rose", "Rosa viejo"], "pink"],
+  [/MOSCA AZZURRO/, ["Azzurro acqua", "Aqua", "Vert d'eau", "Verde agua"], "turquoise"], [/ESS1030 CARTADAZUCCHERO/, ["Carta da zucchero", "Hellblau", "Bleu clair", "Azul claro"], "light_blue"], [/JSE5BR000351 TABACCO/, ["Tabacco", "Camel", "Camel", "Camel"], "brown"],
   [/TESTA DI MORO|\bMORO\b/, ["Moro", "Dunkelbraun", "Marron foncé", "Marrón oscuro"], "brown"], [/MILITAR[EY]|\bARMY\b|VERDEARMY/, ["Verde militare", "Militärgrün", "Vert militaire", "Verde militar"], "green"],
-  [/VERDE SCURO/, ["Verde scuro", "Dunkelgrün", "Vert foncé", "Verde oscuro"], "green"], [/VERDE ACQUA/, ["Verde acqua", "Aquagrün", "Vert d'eau", "Verde agua"], "green"], [/VERDEPOLVERE/, ["Verde polvere", "Graugrün", "Vert gris", "Verde grisáceo"], "green"],
-  [/SMERALDO/, ["Verde smeraldo", "Smaragdgrün", "Vert émeraude", "Verde esmeralda"], "green"], [/SALVIA/, ["Salvia", "Salbeigrün", "Vert sauge", "Verde salvia"], "green"], [/OTTANIO/, ["Ottanio", "Petrol", "Bleu canard", "Verde petróleo"], "green"],
+  [/VERDE SCURO/, ["Verde scuro", "Dunkelgrün", "Vert foncé", "Verde oscuro"], "green"], [/VERDE ACQUA/, ["Verde acqua", "Aquagrün", "Vert d'eau", "Verde agua"], "green"], [/VERDEPOLVERE/, ["Verde polvere", "Pastellgrün", "Vert pastel", "Verde pastel"], "green"],
+  [/SMERALDO/, ["Verde smeraldo", "Smaragdgrün", "Vert émeraude", "Verde esmeralda"], "green"], [/SALVIA/, ["Salvia", "Salbeigrün", "Vert sauge", "Verde salvia"], "green"], [/OTTANIO/, ["Ottanio", "Türkis", "Turquoise", "Turquesa"], "turquoise"],
   [/TABACCO/, ["Tabacco", "Tabakbraun", "Marron tabac", "Marrón tabaco"], "brown"], [/NOCCIOLA/, ["Nocciola", "Haselnussbraun", "Noisette", "Avellana"], "brown"], [/FANGO/, ["Fango", "Schlammbraun", "Marron taupe", "Marrón topo"], "brown"],
-  [/COCCO/, ["Marrone scuro", "Dunkelbraun", "Marron foncé", "Marrón oscuro"], "brown"], [/RUGGINE/, ["Ruggine", "Rostbraun", "Rouille", "Marrón óxido"], "brown"],
+  [/COCCO|RUGGINE/, ["Ruggine", "Rostbraun", "Rouille", "Teja"], "brown"],
   [/CAMEL\b|CAMMELLO|COL108/, ["Cammello", "Camel", "Camel", "Camel"], "beige"], [/CALCE/, ["Beige calce", "Hellbeige", "Beige clair", "Beige claro"], "beige"], [/LIGHT BEIGE/, ["Beige chiaro", "Hellbeige", "Beige clair", "Beige claro"], "beige"],
-  [/\bCORDA\b/, ["Beige corda", "Beige", "Beige", "Beige"], "beige"], [/BISCOTTO/, ["Beige biscotto", "Beige", "Beige", "Beige"], "beige"], [/SABBIA|\bSAND\b/, ["Sabbia", "Sand", "Sable", "Arena"], "beige"],
+  [/\bCORDA\b/, ["Beige corda", "Beige", "Beige", "Beige"], "beige"], [/BISCOTTO/, ["Beige biscotto", "Camel", "Camel", "Camel"], "beige"], [/SABBIA|\bSAND\b/, ["Sabbia", "Sand", "Sable", "Arena"], "beige"],
   [/TORTORA/, ["Tortora", "Taupe", "Taupe", "Taupe"], "beige"], [/PANNA/, ["Panna", "Cremeweiß", "Crème", "Crema"], "beige"], [/GESSO/, ["Bianco gesso", "Kreideweiß", "Blanc craie", "Blanco tiza"], "white"], [/GHIACCIO/, ["Bianco ghiaccio", "Weiß", "Blanc", "Blanco"], "white"],
-  [/CARTADAZUCCHERO|\bCDZ\b/, ["Carta da zucchero", "Graublau", "Bleu gris", "Azul grisáceo"], "blue"], [/\bAVIO\b/, ["Blu avio", "Stahlblau", "Bleu acier", "Azul acero"], "blue"], [/ACMARINA/, ["Acqua marina", "Aquamarin", "Aigue-marine", "Aguamarina"], "light_blue"],
+  [/CARTA ?DA ?ZUCCHERO|\bCDZ\b/, ["Carta da zucchero", "Graublau", "Bleu gris", "Azul grisáceo"], "blue"], [/\bAVIO\b/, ["Blu avio", "Taubenblau", "Bleu gris", "Azul grisáceo"], "blue"], [/ACMARINA/, ["Acqua marina", "Eisblau", "Bleu glacier", "Azul hielo"], "light_blue"],
   [/GRIGIO BLU/, ["Grigio blu", "Graublau", "Gris bleu", "Gris azulado"], "blue"], [/NAVY/, ["Blu navy", "Marineblau", "Bleu marine", "Azul marino"], "blue"], [/BLU ROYAL/, ["Blu royal", "Königsblau", "Bleu roi", "Azul royal"], "blue"],
   [/\bNOTTE\b/, ["Blu notte", "Nachtblau", "Bleu nuit", "Azul noche"], "blue"], [/\bDENIM\b/, ["Blu denim", "Jeansblau", "Bleu denim", "Azul denim"], "blue"],
-  [/CELESTE/, ["Celeste", "Himmelblau", "Bleu ciel", "Celeste"], "light_blue"], [/AZZURRO/, ["Azzurro", "Hellblau", "Bleu clair", "Azul claro"], "light_blue"],
-  [/ANTRACITE/, ["Antracite", "Anthrazit", "Anthracite", "Antracita"], "grey"], [/GRIGIO ?SC(?:URO)?\b/, ["Grigio scuro", "Dunkelgrau", "Gris foncé", "Gris oscuro"], "grey"], [/PIOMBO/, ["Grigio piombo", "Bleigrau", "Gris plomb", "Gris plomo"], "grey"],
-  [/MATTONE/, ["Mattone", "Ziegelrot", "Rouge brique", "Rojo ladrillo"], "red"], [/MARSALA/, ["Marsala", "Weinrot", "Lie-de-vin", "Burdeos"], "burgundy"],
-  [/SENAPE/, ["Senape", "Senfgelb", "Jaune moutarde", "Amarillo mostaza"], "yellow"], [/\bOCRA\b/, ["Ocra", "Ockergelb", "Jaune ocre", "Amarillo ocre"], "yellow"],
-  [/ROSA ANTICO/, ["Rosa antico", "Altrosa", "Vieux rose", "Rosa viejo"], "pink"], [/CIPRIA/, ["Rosa cipria", "Puderrosa", "Rose poudré", "Rosa empolvado"], "pink"], [/LIGHTROSE/, ["Rosa chiaro", "Hellrosa", "Rose clair", "Rosa claro"], "pink"], [/BEGONIA/, ["Rosa begonia", "Rosa", "Rose", "Rosa"], "pink"],
-  [/TRAMONTO/, ["Arancio tramonto", "Orange", "Orange", "Naranja"], "orange"], [/CANTALUPO/, ["Arancio cantalupo", "Orange", "Orange", "Naranja"], "orange"], [/\bVI(?:OLA)? SCURO/, ["Viola scuro", "Dunkelviolett", "Violet foncé", "Morado oscuro"], "purple"],
+  [/CELESTE/, ["Celeste", "Hellblau", "Bleu clair", "Celeste"], "light_blue"], [/AZZURRO/, ["Azzurro", "Hellblau", "Bleu clair", "Azul claro"], "light_blue"],
+  [/ANTRACITE/, ["Antracite", "Anthrazit", "Anthracite", "Antracita"], "grey"], [/GRIGIO ?SC(?:URO)?\b/, ["Grigio scuro", "Dunkelgrau", "Gris foncé", "Gris oscuro"], "grey"], [/PIOMBO/, ["Grigio piombo", "Anthrazit", "Anthracite", "Antracita"], "grey"],
+  [/MATTONE/, ["Mattone", "Ziegelrot", "Rouge brique", "Rojo ladrillo"], "red"], [/MARSALA/, ["Marsala", "Weinrot", "Bordeaux", "Burdeos"], "burgundy"],
+  [/SENAPE/, ["Senape", "Senfgelb", "Jaune moutarde", "Amarillo mostaza"], "yellow"], [/\bOCRA\b/, ["Ocra", "Ocker", "Ocre", "Ocre"], "yellow"],
+  [/ROSA ANTICO/, ["Rosa antico", "Altrosa", "Vieux rose", "Rosa viejo"], "pink"], [/CIPRIA/, ["Rosa cipria", "Puderrosa", "Rose poudré", "Rosa empolvado"], "pink"], [/LIGHTROSE/, ["Rosa chiaro", "Hellrosa", "Rose clair", "Rosa claro"], "pink"], [/BEGONIA/, ["Fucsia begonia", "Fuchsia", "Fuchsia", "Fucsia"], "pink"],
+  [/TRAMONTO/, ["Arancio tramonto", "Orange", "Orange", "Naranja"], "orange"], [/CANTALUPO/, ["Arancio cantalupo", "Lachs", "Saumon", "Salmón"], "orange"], [/VIOLA SCURO/, ["Viola scuro", "Dunkelviolett", "Violet foncé", "Morado oscuro"], "purple"],
 ];
 export function shadeOf(sku: string): { name: Words; colour: ColourName } | null {
   const text = sku.toUpperCase().replace(/[_-]+/g, " "), found = SHADES.find(([re]) => re.test(text));
