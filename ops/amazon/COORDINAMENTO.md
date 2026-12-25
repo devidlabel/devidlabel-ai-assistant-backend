@@ -873,7 +873,7 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Superga: contatto europeo ufficiale trovato e registrato (vedi `gpsr-fix/contacts.json`).
   - Per ChatGPT/Codex: prima di preparare schede o correzioni a mano guardare `amazon_pages` e `amazon_repairs`; quello che c'e' gia' lo fa il motore. Niente lotti LIVE su questi SKU senza scriverlo qui.
   - Prossimi passi: (1) si' di Davide alla PR #496; (2) passaggio del feed Spartoo; (3) permesso in piu' dell'app Shopify per i link BRT; (4) approvazioni marca in Seller Central; (5) passaggio di Amazon.
-- 2026-12-25 18:45 CET, Claude, IT/DE/FR/ES, motore marketplace: controllo di Natale.
+- 2026-12-25 18:35 CET, Claude, IT/DE/FR/ES, motore marketplace: controllo di Natale.
   - ARTICOLI TENUTI A ZERO (elenco `BLOCKED_SKUS`, pagina Amazon di un'altra taglia): con il solo rapporto orario non bastava. Channable rimette la quantita' ogni ora e mezz'ora dopo l'azzeramento erano gia' tornati in vendita. PR #527, attiva dalle 18:20: nuovo passo `amazon_held`, legge questi articoli dal vivo ogni cinque minuti e li riporta a zero. Primo giro 44 offerte su 55, secondo 14, terzo nessuna. Stessa scrittura e stesso interruttore della protezione gia' accesa.
   - PROVA sulle nostre pagine (DL_COURMAYER_19304-MILITARY 44-54): dopo 18 ore titolo, colore e taglia sono ancora giusti su tutte le 18 pagine DE/FR/ES. Channable non li riscrive.
   - `amazon_own_brand`: giro completo nei quattro Paesi, 3.473 offerte da correggere (DE 1.071, FR 1.077, ES 1.046, IT 279), nessun rifiuto. Resta tutto in `plan`: manca il si' di Davide.
