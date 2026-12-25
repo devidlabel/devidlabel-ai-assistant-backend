@@ -1,9 +1,333 @@
 {
- "nota": "Taglia del Paese al posto di quella sbagliata o assente: Distretto 12, Montereggi, Grace & Mila. L'invio aspetta il si' di Davide.",
+ "nota": "Taglia del Paese al posto di quella sbagliata o assente, sulle pagine scritte da noi: Colmar, Distretto 12, Montereggi, Grace & Mila, Peuterey. L'invio aspetta il si' di Davide.",
  "items": [
   {
-   "sku": "MTR_FW47550 993 DOUBLE 38_40",
-   "productType": "OUTERWEAR",
+   "sku": "COL_11000050_8ZR_378_50",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_50",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_11000050_8ZR_378_52",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_52",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000023_3JQ_68_46",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000053R_4ZP_68_48",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000053R_4ZP_68_50",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_50",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000053R_4ZP_68_52",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_52",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000053R_4ZP_68_54",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_54",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000053R_4ZP_99_48",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_12000053R_4ZP_99_52",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Homme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_52",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_20000011_2JY_624_40",
+   "productType": "COAT",
    "attributes": {
     "target_gender": [
      {
@@ -30,6 +354,690 @@
       "size_system": "as4",
       "size_class": "numeric",
       "size": "numeric_36",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_20000011_2JY_624_42",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_20000014_1JX_624_42",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_20000014_1JX_624_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000013_2YO_636_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000013_2YO_636_46",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000013_2YO_99_40",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_36",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000013_2YO_99_42",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000013_2YO_99_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000020_2YO_636_40",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_36",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000020_2YO_636_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000020_2YO_99_40",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_36",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000020_2YO_99_42",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_22000020_2YO_99_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_IN252214_2YO_16_42",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_IN252214_2YO_16_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "COL_IN252214_2YO_99_44",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2613010_VINTAGE_BLUE_24",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "waist",
+      "waist_size": "numeric_24",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2613010_VINTAGE_BLUE_26",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "waist",
+      "waist_size": "numeric_26",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2613010_VINTAGE_BLUE_28",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "waist",
+      "waist_size": "numeric_28",
       "body_type": "regular",
       "height_type": "regular",
       "marketplace_id": "A13V1IB3VIYZZH"
@@ -110,8 +1118,8 @@
    }
   },
   {
-   "sku": "GML_FW2613010_VINTAGE_BLUE_24",
-   "productType": "PANTS",
+   "sku": "MTR_FW47550 993 DOUBLE 38_40",
+   "productType": "OUTERWEAR",
    "attributes": {
     "target_gender": [
      {
@@ -133,47 +1141,11 @@
       "marketplace_id": "A13V1IB3VIYZZH"
      }
     ],
-    "bottoms_size": [
+    "apparel_size": [
      {
       "size_system": "as4",
-      "size_class": "waist",
-      "waist_size": "numeric_24",
-      "body_type": "regular",
-      "height_type": "regular",
-      "marketplace_id": "A13V1IB3VIYZZH"
-     }
-    ]
-   }
-  },
-  {
-   "sku": "GML_FW2613010_VINTAGE_BLUE_26",
-   "productType": "PANTS",
-   "attributes": {
-    "target_gender": [
-     {
-      "value": "female",
-      "marketplace_id": "A13V1IB3VIYZZH"
-     }
-    ],
-    "department": [
-     {
-      "value": "Femme",
-      "language_tag": "fr_FR",
-      "marketplace_id": "A13V1IB3VIYZZH"
-     }
-    ],
-    "age_range_description": [
-     {
-      "value": "Adulte",
-      "language_tag": "fr_FR",
-      "marketplace_id": "A13V1IB3VIYZZH"
-     }
-    ],
-    "bottoms_size": [
-     {
-      "size_system": "as4",
-      "size_class": "waist",
-      "waist_size": "numeric_26",
+      "size_class": "numeric",
+      "size": "numeric_36",
       "body_type": "regular",
       "height_type": "regular",
       "marketplace_id": "A13V1IB3VIYZZH"
