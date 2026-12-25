@@ -43191,6 +43191,24 @@
       "marketplace": "DE",
       "spec": "ops/amazon/gpsr-fix/pagina-abbinata-DE.json",
       "err_len": 500
+    },
+    {
+      "id": "2026-12-25-it-pagina-abbinata-offerta",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/pagina-abbinata-offerta-IT.json",
+      "err_len": 400
+    },
+    {
+      "id": "2026-12-25-de-pagina-abbinata-offerta",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING_OFFER_ONLY",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/pagina-abbinata-offerta-DE.json",
+      "err_len": 400
     }
   ]
 }
