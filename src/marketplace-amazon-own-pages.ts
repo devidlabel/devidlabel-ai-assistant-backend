@@ -15,7 +15,8 @@ import { engineDb, type D1Like, type EngineStoreEnv } from "./marketplace-engine
  * It runs when a person asks for given articles; Amazon checks every page first, and only what it finds valid is written.
  */
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items", CALL_EVERY_MS = 260, TOO_FAST_MS = 1500;
-const OWN = "Devid Label", MAX_SKUS = 10;
+export const OWN = "Devid Label";
+const MAX_SKUS = 10;
 const LEAVE = /image|purchasable_offer|fulfillment|list_price|gpsr|dsa_|condition_type|merchant_suggested|externally_assigned|exemption|parent|variation_theme|country_of_origin|supplier_declared|batteries|^brand$|^manufacturer$|item_package_quantity|number_of_items/;
 
 type Row = { sku: string; size: string; product_id: string; node: string; kind: string | null; composition: string | null };
@@ -47,33 +48,38 @@ export async function ownPageWords(db: D1Like, market: AmazonMarket, skus: reado
   return { items, refused };
 }
 
+/** One page, checked by Amazon or written. `wait` comes before every call; `turn` counts how often Amazon said it was too fast. */
+export type PageCall = { seller: string; token: string; fetchImpl: typeof fetch; wait: (turn: number) => Promise<void> };
+export async function sendPage(call: PageCall, market: AmazonMarket, item: PageItem, live: boolean): Promise<ReturnType<typeof readAnswer> & { submission: string | null }> {
+  const url = `${API}/${encodeURIComponent(call.seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[market]}&issueLocale=en_GB${live ? "" : "&mode=VALIDATION_PREVIEW"}`;
+  const body = JSON.stringify({ productType: item.productType, patches: Object.entries(item.attributes).map(([key, value]) => ({ op: "replace", path: `/attributes/${key}`, value })) });
+  for (let turn = 0; ; turn++) {
+    await call.wait(turn);
+    let status = 0, json: Record<string, unknown> = {};
+    try {
+      const response = await call.fetchImpl(url, { method: "PATCH", redirect: "manual", signal: AbortSignal.timeout(28_000), headers: { "x-amz-access-token": call.token, Accept: "application/json", "Content-Type": "application/json" }, body });
+      status = response.status;
+      json = await response.json() as Record<string, unknown>;
+    } catch { /* the status says enough */ }
+    if (status !== 429 || turn === 3) return { ...readAnswer(status, json, market), submission: typeof json.submissionId === "string" ? json.submissionId : null }; // 429: nothing was taken in
+  }
+}
+export const recordPageWrite = (db: D1Like, at: number, market: AmazonMarket, sku: string, sent: { ok: boolean; status: number; submission: string | null }) =>
+  db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, status, submission_id) VALUES (?1, ?2, ?3, 'own_page', ?4, ?5)").bind(at, market, sku, sent.ok ? "accepted" : `refused_${sent.status}`, sent.submission).run();
+
 export type OwnPagesRun = { sum: Record<string, number>; res: Array<{ sku: string; st: string; detail?: string; title?: string }> };
 export async function writeOwnPages(db: D1Like, input: { market: AmazonMarket; skus: readonly string[]; live: boolean }, deps: { token: () => Promise<string>; seller: string; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void> }): Promise<OwnPagesRun> {
   const { items, refused } = await ownPageWords(db, input.market, input.skus), run: OwnPagesRun = { sum: {}, res: [] };
   const note = (sku: string, st: string, detail?: string, title?: string) => { run.res.push({ sku, st, ...(detail ? { detail } : {}), ...(title ? { title } : {}) }); run.sum[st] = (run.sum[st] ?? 0) + 1; };
   for (const [sku, why] of Object.entries(refused)) note(sku, "skipped", why);
   if (items.length === 0) return run;
-  const token = await deps.token();
-  const send = async (item: PageItem, live: boolean) => {
-    const url = `${API}/${encodeURIComponent(deps.seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[input.market]}&issueLocale=en_GB${live ? "" : "&mode=VALIDATION_PREVIEW"}`;
-    const body = JSON.stringify({ productType: item.productType, patches: Object.entries(item.attributes).map(([key, value]) => ({ op: "replace", path: `/attributes/${key}`, value })) });
-    for (let turn = 0; ; turn++) {
-      await deps.sleep(turn ? TOO_FAST_MS * turn : CALL_EVERY_MS);
-      let status = 0, json: Record<string, unknown> = {};
-      try {
-        const response = await deps.fetchImpl(url, { method: "PATCH", redirect: "manual", signal: AbortSignal.timeout(28_000), headers: { "x-amz-access-token": token, Accept: "application/json", "Content-Type": "application/json" }, body });
-        status = response.status;
-        json = await response.json() as Record<string, unknown>;
-      } catch { /* the status says enough */ }
-      if (status !== 429 || turn === 3) return { ...readAnswer(status, json, input.market), submission: typeof json.submissionId === "string" ? json.submissionId : null }; // 429: nothing was taken in
-    }
-  };
+  const call: PageCall = { seller: deps.seller, token: await deps.token(), fetchImpl: deps.fetchImpl, wait: turn => deps.sleep(turn ? TOO_FAST_MS * turn : CALL_EVERY_MS) };
   for (const item of items) {
-    const title = String((item.attributes.item_name as Array<{ value: string }>)[0]?.value ?? ""), checked = await send(item, false);
+    const title = String((item.attributes.item_name as Array<{ value: string }>)[0]?.value ?? ""), checked = await sendPage(call, input.market, item, false);
     if (!checked.ok) { note(item.sku, "invalid", checked.detail, title); continue; }
     if (!input.live) { note(item.sku, "valid", undefined, title); continue; }
-    const sent = await send(item, true);
-    await db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, status, submission_id) VALUES (?1, ?2, ?3, 'own_page', ?4, ?5)").bind(deps.now(), input.market, item.sku, sent.ok ? "accepted" : `refused_${sent.status}`, sent.submission).run();
+    const sent = await sendPage(call, input.market, item, true);
+    await recordPageWrite(db, deps.now(), input.market, item.sku, sent);
     note(item.sku, sent.ok ? "accepted" : "refused", sent.ok ? undefined : sent.detail, title);
   }
   return run;

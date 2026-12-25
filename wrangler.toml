@@ -28,6 +28,9 @@ MARKETPLACE_AMAZON_SHOW = "on"
 # Offers on sale without the brand's own safety contacts. Works inside the repair step above. off | plan (Amazon only checks) | on.
 # On since 2026-12-24, asked by Davide.
 MARKETPLACE_AMAZON_CONTACTS = "on"
+# Title, text, colour and size on the Amazon pages of our own brand, kept as the shop has them, in each country's words and sizes.
+# off | plan (reads the pages and has Amazon check what it would send) | on (writes them). Writing needs Davide's yes.
+MARKETPLACE_AMAZON_OWN_PAGES = "plan"
 # Packlink leaves a broken BRT address on the shipments of site orders and Shopify sends no shipping email for them.
 # off | plan (only counts) | links (puts the address right) | links_and_email. Writing needs Davide's yes and one more app permission.
 MARKETPLACE_TRACKING_LINKS = "plan"
