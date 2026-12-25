@@ -1,0 +1,5365 @@
+{
+ "nota": "Solo verifica: a quale pagina Amazon abbina il codice a barre. Il codice venditore PROVA- non viene mai creato.",
+ "items": [
+  {
+   "sku": "PROVA-SPR_910B8961NSZ",
+   "productType": "HANDBAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Sprayground",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Pink Panther Drippy Diamonds Savvy Crossbody",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910B8961NSZ",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910B8961NSZ",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Ecopelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Ecopelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Sprayground borsa a tracolla uomo Pink Panther Drippy Diamonds Savvy Crossbody: prodotto originale nel colore rosa.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Ecopelle.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DETTAGLI: tracolla regolabile, materiali vegani.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DIMENSIONI: 38 x 18 x 4 cm.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Il marsupio Sprayground Pink Panther Drippy Diamonds U Savvy Crossbody è l'accessorio compatto definitivo per chi desidera unire l’estetica luxury alla praticità urbana. Caratterizzata dall'iconico volto della Pantera Rosa su un raffinato fondo a scacchi checkerboard, questa borsa crossbody si distingue per i dettagli neon \"dripping\" e il diamante centrale che ne esaltano l'esclusività. Realizzata in ecopelle vegana di alta qualità, offre una struttura sottile ma capiente, ideale per custodire l'essenziale con un tocco di stile pop-art inconfondibile.</p><p>Stile Iconico in Movimento: Sprayground Pink Panther Savvy Crossbody</p><p>Eleva il tuo look quotidiano con la Pink Panther Drippy Diamonds U Savvy Crossbody , un pezzo che cattura l'essenza della collaborazione tra Sprayground e il leggendario personaggio della Pantera Rosa. Progettata per chi vive la città con dinamismo, questa borsa a tracolla combina un design sottile ed elegante con la forza visiva delle grafiche \"dripping shark\" in rosa neon.</p><p>Il pattern a scacchi grigio e nero fa da cornice al volto magnetico della Pantera Rosa, sovrastato da un diamante luminoso che simboleggia la natura \"preziosa\" di questa edizione limitata. La Savvy Crossbody è pensata per offrire il massimo della funzionalità senza ingombro, diventando il dettaglio perfetto sia per outfit street che per look più ricercati.</p><p>Dettagli Tecnici e Design:</p><p>Dimensioni Compatte: Profilo sottile ideale per trasportare smartphone, portafoglio e piccoli oggetti personali con agilità.</p><p>Materiali Premium: Realizzata in pelle vegana durevole e resistente all'acqua, progettata per mantenere la brillantezza dei colori nel tempo.</p><p>Tracolla Regolabile: Cinghia in tessuto tecnico personalizzato che permette di regolare il fit per</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "borsa a tracolla uomo rosa ecopelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Uomo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Borsa a Tracolla",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Borsa a Tracolla",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Ecopelle",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "size": [
+     {
+      "value": "Taglia unica",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 2,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Tracolla",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_dimensions": [
+     {
+      "length": {
+       "value": 38,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 4,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 18,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 2736,
+      "unit": "cubic_centimeters",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "size_info": [
+     {
+      "display_name": [
+       {
+        "value": "38 x 18 x 4 cm",
+        "language_tag": "it_IT",
+        "marketplace_id": "APJ6JRA9NG5V4"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-marsupio-pink-panther-drippy-diamonds-savvy-crossbody-china-spr-910b8961nsz-foto-01.png?v=1787830394",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-marsupio-pink-panther-drippy-diamonds-savvy-crossbody-china-spr-910b8961nsz-foto-02.png?v=1787830396",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-marsupio-pink-panther-drippy-diamonds-savvy-crossbody-china-spr-910b8961nsz-foto-03.png?v=1787830395",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-marsupio-pink-panther-drippy-diamonds-savvy-crossbody-china-spr-910b8961nsz-foto-04.png?v=1787830393",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Borsa a Tracolla Uomo Pink Panther Drippy Diamonds Savvy Crossbody, Rosa",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Rosa",
+      "standardized_values": [
+       "Rosa"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "0195029065045",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-SPR_910D9514NSZ",
+   "productType": "DUFFEL_BAG",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Sprayground",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Disappearing Shark",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "910D9514NSZ",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "910D9514NSZ",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Sprayground borsone da viaggio donna Disappearing Shark: prodotto originale nel colore multicolore.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "DIMENSIONI: 52 x 28 x 15 cm.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Sprayground: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Borsone Disappearing Shark Duffle firmato Sprayground è pensato per chi cerca un accessorio dal carattere deciso e immediatamente riconoscibile.</p><p>Dimensioni: 51/52 x 28 x 15 cm. Classico borsone da viaggio Sprayground, ideale per weekend e trasferte brevi.</p><p>Caratteristiche principali:</p><p>ampio vano principale per abbigliamento e accessori</p><p>tasca laterale separata con zip pensata per sneaker o scarpe</p><p>ottimo come borsone da weekend o palestra premium</p><p>design riconoscibile con forte identità urbana</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "borsone da viaggio donna multicolore",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Borsone da Viaggio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Borsone da Viaggio",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Vedi immagini",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "size": [
+     {
+      "value": "Taglia unica",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_compartments": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_pockets": [
+     {
+      "value": 2,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Manico",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_length_width_height": [
+     {
+      "length": {
+       "value": 52,
+       "unit": "centimeters"
+      },
+      "width": {
+       "value": 15,
+       "unit": "centimeters"
+      },
+      "height": {
+       "value": 28,
+       "unit": "centimeters"
+      },
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "compartment": [
+     {
+      "description": [
+       {
+        "value": "Scomparto principale",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "storage_volume": [
+     {
+      "value": 22,
+      "unit": "liters",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-01.gif?v=1787833936",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-02.jpg?v=1787833930",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-03.jpg?v=1787833934",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-04.jpg?v=1787833933",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-05.jpg?v=1787833931",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_5": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-06.jpg?v=1787833928",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_6": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-07.jpg?v=1787833933",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_7": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/sprayground-borsone-disappearing-shark-duffle-spr-910d9514nsz-foto-08.jpg?v=1787833929",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Borsone da Viaggio Donna Disappearing Shark, Multicolore",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Multicolore",
+      "standardized_values": [
+       "Multicolore"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "0195029072982",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000016_37_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair Leo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000016",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000016",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair Leo: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Leo Camel/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Camel/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per accenti animalier , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Camel/Butter</p><p>• Dettagli stile: Leo</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna beige mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2737-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2738-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2739-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2741-dimensionigrandi.png?v=1789649964",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2742-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_37",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair Leo, Beige, 37",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855362330",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000016_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair Leo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000016",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000016",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair Leo: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Leo Camel/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Camel/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per accenti animalier , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Camel/Butter</p><p>• Dettagli stile: Leo</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna beige mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2737-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2738-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2739-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2741-dimensionigrandi.png?v=1789649964",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2742-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair Leo, Beige, 38",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855362347",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000016_40_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair Leo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000016",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000016",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair Leo: prodotto originale nel colore beige.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Leo Camel/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Camel/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per accenti animalier , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Camel/Butter</p><p>• Dettagli stile: Leo</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna beige mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2737-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2738-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2739-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2741-dimensionigrandi.png?v=1789649964",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2742-dimensionigrandi.png?v=1789649963",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair Leo, Beige, 40",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Beige",
+      "standardized_values": [
+       "Beige"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855362361",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108055-000004_37_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Xxl Fur Leo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108055-000004",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108055-000004",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Xxl Fur Leo: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Xxl Fur Leo Cuoio/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Cuoio/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per accenti animalier, texture soffice e avvolgente , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Xxl</p><p>• Variante colore: Cuoio/Butter</p><p>• Dettagli stile: Fur Leo</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna marrone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Non specificato",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-02.jpg?v=1787834398",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-03.jpg?v=1787834399",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-01.jpg?v=1787834398",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-04.jpg?v=1787834399",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-05.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_5": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-06.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_6": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-07.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_7": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-08.jpg?v=1787834401",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_37",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Xxl Fur Leo, Marrone, 37",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855363689",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108055-000004_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Xxl Fur Leo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108055-000004",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108055-000004",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Xxl Fur Leo: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Xxl Fur Leo Cuoio/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Cuoio/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per accenti animalier, texture soffice e avvolgente , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Xxl</p><p>• Variante colore: Cuoio/Butter</p><p>• Dettagli stile: Fur Leo</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna marrone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Non specificato",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-02.jpg?v=1787834398",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-03.jpg?v=1787834399",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-01.jpg?v=1787834398",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-04.jpg?v=1787834399",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-05.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_5": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-06.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_6": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-07.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_7": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-08.jpg?v=1787834401",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Xxl Fur Leo, Marrone, 38",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855363696",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108055-000004_40_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Xxl Fur Leo",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108055-000004",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108055-000004",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Xxl Fur Leo: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Xxl Fur Leo Cuoio/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Cuoio/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per accenti animalier, texture soffice e avvolgente , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Xxl</p><p>• Variante colore: Cuoio/Butter</p><p>• Dettagli stile: Fur Leo</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna marrone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Non specificato",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-02.jpg?v=1787834398",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-03.jpg?v=1787834399",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-01.jpg?v=1787834398",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-04.jpg?v=1787834399",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-05.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_5": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-06.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_6": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-07.jpg?v=1787834400",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_7": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/back70-sneaker-xxl-fur-leo-cuoio-butter-bk70-108055-000004-foto-08.jpg?v=1787834401",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Xxl Fur Leo, Marrone, 40",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855363719",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000001_37_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000001",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000001",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Black/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Black/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per linea pulita e versatile , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Black/Butter</p><p>• Dettagli stile: Design Essenziale</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna nero mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2743-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2744-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2745-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2746-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2747-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_37",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair, Nero, 37",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855361074",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000001_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000001",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000001",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair: prodotto originale nel colore nero.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Black/Butter è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Black/Butter valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per linea pulita e versatile , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Black/Butter</p><p>• Dettagli stile: Design Essenziale</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna nero mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2743-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2744-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2745-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2746-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2747-dimensionigrandi.png?v=1789649906",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair, Nero, 38",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Nero",
+      "standardized_values": [
+       "Nero"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855361081",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000007_37_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Coffee/Pink è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Coffee/Pink valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per linea pulita e versatile , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Coffee/Pink</p><p>• Dettagli stile: Design Essenziale</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna marrone mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2734-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2735-dimensionigrandi.png?v=1789649866",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2736-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2732-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2733-dimensionigrandi.png?v=1789649866",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_37",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair, Marrone, 37",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855361524",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000007_38_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Coffee/Pink è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Coffee/Pink valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per linea pulita e versatile , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Coffee/Pink</p><p>• Dettagli stile: Design Essenziale</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna marrone mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2734-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2735-dimensionigrandi.png?v=1789649866",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2736-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2732-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2733-dimensionigrandi.png?v=1789649866",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair, Marrone, 38",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855361531",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-BK70_108051-000007_39_EU",
+   "productType": "SHOES",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Back 70 streetwear",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "108051-000007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "108051-000007",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Back 70 streetwear sneaker donna Mohair: prodotto originale nel colore marrone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "MATERIALE: Mohair.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA: scegli la tua misura abituale e confrontala con la tabella taglie prima dell'acquisto.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Back 70 streetwear: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Sneaker Mohair Coffee/Pink è una sneaker Back70 da donna pensata per la collezione Autunno Inverno 2026 . La variante Coffee/Pink valorizza il modello con un look contemporaneo e versatile, ideale per uno stile quotidiano curato.</p><p>Il design si distingue per linea pulita e versatile , con un'estetica casual premium perfetta per abbinamenti urban, denim e look rilassati ma ricercati.</p><p>Una sneaker femminile dal carattere deciso, pensata per offrire personalità, comfort e facilità di abbinamento nella stagione fredda.</p><p>Caratteristiche principali:</p><p>• Brand: Back70</p><p>• Modello: Mohair</p><p>• Variante colore: Coffee/Pink</p><p>• Dettagli stile: Design Essenziale</p><p>• Stagione: Autunno Inverno 2026</p><p>• Categoria: Sneakers donna</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "sneaker donna marrone mohair",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Donna",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Sneaker",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Mohair",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "office@back70.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "closure": [
+     {
+      "type": [
+       {
+        "value": "Lacci",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "water_resistance_level": [
+     {
+      "value": "not_water_resistant",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "inner": [
+     {
+      "material": [
+       {
+        "value": "Vedi etichetta",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "sole_material": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "leather_type": [
+     {
+      "value": "Senza pelle",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lifestyle": [
+     {
+      "value": "Casual",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "strap_type": [
+     {
+      "value": "Nessuno",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "height_map": [
+     {
+      "value": "Sotto la caviglia",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "shaft": [
+     {
+      "height": [
+       {
+        "value": "Sotto la caviglia",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "lining_description": [
+     {
+      "value": "Vedi etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2734-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2735-dimensionigrandi.png?v=1789649866",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2736-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_3": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2732-dimensionigrandi.png?v=1789649865",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_4": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/IMG_2733-dimensionigrandi.png?v=1789649866",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "footwear_size": [
+     {
+      "size_system": "eu_footwear_size_system",
+      "size_class": "numeric",
+      "size": "numeric_39",
+      "age_group": "adult",
+      "width": "medium",
+      "gender": "women",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Back 70 streetwear Sneaker Donna Mohair, Marrone, 39",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Marrone",
+      "standardized_values": [
+       "Marrone"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8052855361548",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sku": "PROVA-SPR_SP15059",
+   "productType": "HAT",
+   "attributes": {
+    "brand": [
+     {
+      "value": "Sprayground",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "manufacturer": [
+     {
+      "value": "Sprayground",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_name": [
+     {
+      "value": "Shaded Cap",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "model_number": [
+     {
+      "value": "SP15059",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "part_number": [
+     {
+      "value": "SP15059",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "fabric_type": [
+     {
+      "value": "100% Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "material": [
+     {
+      "value": "Cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "bullet_point": [
+     {
+      "value": "Sprayground cappellino da baseball unisex Shaded Cap: prodotto originale nel colore multicolore.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "COMPOSIZIONE: 100% Cotone.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "TAGLIA UNICA.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     },
+     {
+      "value": "ORIGINALE Sprayground: articolo nuovo, con cartellino ed etichette del marchio.",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "product_description": [
+     {
+      "value": "<p>Il Cappellino Shaded di Sprayground interpreta l'estetica streetwear del brand con sfumature nere e marroni e dettagli a scacchi. Il logo sul davanti e la regolazione posteriore completano il modello.</p><p>Modello: Shaded Cap</p><p>Colori: nero e marrone</p><p>Dettagli: motivo a scacchi, logo frontale e cinturino regolabile</p><p>Composizione: 100% cotone</p><p>Taglia: unica; accessorio unisex</p><p>Produzione: Cina</p><p>Collezione: Autunno/Inverno 2026–2027</p>",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "generic_keyword": [
+     {
+      "value": "cappellino da baseball unisex multicolore cotone",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "target_gender": [
+     {
+      "value": "unisex",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "department": [
+     {
+      "value": "Unisex",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "special_size_type": [
+     {
+      "value": "Standard",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_type_name": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "style": [
+     {
+      "value": "Cappellino da Baseball",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "care_instructions": [
+     {
+      "value": "Seguire le istruzioni riportate sull'etichetta",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "outer": [
+     {
+      "material": [
+       {
+        "value": "Cotone",
+        "language_tag": "it_IT"
+       }
+      ],
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "number_of_items": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_package_quantity": [
+     {
+      "value": 1,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "batteries_required": [
+     {
+      "value": false,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "supplier_declared_dg_hz_regulation": [
+     {
+      "value": "not_applicable",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_manufacturer_reference": [
+     {
+      "gpsr_manufacturer_email_address": "https://www.sprayground.com",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "dsa_responsible_party_address": [
+     {
+      "value": "zes@zuccheroescimmie.it",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "gpsr_safety_attestation": [
+     {
+      "value": true,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "weave_type": [
+     {
+      "value": "Tessuto",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "main_product_image_locator": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/SP15059.png?v=1791812947",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_1": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/SP15059-2.png?v=1791812947",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "other_product_image_locator_2": [
+     {
+      "media_location": "https://cdn.shopify.com/s/files/1/1014/1545/3013/files/SP15059-1.png?v=1791812947",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "headwear_size": [
+     {
+      "size_system": "as6",
+      "size_class": "alpha",
+      "size": "one_size",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "item_name": [
+     {
+      "value": "Sprayground Cappellino da Baseball Unisex Shaded Cap, Multicolore",
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "color": [
+     {
+      "value": "Multicolore",
+      "standardized_values": [
+       "Multicolore"
+      ],
+      "language_tag": "it_IT",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "externally_assigned_product_identifier": [
+     {
+      "type": "ean",
+      "value": "8028661468733",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "condition_type": [
+     {
+      "value": "new_new",
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "list_price": [
+     {
+      "currency": "EUR",
+      "value_with_tax": 100,
+      "marketplace_id": "APJ6JRA9NG5V4"
+     }
+    ],
+    "purchasable_offer": [
+     {
+      "marketplace_id": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "audience": "ALL",
+      "our_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 100
+         }
+        ]
+       }
+      ],
+      "minimum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 80
+         }
+        ]
+       }
+      ],
+      "maximum_seller_allowed_price": [
+       {
+        "schedule": [
+         {
+          "value_with_tax": 130
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

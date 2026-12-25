@@ -43155,6 +43155,24 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/taglia-estero-altre-marche-ES.json",
       "err_len": 400
+    },
+    {
+      "id": "2026-12-25-it-pagina-abbinata",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING",
+      "marketplace": "IT",
+      "spec": "ops/amazon/gpsr-fix/pagina-abbinata-IT.json",
+      "err_len": 500
+    },
+    {
+      "id": "2026-12-25-de-pagina-abbinata",
+      "kind": "put",
+      "mode": "PREVIEW",
+      "requirements": "LISTING",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/pagina-abbinata-DE.json",
+      "err_len": 500
     }
   ]
 }
