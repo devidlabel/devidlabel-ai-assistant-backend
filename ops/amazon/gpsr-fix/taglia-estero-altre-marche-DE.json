@@ -1,42 +1,6 @@
 {
- "nota": "Taglia del Paese al posto di quella convertita male da Amazon: pantaloni da uomo Distretto 12, giacche da donna Montereggi, jeans Grace & Mila. Solo verifica: l'invio aspetta il si' di Davide.",
+ "nota": "Taglia del Paese al posto di quella sbagliata o assente: Distretto 12, Montereggi, Grace & Mila. L'invio aspetta il si' di Davide.",
  "items": [
-  {
-   "sku": "MTR_FW47550 993 DOUBLE 38_40",
-   "productType": "OUTERWEAR",
-   "attributes": {
-    "target_gender": [
-     {
-      "value": "female",
-      "marketplace_id": "A1PA6795UKMFR9"
-     }
-    ],
-    "department": [
-     {
-      "value": "Damen",
-      "language_tag": "de_DE",
-      "marketplace_id": "A1PA6795UKMFR9"
-     }
-    ],
-    "age_range_description": [
-     {
-      "value": "Erwachsener",
-      "language_tag": "de_DE",
-      "marketplace_id": "A1PA6795UKMFR9"
-     }
-    ],
-    "apparel_size": [
-     {
-      "size_system": "as3",
-      "size_class": "numeric",
-      "size": "numeric_34",
-      "body_type": "regular",
-      "height_type": "regular",
-      "marketplace_id": "A1PA6795UKMFR9"
-     }
-    ]
-   }
-  },
   {
    "sku": "D12_CPUPA1585T0154DD320003_44",
    "productType": "NECKTIE",
@@ -74,8 +38,8 @@
    }
   },
   {
-   "sku": "MTR_FW47549 993+790 1_38",
-   "productType": "OUTERWEAR",
+   "sku": "D12_F6DCP1626T1085DD00002302",
+   "productType": "COAT",
    "attributes": {
     "target_gender": [
      {
@@ -110,8 +74,116 @@
    }
   },
   {
-   "sku": "MTR_FW47549 993+790 1_40",
-   "productType": "OUTERWEAR",
+   "sku": "D12_F6DCP1626T1085DD00008402",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_32",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DCP1629T0499DD00002202",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_32",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DGA2458T0607DD00002202",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_32",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DGA2458T0607DD00002203",
+   "productType": "BLAZER",
    "attributes": {
     "target_gender": [
      {
@@ -138,6 +210,330 @@
       "size_system": "as3",
       "size_class": "numeric",
       "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DGA2458T0607DD00008402",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_32",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UCP1516T0792DD00000303",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UCP1516T0792DD00000304",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UCP1516T0792DD00002405",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_50",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UGA1559T0607DD00002004",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UGA1559T0607DD00009203",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UGA1559T0646DD00000304",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UGA1559T0646DD00002705",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_50",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32000303",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_46",
       "body_type": "regular",
       "height_type": "regular",
       "marketplace_id": "A1PA6795UKMFR9"
@@ -542,6 +938,42 @@
    }
   },
   {
+   "sku": "D12_F6UPA1678T0607DD32009203",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Herren",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
    "sku": "D12_F6UPA1678T0607DD32009204",
    "productType": "PANTS",
    "attributes": {
@@ -714,6 +1146,114 @@
       "size_system": "as3",
       "size_class": "waist",
       "waist_size": "numeric_26",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47549 993+790 1_38",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_32",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47549 993+790 1_40",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47550 993 DOUBLE 38_40",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "department": [
+     {
+      "value": "Damen",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Erwachsener",
+      "language_tag": "de_DE",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as3",
+      "size_class": "numeric",
+      "size": "numeric_34",
       "body_type": "regular",
       "height_type": "regular",
       "marketplace_id": "A1PA6795UKMFR9"

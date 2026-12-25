@@ -1,5 +1,5 @@
 {
- "nota": "Taglia del Paese al posto di quella convertita male da Amazon: pantaloni da uomo Distretto 12, giacche da donna Montereggi, jeans Grace & Mila. Solo verifica: l'invio aspetta il si' di Davide.",
+ "nota": "Taglia del Paese al posto di quella sbagliata o assente: Distretto 12, Montereggi, Grace & Mila. L'invio aspetta il si' di Davide.",
  "items": [
   {
    "sku": "D12_CPUPA1585T0154DD320003_44",
@@ -38,8 +38,8 @@
    }
   },
   {
-   "sku": "MTR_FW47549 993+790 1_38",
-   "productType": "OUTERWEAR",
+   "sku": "D12_F6DCP1626T1085DD00002302",
+   "productType": "COAT",
    "attributes": {
     "target_gender": [
      {
@@ -74,8 +74,8 @@
    }
   },
   {
-   "sku": "MTR_FW47549 993+790 1_40",
-   "productType": "OUTERWEAR",
+   "sku": "D12_F6DCP1626T1085DD00008402",
+   "productType": "COAT",
    "attributes": {
     "target_gender": [
      {
@@ -101,7 +101,115 @@
      {
       "size_system": "as4",
       "size_class": "numeric",
-      "size": "numeric_36",
+      "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DCP1629T0499DD00002202",
+   "productType": "COAT",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Mujer",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DGA2458T0607DD00002202",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Mujer",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6DGA2458T0607DD00008402",
+   "productType": "BLAZER",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Mujer",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_34",
       "body_type": "regular",
       "height_type": "regular",
       "marketplace_id": "A1RKKUPIHCS9HS"
@@ -714,6 +822,114 @@
       "size_system": "as4",
       "size_class": "waist",
       "waist_size": "numeric_26",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2613010_VINTAGE_BLUE_28",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Mujer",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "waist",
+      "waist_size": "numeric_28",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47549 993+790 1_38",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Mujer",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47549 993+790 1_40",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "department": [
+     {
+      "value": "Mujer",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulto",
+      "language_tag": "es_ES",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_36",
       "body_type": "regular",
       "height_type": "regular",
       "marketplace_id": "A1RKKUPIHCS9HS"
