@@ -31,6 +31,29 @@ Il 38 e' mostrato come 37,5, il 39 come 38,5, il 40 come 39. Il 37 e' giusto. I 
 | B0H2FGYXHZ | FWM_2020101-70-4D53_39_EU | 39 EU | 38.5 EU |
 | B0H2FC5J5B | FWM_2020101-70-4D53_40_EU | 40 EU | 39 EU |
 
+## Colmar donna: la pagina mostra il numero italiano come se fosse quello del Paese
+
+Pagine scritte da altri venditori, senza un sistema di taglie: in Germania, Francia e Spagna chi legge 40 pensa al proprio 40. Le offerte restano in vendita. Da chiedere: taglia della pagina con il sistema italiano (IT 40) oppure con il numero del Paese.
+
+| ASIN | Nostro codice | Taglia italiana | Giusta in Germania | Giusta in Francia e Spagna |
+| --- | --- | --- | --- | --- |
+| B0HLLP7LNW | COL_20000014_1JX_636_40 | 40 | 34 | 36 |
+| B0HLLN4HVF | COL_20000014_1JX_636_42 | 42 | 36 | 38 |
+| B0HLLL5JG1 | COL_20000014_1JX_636_44 | 44 | 38 | 40 |
+| B0GVSZ4R2F | COL_2172_9VX_99_38 | 38 | 32 | 34 |
+| B0HLDNN7YX | COL_22000019E_2YO_99_40 | 40 | 34 | 36 |
+| B0HLDQRX2X | COL_22000019E_2YO_99_42 | 42 | 36 | 38 |
+| B0HLDQ66R3 | COL_22000019E_2YO_99_44 | 44 | 38 | 40 |
+| B0HLDHXB8B | COL_22000022_3JQ_624_40 | 40 | 34 | 36 |
+| B0HLDLX8KQ | COL_22000022_3JQ_624_42 | 42 | 36 | 38 |
+| B0HLDFM8WZ | COL_22000022_3JQ_624_44 | 44 | 38 | 40 |
+| B0HLDNTQN8 | COL_22000022_3JQ_624_46 | 46 | 40 | 42 |
+| B0HLDKK2KB | COL_22000024_3JQ_636_40 | 40 | 34 | 36 |
+| B0HLDKD26H | COL_22000024_3JQ_636_42 | 42 | 36 | 38 |
+| B0HLDPXBCC | COL_22000024_3JQ_636_44 | 44 | 38 | 40 |
+| B0HJDYRMCJ | COL_22000067E_4ZL_99_44 | 44 | 38 | 40 |
+| B0G9G3226T | COL_2211_4ZO_99_44 | 44 | 38 | 40 |
+
 ## Tipo di prodotto sbagliato
 
 | ASIN | Nostro codice | Prodotto vero | Come lo classifica Amazon |
