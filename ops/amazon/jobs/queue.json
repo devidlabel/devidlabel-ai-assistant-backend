@@ -42952,6 +42952,102 @@
         "color",
         "bottoms_size"
       ]
+    },
+    {
+      "id": "2026-12-25-de-taglie-altre-marche",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MTR_FW47550 993 DOUBLE 38_40",
+        "D12_CPUPA1585T0154DD320003_44",
+        "MTR_FW47549 993+790 1_38",
+        "MTR_FW47549 993+790 1_40",
+        "D12_F6UPA1548T0646DD32000304",
+        "D12_F6UPA1548T0646DD32000305",
+        "D12_F6UPA1548T0646DD32000307",
+        "D12_F6UPA1548T0646DD32002703",
+        "D12_F6UPA1548T0646DD32002704",
+        "D12_F6UPA1548T0646DD32002705",
+        "D12_F6UPA1548T0646DD32002706",
+        "D12_F6UPA1548T0646DD32002707",
+        "D12_F6UPA1678T0607DD32002003",
+        "D12_F6UPA1678T0607DD32002005",
+        "D12_F6UPA1678T0607DD32002006",
+        "D12_F6UPA1678T0607DD32009204",
+        "D12_F6UPA1678T0607DD32009205",
+        "D12_F6UPA1678T0607DD32009206",
+        "GML_FW2613010_VINTAGE_BLUE_24",
+        "GML_FW2613010_VINTAGE_BLUE_26"
+      ],
+      "keys": [
+        "apparel_size",
+        "bottoms_size",
+        "outerwear_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-taglie-altre-marche",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "MTR_FW47550 993 DOUBLE 38_40",
+        "MTR_FW47549 993+790 1_38",
+        "MTR_FW47549 993+790 1_40",
+        "GML_FW2613010_VINTAGE_BLUE_24",
+        "GML_FW2613010_VINTAGE_BLUE_26"
+      ],
+      "keys": [
+        "apparel_size",
+        "bottoms_size",
+        "outerwear_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-taglie-altre-marche",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "D12_CPUPA1585T0154DD320003_44",
+        "MTR_FW47549 993+790 1_38",
+        "MTR_FW47549 993+790 1_40",
+        "D12_F6UPA1548T0646DD32000303",
+        "D12_F6UPA1548T0646DD32000304",
+        "D12_F6UPA1548T0646DD32000305",
+        "D12_F6UPA1548T0646DD32002703",
+        "D12_F6UPA1548T0646DD32002704",
+        "D12_F6UPA1548T0646DD32002705",
+        "D12_F6UPA1548T0646DD32002706",
+        "D12_F6UPA1548T0646DD32002707",
+        "D12_F6UPA1678T0607DD32002003",
+        "D12_F6UPA1678T0607DD32002005",
+        "D12_F6UPA1678T0607DD32002006",
+        "D12_F6UPA1678T0607DD32009203",
+        "D12_F6UPA1678T0607DD32009204",
+        "D12_F6UPA1678T0607DD32009205",
+        "D12_F6UPA1678T0607DD32009206",
+        "GML_FW2613010_VINTAGE_BLUE_24",
+        "GML_FW2613010_VINTAGE_BLUE_26"
+      ],
+      "keys": [
+        "apparel_size",
+        "bottoms_size",
+        "outerwear_size",
+        "shirt_size",
+        "size",
+        "target_gender",
+        "department",
+        "item_name"
+      ]
     }
   ]
 }
