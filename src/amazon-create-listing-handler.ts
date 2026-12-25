@@ -93,11 +93,13 @@ export async function handleAmazonCreateListingRequest(request: Request, env: En
     const body = isPatch
       ? { productType: ptype, patches: Object.entries(swapped).map(([k, v]) => ({ op: "replace", path: "/attributes/" + k, value: v })) }
       : { productType: ptype, requirements: reqs, attributes: swapped };
-    const u = HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + mk.id + "&issueLocale=" + mk.locale + (mode === "LIVE" ? "" : "&mode=VALIDATION_PREVIEW");
+    const u = HOST + "/listings/2021-08-01/items/" + encodeURIComponent(sellerId) + "/" + encodeURIComponent(sku) + "?marketplaceIds=" + mk.id + "&issueLocale=" + mk.locale + (mode === "LIVE" ? "" : "&mode=VALIDATION_PREVIEW&includedData=issues,identifiers");
     const r = await call(isPatch ? "PATCH" : "PUT", u, token, body);
     const issues = Array.isArray(r.json.issues) ? (r.json.issues as unknown[]).map(o) : [];
     results.push({
       sku, http: r.status, status: r.json.status, submissionId: r.json.submissionId,
+      // The page Amazon would put it on: it knows some barcodes its catalogue search does not find.
+      asin: (Array.isArray(r.json.identifiers) ? (r.json.identifiers as unknown[]).map(o) : []).map((x) => x.asin).find((x) => typeof x === "string" && x),
       detail: r.status >= 400 && !issues.length ? JSON.stringify(r.json.errors || r.json).slice(0, 600) : undefined,
       errors: issues.filter((x) => x.severity === "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "") + ":" + String(x.message).slice(0, 1200)),
       warnings: issues.filter((x) => x.severity !== "ERROR").map((x) => String(x.code) + ":" + JSON.stringify(x.attributeNames || "")),
