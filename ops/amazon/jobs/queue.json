@@ -43521,6 +43521,98 @@
       "marketplace": "ES",
       "spec": "ops/amazon/gpsr-fix/taglia-estero-altre-marche-ES.json",
       "err_len": 400
+    },
+    {
+      "id": "2026-12-25-it-tredici-quantita-1810",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "MC2_PEA0001_00446I_L",
+        "RLU_714844759001_BLACK_XL",
+        "RLU_714844759003_GREY_S",
+        "RLU_714844759004_WHITE_S",
+        "FWM_2019510-03-1D26_40_EU",
+        "FWM_2020101-70-4D53_40_EU",
+        "GML_FW2617008_CHOCOLAT_0",
+        "GML_FW2617008_CHOCOLAT_1",
+        "GML_FW2617008_CHOCOLAT_2",
+        "GML_FW2617008_SABLE_0",
+        "GML_FW2617021_MARINE_0",
+        "GML_FW2617021_MARINE_1",
+        "GML_FW2617021_MARINE_2"
+      ],
+      "keys": [
+        "fulfillment_availability"
+      ]
+    },
+    {
+      "id": "2026-12-25-de-tredici-quantita-1810",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "MC2_PEA0001_00446I_L",
+        "RLU_714844759001_BLACK_XL",
+        "RLU_714844759003_GREY_S",
+        "RLU_714844759004_WHITE_S",
+        "FWM_2019510-03-1D26_40_EU",
+        "FWM_2020101-70-4D53_40_EU",
+        "GML_FW2617008_CHOCOLAT_0",
+        "GML_FW2617008_CHOCOLAT_1",
+        "GML_FW2617008_CHOCOLAT_2",
+        "GML_FW2617008_SABLE_0",
+        "GML_FW2617021_MARINE_0",
+        "GML_FW2617021_MARINE_1",
+        "GML_FW2617021_MARINE_2"
+      ],
+      "keys": [
+        "fulfillment_availability"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-tredici-quantita-1810",
+      "kind": "inspect",
+      "marketplace": "FR",
+      "skus": [
+        "MC2_PEA0001_00446I_L",
+        "RLU_714844759001_BLACK_XL",
+        "RLU_714844759003_GREY_S",
+        "RLU_714844759004_WHITE_S",
+        "FWM_2019510-03-1D26_40_EU",
+        "FWM_2020101-70-4D53_40_EU",
+        "GML_FW2617008_CHOCOLAT_0",
+        "GML_FW2617008_CHOCOLAT_1",
+        "GML_FW2617008_CHOCOLAT_2",
+        "GML_FW2617008_SABLE_0",
+        "GML_FW2617021_MARINE_0",
+        "GML_FW2617021_MARINE_1",
+        "GML_FW2617021_MARINE_2"
+      ],
+      "keys": [
+        "fulfillment_availability"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-tredici-quantita-1810",
+      "kind": "inspect",
+      "marketplace": "ES",
+      "skus": [
+        "MC2_PEA0001_00446I_L",
+        "RLU_714844759001_BLACK_XL",
+        "RLU_714844759003_GREY_S",
+        "RLU_714844759004_WHITE_S",
+        "FWM_2019510-03-1D26_40_EU",
+        "FWM_2020101-70-4D53_40_EU",
+        "GML_FW2617008_CHOCOLAT_0",
+        "GML_FW2617008_CHOCOLAT_1",
+        "GML_FW2617008_CHOCOLAT_2",
+        "GML_FW2617008_SABLE_0",
+        "GML_FW2617021_MARINE_0",
+        "GML_FW2617021_MARINE_1",
+        "GML_FW2617021_MARINE_2"
+      ],
+      "keys": [
+        "fulfillment_availability"
+      ]
     }
   ]
 }
