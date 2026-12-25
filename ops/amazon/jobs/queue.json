@@ -43866,6 +43866,45 @@
         "VTD_SCF-RPL-M7",
         "VTD_SCF-RPL-R5"
       ]
+    },
+    {
+      "id": "2026-12-25-de-prova-18-ore-dopo",
+      "kind": "catalog_brand",
+      "marketplace": "DE",
+      "asins": [
+        "B0HTWZZ8L1",
+        "B0HTX7SSRJ",
+        "B0HTX36D4X",
+        "B0HTWZF49W",
+        "B0HTWNJDY9",
+        "B0HTWN2S35"
+      ]
+    },
+    {
+      "id": "2026-12-25-fr-prova-18-ore-dopo",
+      "kind": "catalog_brand",
+      "marketplace": "FR",
+      "asins": [
+        "B0HTWZZ8L1",
+        "B0HTX7SSRJ",
+        "B0HTX36D4X",
+        "B0HTWZF49W",
+        "B0HTWNJDY9",
+        "B0HTWN2S35"
+      ]
+    },
+    {
+      "id": "2026-12-25-es-prova-18-ore-dopo",
+      "kind": "catalog_brand",
+      "marketplace": "ES",
+      "asins": [
+        "B0HTWZZ8L1",
+        "B0HTX7SSRJ",
+        "B0HTX36D4X",
+        "B0HTWZF49W",
+        "B0HTWNJDY9",
+        "B0HTWN2S35"
+      ]
     }
   ]
 }
