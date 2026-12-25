@@ -1,5 +1,5 @@
 {
- "nota": "Solo verifica: a quale pagina Amazon abbina il codice a barre. Il codice venditore PROVA- non viene mai creato.",
+ "nota": "Solo verifica: a quale pagina Amazon abbina il codice a barre. Il codice venditore PROVA- non viene mai creato; prezzo, quantita' e paese di origine sono valori di prova, non dati.",
  "items": [
   {
    "sku": "PROVA-SPR_910B8961NSZ",
@@ -387,6 +387,13 @@
        }
       ]
      }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
     ]
    }
   },
@@ -725,6 +732,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Mehrfarbig",
@@ -787,6 +800,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -1110,6 +1130,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Beige",
@@ -1172,6 +1198,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -1495,6 +1528,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Beige",
@@ -1557,6 +1596,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -1880,6 +1926,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Beige",
@@ -1942,6 +1994,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -2278,6 +2337,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Braun",
@@ -2340,6 +2405,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -2676,6 +2748,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Braun",
@@ -2738,6 +2816,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -3074,6 +3159,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Braun",
@@ -3136,6 +3227,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -3459,6 +3557,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Schwarz",
@@ -3521,6 +3625,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -3844,6 +3955,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Schwarz",
@@ -3906,6 +4023,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -4229,6 +4353,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Braun",
@@ -4291,6 +4421,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 1,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -4614,6 +4751,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Braun",
@@ -4676,6 +4819,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -4999,6 +5149,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Braun",
@@ -5061,6 +5217,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
@@ -5295,6 +5458,12 @@
       "marketplace_id": "A1PA6795UKMFR9"
      }
     ],
+    "country_of_origin": [
+     {
+      "value": "CN",
+      "marketplace_id": "A1PA6795UKMFR9"
+     }
+    ],
     "color": [
      {
       "value": "Mehrfarbig",
@@ -5357,6 +5526,13 @@
         ]
        }
       ]
+     }
+    ],
+    "fulfillment_availability": [
+     {
+      "fulfillment_channel_code": "DEFAULT",
+      "quantity": 2,
+      "marketplace_id": "A1PA6795UKMFR9"
      }
     ]
    }
