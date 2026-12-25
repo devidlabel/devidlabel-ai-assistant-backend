@@ -43048,6 +43048,65 @@
         "department",
         "item_name"
       ]
+    },
+    {
+      "id": "2026-12-25-it-flower-misure",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "FWM_2019510-03-1D26_38_EU",
+        "FWM_2019510-03-1D26_39_EU",
+        "FWM_2019510-03-1D26_40_EU",
+        "FWM_2020101-70-4D53_37_EU",
+        "FWM_2020101-70-4D53_38_EU",
+        "FWM_2020101-70-4D53_39_EU",
+        "FWM_2020101-70-4D53_40_EU"
+      ],
+      "keys": [
+        "footwear_size",
+        "item_name",
+        "color",
+        "fulfillment_availability"
+      ]
+    },
+    {
+      "id": "2026-12-25-de-flower-misure",
+      "kind": "inspect",
+      "marketplace": "DE",
+      "skus": [
+        "FWM_2019510-03-1D26_38_EU",
+        "FWM_2019510-03-1D26_39_EU",
+        "FWM_2019510-03-1D26_40_EU",
+        "FWM_2020101-70-4D53_37_EU",
+        "FWM_2020101-70-4D53_38_EU",
+        "FWM_2020101-70-4D53_39_EU",
+        "FWM_2020101-70-4D53_40_EU"
+      ],
+      "keys": [
+        "footwear_size",
+        "item_name",
+        "color",
+        "fulfillment_availability"
+      ]
+    },
+    {
+      "id": "2026-12-25-it-flower-catalogo",
+      "kind": "catalog_brand",
+      "marketplace": "IT",
+      "markets": [
+        "IT",
+        "DE"
+      ],
+      "eans": [
+        "8058891077962",
+        "8058891077979",
+        "8058891077986",
+        "8058891077993",
+        "8058891063828",
+        "8058891063835",
+        "8058891063842",
+        "8058891063859"
+      ]
     }
   ]
 }
