@@ -11,19 +11,24 @@ const equal = (a, b, message) => {assert.deepEqual(a, b, message); checks++;};
 const check = (v, message) => {assert(v, message); checks++;};
 
 const HOUR = 3_600_000, DAY = 24 * HOUR, MARKETS = {APJ6JRA9NG5V4: "IT", A1PA6795UKMFR9: "DE", A13V1IB3VIYZZH: "FR", A1RKKUPIHCS9HS: "ES"};
-const names = (over = {}) => ({MARKETPLACE_AMAZON_OWN_PAGES: "plan", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", ...over});
-equal([{}, {MARKETPLACE_AMAZON_OWN_PAGES: "yes"}, names(), names({MARKETPLACE_AMAZON_OWN_PAGES: " ON "}), names({MARKETPLACE_AMAZON_OWN_PAGES: "on", MARKETPLACE_KILL_SWITCH: "true"})].map(m.ownPagesMode), ["off", "off", "plan", "on", "plan"]);
+const names = (over = {}) => ({MARKETPLACE_AMAZON_OWN_PAGES: "plan", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", ...over}), ON = names({MARKETPLACE_AMAZON_OWN_PAGES: "on"});
+equal([{}, {MARKETPLACE_AMAZON_OWN_PAGES: "yes"}, names(), names({MARKETPLACE_AMAZON_OWN_PAGES: " ON "}), {...ON, MARKETPLACE_KILL_SWITCH: "true"}].map(m.ownPagesMode), ["off", "off", "plan", "on", "plan"]);
 
-const color = value => [{value}], size = (s, more = {}) => [{size: s, size_class: "numeric", ...more}];
-const ours = {item_name: [{value: "Devid Label Chinohose Herren, Camel, IT 48"}], color: color("Camel"), bottoms_size: size("numeric_48")};
-equal([
-  m.wrongOn("DE", ours, {}), m.wrongOn("DE", ours, {...ours, bottoms_size: size("numeric_42")}), m.wrongOn("DE", ours, {...ours, item_name: [{value: "Devid Label Pantaloni"}]}), m.wrongOn("DE", ours, {...ours, item_name: [{value: "Devid Label Chinohose Herren, Camel, IT 48 ", language_tag: "de_DE", marketplace_id: "x"}]}),
-  m.wrongOn("DE", {...ours, bottoms_size: [{waist_size: "numeric_31", inseam_size: "numeric_32"}]}, {...ours, bottoms_size: [{waist_size: "numeric_31", inseam_size: "numeric_30"}]}),
-], [["size", "colour", "title"], ["size"], ["title"], [], ["size"]], "abroad the country's own size, our colour and our title");
-equal([
-  m.wrongOn("IT", {...ours, color: color("Cammello")}, {}), m.wrongOn("IT", {...ours, color: color("Cammello")}, {...ours, item_name: [{value: "Un altro titolo"}], color: color("Beige chiaro")}), m.wrongOn("IT", {...ours, color: color("Cammello")}, {...ours, color: color("Multicolore")}), m.wrongOn("IT", {...ours, color: color("Cammello")}, {...ours, color: color("Cammello"), bottoms_size: size("numeric_50")}),
-], [[], [], ["colour"], ["size"]], "in Italy only a wrong size or another colour");
+// ---- what a page says ------------------------------------------------------------------------------------------------
+equal([["Graublau", "DE"], ["Cremeweiß", "DE"], ["Dunkelrot", "DE"], ["Rot", "DE"], ["Or", "FR"], ["Bordeaux", "FR"], ["Blu Denim", "IT"], ["Stone", "IT"], ["Azul (Blu Denim)", "ES"]].map(([w, k]) => [...m.coloursNamed(w, k)].sort().join("+")),
+  ["blue+grey", "beige+white", "", "red", "gold", "burgundy", "blue", "", "blue"], "short words only by themselves");
+const item = (market, color, size = "numeric_48", productType = "PANTS", sku = "DL_X_48") => ({sku, productType, attributes: {color: [{value: color}], ...(size ? {[productType === "SHOES" ? "footwear_size" : "bottoms_size"]: [{size}]} : {})}});
+const on = (market, ours, color, page, size = "48", more = []) => m.wrongOn(market, size, item(market, color, ours, ...more), {title: "Devid Label Chinohose", size: null, colour: null, ...page}).join("+");
+equal([on("DE", "numeric_48", "Camel", {size: "42"}), on("DE", "numeric_48", "Camel", {}), on("DE", "numeric_48", "Camel", {size: "48"}), on("FR", "numeric_42", "Camel", {size: "44"}), on("FR", "numeric_42", "Camel", {size: "42"}), on("DE", "x_l", "Camel", {size: "XL"}, "XL"), on("DE", "x_l", "Camel", {size: "L"}, "XL"), on("DE", "x_l", "Camel", {}, "XL"), on("DE", "numeric_48", "Camel", {size: "etwas"})],
+  ["size", "size", "", "size", "", "", "size", "size", ""], "the country's own number; words we cannot read prove nothing");
+equal([on("DE", "numeric_40", "Weiß", {size: "40 EU"}, "40 EU", ["SHOES"]), on("DE", "numeric_40", "Weiß", {size: "39 EU"}, "40 EU", ["SHOES"]), on("DE", "numeric_40", "Weiß", {}, "40 EU", ["SHOES"]), on("DE", null, "Weiß", {size: "M"}, "Taglia Unica")], ["", "size", "", ""], "shoes, and bags in one size");
+const tint = (market, ours, colour, title, sku) => on(market, "numeric_48", ours, {size: "48", colour, ...(title ? {title} : {})}, "48", ["PANTS", sku]);
+equal([tint("DE", "Schwarz", "Mehrfarbig"), tint("IT", "Nero", "Multicolore"), tint("IT", "Nero", "Nero", "Pantaloni - Multicolore - 48"), tint("IT", "Multicolore", "Multicolore"), tint("DE", "Schwarz", "Denimblau"), tint("DE", "Dunkelbraun", "Braun"), tint("DE", "Haselnussbraun", "Haselnuss"), tint("IT", "Verde militare", "Stone"), tint("IT", "Moro", "Moro"), tint("IT", "Celeste", "Azzurro"), tint("DE", "Orange", null)],
+  ["colour", "colour", "colour", "", "colour", "", "", "colour", "", "", ""], "plain garments are not multicolour; a word we do not know proves nothing abroad");
+equal([tint("DE", "Graublau", "Grau"), tint("IT", "Verde scuro", "Viola Scuro", null, "DL_SIVIGLIA VI SCURO_48"), tint("IT", "Ottanio", "Turchese", null, "DL_DL006_22815_OTTANIO_SCURO_48")], ["", "colour", ""], "the shade our SKU says");
 
+// ---- a shop and an Amazon -----------------------------------------------------------------------------------------------
+const asinOf = sku => `B0${[...sku].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36).toUpperCase().padStart(8, "0").slice(-8)}`;
 /** products: [title, type, {sku: size}, over]. Every article is on sale in the given countries. */
 const shop = async (products, markets = ["IT", "DE"]) => {
   const db = memoryD1(); await m.ensureEngineSchema(db);
@@ -32,53 +37,61 @@ const shop = async (products, markets = ["IT", "DE"]) => {
     await db.prepare("INSERT INTO products (id, shop_updated_at, fetched_at, node) VALUES (?1, '', 1, ?2)").bind(id, JSON.stringify({title, vendor: "Devid Label", productType: type, descriptionHtml: "<p>97% cotone, 3% elastan</p>", psc1: {value: "Uomo"}, ...over})).run();
     for (const [n, [sku, s]] of Object.entries(sizes).entries()) {
       await db.prepare("INSERT INTO variants (id, product_id, title, sku, barcode, price, compare_at, qty, product_updated_at, position, changed_at) VALUES (?1, ?2, ?3, ?4, NULL, '100', '100', 2, '', ?5, 0)").bind(`gid://shopify/ProductVariant/${i}${n}`, id, s, sku, n).run();
-      for (const market of markets) await db.prepare("INSERT INTO amazon_listings (market, sku, status, qty, want_qty, vendor, problem, seen_at) VALUES (?1, ?2, 'Active', 2, 2, 'Devid Label', NULL, 0)").bind(market, sku).run();
+      await db.prepare("INSERT INTO amazon_page_check (asin, sku, market, kind, verdict, checked_at) VALUES (?1, ?2, 'IT', NULL, 'ok', 0)").bind(asinOf(sku), sku).run();
+      for (const market of markets) await db.prepare("INSERT INTO amazon_listings (market, sku, asin, status, qty, want_qty, vendor, problem, seen_at) VALUES (?1, ?2, ?3, 'Active', 2, 2, 'Devid Label', NULL, 0)").bind(market, sku, market === "FR" ? null : asinOf(sku)).run();
     }
   }
   return db;
 };
-/** Amazon as a store of attributes by country and article. */
+/** Amazon as its buyers see it: one page by country and article. What is written shows at once, unless somebody else holds the page. */
 const amazon = () => {
-  const held = new Map(), calls = [];
+  const pages = new Map(), calls = [], held = new Set(), names = new Map();
   let answer = () => null;
-  const at = (market, sku) => `${market} ${sku}`;
   return {
-    held, calls, say: f => { answer = f; }, set: (market, sku, attributes) => held.set(at(market, sku), attributes),
+    pages, calls, held, say: f => { answer = f; }, set: (market, sku, page) => { names.set(asinOf(sku), sku); pages.set(`${market} ${asinOf(sku)}`, page); },
     fetchImpl: async (input, init = {}) => {
-      const url = new URL(String(input)), sku = decodeURIComponent(url.pathname.split("/").pop()), market = MARKETS[url.searchParams.get("marketplaceIds")], step = init.method !== "PATCH" ? "read" : url.searchParams.get("mode") === "VALIDATION_PREVIEW" ? "check" : "write";
-      equal([url.pathname.split("/").at(-2), init.redirect, init.headers["x-amz-access-token"]], ["A1SELLERFIXTURE", "manual", "t"]);
-      calls.push(`${step} ${market} ${sku}`);
-      const other = answer(step, market, sku);
+      const url = new URL(String(input)), market = MARKETS[url.searchParams.get("marketplaceIds")], last = decodeURIComponent(url.pathname.split("/").pop());
+      equal([init.redirect, init.headers["x-amz-access-token"]], ["manual", "t"]);
+      if (url.pathname.startsWith("/catalog/")) {
+        const asins = url.searchParams.get("identifiers").split(",");
+        check(asins.length <= 20 && url.searchParams.get("identifiersType") === "ASIN");
+        calls.push(`look ${market} ${asins.length}`);
+        return answer("look", market, asins) ?? Response.json({items: asins.filter(a => pages.has(`${market} ${a}`)).map(asin => { const p = pages.get(`${market} ${asin}`); return {asin, summaries: [{marketplaceId: url.searchParams.get("marketplaceIds"), itemName: p.title, size: p.size, color: p.colour}]}; })});
+      }
+      const step = url.searchParams.get("mode") === "VALIDATION_PREVIEW" ? "check" : "write";
+      equal([init.method, url.pathname.split("/").at(-2)], ["PATCH", "A1SELLERFIXTURE"]);
+      calls.push(`${step} ${market} ${last}`);
+      const other = answer(step, market, last);
       if (other) return other;
-      if (step === "read") return held.has(at(market, sku)) ? Response.json({sku, attributes: held.get(at(market, sku))}) : Response.json({}, {status: 404});
-      const {patches} = JSON.parse(init.body);
-      if (step === "write") held.set(at(market, sku), {...held.get(at(market, sku)), ...Object.fromEntries(patches.map(p => [p.path.split("/").pop(), p.value]))});
+      if (step === "write" && !held.has(`${market} ${last}`)) {
+        const a = Object.fromEntries(JSON.parse(init.body).patches.map(p => [p.path.split("/").pop(), p.value[0]])), size = a.bottoms_size?.size ?? a.apparel_size?.size;
+        pages.set(`${market} ${asinOf(last)}`, {title: a.item_name.value, colour: a.color.value, size: /^numeric_/.test(size) ? size.slice(8) : size.toUpperCase().replace("_", "")});
+      }
       return Response.json({status: step === "check" ? "VALID" : "ACCEPTED", submissionId: "s1", issues: []});
     },
   };
 };
 let now = 100 * DAY;
 const go = (db, a, env = names(), over = {}) => { a.calls.length = 0; return m.keepOwnPages(db, env, {token: async () => "t", fetchImpl: a.fetchImpl, now: () => now, sleep: async () => {}, deadline: now + 300_000, workers: 1, ...over}); };
-const table = db => Object.fromEntries(db.raw.prepare("SELECT market, sku, state, fixes, detail FROM amazon_own_pages ORDER BY market, sku").all().map(r => [`${r.market} ${r.sku}`, [r.state, r.fixes, r.detail].filter(Boolean).join(" | ")]));
+const table = db => Object.fromEntries(db.raw.prepare("SELECT market, sku, state, fixes, detail FROM amazon_own_brand ORDER BY market, sku").all().map(r => [`${r.market} ${r.sku}`, [r.state, r.fixes, r.detail].filter(Boolean).join(" | ")]));
 const alerts = db => db.raw.prepare("SELECT severity, title FROM alerts WHERE resolved_at IS NULL").all().map(r => `${r.severity}: ${r.title}`);
-const ON = names({MARKETPLACE_AMAZON_OWN_PAGES: "on"});
 
 // ---- off, then only looking -----------------------------------------------------------------------------------------
 const CHINO = ["Stanford - Pantalone Chino - Classic", "Pantaloni", {"DL_CH-COL108_46": "46", "DL_CH-COL108_48": "48"}];
-let db = await shop([CHINO, ["Llorente - Giacca in Jersey - Soft", "Giacche e cappotti", {"DL_LLORENTE CORDA_M": "M"}], ["Jacko", "Giacche e cappotti", {"DL_NOT_OURS_M": "M"}, {vendor: "K-Way"}]]), a = amazon();
-await db.prepare("UPDATE amazon_listings SET status = 'Inactive' WHERE sku = 'DL_CH-COL108_46' AND market = 'IT'").run();
-await db.prepare("INSERT INTO amazon_page_check (asin, sku, market, kind, verdict, checked_at) VALUES ('B0TIE00001', 'DL_LLORENTE CORDA_M', 'IT', 'NECKTIE', 'ok', 0)").run();
-const right = async (market, sku) => (await m.ownPageWords(db, market, [sku])).items[0].attributes;
-a.set("IT", "DL_CH-COL108_48", {...await right("IT", "DL_CH-COL108_48"), item_name: [{value: "Pantaloni di Davide, 48"}], product_description: [{value: "Un altro testo"}]});
-a.set("DE", "DL_CH-COL108_46", await right("DE", "DL_CH-COL108_46"));
-a.set("DE", "DL_CH-COL108_48", {color: color("Mehrfarbig"), bottoms_size: size("numeric_42")});
+let db = await shop([CHINO, ["Llorente - Giacca in Jersey - Soft", "Giacche e cappotti", {"DL_LLORENTE CORDA_M": "M"}], ["Jacko", "Giacche e cappotti", {"DL_NOT_OURS_M": "M"}, {vendor: "K-Way"}]], ["IT", "DE", "FR"]), a = amazon();
+await db.prepare("UPDATE amazon_page_check SET kind = 'NECKTIE' WHERE sku = 'DL_LLORENTE CORDA_M'").run();
+await db.prepare("UPDATE amazon_listings SET status = 'Inactive' WHERE market = 'FR' AND sku = 'DL_CH-COL108_46'").run();
+for (const [sku, size] of [["DL_CH-COL108_46", "46"], ["DL_CH-COL108_48", "48"]]) a.set("IT", sku, {title: "Pantaloni di Davide", size, colour: "Cammello"});
+a.set("DE", "DL_CH-COL108_46", {title: "Hose", size: "46", colour: "Camel"}); a.set("DE", "DL_CH-COL108_48", {title: "Hose", size: "42", colour: "Mehrfarbig"}); a.set("FR", "DL_CH-COL108_48", {title: "Pantalon", size: "42", colour: "Camel"});
+for (const k of ["IT", "DE", "FR"]) a.set(k, "DL_LLORENTE CORDA_M", {title: "x", size: "M", colour: null});
 let run = await go(db, a, names({MARKETPLACE_AMAZON_OWN_PAGES: "off"}));
 equal([run.mode, run.waiting, a.calls, table(db)], ["off", 0, [], {}]);
 run = await go(db, a);
-equal([run.waiting, run.read, run.right, run.would_fix, run.skipped, run.sent], [5, 3, 2, 1, 2, 0], "articles on sale of our own brand, and nothing is written");
-equal(a.calls, ["read DE DL_CH-COL108_46", "read DE DL_CH-COL108_48", "check DE DL_CH-COL108_48", "read IT DL_CH-COL108_48"], "Amazon checks only what would be sent");
-equal(table(db), {"DE DL_CH-COL108_46": "right", "DE DL_CH-COL108_48": "planned | size,colour,title", "DE DL_LLORENTE CORDA_M": "skipped | page_is_NECKTIE", "IT DL_CH-COL108_48": "right", "IT DL_LLORENTE CORDA_M": "skipped | page_is_NECKTIE"}, "an Italian title of another hand is left alone");
-equal(alerts(db), ["medium: Pagine Amazon del nostro marchio da correggere: 1 (DE 1)"]);
+equal([run.waiting, run.read, run.right, run.would_fix, run.skipped, run.sent], [8, 5, 3, 2, 3, 0], "articles on sale of our own brand, and nothing is written");
+equal(a.calls, ["look DE 3", "check DE DL_CH-COL108_46", "check DE DL_CH-COL108_48", "look FR 2", "look IT 3"], "Amazon checks only what would be sent");
+equal(table(db), {"DE DL_CH-COL108_46": "planned | family", "DE DL_CH-COL108_48": "planned | size,colour", "FR DL_CH-COL108_48": "right", "IT DL_CH-COL108_46": "right", "IT DL_CH-COL108_48": "right",
+  "DE DL_LLORENTE CORDA_M": "skipped | page_is_NECKTIE", "FR DL_LLORENTE CORDA_M": "skipped | page_is_NECKTIE", "IT DL_LLORENTE CORDA_M": "skipped | page_is_NECKTIE"}, "all the sizes of a product together; a title of another hand is left alone");
+equal(alerts(db), ["medium: Pagine Amazon del nostro marchio da correggere: 2 (DE 2)"]);
 equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_writes").get().n, 0);
 run = await go(db, a);
 equal([run.waiting, a.calls, alerts(db).length], [0, [], 1], "once is enough, and what is to do stays in sight");
@@ -87,79 +100,79 @@ equal([run.waiting, a.calls, alerts(db).length], [0, [], 1], "once is enough, an
 now += HOUR;
 await db.prepare("UPDATE products SET fetched_at = 2, node = json_set(node, '$.shopUpdatedAt', 'x') WHERE id = 'gid://shopify/Product/1'").run();
 run = await go(db, a);
-equal([run.waiting, a.calls, db.raw.prepare("SELECT DISTINCT fetched_at FROM amazon_own_pages WHERE sku LIKE 'DL_CH%'").all().map(r => r.fetched_at)], [0, [], [2]], "nothing a page is made of has changed");
+equal([run.waiting, a.calls, db.raw.prepare("SELECT DISTINCT fetched_at FROM amazon_own_brand WHERE sku LIKE 'DL_CH%'").all().map(r => r.fetched_at)], [0, [], [2]], "nothing a page is made of has changed");
 const describe = (text, at) => db.prepare("UPDATE products SET fetched_at = ?2, node = json_set(node, '$.descriptionHtml', ?1) WHERE id = 'gid://shopify/Product/1'").bind(text, at).run();
 await describe("<p>Un pantalone da portare ogni giorno. 97% cotone, 3% elastan</p>", 3);
 run = await go(db, a);
-equal([run.waiting, run.right, table(db)["DE DL_CH-COL108_46"], table(db)["IT DL_CH-COL108_48"]], [3, 1, "right", "planned | text"], "the Italian text is on the Italian page; abroad only what it says about the article");
+equal([run.waiting, run.right, run.would_fix, table(db)["FR DL_CH-COL108_48"], table(db)["IT DL_CH-COL108_48"]], [5, 1, 4, "right", "planned | text"], "the Italian text is on the Italian page; abroad only what it says about the article");
 await describe("<p>Un pantalone da portare ogni giorno. 100% cotone</p>", 4);
 run = await go(db, a);
-equal([run.waiting, run.would_fix, table(db)["DE DL_CH-COL108_46"], table(db)["IT DL_CH-COL108_48"]], [3, 3, "planned | text", "planned | text"], "a new fact in the shop reaches every page");
+equal([run.would_fix, table(db)["FR DL_CH-COL108_48"]], [5, "planned | text"], "a new fact in the shop reaches every page");
 
 // ---- switched on --------------------------------------------------------------------------------------------------------
 now += HOUR;
-a.say((step, market, sku) => step === "check" && sku.endsWith("_46") ? Response.json({status: "INVALID", issues: [{code: "90220", severity: "ERROR", message: "x", attributeNames: ["closure"]}]}) : null);
+a.say((step, market, sku) => step === "check" && market !== "IT" && String(sku).endsWith("_46") ? Response.json({status: "INVALID", issues: [{code: "90220", severity: "ERROR", message: "x", attributeNames: ["closure"]}]}) : null);
 run = await go(db, a, ON);
-equal([run.sent, run.refused, run.would_fix, table(db)["DE DL_CH-COL108_46"], table(db)["DE DL_CH-COL108_48"], table(db)["IT DL_CH-COL108_48"]], [2, 1, 0, "refused | text | 90220:closure | x", "sent | size,colour,title", "sent | text"], "what Amazon finds wrong is not written");
-equal(a.calls.filter(c => c.startsWith("write")), ["write DE DL_CH-COL108_48", "write IT DL_CH-COL108_48"]);
-equal(db.raw.prepare("SELECT market, sku, kind, to_qty, to_price, status FROM amazon_writes").all().map(r => ({...r})), ["DE", "IT"].map(market => ({market, sku: "DL_CH-COL108_48", kind: "own_page", to_qty: null, to_price: null, status: "accepted"})));
-equal(a.held.get("DE DL_CH-COL108_48").bottoms_size[0].size, "numeric_48");
-equal(alerts(db), ["medium: Pagine Amazon del nostro marchio: 1 correzioni non accettate, 0 riscritte da un altro programma"]);
+equal([run.sent, run.refused, run.would_fix, table(db)["DE DL_CH-COL108_46"], table(db)["DE DL_CH-COL108_48"]], [4, 1, 0, "refused | family | 90220:closure | x", "sent | size,colour"], "what Amazon finds wrong is not written");
+equal(a.calls.filter(c => c.startsWith("write")), ["write DE DL_CH-COL108_48", "write FR DL_CH-COL108_48", "write IT DL_CH-COL108_46", "write IT DL_CH-COL108_48"]);
+equal({...db.raw.prepare("SELECT market, sku, kind, to_qty, to_price, status FROM amazon_writes ORDER BY id LIMIT 1").get()}, {market: "DE", sku: "DL_CH-COL108_48", kind: "own_page", to_qty: null, to_price: null, status: "accepted"});
+equal([a.pages.get(`DE ${asinOf("DL_CH-COL108_48")}`).size, a.pages.get(`FR ${asinOf("DL_CH-COL108_48")}`).size], ["48", "42"]);
+equal(alerts(db), ["medium: Pagine Amazon del nostro marchio: 1 correzioni non accettate, 0 pagine rimaste com'erano"]);
 a.say(() => null);
 run = await go(db, a, ON);
 equal([run.waiting, a.calls], [0, []]);
 
-// ---- the day after: still ours, or written over ------------------------------------------------------------------------
+// ---- the day after: ours, or as it was ------------------------------------------------------------------------------------
 const sentAt = now;
 now += DAY + HOUR;
-a.set("DE", "DL_CH-COL108_48", {...a.held.get("DE DL_CH-COL108_48"), item_name: [{value: "DEVID LABEL Pantalone"}]});
+a.set("DE", "DL_CH-COL108_48", {title: "DEVID LABEL Pantalone", size: "42", colour: "Camel"});
 run = await go(db, a, ON);
-equal([run.waiting, run.rewritten, run.sent, a.calls, table(db)["DE DL_CH-COL108_48"]], [2, 1, 0, ["read DE DL_CH-COL108_48", "read IT DL_CH-COL108_48"], "rewritten | title"], "two writers would go on for ever");
-equal({...db.raw.prepare("SELECT state, at, looked_at FROM amazon_own_pages WHERE market = 'IT' AND sku = 'DL_CH-COL108_48'").get()}, {state: "sent", at: sentAt, looked_at: now}, "the date it went out stays");
+equal([run.unchanged, run.sent, table(db)["DE DL_CH-COL108_48"], table(db)["DE DL_CH-COL108_46"]], [1, 1, "unchanged | size", "sent | family"], "two writers would go on for ever; a page once refused is tried again with its family");
+equal({...db.raw.prepare("SELECT state, at, looked_at FROM amazon_own_brand WHERE market = 'IT' AND sku = 'DL_CH-COL108_48'").get()}, {state: "sent", at: sentAt, looked_at: now}, "the date it went out stays");
 run = await go(db, a, ON);
 equal([run.waiting, a.calls], [0, []]);
 const LIVE = {...ON, MARKETPLACE_CUTOVER_MODES: JSON.stringify({"amazon:DE:catalog": "LIVE"}), MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(["amazon:DE:catalog"])};
-run = await go(db, a, LIVE);
-equal([run.waiting, run.sent, a.calls, table(db)["DE DL_CH-COL108_48"]], [1, 1, ["read DE DL_CH-COL108_48", "check DE DL_CH-COL108_48", "write DE DL_CH-COL108_48"], "sent | title"], "taken up again once the catalogue of that country is ours");
-now += 2 * DAY;
-a.set("DE", "DL_CH-COL108_48", {...a.held.get("DE DL_CH-COL108_48"), color: color("Schwarz")});
-run = await go(db, a, LIVE);
-equal([run.sent, table(db)["DE DL_CH-COL108_48"]], [1, "sent | colour"]);
-now += 15 * DAY;
+now += 8 * DAY;
+run = await go(db, a, ON);
+equal([run.unchanged, a.calls.filter(c => c.startsWith("write"))], [1, []], "still two writers");
+now += 8 * DAY;
 run = await go(db, a, {...LIVE, MARKETPLACE_KILL_SWITCH: "true"});
-equal([run.mode, run.waiting, run.sent, a.calls.some(c => c.startsWith("write"))], ["plan", 5, 0, false], "every two weeks each page is looked at again, and the kill switch stops the writing");
+equal([run.mode, a.calls.some(c => c.startsWith("write"))], ["plan", false], "the kill switch stops the writing");
+now += 8 * DAY;
+run = await go(db, a, LIVE);
+equal([a.calls.filter(c => c.startsWith("write")), table(db)["DE DL_CH-COL108_48"]], [["write DE DL_CH-COL108_48"], "sent | size"], "taken up again once the catalogue of that country is ours");
 
-// ---- Amazon is busy, or has lost the offer ------------------------------------------------------------------------------
+// ---- Amazon is busy -----------------------------------------------------------------------------------------------------------
 db = await shop([CHINO], ["DE"]); a = amazon();
-a.say(() => Response.json({}, {status: 429}));
+a.say(step => step === "look" ? Response.json({}, {status: 429}) : null);
 run = await go(db, a, ON);
 equal([run.stopped, run.read, table(db)], ["amazon_http_429", 0, {}], "it stays due");
-a.set("DE", "DL_CH-COL108_48", {}); a.set("DE", "DL_CH-COL108_46", {});
+for (const sku of Object.keys(CHINO[2])) a.set("DE", sku, {title: "x", size: null, colour: "Mehrfarbig"});
 let first = true;
 a.say(step => step === "write" && first ? (first = false, Response.json({}, {status: 503})) : null);
 run = await go(db, a, ON);
-equal([run.sent, table(db), db.raw.prepare("SELECT status FROM amazon_writes ORDER BY id").all().map(r => r.status)], [1, {"DE DL_CH-COL108_48": "sent | size,colour,title"}, ["refused_503", "accepted"]], "a write Amazon could not take is tried again at the next round");
-a.say((step, market, sku) => sku.endsWith("_46") ? Response.json({}, {status: 404}) : null);
+equal([run.sent, table(db), db.raw.prepare("SELECT status FROM amazon_writes ORDER BY id").all().map(r => r.status)], [1, {"DE DL_CH-COL108_48": "sent | size,colour"}, ["refused_503", "accepted"]], "a write Amazon could not take is tried again at the next round");
+a.pages.delete(`DE ${asinOf("DL_CH-COL108_46")}`);
 run = await go(db, a, ON);
-equal([run.waiting, table(db)["DE DL_CH-COL108_46"]], [1, "gone"]);
+equal([run.waiting, table(db)["DE DL_CH-COL108_46"], table(db)["DE DL_CH-COL108_48"]], [2, "skipped | no_page", "sent"], "its family is looked at with it");
 await assert.rejects(go(await shop([CHINO], ["DE"]), a, names({AMAZON_SP_API_SELLER_ID: ""})), /amazon_seller_missing/); checks++;
 
-// ---- a hundred alone, the others if those are still on sale ----------------------------------------------------------------
-const many = Object.fromEntries(Array.from({length: 130}, (_, i) => [`DL_MANY${String(i).padStart(3, "0")}-NERO_48`, "48"]));
-db = await shop([["Stanford - Pantalone Chino - Classic", "Pantaloni", many]]); a = amazon();
-for (const market of ["IT", "DE"]) for (const sku of Object.keys(many)) a.set(market, sku, {color: color(market === "IT" ? "Multicolore" : "Mehrfarbig")});
+// ---- a hundred first, the others if those are still on sale ----------------------------------------------------------------
+const many = Array.from({length: 26}, (_, i) => ["Stanford - Pantalone Chino - Classic", "Pantaloni", Object.fromEntries(["44", "46", "48", "50", "52"].map(s => [`DL_MANY${String(i).padStart(2, "0")}-NERO_${s}`, s]))]);
+db = await shop(many); a = amazon();
+for (const [, , sizes] of many) for (const sku of Object.keys(sizes)) for (const market of ["IT", "DE"]) a.set(market, sku, {title: "x", size: sizes[sku], colour: market === "IT" ? "Multicolore" : "Mehrfarbig"});
 run = await go(db, a, ON);
 equal([run.waiting, run.sent, a.calls.every(c => c.includes(" DE "))], [260, 100, true], "abroad first");
 run = await go(db, a, ON);
 equal([run.waiting, run.sent, a.calls], [160, 0, []], "then it waits for Amazon");
 now += 4 * HOUR;
-await db.prepare("UPDATE amazon_listings SET problem = 'not_active' WHERE market = 'DE' AND sku < 'DL_MANY006'").run();
+await db.prepare("UPDATE amazon_listings SET problem = 'not_active' WHERE market = 'DE' AND sku IN (SELECT sku FROM amazon_own_brand ORDER BY sku LIMIT 6)").run();
 run = await go(db, a, ON);
 equal([run.held, run.sent, a.calls, alerts(db)], [true, 0, [], ["high: Pagine Amazon del nostro marchio: invii fermati, 6 offerte su 100 uscite dalla vendita dopo la correzione"]], "six out of a hundred is too many");
 await db.prepare("UPDATE amazon_listings SET problem = NULL").run();
 now += 300_000;
 run = await go(db, a, ON);
 equal([run.held, run.sent, run.waiting, alerts(db)], [false, 160, 160, []]);
-check(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_own_pages WHERE state = 'sent'").get().n === 260);
+check(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_own_brand WHERE state = 'sent'").get().n === 260);
 
 console.log(`marketplace amazon own pages keeper: ${checks} checks passed`);
