@@ -11,6 +11,20 @@
       "marketplace_id": "A13V1IB3VIYZZH"
      }
     ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
     "apparel_size": [
      {
       "size_system": "as4",
@@ -30,6 +44,20 @@
     "target_gender": [
      {
       "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
       "marketplace_id": "A13V1IB3VIYZZH"
      }
     ],
@@ -55,6 +83,20 @@
       "marketplace_id": "A13V1IB3VIYZZH"
      }
     ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
     "apparel_size": [
      {
       "size_system": "as4",
@@ -77,6 +119,20 @@
       "marketplace_id": "A13V1IB3VIYZZH"
      }
     ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
     "bottoms_size": [
      {
       "size_system": "as4",
@@ -96,6 +152,20 @@
     "target_gender": [
      {
       "value": "female",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "department": [
+     {
+      "value": "Femme",
+      "language_tag": "fr_FR",
+      "marketplace_id": "A13V1IB3VIYZZH"
+     }
+    ],
+    "age_range_description": [
+     {
+      "value": "Adulte",
+      "language_tag": "fr_FR",
       "marketplace_id": "A13V1IB3VIYZZH"
      }
     ],
