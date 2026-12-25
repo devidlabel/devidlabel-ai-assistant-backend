@@ -43107,6 +43107,30 @@
         "8058891063842",
         "8058891063859"
       ]
+    },
+    {
+      "id": "2026-12-25-de-taglia-altre-marche-verifica",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "DE",
+      "spec": "ops/amazon/gpsr-fix/taglia-estero-altre-marche-DE.json",
+      "err_len": 400
+    },
+    {
+      "id": "2026-12-25-fr-taglia-altre-marche-verifica",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "FR",
+      "spec": "ops/amazon/gpsr-fix/taglia-estero-altre-marche-FR.json",
+      "err_len": 400
+    },
+    {
+      "id": "2026-12-25-es-taglia-altre-marche-verifica",
+      "kind": "patch",
+      "mode": "PREVIEW",
+      "marketplace": "ES",
+      "spec": "ops/amazon/gpsr-fix/taglia-estero-altre-marche-ES.json",
+      "err_len": 400
     }
   ]
 }

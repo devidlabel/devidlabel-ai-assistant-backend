@@ -1,0 +1,445 @@
+{
+ "nota": "Taglia del Paese al posto di quella convertita male da Amazon: pantaloni da uomo Distretto 12, giacche da donna Montereggi, jeans Grace & Mila. Solo verifica: l'invio aspetta il si' di Davide.",
+ "items": [
+  {
+   "sku": "D12_CPUPA1585T0154DD320003_44",
+   "productType": "NECKTIE",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_38",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47549 993+790 1_38",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_34",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "MTR_FW47549 993+790 1_40",
+   "productType": "OUTERWEAR",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "apparel_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_36",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32000303",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32000304",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32000305",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_44",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002703",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002704",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002705",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_44",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002706",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1548T0646DD32002707",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_48",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002003",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002005",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_44",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32002006",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32009203",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_40",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32009204",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_42",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32009205",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_44",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "D12_F6UPA1678T0607DD32009206",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "male",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "numeric",
+      "size": "numeric_46",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2613010_VINTAGE_BLUE_24",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "waist",
+      "waist_size": "numeric_24",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  },
+  {
+   "sku": "GML_FW2613010_VINTAGE_BLUE_26",
+   "productType": "PANTS",
+   "attributes": {
+    "target_gender": [
+     {
+      "value": "female",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ],
+    "bottoms_size": [
+     {
+      "size_system": "as4",
+      "size_class": "waist",
+      "waist_size": "numeric_26",
+      "body_type": "regular",
+      "height_type": "regular",
+      "marketplace_id": "A1RKKUPIHCS9HS"
+     }
+    ]
+   }
+  }
+ ]
+}
