@@ -1,8 +1,8 @@
 # Pagine Amazon da segnalare all'assistenza
 
-Aggiornato il 25 dicembre 2026. Sono errori della pagina Amazon, non della nostra offerta: il nostro dato e' giusto e Amazon tiene il suo (errore 8541 o 101067). Si risolvono solo con una segnalazione da Seller Central, che apre Davide o Claude con il suo si'. Finche' la pagina vende una taglia che non abbiamo, la quantita' resta a zero.
+Aggiornato il 25 dicembre 2026. Sono errori della pagina Amazon, non della nostra offerta: il nostro dato e' giusto e Amazon tiene il suo (errore 8541 o 101067). Si risolvono solo con una segnalazione da Seller Central, che apre Davide o Claude con il suo si'. Gli articoli la cui pagina vende un'altra taglia sono tenuti a zero dalla protezione dello stock (`BLOCKED_SKUS` in `src/marketplace-amazon-rules.ts`): quando Amazon corregge la pagina, si toglie il codice da quella lista.
 
-## La pagina mostra un'altra taglia (offerte a zero dal 24 dicembre)
+## La pagina mostra un'altra taglia (offerte tenute a zero dal 25 dicembre)
 
 | ASIN | Nostro codice | Taglia vera | Taglia sulla pagina | Cosa chiedere |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Aggiornato il 25 dicembre 2026. Sono errori della pagina Amazon, non della nostr
 
 ## Scarpe Flower Mountain: numero convertito male
 
-Il 38 e' mostrato come 37,5, il 39 come 38,5, il 40 come 39. Il 37 e' giusto.
+Il 38 e' mostrato come 37,5, il 39 come 38,5, il 40 come 39. Il 37 e' giusto. I due 40 sono tenuti a zero; 38 e 39 restano in vendita, il mezzo numero e' poca differenza.
 
 | ASIN | Nostro codice | Numero vero | Numero sulla pagina |
 | --- | --- | --- | --- |
