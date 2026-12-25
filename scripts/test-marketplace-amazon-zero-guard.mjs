@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {memoryD1} from "./lib/d1-memory.mjs";
 
 // The only thing this guard may ever do is lower a quantity to what Shopify has. Synthetic data, no network, no secret.
-const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-zero-guard.ts'; export * from './src/marketplace-cutover.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
+const built = await build({stdin: {contents: "export * from './src/marketplace-amazon-zero-guard.ts'; export * from './src/marketplace-cutover.ts'; export {BLOCKED_SKUS} from './src/marketplace-amazon-rules.ts'; export {ensureEngineSchema} from './src/marketplace-engine-store.ts';", resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -114,4 +114,38 @@ db = await setup(Array.from({length: 9}, (_, i) => ({sku: "A1", market: ["IT", "
 run = await guard(db, "on");
 equal([run.stopped, run.failed, run.zeroed], ["amazon_refuses", 5, 0], "five refusals in a row: stop");
 equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_listings WHERE problem IS NOT NULL").get().n, 7, "nothing is marked as fixed");
+
+// ---- the offers on another article's page: read at every heartbeat, because the current writer puts them back every hour -----
+refuse = false;
+const hold = (db, mode, over = {}) => { sent = []; return m.holdBlocked(db, {MARKETPLACE_AMAZON_ZERO_GUARD: mode, AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE"}, {token: async () => "t", fetchImpl, now: () => NOW, sleep: async () => {}, deadline: NOW + 60_000, ...over}); };
+const held = [...m.BLOCKED_SKUS];
+check(held.length > 0 && held.every(sku => typeof sku === "string" && sku.trim() === sku), "the list is made of seller SKUs");
+const [H1, H2, H3, H4] = held;
+const calm = {status: "Active", problem: null, reason: "sku_blocked", qty: 0};
+const setHeld = async rows => { const db = await setup([]); for (const r of rows) await db.prepare("INSERT INTO amazon_listings (market, sku, status, qty, want_qty, reason, problem, seen_at) VALUES (?1, ?2, ?3, ?4, 0, ?5, ?6, ?7)").bind(r.market ?? "IT", r.sku, r.status ?? calm.status, r.qty ?? 0, r.reason ?? calm.reason, r.problem ?? null, NOW).run(); return db; };
+db = await setHeld([{sku: H1}, {sku: H1, market: "FR"}, {sku: H2, status: "Inactive"}, {sku: H3}, {sku: H4, market: "ES"}, {sku: "A3", reason: null}, {sku: "A1", problem: "sells_without_stock", qty: 3}]);
+amazonQty = {[H1]: 2, [H2]: 1, [H3]: 0, [H4]: "gone", A3: 5, A1: 3};
+equal([await hold(db, "off"), sent], [{mode: "off", offers: 0, at_zero: 0, back_on_sale: 0, zeroed: 0, failed: 0, stopped: null}, []], "off: does not even look");
+run = await hold(db, "plan");
+equal([run.offers, run.at_zero, run.back_on_sale, run.zeroed, sent], [5, 2, 3, 0, []], "plan: reads and counts, sends nothing");
+run = await hold(db, "on");
+equal([run.offers, run.at_zero, run.back_on_sale, run.zeroed, run.failed, run.stopped], [5, 2, 3, 3, 0, null]);
+equal(sent.toSorted(), [`A13V1IB3VIYZZH/${H1}`, `APJ6JRA9NG5V4/${H1}`, `APJ6JRA9NG5V4/${H2}`].toSorted(), "back to zero whatever the report said, also when the report called it off; nobody else is touched");
+equal(db.raw.prepare("SELECT sku, kind, from_qty, to_qty, status FROM amazon_writes ORDER BY sku, from_qty").all().map(r => ({...r})).length, 3, "only what was written is recorded, not every reading");
+equal({...db.raw.prepare("SELECT kind, to_qty, status FROM amazon_writes LIMIT 1").get()}, {kind: "zero_guard", to_qty: 0, status: "accepted"});
+amazonQty = Object.fromEntries(held.map(sku => [sku, 0]));
+run = await hold(db, "on");
+equal([run.at_zero, run.back_on_sale, sent], [5, 0, []], "already at zero: no write");
+equal(await hold(await setHeld([{sku: "A3", reason: null}]), "on", {token: async () => { throw new Error("no token needed"); }}), {mode: "on", offers: 0, at_zero: 0, back_on_sale: 0, zeroed: 0, failed: 0, stopped: null}, "nothing set aside: Amazon is not asked");
+db = await setHeld(held.slice(0, 9).map(sku => ({sku})));
+amazonQty = {}; refuse = true;
+run = await hold(db, "on");
+equal([run.stopped, run.zeroed, run.failed, sent.length], ["amazon_refuses", 0, 8, 8], "refused again and again: stop until the next heartbeat");
+equal(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_writes WHERE status LIKE 'refused%'").get().n, 8, "refusals are recorded");
+refuse = false;
+run = await hold(db, "on", {deadline: NOW});
+equal([run.stopped, sent], ["time_over", []]);
+await assert.rejects(m.holdBlocked(db, {MARKETPLACE_AMAZON_ZERO_GUARD: "on"}, {token: async () => "t", fetchImpl, now: () => NOW, sleep: async () => {}, deadline: NOW + 60_000}), /amazon_seller_missing/); checks++;
+equal([(await hold(db, "on", {fetchImpl: async () => { throw new Error("network"); }})).failed, sent], [8, []], "Amazon out of reach: nothing is written");
+equal(m.zeroGuardMode({MARKETPLACE_AMAZON_ZERO_GUARD: "on", MARKETPLACE_KILL_SWITCH: "true"}), "plan", "the kill switch stops this one too");
 console.log(`marketplace amazon zero guard: ${checks} checks passed`);

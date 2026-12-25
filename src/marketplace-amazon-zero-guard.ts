@@ -1,5 +1,5 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
-import type { AmazonMarket } from "./marketplace-amazon-rules.js";
+import { AMAZON_MARKETS, BLOCKED_SKUS, type AmazonMarket } from "./marketplace-amazon-rules.js";
 import type { ShopifyQuery } from "./marketplace-catalog-sync.js";
 import { syncAlerts, type D1Like } from "./marketplace-engine-store.js";
 import { zeroGuardMode, type CutoverEnv } from "./marketplace-cutover.js";
@@ -61,7 +61,8 @@ async function call(url: string, token: string, fetchImpl: typeof fetch, init: R
   return { status: response.status, body };
 }
 
-async function readLive(seller: string, item: Candidate, token: string, fetchImpl: typeof fetch): Promise<Live> {
+type Offer = { market: AmazonMarket; sku: string };
+async function readLive(seller: string, item: Offer, token: string, fetchImpl: typeof fetch): Promise<Live> {
   const id = AMAZON_EU_MARKETPLACES[item.market];
   const { status, body } = await call(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${id}&includedData=summaries,fulfillmentAvailability`, token, fetchImpl);
   if (status === 404) return "gone";
@@ -71,6 +72,18 @@ async function readLive(seller: string, item: Candidate, token: string, fetchImp
   if (!summary?.productType || typeof own?.quantity !== "number") return null;
   return { quantity: own.quantity, productType: summary.productType };
 }
+
+async function sendQuantity(seller: string, item: Offer, productType: string, quantity: number, token: string, fetchImpl: typeof fetch): Promise<{ status: string; submission: string | null }> {
+  const result = await call(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[item.market]}`, token, fetchImpl, {
+    method: "PATCH", body: JSON.stringify({ productType, patches: [{ op: "replace", path: "/attributes/fulfillment_availability", value: [{ fulfillment_channel_code: "DEFAULT", quantity }] }] }),
+  });
+  return {
+    status: result.status === 200 && result.body.status === "ACCEPTED" ? "accepted" : `refused_${result.status}_${String(result.body.status ?? "").slice(0, 20)}`,
+    submission: typeof result.body.submissionId === "string" ? result.body.submissionId : null,
+  };
+}
+const LOG_WRITE = "INSERT INTO amazon_writes (at, market, sku, kind, from_qty, to_qty, status, submission_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)";
+const SELLER = /^[A-Z0-9]{8,30}$/;
 
 export type ZeroGuardRun = {
   mode: "off" | "plan" | "on"; candidates: number; to_zero: number; to_lower: number; zeroed: number; lowered: number;
@@ -109,7 +122,7 @@ export async function runZeroGuard(
   if (run.to_zero > MAX_ZEROES_PER_RUN || run.to_lower > MAX_ZEROES_PER_RUN) run.stopped = "too_many_at_once";
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
   if (!run.stopped && mode === "on") {
-    if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
+    if (!SELLER.test(seller)) throw new Error("amazon_seller_missing");
     const token = await deps.token();
     for (const item of todo) {
       if (deps.now() >= deps.deadline) { run.stopped = "time_over"; break; }
@@ -119,20 +132,14 @@ export async function runZeroGuard(
         if (!live) status = "not_readable";
         else if (live === "gone") status = "gone";
         else if (live.quantity <= item.target) status = "already_right"; // never a write that raises
-        else {
-          const result = await call(`${API}/${encodeURIComponent(seller)}/${encodeURIComponent(item.sku)}?marketplaceIds=${AMAZON_EU_MARKETPLACES[item.market]}`, token, fetchImpl, {
-            method: "PATCH", body: JSON.stringify({ productType: live.productType, patches: [{ op: "replace", path: "/attributes/fulfillment_availability", value: [{ fulfillment_channel_code: "DEFAULT", quantity: item.target }] }] }),
-          });
-          submission = typeof result.body.submissionId === "string" ? result.body.submissionId : null;
-          status = result.status === 200 && result.body.status === "ACCEPTED" ? "accepted" : `refused_${result.status}_${String(result.body.status ?? "").slice(0, 20)}`;
-        }
+        else ({ status, submission } = await sendQuantity(seller, item, live.productType, item.target, token, fetchImpl));
       } catch (error) { status = error instanceof Error ? error.message.slice(0, 60) : "failed"; }
       if (status === "accepted") { if (item.target === 0) run.zeroed++; else run.lowered++; }
       else if (status === "already_right" || status === "gone") run.already_right++;
       else run.failed++;
       const done = status === "accepted" || status === "already_right" || status === "gone", had = live === "gone" ? 0 : live?.quantity ?? null;
       await db.batch([
-        db.prepare("INSERT INTO amazon_writes (at, market, sku, kind, from_qty, to_qty, status, submission_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)").bind(deps.now(), item.market, item.sku, item.kind, had ?? item.qty, item.target, status, submission),
+        db.prepare(LOG_WRITE).bind(deps.now(), item.market, item.sku, item.kind, had ?? item.qty, item.target, status, submission),
         ...(done ? [db.prepare("UPDATE amazon_listings SET qty = ?3, problem = NULL, problem_since = NULL WHERE market = ?1 AND sku = ?2").bind(item.market, item.sku, Math.min(item.target, had ?? item.target))] : []),
       ]);
       if (run.failed >= 5 && run.zeroed + run.lowered === 0) { run.stopped = "amazon_refuses"; break; }
@@ -145,5 +152,52 @@ export async function runZeroGuard(
     title: problem ? `Protezione Amazon ferma (${run.stopped}): ${run.to_zero} offerte senza stock ancora in vendita` : `Protezione Amazon: ${run.failed} offerte non corrette`,
     detail: { ...run },
   }] : [], deps.now());
+  return run;
+}
+
+export type HoldRun = { mode: "off" | "plan" | "on"; offers: number; at_zero: number; back_on_sale: number; zeroed: number; failed: number; stopped: string | null };
+/** Four readings a second: Amazon allows five. */
+const AT_ONCE = 4;
+
+/**
+ * The few offers set aside because their Amazon page sells another article. The current stock writer puts their quantity
+ * back every hour and the guard above, which waits for the hourly report, would leave them on sale most of the time:
+ * these are read on Amazon at every heartbeat and taken back to zero. Same write, same switch, same record.
+ */
+export async function holdBlocked(
+  db: D1Like, env: CutoverEnv & { AMAZON_SP_API_SELLER_ID?: string },
+  deps: { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number; sleep: (ms: number) => Promise<void>; deadline: number },
+): Promise<HoldRun> {
+  const mode = zeroGuardMode(env), skus = [...BLOCKED_SKUS];
+  const run: HoldRun = { mode, offers: 0, at_zero: 0, back_on_sale: 0, zeroed: 0, failed: 0, stopped: null };
+  if (mode === "off") return run;
+  const offers = (await db.prepare(
+    `SELECT market, sku FROM amazon_listings WHERE market IN (${AMAZON_MARKETS.map(m => `'${m}'`).join(", ")}) AND sku IN (${skus.map((_, i) => `?${i + 1}`).join(", ")}) ORDER BY sku, market`,
+  ).bind(...skus).all<Offer>()).results ?? [];
+  run.offers = offers.length;
+  if (offers.length === 0) return run;
+  const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
+  if (!SELLER.test(seller)) throw new Error("amazon_seller_missing");
+  const token = await deps.token();
+  for (let i = 0; i < offers.length; i += AT_ONCE) {
+    if (deps.now() >= deps.deadline) { run.stopped = "time_over"; break; }
+    if (run.failed >= 5 && run.at_zero + run.zeroed === 0) { run.stopped = "amazon_refuses"; break; }
+    await Promise.all(offers.slice(i, i + AT_ONCE).map(async offer => {
+      try {
+        const live = await readLive(seller, offer, token, deps.fetchImpl);
+        if (live === null) { run.failed++; return; }
+        if (live === "gone" || live.quantity <= 0) { run.at_zero++; return; }
+        run.back_on_sale++;
+        if (mode !== "on") return;
+        const { status, submission } = await sendQuantity(seller, offer, live.productType, 0, token, deps.fetchImpl);
+        if (status === "accepted") run.zeroed++; else run.failed++;
+        await db.batch([
+          db.prepare(LOG_WRITE).bind(deps.now(), offer.market, offer.sku, "zero_guard", live.quantity, 0, status, submission),
+          ...(status === "accepted" ? [db.prepare("UPDATE amazon_listings SET qty = 0, problem = NULL, problem_since = NULL WHERE market = ?1 AND sku = ?2").bind(offer.market, offer.sku)] : []),
+        ]);
+      } catch { run.failed++; }
+    }));
+    await deps.sleep(1000);
+  }
   return run;
 }

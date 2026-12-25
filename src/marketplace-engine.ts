@@ -3,7 +3,7 @@ import { AMAZON_MARKETS } from "./marketplace-amazon-rules.js";
 import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { createNewPages, pagesMode } from "./marketplace-amazon-new-pages.js";
 import { repairAmazonOffers, repairMode } from "./marketplace-amazon-repair.js";
-import { runZeroGuard } from "./marketplace-amazon-zero-guard.js";
+import { holdBlocked, runZeroGuard } from "./marketplace-amazon-zero-guard.js";
 import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { readContacts } from "./marketplace-amazon-contacts.js";
@@ -194,6 +194,12 @@ export const ENGINE_STEPS: readonly Step[] = [
       query: createEngineShopify(c.env, c.deps).query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now,
       sleep: sleepOf(c), deadline: c.deadline, sweptAt: c.catalog!.swept_at,
     }),
+  },
+  {
+    // The few offers whose page sells another article: the current stock writer puts them back on sale every hour.
+    name: "amazon_held", everyMs: 5 * MINUTE, heavy: false, maxBackoffMs: 30 * MINUTE,
+    ready: c => zeroGuardMode(c.env) !== "off" && !!c.env.AMAZON_SP_API_REFRESH_TOKEN,
+    run: c => holdBlocked(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
   {
     name: "shop_orders", everyMs: 10 * MINUTE, heavy: false, maxBackoffMs: 30 * MINUTE,

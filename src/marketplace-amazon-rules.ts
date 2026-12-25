@@ -40,7 +40,7 @@ export function amazonPrice(source: Pick<OfferSource, "price" | "compareAt" | "v
 }
 
 /** Never offered: the Amazon page sells something else than what we would send. What Amazon has to put right first is in ops/amazon/DA-SEGNALARE-AMAZON.md; then the SKU leaves this list. */
-const BLOCKED_SKUS = new Set([
+export const BLOCKED_SKUS: ReadonlySet<string> = new Set([
   "SPR_SP15052", // another product
   // Another size: "3XS" for a French 0, "M-L" for an XL, 39 for a 40. Who orders what the page says gets one that does not fit.
   "MC2_PEA0001_00446I_L", "RLU_714844759001_BLACK_XL", "RLU_714844759003_GREY_S", "RLU_714844759004_WHITE_S", "FWM_2019510-03-1D26_40_EU", "FWM_2020101-70-4D53_40_EU",
