@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-12-25T00:26:44.182Z",
+  "generated_at": "2026-12-25T00:38:34.661Z",
   "search_console": {
     "permission_level": "siteFullUser",
     "timeframe": {
@@ -21,13 +21,13 @@
       "until": "2026-12-24",
       "preset": "last_7_days"
     },
-    "active_users": 7924,
-    "sessions": 8516,
+    "active_users": 7944,
+    "sessions": 8536,
     "ecommerce_purchases": 40,
     "purchase_revenue": 5570.157493999999,
     "landing_page_rows": 250,
     "source_medium_rows": 29,
-    "realtime_rows": 5
+    "realtime_rows": 4
   },
   "daily_pulse": {
     "ga4_yesterday_ok": true,
