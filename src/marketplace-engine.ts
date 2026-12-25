@@ -12,6 +12,7 @@ import { readHiddenOffers } from "./marketplace-amazon-hidden.js";
 import { openNewOffers } from "./marketplace-amazon-new-offers.js";
 import { followOpened } from "./marketplace-amazon-opened.js";
 import { checkPages } from "./marketplace-amazon-page-check.js";
+import { keepOwnPages, ownPagesMode } from "./marketplace-amazon-own-keeper.js";
 import { checkSizesAbroad } from "./marketplace-amazon-size-abroad.js";
 import { showHiddenOffers, showMode } from "./marketplace-amazon-shown.js";
 import { syncAmazonOffers } from "./marketplace-amazon-offers.js";
@@ -39,6 +40,7 @@ import { FEED_KEY, compareWithLiveFeed, publishSpartooFeed, type FeedMeta, type 
  *  - MARKETPLACE_AMAZON_REPAIR "on": missing safety contacts, condition or colour on offers Amazon keeps off sale;
  *  - MARKETPLACE_AMAZON_CONTACTS "on": the brand's own contacts on offers on sale that hold none or another one;
  *  - MARKETPLACE_AMAZON_SHOW "on": the picture, colour or size missing on offers Amazon hides from its search;
+ *  - MARKETPLACE_AMAZON_OWN_PAGES "on": title, text, colour and size on the pages of our own brand;
  *  - MARKETPLACE_TRACKING_LINKS "links": the carrier address on the shipments of site orders.
  */
 export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
@@ -58,6 +60,7 @@ export type EngineEnv = EngineStoreEnv & AmazonCredentials & SpartooEnv & {
   MARKETPLACE_AMAZON_PAGES?: string;
   MARKETPLACE_AMAZON_CONTACTS?: string;
   MARKETPLACE_AMAZON_SHOW?: string;
+  MARKETPLACE_AMAZON_OWN_PAGES?: string;
   MARE_BUSINESS_ACCESS_TOKEN?: string; DAILY_PULSE_ACCESS_TOKEN?: string;
 };
 export type EngineDeps = EngineShopifyDeps & { readAmazonOrders?: Parameters<typeof syncAmazonOrders>[4]; amazonToken?: (env: AmazonCredentials) => Promise<string>; log?: (entry: Record<string, unknown>) => void };
@@ -302,6 +305,11 @@ export const ENGINE_STEPS: readonly Step[] = [
       return !last?.ok_at || (last.detail as { waiting?: number } | null)?.waiting !== 0 || c.now() - last.ok_at >= HOUR - 10 * MINUTE;
     },
     run: c => checkSizesAbroad(c.db, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
+  },
+  {
+    // The pages of our own brand, compared with the shop: only checked, or put right, as the switch says.
+    name: "amazon_own_pages", everyMs: 5 * MINUTE, heavy: false, ready: async c => ownPagesMode(c.env) !== "off" && catalogComplete(c) && !!c.env.AMAZON_SP_API_REFRESH_TOKEN && !!c.env.AMAZON_SP_API_SELLER_ID && await freshStep(c, "amazon_IT", 6 * HOUR),
+    run: c => keepOwnPages(c.db, c.env, { token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), fetchImpl: fetchOf(c), now: c.now, sleep: sleepOf(c), deadline: c.deadline }),
   },
 ];
 
