@@ -269,6 +269,7 @@ equal(price("0.00", "0.00"), null);
 const source = (over = {}) => ({sku: "AB_1", barcode: "8051781535351", variantId: "gid://shopify/ProductVariant/1", qty: 4, price: "100.00", compareAt: null, vendor: "K-Way", seasonHandle: null, seasonName: null, published: true, ...over});
 equal([source(), source({qty: 0}), source({published: false}), source({vendor: "P448"}), source({sku: "12345"}), source({sku: "SPR_SP15052"}), source({variantId: "gid://shopify/ProductVariant/52635763081557"})].map(m.amazonQuantity),
   [{qty: 4, reason: null}, {qty: 0, reason: "no_stock"}, {qty: 0, reason: "not_published"}, {qty: 0, reason: "vendor_excluded"}, {qty: 0, reason: "numeric_sku"}, {qty: 0, reason: "sku_blocked"}, {qty: 0, reason: "variant_blocked"}]);
+equal([source({sku: "RLU_714844759001_BLACK_XL"}), source({sku: "RLU_714844759001_BLACK_XXL"})].map(m.amazonQuantity).map(q => q.reason), ["sku_blocked", null], "the page of the XL sells an M-L; the one of the XXL is right");
 equal(m.amazonSellerSku("X".repeat(41), "8051781535351"), "8051781535351");
 equal(m.amazonSellerSku("X".repeat(41), "abc"), null);
 equal(m.amazonSellerSku("X".repeat(39), null), "X".repeat(39));

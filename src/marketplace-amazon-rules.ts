@@ -39,7 +39,13 @@ export function amazonPrice(source: Pick<OfferSource, "price" | "compareAt" | "v
   return { price: value, min: round2(value * 0.8), max: round2(value * 1.3) };
 }
 
-const BLOCKED_SKUS = new Set(["SPR_SP15052"]); // matched to the wrong Amazon product
+/** Never offered: the Amazon page sells something else than what we would send. What Amazon has to put right first is in ops/amazon/DA-SEGNALARE-AMAZON.md; then the SKU leaves this list. */
+const BLOCKED_SKUS = new Set([
+  "SPR_SP15052", // another product
+  // Another size: "3XS" for a French 0, "M-L" for an XL, 39 for a 40. Who orders what the page says gets one that does not fit.
+  "MC2_PEA0001_00446I_L", "RLU_714844759001_BLACK_XL", "RLU_714844759003_GREY_S", "RLU_714844759004_WHITE_S", "FWM_2019510-03-1D26_40_EU", "FWM_2020101-70-4D53_40_EU",
+  "GML_FW2617008_CHOCOLAT_0", "GML_FW2617008_CHOCOLAT_1", "GML_FW2617008_CHOCOLAT_2", "GML_FW2617008_SABLE_0", "GML_FW2617021_MARINE_0", "GML_FW2617021_MARINE_1", "GML_FW2617021_MARINE_2",
+]);
 const BLOCKED_VARIANTS = new Set(["52635763081557"]); // K-Way Emee, duplicated barcode
 
 /** The seller SKU on Amazon. Amazon refuses SKUs over 40 characters: those products use their barcode, as today. */
