@@ -52,8 +52,25 @@ Il 38 e' mostrato come 37,5, il 39 come 38,5, il 40 come 39. Il 37 e' giusto. I 
 | B0HTX2W4R2 | GML_FW2617056_IVOIRE_XS | T-shirt | SPORTING_GOODS |
 | B0BR1XZWDM | KWAY_K3112XW_WMR | Pochette | SPORTING_GOODS |
 | B0FNKR45TQ | RNS_14040_MARSH | Borsa | VEHICLE_BAG |
-| - | BK70_108051-000001 / 000007 / 000016, BK70_108055-000004 (11 taglie; Amazon riconosce il codice a barre ma non dice l'ASIN) | Sneaker | RUG |
-| - | SPR_SP15059 (FR, ES; ASIN non indicato) | Cappellino | HOME_FURNITURE |
+
+## Codici a barre gia' occupati da un altro prodotto
+
+Amazon collega il nostro codice a barre a un articolo diverso, creato anni fa (per le Back70 e' un tappeto, per il cappellino un complemento d'arredo). Finche' il codice non viene liberato la scheda non si puo' creare. Le pagine non esistono in Italia, Germania, Francia e Spagna.
+
+| ASIN che occupa il codice | Nostro codice | Prodotto vero |
+| --- | --- | --- |
+| B08QZ3X38C | BK70_108051-000016_37_EU | Sneaker Back70 |
+| B08QZ5YHT5 | BK70_108051-000016_38_EU | Sneaker Back70 |
+| B08QYZTFVW | BK70_108051-000016_40_EU | Sneaker Back70 |
+| B08QYTXZ9B | BK70_108055-000004_37_EU | Sneaker Back70 |
+| B08QYWW6LC | BK70_108055-000004_38_EU | Sneaker Back70 |
+| B08QZDWYXB | BK70_108055-000004_40_EU | Sneaker Back70 |
+| B08QZF6MCC | BK70_108051-000001_37_EU | Sneaker Back70 |
+| B08QYPZF21 | BK70_108051-000001_38_EU | Sneaker Back70 |
+| B08QZBCCVX | BK70_108051-000007_37_EU | Sneaker Back70 |
+| B08QZ2N3VV | BK70_108051-000007_38_EU | Sneaker Back70 |
+| B08QZFFFGY | BK70_108051-000007_39_EU | Sneaker Back70 |
+| B07W885GTP | SPR_SP15059 | Cappellino Sprayground |
 
 ## Pagine vuote o con un nome che non c'entra
 
