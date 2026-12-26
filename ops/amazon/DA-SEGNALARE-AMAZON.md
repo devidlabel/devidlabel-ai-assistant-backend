@@ -1,6 +1,34 @@
 # Pagine Amazon da segnalare all'assistenza
 
-Aggiornato il 25 dicembre 2026. Sono errori della pagina Amazon, non della nostra offerta: il nostro dato e' giusto e Amazon tiene il suo (errore 8541 o 101067). Si risolvono solo con una segnalazione da Seller Central, che apre Davide o Claude con il suo si'. Gli articoli la cui pagina vende un'altra taglia sono tenuti a zero dalla protezione dello stock (`BLOCKED_SKUS` in `src/marketplace-amazon-rules.ts`): quando Amazon corregge la pagina, si toglie il codice da quella lista.
+Aggiornato il 26 dicembre 2026. Sono errori della pagina Amazon, non della nostra offerta: il nostro dato e' giusto e Amazon tiene il suo (errore 8541 o 101067). Si risolvono solo con una segnalazione da Seller Central, che apre Davide o Claude con il suo si'. Gli articoli la cui pagina vende un'altra taglia sono tenuti a zero dalla protezione dello stock (`BLOCKED_SKUS` in `src/marketplace-amazon-rules.ts`): quando Amazon corregge la pagina, si toglie il codice da quella lista.
+
+## Testi pronti per i casi
+
+Un caso per tipo di errore, da Seller Central Italia: Assistenza, poi problemi con una pagina prodotto. Si incolla il testo e sotto la tabella della sezione. Non si nomina mai un fornitore e non si dichiara nessun rapporto con il marchio. Si aprono solo con il si' di Davide, uno alla volta: il primo dice quanto ci mette Amazon e quali prove vuole.
+
+**1. Taglia sbagliata (11 articoli tenuti a zero): il piu' urgente.** Prova da allegare: foto del cartellino con codice a barre e taglia, un articolo per riga.
+
+> Buongiorno, negli ASIN elencati la taglia indicata nella pagina non corrisponde al prodotto con quel codice a barre. Il cliente ordina una taglia e ne riceve un'altra. Vi chiediamo di correggere l'attributo della taglia con il valore della colonna "Taglia vera". Per B0G13Q5FG6 la pagina riunisce due taglie diverse, M e L, con due codici a barre: vi chiediamo di separarle. Alleghiamo le foto dei cartellini. Grazie.
+
+**2. Scarpe Flower Mountain: numero convertito male (6 articoli).** Prova: foto della scatola con codice a barre e numero.
+
+> Buongiorno, negli ASIN elencati il numero di scarpa della pagina e' sbagliato: il 38 e' mostrato come 37,5, il 39 come 38,5 e il 40 come 39. I numeri sono europei (EU). Vi chiediamo di correggerli con il valore della colonna "Numero vero". Alleghiamo le foto delle scatole. Grazie.
+
+**3. Tipo di prodotto sbagliato (17 articoli).** Di solito basta la foto principale della pagina.
+
+> Buongiorno, gli ASIN elencati sono classificati con un tipo di prodotto che non e' il loro (per esempio dei jeans come PRETZEL e una gonna come SPORTING_GOODS). Per questo non ci e' possibile completare i dati e i clienti non li trovano nella categoria giusta. Vi chiediamo di cambiare il tipo di prodotto secondo la colonna "Prodotto vero". Grazie.
+
+**4. Codice a barre occupato da un altro prodotto (12 articoli).** Prova: foto della scatola o del cartellino con il codice a barre leggibile.
+
+> Buongiorno, i codici a barre dei nostri articoli risultano collegati ad ASIN di prodotti completamente diversi, creati anni fa e non presenti nei negozi di Italia, Germania, Francia e Spagna. Per questo non possiamo creare la pagina giusta. Vi chiediamo di scollegare i codici da quegli ASIN. Alleghiamo le foto con il codice a barre leggibile. Grazie.
+
+**5. Pagine vuote o con un nome che non c'entra (9 articoli).** Titoli giusti: B0GPRTFYKK "Sprayground Spritz Black Carry-on Luggage", B0GPRKLH83 "Sprayground Jetstream Brown Carry-on Luggage", B0BGXRBRZR "Polo Ralph Lauren Classic Trunk 3 Pack Navy".
+
+> Buongiorno, per gli ASIN elencati la pagina non ha contenuto oppure ha un titolo che non descrive il prodotto. Vi chiediamo di ripristinare le pagine vuote e di correggere i titoli indicati. Se una pagina e' un doppione, vi chiediamo di unirla a quella giusta con lo stesso codice a barre. Grazie.
+
+**6. Colmar donna: numero italiano senza il sistema di taglie (16 articoli).** Il meno urgente.
+
+> Buongiorno, negli ASIN elencati la taglia e' il numero italiano ma la pagina non lo dice: in Germania, Francia e Spagna i clienti la leggono come taglia del loro Paese. Vi chiediamo di indicare il sistema di taglie italiano (IT) oppure il numero giusto del Paese, come in tabella. Grazie.
 
 ## La pagina mostra un'altra taglia (offerte tenute a zero dal 25 dicembre)
 
