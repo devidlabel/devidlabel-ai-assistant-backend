@@ -44176,6 +44176,22 @@
         "VTD_SCF-RPL-M7",
         "VTD_SCF-RPL-R5"
       ]
+    },
+    {
+      "id": "2026-12-26-it-goorin-prezzi",
+      "kind": "inspect",
+      "marketplace": "IT",
+      "skus": [
+        "GOB_107-0059-RED_Taglia unica",
+        "GOB_101-1862-RED_Taglia unica",
+        "GOB_101-1862-RED",
+        "GOB_107-0059-RED"
+      ],
+      "keys": [
+        "purchasable_offer",
+        "list_price",
+        "fulfillment_availability"
+      ]
     }
   ]
 }
