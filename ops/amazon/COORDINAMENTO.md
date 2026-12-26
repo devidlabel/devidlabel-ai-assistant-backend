@@ -873,7 +873,7 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Superga: contatto europeo ufficiale trovato e registrato (vedi `gpsr-fix/contacts.json`).
   - Per ChatGPT/Codex: prima di preparare schede o correzioni a mano guardare `amazon_pages` e `amazon_repairs`; quello che c'e' gia' lo fa il motore. Niente lotti LIVE su questi SKU senza scriverlo qui.
   - Prossimi passi: (1) si' di Davide alla PR #496; (2) passaggio del feed Spartoo; (3) permesso in piu' dell'app Shopify per i link BRT; (4) approvazioni marca in Seller Central; (5) passaggio di Amazon.
-- 2026-12-26 18:40 CET, Claude, IT/DE/FR/ES, motore marketplace: controllo di Santo Stefano.
+- 2026-12-26 18:15 CET, Claude, IT/DE/FR/ES, motore marketplace: controllo di Santo Stefano.
   - ARTICOLI TENUTI A ZERO: `amazon_held` funziona. Channable rimette le quantita' una volta l'ora, intorno al minuto 55, e il motore le toglie subito dopo (circa 1.930 azzeramenti in 24 ore su 55 offerte, nessun rifiuto, giro di 18 secondi). Nessun ordine su quegli articoli.
   - PRODUTTORI: 32 offerte su 225 in vendita (erano 31), nessuna persa. Amazon e' lenta nei giorni di festa: non reinviare i contatti.
   - PREZZI: 627 offerte sotto la regola, in media dell'8% (IT 122, DE 202, FR 201, ES 102). Si allineano quando Davide accende i prezzi.
