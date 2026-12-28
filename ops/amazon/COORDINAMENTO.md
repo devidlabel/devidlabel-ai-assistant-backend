@@ -975,3 +975,4 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Devid Label: prova 20/20 accettata; invio a tutte le 5.114 offerte senza codice a barre (IT/DE/FR 1.285, ES 1.259) partito alle 16:35, lavori `2026-12-28-*-dl-tutti`.
   - NON toccate le Devid Label con codice a barre (IT 16, DE/FR/ES 18): le prezza Channable, per loro serve una regola in Channable.
   - Da fare: dopo il prossimo report Amazon, controllare su D1 che i prezzi siano rimasti. Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
+- 2026-12-28 17:06 CET, Claude, IT/DE/FR/ES, PREZZI: invio finito. Devid Label 5.114 su 5.114 accettate (IT 1.285, DE 1.285, FR 1.285, ES 1.259), nessun errore; con MC2 e Sprayground (179) sono 5.293 offerte aggiornate. Accettato non vuol dire ancora verificato: controllo su D1 alle 20:45 (prossimo report Amazon), anche per vedere se Channable li riscrive.
