@@ -950,3 +950,9 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Regola di lavoro: un rimborso Spartoo si registra in Shopify solo dopo aver verificato dov'e' la merce (tracciamento del corriere, "Etichetta stampata" o "da stampare" su Packlink, movimenti di magazzino). I rimborsi li registra Davide a mano.
   - Feed: Spartoo legge ancora quello di Channable. Il nostro link non e' piu' stato letto dal 24 dicembre: si aspetta l'esito della prova su Spartoo.
   - Per ChatGPT/Codex: l'elenco di pacchi e rimborsi aperti e' nel foglio di Davide, non qui.
+- 2026-12-28 15:20 CET, Claude, IT/DE/FR/ES, motore marketplace: correzione delle pagine del nostro marchio ACCESA (si' di Davide in chat alle 14:41, PR #530).
+  - Il motore manda SOLO nome, colore e taglia (con `target_gender`, `department`, `age_range_description`). Testi e punti elenco restano come sono. Supera il punto "ASPETTA IL SI'" del 25 dicembre sulle offerte Devid Label.
+  - Freni: le prime cento offerte circa partono da sole; le pagine si rileggono dopo tre ore e per ognuna vista corretta ne possono partire altre dieci. Invii fermi, con avviso, se le offerte escono dalla vendita o se dopo un giorno piu' di una pagina su quattro e' rimasta com'era. Le rifiutate si riprovano il giorno dopo.
+  - Primo giro (15:12 CET): 101 offerte DE accettate da Amazon, nessuna rifiutata. Accettata non vuol dire ancora vista sulla pagina: la prima rilettura parte dopo le 18:15 CET.
+  - Per ChatGPT/Codex: resta valido non mandare titoli, colori e taglie sugli articoli DL_, li scrive il motore.
+  - Decisioni di Davide di oggi: il repository resta pubblico; non serve sapere chi legge i due CSV di Channable, perche' si gestisce tutto da Shopify (punto chiuso).
