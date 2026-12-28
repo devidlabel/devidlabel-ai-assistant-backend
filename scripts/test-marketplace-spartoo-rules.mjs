@@ -13,7 +13,7 @@ const check = (value, message) => {assert(value, message); checks++;};
 const throws = (fn, pattern, message) => {assert.throws(fn, pattern, message); checks++;};
 
 // ---- table ------------------------------------------------------------------------------------
-equal(r.SPARTOO_CATEGORIES.size, 240);
+equal(r.SPARTOO_CATEGORIES.size, 241);
 equal([r.categoryAllows("9999", "H"), r.categoryAllows("10000", "H"), r.categoryAllows("10000", "F"), r.categoryAllows("99999", "H")], [true, false, true, true], "a dress is not for men; an unknown code is not ours to refuse");
 
 // ---- gender -------------------------------------------------------------------------------------
@@ -53,6 +53,31 @@ equal(r.chooseCategory({liveCode: null, productType: "Vestiti", sex: "H", model}
 equal(r.chooseCategory({liveCode: null, productType: "Cinture", sex: "M", model}), {code: "10078", source: "static"});
 equal(r.chooseCategory({liveCode: null, productType: "Oggetti", sex: "M", model}), {code: null, source: null});
 
+equal(r.chooseCategory({liveCode: "10111", productType: "Cappelli", sex: "H", named: "10110"}), {code: "10110", source: "name"}, "our own table corrects an inherited code");
+
+// ---- category from the name ------------------------------------------------------------------------------
+const cat = (productType, title, sex = "H", description = "") => r.categoryFromName({productType, title, sex, description});
+const cats = (productType, sex, ...titles) => titles.map(t => cat(productType, t, sex));
+// The four points Spartoo raised on 28 December 2026.
+equal(cats("Cappelli e berretti", "H", "Cappellino Baseball Nero", "Goorin Bros Lone Wolf Trucker - Cappellino", "Berretto Beanie Bianco", "Furgora Bucket Black", "Berretto da Baseball Blu", "Seamless Wool 507 Blue"), ["10110", "10110", "10109", "10111", "10110", "10110"], "caps, beanies and hats are three categories");
+equal([cat("Cuffie", "Cuffia Wengen Wool Beige", "F"), cat("Cappelli e berretti", "Cappello Usa Navy", "H", "Cappellino da baseball in cotone lavato"), cat("Cappelli e berretti", "Cappello di lana", "H")], ["10109", "10110", "10111"], "the description decides when the title does not");
+equal(r.categoryFromName({reference: "10452552483157", productType: "Cappelli e berretti", title: "Cappello In Velluto", sex: "F"}), "10110", "seen in the photo");
+equal([...cats("Borsoni e Valigie", "H", "Hilo Weekend Bag W3 Blue Dusk", "Borsone da Viaggio Textured Nero", "Red Redemption Carry-on Hard Luggage", "Trolley Cabina J44 Black"), cat("Zaini", "Zaino Laon")], ["10096", "10096", "10650", "10098", "10091"], "travel bags are not backpacks");
+equal(cats("Camicie", "F", "Camicia Gigy Flannel Tartan", "Overshirt in Velluto"), ["10047", "12210"], "a women's shirt is not a top");
+equal(cats("Camicie e bluse", "F", "Blusa in Cotone Ricamato", "Long Caftano Aghata"), ["10511", "10065"]);
+equal(cats("Pochette e Borselli", "M", "Borsello Crossover Clutch", "Borsello Messenger Sling", "Astuccio Pencil Pouch", "Marsupio Boujee Strap", "Cosmetic Bag W3 Coal"), ["10678", "10755", "10567", "10094", "10639"], "no clutch under handbags");
+equal(cat("Pochette e Borselli", "Borsello Savvy Crossbody", "M", "La sagoma affusolata del marsupio"), "10094");
+// The gender must allow the code: otherwise the general one of the family.
+equal([cat("Borse", "Tote Bag Mini", "F"), cat("Borse", "Tote Bag Mini", "H"), cat("Borse", "Borsa City Bag", "F")], ["10676", "10498", "10498"]);
+equal([cat("Camicie", "Camicia In Flanella", "H"), cat("Camicie", "Camicia Bowling Sudan", "H"), cat("Camicie", "Camicia Leggera", "H", "camicia a maniche corte"), cat("Costumi", "Costume Panther", "H"), cat("Vestiti e abiti", "Abito Lungo", "H")], ["10771", "10770", "10770", "10778", null], "men's shirts have their own two codes");
+equal(cats("Costumi", "F", "Costume Intero Lora", "Bikini Top Leah", "Slip Naomi", "Bikini Due Pezzi Leah"), ["9996", "9992", "9992", "9995"]);
+equal([...cats("Calze", "H", "Calze Uomo Tartan Blu", "Calza Lunga Uomo Trottola", "Calze Contraste Low"), ...cats("Intimo", "F", "Un-Padded Bra", "Padded Bra", "Body Single Pack"), cat("Intimo", "Classic Trunk 3Pack"), cat("Intimo", "Kit regalo")], ["10087", "11863", "11864", "11394", "11396", "11412", "11475", null], "socks are not briefs");
+equal(cats("Giacche e cappotti", "H", "Cappotto Alba Blu", "Piumino Uomo Josh", "Parka Black", "Giacca Doppiopetto Torino", "Giubbotto Krim", "Giacca Cartes Black", "Overshirt in Gabardina", "Giacca Denim e Lana"), ["10050", "10773", "10781", "10057", "10045", "9999", "12210", "10790"], "only coats are coats");
+equal([cat("Giacche e cappotti", "Hunter Jacket", "H", "Piumino uomo Refrigiwear Hunter Jacket"), cat("Giacche e cappotti", "Giacca Ibrida", "H", "perfetta da alternare al piumino"), cat("Giacche e cappotti", "Giacca Jack", "H", "La giacca K-Way Jack"), cat("Gilet", "Gilet Leggero", "H", "Imbottitura in ovatta")], ["10773", "9999", "10800", "10773"], "a down jacket named as an alternative is not a down jacket");
+equal([...cats("T-shirt e polo", "H", "T-shirt Uomo Logo", "T-shirt Manica Lunga", "Polo Uomo Sloan", "Polo Manica Lunga"), ...cats("T-shirt e top", "F", "Canotta Donna", "Top in Pizzo a Maniche Lunghe", "Maglia Donna in Jersey")], ["10056", "10697", "10052", "10782", "10048", "10511", "10001"]);
+equal([...cats("Felpe", "H", "Felpa Girocollo", "Felpa con Cappuccio"), ...cats("Pantaloni", "H", "Pantalone Cargo", "Pantaloni Felpa Black", "Pantaloni York"), ...cats("Jeans", "F", "Jeans Skinny", "Marty Boy-Fit Jeans", "Jeans Melja"), cat("Teli mare", "Telo Mare Foutas")], ["10054", "10173", "10798", "10776", "10004", "10994", "10996", "9998", "11658"]);
+equal([cat("Sneakers", "Trail Sbl"), cat("Set regalo", "Kit"), cat("", "Cappellino")], [null, null, null], "types we do not cover keep the live code");
+
 // ---- colour names --------------------------------------------------------------------------------------
 equal(["IT", "FR", "DE", "ES"].map(l => r.colorNameIn("Nero", l)), ["Nero", "Noir", "Schwarz", "Negro"]);
 equal(["IT", "FR"].map(l => r.colorNameIn("Verde acqua", l)), ["Verde acqua", ""], "an unknown colour is left out abroad, not sent in Italian");
@@ -75,6 +100,9 @@ let built = r.buildSpartooFeed([product(1), product(2, {psCategory1: "Unisex", m
 equal([built.items[1].sex, built.items[1].name, built.repairs, built.rejected], [null, null, {}, []], "without repair the output is what Channable sends");
 built = r.buildSpartooFeed([product(1), product(2, {psCategory1: "Unisex", modelName: null}), product(5, {productType: "Oggetti", tags: ["COL:Uomo"], psCategory1: null})], {styleByReference: styles, repair: true, excludeFatal: true});
 equal(built.items.map(i => [i.reference, i.sex, i.name, i.styleCode]), [["1", "H", "JACQUES", "9999"], ["2", "M", "Jacques", "9999"]]);
+const socks = product(6, {productType: "Calze", title: "Calze Uomo Tartan Blu", variants: [variant(61, "Unica")]}), wrong = new Map([["6", "11477"]]);
+equal([r.buildSpartooFeed([socks], {styleByReference: wrong}).items[0].styleCode, r.buildSpartooFeed([socks], {styleByReference: wrong, repair: true, liveReferences: new Set(["6"])}).items[0].styleCode], ["11477", "10087"], "the inherited code is corrected also for products already online; parity mode still shows it");
+equal(r.buildSpartooFeed([socks], {styleByReference: wrong, repair: true}).repairs.category, {count: 1, sample: ["6"], examples: ["6: ours=10087 | reference=11477 name:Calze"]});
 equal(built.rejected, [{reference: "5", reasons: ["category"]}], "what cannot be completed is listed, not sent");
 equal([built.repairs.gender.count, built.repairs.name.count], [2, 1]);
 built = r.buildSpartooFeed([product(3, {variants: [variant(31, "M", {quantity: 1}), variant(32, "M", {quantity: 5})]})], {styleByReference: styles, repair: true});

@@ -1,5 +1,5 @@
 import { MAX_FEED_XML_CHARS, child, childrenOf, parseXml, textOf, type XmlNode } from "./marketplace-spartoo.js";
-import { chooseCategory, colorNameIn, deriveModelName, deriveSpartooGender, inFrenchSales, repairSpartooSize, type CategoryModel } from "./marketplace-spartoo-rules.js";
+import { categoryFromName, chooseCategory, colorNameIn, deriveModelName, deriveSpartooGender, inFrenchSales, repairSpartooSize, type CategoryModel } from "./marketplace-spartoo-rules.js";
 
 /**
  * Spartoo product feed generated straight from Shopify data (replacement for the Channable
@@ -243,6 +243,7 @@ export function createFeedBuilder(options: FeedOptions = {}): FeedBuilder {
     if (product.variantsTruncated) issue(issues, "variants_truncated", reference);
     if (sizes.length === 0) { skip("product_without_eligible_size"); return null; }
     const first = product.variants.find(v => sizes.some(s => s.reference === gidNumber(v.id))) ?? product.variants[0];
+    const itText = htmlToText(product.descriptionHtml);
     let sex = spartooGender(reference, product.variants.map(v => gidNumber(v.id)), product.psCategory1);
     if (!sex) issue(issues, "gender_missing", reference);
     if (!sex && repair) {
@@ -255,9 +256,10 @@ export function createFeedBuilder(options: FeedOptions = {}): FeedBuilder {
     let styleCode = liveCode;
     if (!liveCode || liveCode === "0") issue(issues, "style_missing", reference);
     if (repair) {
-      const choice = chooseCategory({ liveCode, productType: product.productType, sex, model: options.categoryModel });
+      const named = categoryFromName({ reference, title: product.title, productType: product.productType, description: itText, sex });
+      const choice = chooseCategory({ liveCode, productType: product.productType, sex, model: options.categoryModel, named });
       styleCode = choice.code;
-      if (choice.code && choice.source !== "live") issue(repairs, "category", reference, [choice.code, `${choice.source}:${product.productType}`]);
+      if (choice.code && choice.code !== liveCode) issue(repairs, "category", reference, [choice.code, `${liveCode ?? "none"} ${choice.source}:${product.productType}`]);
     }
     let name = (product.modelName ?? "").trim() || null;
     if (!name) issue(issues, "name_missing", reference);
@@ -279,7 +281,6 @@ export function createFeedBuilder(options: FeedOptions = {}): FeedBuilder {
       if (other !== undefined && other !== reference) issue(issues, "ean_on_two_products", reference, [size.ean, other]);
       else eans.set(size.ean, reference);
     }
-    const itText = htmlToText(product.descriptionHtml);
     if (!itText) issue(issues, "description_missing", reference);
     // The live feed sends the colour text only when the marketplace metafield has one.
     const liveColor = (product.marketplaceColor ?? "").trim();

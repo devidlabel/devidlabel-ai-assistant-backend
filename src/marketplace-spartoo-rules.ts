@@ -35,7 +35,8 @@ const TABLE = `
 11394 11395 11396 11397 11400 11404 11406 11408 11410 11414 11416 11418 11420|F|underwear
 11402 11422|FG|underwear
 11412|FKGB|underwear
-11470 11471 11472 11475 11476 11477 11876 11877 11878|FHMKGB|underwear`;
+11470 11471 11472 11475 11476 11477 11876 11877 11878|FHMKGB|underwear
+11658|FHMKGB|home`;
 
 export const SPARTOO_CATEGORIES: ReadonlyMap<string, { genders: string; group: string }> = new Map(
   TABLE.trim().split("\n").flatMap(line => {
@@ -138,7 +139,91 @@ export function repairSpartooSize(size: string, productType: string, vendor: str
 }
 
 // ---------------------------------------------------------------------------
-// Category: codes already live win; new products follow what the live catalogue does for the same type and gender.
+// Category from our own product type and name
+// ---------------------------------------------------------------------------
+/**
+ * On 2026-12-28 Spartoo tested our feed and asked to correct the categories inherited from Channable: caps and beanies all
+ * under "Cappelli", weekend bags under "Zaini", clutches under "Borse a mano", women's shirts under "Top / Blusa". The same
+ * source also had men's socks under "Slip" and nearly every jacket under "Cappotti". The shop's product type is reliable,
+ * so it chooses the family; the name (then the description) chooses the sub-category, and the family's general code is used
+ * when neither says it, as the Spartoo documentation asks.
+ */
+type NameCase = readonly [pattern: RegExp, code: string];
+type Family = {
+  types: RegExp;
+  /** Matched on the title, in order; a code the gender does not allow is skipped. */
+  title?: readonly NameCase[];
+  /** Matched on "title ¦ description", when the title alone did not decide. */
+  text?: readonly NameCase[];
+  /** Tried before `title`, by gender ("women" also covers unisex). */
+  women?: readonly NameCase[]; men?: readonly NameCase[];
+  /** General code of the family; null = leave the choice to the live catalogue. */
+  general: string | null; generalMen?: string;
+};
+const FAMILIES: readonly Family[] = [
+  { types: /^(cappelli|berretti|cuffie|cappelli e (berretti|cuffie))$/i, general: "10111",
+    title: [[/beanie|cuffi[ae]|passamontagna|balaclava|ski ?mask/i, "10109"], [/cappellino|baseball|trucker|snapback|\bdavis\b|\b50[47]\b/i, "10110"], [/berrett/i, "10109"], [/bucket|pescator|panama|fedora/i, "10111"]],
+    text: [[/cappellino da baseball|trucker|snapback|con visiera/i, "10110"]] },
+  { types: /^zaini$/i, general: "10091" },
+  { types: /^(borsoni e valigie|valigie)$/i, general: "10096", title: [[/\bhard\b.*luggage|valigi\w* rigid/i, "10650"], [/luggage|trolley|valigi[ae]|baule/i, "10098"]] },
+  { types: /^(portachiavi|charm)$/i, general: "10633" },
+  { types: /^portafogli( e portacarte)?$/i, general: "10085" },
+  { types: /^beauty case$/i, general: "10639" },
+  { types: /^pochette( e borselli)?$/i, general: "10678",
+    title: [[/astucci|pencil/i, "10567"], [/marsupi/i, "10094"], [/cosmetic|wash ?bag|toiletry/i, "10639"]],
+    text: [[/(crossbody|sling)\b.*marsupi/i, "10094"], [/^[^¦]*(tracoll|crossbody|messenger|sling)/i, "10755"]] },
+  { types: /^borse$/i, general: "10498",
+    title: [[/\btote\b|shopper|shopping/i, "10676"], [/a spalla|shoulder|hobo/i, "10596"], [/tracoll|crossbody|camera bag/i, "10755"], [/paglia|raffia|straw/i, "12397"]] },
+  { types: /^calze$/i, general: "10087", title: [[/collant/i, "11422"], [/salvapied|fantasmin|\blow\b/i, "11864"], [/\blung[ahe]+\b|\btall\b|\bhigh\b|gambalett/i, "11863"]] },
+  { types: /^sciarpe( e foulard)?$/i, general: "10080" }, { types: /^cinture$/i, general: "10078" }, { types: /^guanti$/i, general: "10082" },
+  { types: /^teli mare$/i, general: "11658" },
+  { types: /^intimo$/i, general: null,
+    women: [[/\bbody\b/i, "11412"], [/un-?padded|non imbottit/i, "11394"], [/padded|imbottit/i, "11396"], [/thong|perizoma/i, "11406"], [/brief|slip|culotte/i, "11402"]],
+    men: [[/boxer|trunk/i, "11475"], [/brief|slip/i, "11477"]] },
+  { types: /^costumi$/i, general: "9995", generalMen: "10778",
+    women: [[/costume intero|one-?piece/i, "9996"], [/due pezzi/i, "9995"], [/\btop\b|\bslip\b|bralette|balconette/i, "9992"]] },
+  { types: /^camicie( e bluse)?$/i, general: "10047", generalMen: "10771", title: [[/overshirt/i, "12210"]],
+    women: [[/caftan|tunic/i, "10065"], [/\bblus[ae]\b|\btop\b/i, "10511"]], men: [[/bowling|hawai|manic(a|he) cort|mezze maniche/i, "10770"]],
+    text: [[/manic(a|he) cort|mezze maniche/i, "10770"]] },
+  { types: /^t-?shirt( e (polo|top))?$/i, general: "10001",
+    title: [[/canott|smanicat|senza maniche/i, "10048"], [/\bpolo\b.*manic(a|he) lung/i, "10782"], [/\bpolo\b/i, "10052"], [/\btop\b/i, "10511"], [/manic(a|he) lung/i, "10697"]],
+    text: [[/^[^¦]*(t-?shi?rt|\btee\b).*manic(a|he) lung/i, "10697"], [/^[^¦]*(t-?shi?rt|\btee\b|manic(a|he) cort)/i, "10056"]] },
+  { types: /^felpe$/i, general: "10054", title: [[/cappuccio|hoodie|hooded/i, "10173"], [/\bpile\b|fleece/i, "10051"]] },
+  { types: /^maglieria$/i, general: "10053", title: [[/cardigan/i, "10695"], [/^polo a manica lunga/i, "10782"]] },
+  { types: /^pantaloni$/i, general: "10004", title: [[/\bda sci\b/i, "12386"], [/felpa|\btuta\b|jogger/i, "10776"], [/\bcargo\b/i, "10798"], [/\bchino\b/i, "10772"], [/palazzo|wide leg/i, "12385"]] },
+  { types: /^jeans$/i, general: "9998",
+    title: [[/skinny/i, "10994"], [/\bslim\b/i, "10775"], [/straight|dritt[oi]/i, "10059"], [/tapered/i, "11896"], [/bootcut/i, "10774"], [/\bflare|a zampa/i, "11894"], [/boy-?(fit|friend)/i, "10996"], [/wide|baggy|barrel|loose/i, "12387"]] },
+  { types: /^(shorts|bermuda)$/i, general: "10063" },
+  { types: /^gonne$/i, general: "10512", title: [[/\bmidi\b/i, "12392"], [/\bmini\b|\bcorta\b/i, "12390"], [/\blunga\b|\bmaxi\b/i, "12391"]] },
+  { types: /^(vestiti e abiti|abiti)$/i, general: "10000", title: [[/abito (corto|mini)\b/i, "10062"], [/abito (lungo|maxi)\b/i, "10784"], [/\bmidi\b/i, "12393"]] },
+  { types: /^(giacche e cappotti|giacche|cappotti|gilet)$/i, general: "9999",
+    title: [[/overshirt/i, "12210"], [/trench/i, "10786"], [/\bparka\b/i, "10781"], [/piumin|\bpuff|in piuma/i, "10773"], [/cappott|peacoat|montgomery/i, "10050"], [/blazer|doppiopetto|in jersey/i, "10057"],
+      [/\bdenim\b/i, "10790"], [/similpelle|ecopelle|\bin pelle\b/i, "10789"], [/\bda sci\b/i, "12382"]],
+    text: [[/^[^¦]*(gilet|\bvest\b)[^¦]*¦.*imbottit/i, "10773"], [/¦ ?(piumino\b|.{0,60}\bè un piumino\b)/i, "10773"], [/¦.{0,40}(\bimpermeabile (unisex|uomo|donna)|\bk-way\b)/i, "10800"], [/^[^¦]*giacc[^¦]*¦.*(monopetto|(impostazione|linguaggio) sartorial)/i, "10057"],
+      [/^[^¦]*(giubbott|bomber)/i, "10045"], [/¦.{0,120}\bbomber\b/i, "10045"]] },
+  { types: /^stivaletti e stivali$/i, general: null, title: [[/antipioggia|wellington/i, "10012"]] },
+];
+/** Two baseball caps that neither the name nor the description calls caps (seen in the photos). */
+const CATEGORY_OVERRIDE_IDS: ReadonlyMap<string, string> = new Map([["10452552483157", "10110"], ["10452552417621", "10110"]]);
+/** The first lines of a description say what the product is; further down it is styling advice and other models. */
+const DESCRIPTION_CHARS = 1200;
+
+export type NamedProduct = { reference?: string; title: string; productType: string; /** Plain text, not HTML. */ description?: string; sex: string | null };
+export function categoryFromName(input: NamedProduct): string | null {
+  const type = input.productType.trim(), title = input.title.replace(/\s+/g, " ").trim();
+  const fixed = input.reference ? CATEGORY_OVERRIDE_IDS.get(input.reference) : undefined;
+  if (fixed) return fixed;
+  const family = FAMILIES.find(f => f.types.test(type));
+  if (!family) return null;
+  const text = `${title} ¦ ${(input.description ?? "").replace(/\s+/g, " ").trim().slice(0, DESCRIPTION_CHARS)}`;
+  const man = input.sex === "H";
+  const pick = (cases: readonly NameCase[] | undefined, value: string) => cases?.find(([pattern, code]) => pattern.test(value) && categoryAllows(code, input.sex))?.[1];
+  const code = pick(man ? family.men : family.women, title) ?? pick(family.title, title) ?? pick(family.text, text) ?? (man ? family.generalMen : undefined) ?? family.general;
+  return code && categoryAllows(code, input.sex) ? code : null;
+}
+
+// ---------------------------------------------------------------------------
+// Category choice: our own table first, then the code already live, then what the live catalogue does for the same type.
 // ---------------------------------------------------------------------------
 export type CategorySample = { productType: string; sex: string | null; code: string };
 type Learned = { code: string; samples: number };
@@ -181,8 +266,9 @@ const STATIC_CATEGORY: ReadonlyArray<readonly [RegExp, string, string?]> = [
   [/^camicie( e bluse)?$/i, "10047", "F"], [/^camicie( e bluse)?$/i, "10771", "H"],
 ];
 
-export type CategoryChoice = { code: string | null; source: "live" | "learned" | "static" | null };
-export function chooseCategory(input: { liveCode: string | null | undefined; productType: string; sex: string | null; model?: CategoryModel }): CategoryChoice {
+export type CategoryChoice = { code: string | null; source: "name" | "live" | "learned" | "static" | null };
+export function chooseCategory(input: { liveCode: string | null | undefined; productType: string; sex: string | null; model?: CategoryModel; named?: string | null }): CategoryChoice {
+  if (input.named) return { code: input.named, source: "name" };
   const live = (input.liveCode ?? "").trim();
   if (live && live !== "0") return { code: live, source: "live" };
   const type = norm(input.productType);
