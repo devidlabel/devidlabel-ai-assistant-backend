@@ -255,7 +255,10 @@ equal(price("180.00", "200.00", FW), {price: 198, min: 158.4, max: 257.4}, "curr
 equal(price("120.00", "200.00", {seasonHandle: "primavera-estate-2026", seasonName: "Primavera / Estate 2026"}).price, 180, "older seasons: list price -10%");
 equal(price("120.00", "200.00").price, 120, "no season: shop price");
 equal(price("200.00", "200.00", FW).price, 198, "season reduction also when the shop sells at list price (live parity)");
-equal(price("200.00", "200.00", {vendor: "Devid Label", ...FW}).price, 200, "own brand: shop price");
+equal(price("200.00", "200.00", {vendor: "Devid Label", ...FW}).price, 210, "own brand: list price +5%, no season reduction");
+equal(price("139.00", "139.00", {vendor: "Devid Label"}).price, 145.95);
+equal(price("100.00", "139.00", {vendor: "Devid Label", ...FW}).price, 145.95, "own brand on sale in the shop: Amazon stays above the list price");
+equal(price("80.00", null, {vendor: "Devid Label"}).price, 84, "own brand without a list price: shop price +5%");
 equal(price("49.90", "49.90", {vendor: "Devid Label"}).price, 53.89, "own brand under 50: +8%");
 equal(price("200.00", "150.00", FW).price, 200, "a list price below the shop price is ignored");
 equal(price("200.00", null, FW).price, 200);
