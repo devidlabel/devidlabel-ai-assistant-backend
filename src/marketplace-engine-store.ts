@@ -84,6 +84,10 @@ export const ENGINE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS channel_orders (
      provider TEXT NOT NULL, order_id TEXT NOT NULL, market TEXT NOT NULL, status TEXT NOT NULL, created_at INTEGER, modified_at INTEGER, total REAL, country TEXT,
      units INTEGER, lines TEXT, first_seen INTEGER NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (provider, order_id))`,
+  // Returns as Spartoo sees them. `status_at` is when we first saw the present state.
+  `CREATE TABLE IF NOT EXISTS spartoo_returns (
+     return_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, market TEXT NOT NULL, status INTEGER, status_name TEXT, reason TEXT, product TEXT, size TEXT, created_at INTEGER,
+     status_at INTEGER NOT NULL, first_seen INTEGER NOT NULL, seen_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS order_imports (
      provider TEXT NOT NULL, order_id TEXT NOT NULL, state TEXT NOT NULL, attempts INTEGER NOT NULL, detail TEXT, shop_order_id TEXT, updated_at INTEGER NOT NULL,
      PRIMARY KEY (provider, order_id))`,
