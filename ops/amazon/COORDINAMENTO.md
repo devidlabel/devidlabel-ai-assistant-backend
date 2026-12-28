@@ -962,3 +962,10 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Regola nel motore e nel runner pronta sul branch `claude/prezzi-devid-label-piu5` (prove passate), NON unita.
   - ASPETTA IL SI' di Davide prima di scrivere i prezzi e unire il branch. Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
   - Preparato per Davide il foglio foto da girare a chi scatta (foto principali, marche, cartellini, etichette).
+- 2026-12-28 16:15 CET, Claude, SPARTOO, FEED E CATEGORIE:
+  - Spartoo ha provato il nostro feed: nessun errore grave. Il cambio del link sull'account vero e' fissato per mercoledi' 30 dicembre.
+  - Prima ha chiesto di correggere alcune categorie, che arrivavano dai codici di Channable. Fatto (PR #533, in produzione dalle 16:09): ora le sceglie `categoryFromName` in `src/marketplace-spartoo-rules.ts`, dal tipo di prodotto Shopify, poi dal titolo, poi dalla descrizione. I codici di Channable restano solo per sneakers, sandali e stivali. Riferimenti, taglie, prezzi, quantita' e foto non cambiano.
+  - Il report `spartoo_final_vs_live` mostrera' molte differenze di categoria rispetto a Channable: e' voluto. `spartoo_parity` resta il confronto alla pari.
+  - Resi Spartoo: la lettura da un solo sito e' attiva (primo giro alle 16:06).
+  - Limite noto: i pacchi spediti con ShippyPro restano senza eventi in Shopify, quindi il controllo pacchi non li vede. Vanno letti su ShippyPro.
+  - Ordini, tracking e stock verso Spartoo restano spenti fino al si' di Davide, dopo 48 ore di controllo dal cambio.
