@@ -942,3 +942,11 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Approvazioni arrivate in ES: Distretto 12 e County Of Milan. Per creare pagine di altre marche Amazon vuole le foto di un articolo vero: le domande partono solo con il si' di Davide.
   - Per ChatGPT/Codex: non mandare a mano contatti, titoli, colori, foto principali o schede nuove su questi SKU, il motore li riscriverebbe. Prima di ogni lotto guardare `amazon_repairs`, `amazon_pages`, `amazon_shown`, e scriverlo qui.
   - Prossimi passi: (1) foto di un articolo per marca; (2) si' di Davide per `MARKETPLACE_AMAZON_SHOW = "on"`; (3) passaggio del feed Spartoo; (4) permesso dell'app Shopify per i link BRT; (5) passaggio di Amazon entro l'8 gennaio.
+- 2026-12-28 15:15 CET, Claude, Spartoo, motore marketplace: corrieri per ordine e resi.
+  - Decisione di Davide: nessun corriere unico impostato sull'account Spartoo. Ogni ordine deve portare il link del corriere con cui e' partito (BRT, FedEx, UPS, DHL e altri). Non chiedere a Spartoo di fissare un corriere.
+  - PR #528, in produzione: per un corriere che il motore non conosce si usa il link scritto sulla spedizione Shopify (tabella `shop_parcel_links`), solo se completo e relativo a quel pacco. `SPARTOO_TRACKING_MODE` resta non impostato: passa a `url` solo quando Spartoo attiva il link completo e Davide da' il si'.
+  - PR #529 e #531, in produzione: passo `spartoo_returns`, ogni ora, sola lettura (`xml_export_returns.php`). Il servizio ignora la data e ogni sito risponde con tutti i resi dell'account: se ne legge uno solo. Stato 10 = annullato, non documentato.
+  - Avvisi nuovi: `return_not_refunded`, `return_not_arrived`, `refund_not_in_shopify`. Un pacco segnato come consegnato e poi non consegnabile ora produce `parcel_problem`.
+  - Regola di lavoro: un rimborso Spartoo si registra in Shopify solo dopo aver verificato dov'e' la merce (tracciamento del corriere, "Etichetta stampata" o "da stampare" su Packlink, movimenti di magazzino). I rimborsi li registra Davide a mano.
+  - Feed: Spartoo legge ancora quello di Channable. Il nostro link non e' piu' stato letto dal 24 dicembre: si aspetta l'esito della prova su Spartoo.
+  - Per ChatGPT/Codex: l'elenco di pacchi e rimborsi aperti e' nel foglio di Davide, non qui.
