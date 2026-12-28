@@ -21,7 +21,7 @@ const amount = (v: string | null): number => {
 const CURRENT_SEASON = "autunno-inverno-2026-2027";
 const LIST_PRICE_VENDORS = /sprayground|mc2 saint barth|ralph lauren|goorin/i;
 const PLUS_TEN_VENDORS = /^(sprayground|mc2 saint barth)$/i;
-/** Own products have no season reduction: when the shop sells at list price, so does Amazon. */
+/** Own products have no season reduction, and Amazon is never below the list price plus 5% (Davide, 28 Dec 2026). */
 const OWN_BRAND = /^devid label$/i;
 
 export function amazonPrice(source: Pick<OfferSource, "price" | "compareAt" | "vendor" | "seasonHandle" | "seasonName">): OfferPrice | null {
@@ -36,6 +36,7 @@ export function amazonPrice(source: Pick<OfferSource, "price" | "compareAt" | "v
   value = round2(value);
   if (value < 50) value = round2(value * 1.08);
   if (PLUS_TEN_VENDORS.test(source.vendor.trim()) && list > 0) value = round2(list * 1.1);
+  if (OWN_BRAND.test(source.vendor.trim())) value = Math.max(value, round2((list || price) * 1.05));
   return { price: value, min: round2(value * 0.8), max: round2(value * 1.3) };
 }
 

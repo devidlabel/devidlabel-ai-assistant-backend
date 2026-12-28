@@ -147,7 +147,7 @@ function validEan13(s) {
   return (10 - (t % 10)) % 10 === Number(s[12]);
 }
 
-// Amazon price = Channable rules documented in ops/amazon/CHANNABLE-USCITA.md (compare-at based).
+// Same result as amazonPrice() in src/marketplace-amazon-rules.ts: Channable rules, +10% for Sprayground and Saint Barth, own brand at list +5% or more.
 function amazonPrice(v) {
   const p = Number(v.price);
   const cmp = Number(v.compare_at_price);
@@ -158,7 +158,10 @@ function amazonPrice(v) {
   if (full) a = cmp;
   if (!(cmp > p) || !(a > 0)) a = p;
   if (a < 50) a = a * 1.08;
-  return Math.round(a * 100) / 100;
+  const r2 = (x) => Math.round(x * 100) / 100;
+  if (/^(sprayground|mc2 saint barth)$/i.test((v.vendor || "").trim()) && cmp > 0) return r2(cmp * 1.1);
+  if (/^devid label$/i.test((v.vendor || "").trim())) return Math.max(r2(a), r2((cmp > 0 ? cmp : p) * 1.05));
+  return r2(a);
 }
 // SKUs in stock on Shopify that are absent from the market's listing report, minus excluded vendors.
 function gapSkus(sh, job, contacts) {
