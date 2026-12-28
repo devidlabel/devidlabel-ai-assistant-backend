@@ -105,25 +105,25 @@ const returnXml = (id, orderId, status, date = "2026-12-05 21:48:00") => `<retur
 equal(m.parseSpartooReturns(`<root><returns>${returnXml("ABHDEJIH", "2000051--776994848", 2)}</returns><errors><error><id>1</id><description>ok</description></error></errors><statut><id>4</id><description>x</description></statut></root>`), {code: 1, returns: [{id: "ABHDEJIH", order_id: "2000051776994848", status_id: 2, status_name: "In attesa di ricevimento", created_at_iso: "2026-12-05T20:48:00.000Z", reason: "Troppo largo", reference: "115", name: "Zaino", size: "M"}]}, "the documented good answer: error 1 means no error, <statut> is the filter, the order number loses its dashes");
 equal(m.parseSpartooReturns("<root><returns><return><return_id></return_id><errors><error><id>-3</id></error></errors></return></returns><statut><id>3</id></statut></root>"), {code: -3, returns: []}, "the documented bad answer: the error is inside an entry");
 equal([m.parseSpartooReturns("<root><errors/><returns/></root>").code, m.parseSpartooReturns("<root><statut><id>-429</id></statut></root>").code, m.parseSpartooReturns("<root/>").code], [1, -429, null]);
-const returnCalls = []; let returnsOf = {"sws.spartoo.it": [], "sws.spartoo.com": [["R1", "2000051--776994848", 2], ["R2", "901", 5]], "sws.spartoo.es": [], "sws.spartoo.de": [["R3", "902", 2]]}, refuseDates = false;
+const returnCalls = []; const listed = [["R1", "2000051--776994848", 2], ["R2", "901", 5], ["R3", "902", 2]]; let sites = {"sws.spartoo.it": listed, "sws.spartoo.com": listed, "sws.spartoo.es": listed, "sws.spartoo.de": listed}, refuseDates = false;
 const returnsFetch = async (input, init) => {
   const url = new URL(String(input)), body = Object.fromEntries(new URLSearchParams(String(init.body)));
   returnCalls.push({host: url.hostname, path: url.pathname, date: body.date});
-  if (!returnsOf[url.hostname]) return new Response("no", {status: 500});
+  if (!sites[url.hostname]) return new Response("no", {status: 500});
   if (refuseDates && !/^\d+$/.test(body.date)) return new Response("<root><errors><error><id>-3</id></error></errors></root>");
-  return new Response(`<?xml version="1.0"?><root><errors/><returns>${returnsOf[url.hostname].map(r => returnXml(...r)).join("")}</returns></root>`);
+  return new Response(`<?xml version="1.0"?><root><errors/><returns>${sites[url.hostname].map(r => returnXml(...r)).join("")}</returns></root>`);
 };
-let read = await m.syncSpartooReturns(db, env, returnsFetch, () => NOW);
-equal([read.IT.returns, read.FR, read.DE.returns], [0, {returns: 2, statuses: {"2 In attesa di ricevimento": 1, "5 In attesa di ricevimento": 1}, date_format: "date"}, 1]);
-check(returnCalls.length === 4 && returnCalls.every(c => c.path === "/mp/xml_export_returns.php" && c.date === "2026-08-25:17:00:00"), "read service only, four months back");
+equal(await m.syncSpartooReturns(db, env, returnsFetch, () => NOW), {returns: 3, statuses: {"2 In attesa di ricevimento": 2, "5 In attesa di ricevimento": 1}, site: "IT", date_format: "date"});
+equal(returnCalls, [{host: "sws.spartoo.it", path: "/mp/xml_export_returns.php", date: "2026-08-25:17:00:00"}], "one site has them all: one call, read service only, four months back");
 const savedReturn = id => ({...db.raw.prepare("SELECT order_id, market, status, status_at, first_seen, seen_at FROM spartoo_returns WHERE return_id = ?1").get(id)});
-equal(savedReturn("R1"), {order_id: "2000051776994848", market: "FR", status: 2, status_at: NOW, first_seen: NOW, seen_at: NOW});
-returnsOf = {...returnsOf, "sws.spartoo.com": [["R1", "2000051--776994848", 5], ["R2", "901", 5]], "sws.spartoo.de": undefined}; refuseDates = true; returnCalls.length = 0;
-read = await m.syncSpartooReturns(db, env, returnsFetch, () => NOW + 9000);
-equal([savedReturn("R1").status_at, savedReturn("R2").status_at, savedReturn("R2").seen_at, savedReturn("R3").seen_at], [NOW + 9000, NOW, NOW + 9000, NOW], "the time of the state moves only with the state; a country that is down keeps its rows");
-equal([read.FR.date_format, read.DE.error, returnCalls.filter(c => c.host === "sws.spartoo.com").map(c => c.date)], ["seconds", "spartoo_returns_unparsed", ["2026-08-25:17:00:09", String(Math.floor((NOW + 9000) / 1000) - 120 * 86_400)]].map((v, i) => i === 1 ? read.DE.error : v), "the other date format is tried when the first is refused");
-check(typeof read.DE.error === "string" && !JSON.stringify(db.raw.prepare("SELECT * FROM spartoo_returns").all()).includes(PARTNER));
-returnsOf = {};
+equal(savedReturn("R1"), {order_id: "2000051776994848", market: "IT", status: 2, status_at: NOW, first_seen: NOW, seen_at: NOW});
+sites = {...sites, "sws.spartoo.it": undefined, "sws.spartoo.com": [["R1", "2000051--776994848", 5], ["R2", "901", 5]]}; refuseDates = true; returnCalls.length = 0;
+let read = await m.syncSpartooReturns(db, env, returnsFetch, () => NOW + 9000);
+equal([read.site, read.returns, read.date_format, typeof read.refused.IT], ["FR", 2, "seconds", "string"], "the next site when one is down");
+equal(returnCalls.map(c => [c.host, c.date]), [["sws.spartoo.it", "2026-08-25:17:00:09"], ["sws.spartoo.com", "2026-08-25:17:00:09"], ["sws.spartoo.com", String(Math.floor((NOW + 9000) / 1000) - 120 * 86_400)]], "the other date format is tried when the first is refused");
+equal([savedReturn("R1").status_at, savedReturn("R2").status_at, savedReturn("R2").seen_at, savedReturn("R3").seen_at], [NOW + 9000, NOW, NOW + 9000, NOW], "the time of the state moves only with the state");
+check(!JSON.stringify(db.raw.prepare("SELECT * FROM spartoo_returns").all()).includes(PARTNER));
+sites = {};
 await rejects(m.syncSpartooReturns(db, env, returnsFetch, () => NOW), /spartoo_returns_all_hosts_failed/);
 await rejects(m.syncSpartooReturns(db, {}, returnsFetch, () => NOW), /spartoo_partner_id_missing/);
 

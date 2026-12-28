@@ -89,7 +89,7 @@ export function returnAlerts(returns: readonly WatchedReturn[], shop: readonly W
     const mine = byOrder.get(r.order_id);
     // Orders older than what is stored here cannot be compared.
     if (!mine || mine.cancelled_at !== null) continue;
-    const detail = { order: mine.name, market: r.market, total: mine.total, refunded: mine.refunded, return_id: r.return_id, return_status: r.status, product: r.product, size: r.size, opened_at: r.created_at };
+    const detail = { order: mine.name, country: mine.country, total: mine.total, refunded: mine.refunded, return_id: r.return_id, return_status: r.status, product: r.product, size: r.size, opened_at: r.created_at };
     if (r.status !== null && SPARTOO_RETURN_CLOSED.has(r.status) && (mine.refunded ?? 0) === 0 && now - r.status_at > 24 * HOUR)
       alerts.push({ key: `return_not_refunded:${r.return_id}`, kind: "return_not_refunded", severity: "high", title: `${mine.name}: reso chiuso su Spartoo, in Shopify il rimborso manca`, detail });
     const days = r.created_at === null ? 0 : Math.floor((now - r.created_at) / (24 * HOUR));

@@ -284,7 +284,7 @@ export async function readSpartooOrderXml(env: SpartooEnv, options: { orderId: s
 // ---------------------------------------------------------------------------
 // Returns. One product each; this service carries no customer data.
 // ---------------------------------------------------------------------------
-/** Documented states: 2 to be received, 3 refused, 4 received and accepted, 5 settled, 7 refund, 14 waiting for the label. */
+/** Documented states: 2 to be received, 3 refused, 4 received and accepted, 5 settled, 7 refund, 14 waiting for the label. Seen live too: 10 cancelled. */
 export const SPARTOO_RETURN_CLOSED: ReadonlySet<number> = new Set([4, 5, 7]);
 export type SpartooReturn = { id: string; order_id: string; status_id: number | null; status_name: string; created_at_iso: string | null; reason: string; reference: string; name: string; size: string };
 
