@@ -1,33 +1,33 @@
 {
   "ok": true,
-  "generated_at": "2026-12-25T17:17:59.628Z",
+  "generated_at": "2026-12-28T13:34:23.261Z",
   "search_console": {
     "permission_level": "siteFullUser",
     "timeframe": {
-      "since": "2026-12-16",
-      "until": "2026-12-22",
+      "since": "2026-12-19",
+      "until": "2026-12-25",
       "preset": "last_7_days",
       "lag_days": 3
     },
-    "clicks": 1841,
-    "impressions": 104367,
+    "clicks": 1609,
+    "impressions": 110253,
     "query_rows": 5000,
-    "page_rows": 5000
+    "page_rows": 4956
   },
   "ga4": {
     "property_id": "345407658",
     "timeframe": {
-      "since": "2026-12-18",
-      "until": "2026-12-24",
+      "since": "2026-12-21",
+      "until": "2026-12-27",
       "preset": "last_7_days"
     },
-    "active_users": 7946,
-    "sessions": 8458,
-    "ecommerce_purchases": 40,
-    "purchase_revenue": 5570.1574949999995,
+    "active_users": 6810,
+    "sessions": 7228,
+    "ecommerce_purchases": 31,
+    "purchase_revenue": 4724.469999999999,
     "landing_page_rows": 250,
-    "source_medium_rows": 29,
-    "realtime_rows": 3
+    "source_medium_rows": 30,
+    "realtime_rows": 6
   },
   "daily_pulse": {
     "ga4_yesterday_ok": true,
