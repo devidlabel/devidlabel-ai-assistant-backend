@@ -158,11 +158,13 @@ export async function syncSpartooOrders(db: D1Like, env: SpartooEnv, fetchImpl: 
   return out;
 }
 
-/** Returns opened in the last months, country by country: they stay open for weeks, so all of them are read again every time. */
+/**
+ * All the returns of the account. Every Spartoo site answers with the same full list, whatever the date asked for (seen live
+ * on 2026-12-28): one site is enough, the others are only a spare. `market` is the site that answered, not the customer's.
+ */
 export async function syncSpartooReturns(db: D1Like, env: SpartooEnv, fetchImpl: typeof fetch, now: () => number, days = 120): Promise<Record<string, unknown>> {
   if (!spartooConfigured(env)) throw new Error("spartoo_partner_id_missing");
-  const out: Record<string, unknown> = {};
-  let failed = 0;
+  const refused: Record<string, string> = {};
   for (const market of Object.keys(SPARTOO_WS_HOSTS) as SpartooMarket[]) {
     try {
       const result = await readSpartooReturns(env, { sinceMs: now() - days * 86_400_000, market }, { fetchImpl });
@@ -172,21 +174,19 @@ export async function syncSpartooReturns(db: D1Like, env: SpartooEnv, fetchImpl:
       const statements = jsonChunks(rows).map(chunk => db.prepare(
         `INSERT INTO spartoo_returns (${columns.join(", ")}, status_at, first_seen, seen_at) SELECT ${columns.map(c => `json_extract(value, '$.${c}')`).join(", ")}, ?2, ?2, ?2 FROM json_each(?1) WHERE true
          ON CONFLICT (return_id) DO UPDATE SET status_at = CASE WHEN spartoo_returns.status IS excluded.status THEN spartoo_returns.status_at ELSE excluded.status_at END,
-           status = excluded.status, status_name = excluded.status_name, reason = excluded.reason, product = excluded.product, size = excluded.size,
+           market = excluded.market, status = excluded.status, status_name = excluded.status_name, reason = excluded.reason, product = excluded.product, size = excluded.size,
            created_at = COALESCE(excluded.created_at, spartoo_returns.created_at), seen_at = excluded.seen_at`,
       ).bind(chunk, now()));
       if (statements.length) await db.batch(statements);
       const statuses: Record<string, number> = {};
       for (const r of result.returns) { const k = `${r.status_id ?? "?"} ${r.status_name}`.trim(); statuses[k] = (statuses[k] ?? 0) + 1; }
-      out[market] = { returns: rows.length, statuses, date_format: result.date_format };
+      return { returns: rows.length, statuses, site: market, date_format: result.date_format, ...(Object.keys(refused).length ? { refused } : {}) };
     } catch (error) {
-      failed++;
       const message = error instanceof Error ? error.message : "";
-      out[market] = { error: /^spartoo_[a-z_0-9-]+$/.test(message) ? message : "spartoo_returns_failed" };
+      refused[market] = /^spartoo_[a-z_0-9-]+$/.test(message) ? message : "spartoo_returns_failed";
     }
   }
-  if (failed === Object.keys(SPARTOO_WS_HOSTS).length) throw new Error(`spartoo_returns_all_hosts_failed:${JSON.stringify(out).slice(0, 160)}`);
-  return out;
+  throw new Error(`spartoo_returns_all_hosts_failed:${JSON.stringify(refused).slice(0, 160)}`);
 }
 
 const MARKET_BY_ID = new Map(Object.entries(AMAZON_EU_MARKETPLACES).map(([market, id]) => [id as string, market]));
