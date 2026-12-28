@@ -93,6 +93,8 @@ Effetto netto: prezzo = cmp × coefficiente (FW26 0.92; stagione precedente 0.80
 ### 3.5 Categoria
 Il codice `product_style` è assegnato dall'IA di Channable (7766 articoli del progetto, 99,8% categorizzati) e non è in una regola leggibile. Regola esplicita unica: vendor contiene "Back70" → categoria Spartoo v2 "Scarpe > Sneakers". Per il generatore va esportata la tabella categoria Shopify → codice Spartoo (20 codici nel campione, da 9998 a 11477) e confrontata con la tabella `provisioning` di Spartoo.
 
+**Dal 28 dicembre 2026 il nostro feed non copia più questi codici.** Spartoo ha chiesto di correggerli: cappellini e berretti erano tutti sotto "Cappelli", borse da viaggio sotto "Zaini", pochette sotto "Borse a mano", camicie donna sotto "Top / Blusa". Nella stessa fonte c'erano anche calze sotto "Slip" e quasi tutte le giacche sotto "Cappotti". Ora il tipo di prodotto Shopify decide la famiglia, il titolo (poi la descrizione) la sottocategoria, e senza indizi si usa il codice generico della famiglia. Regole e prove: `src/marketplace-spartoo-rules.ts` (`categoryFromName`) e `scripts/test-marketplace-spartoo-rules.mjs`. I codici di Channable restano solo per i tipi che la tabella non copre (sneakers, sandali, stivali).
+
 ### 3.6 Colore
 `spartoo_color_id` parte da `meta_features_color` (metafield) e viene convertito con la tabella ufficiale, oppure 534 ("Vari") se vuoto o non riconosciuto. Il nome colore (`spartoo_color_name`) viene dal secondo termine di `spartoo_color` separato da virgola. Nel campione `product_color` è spesso vuoto.
 
