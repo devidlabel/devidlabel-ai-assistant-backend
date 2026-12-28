@@ -960,7 +960,7 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Trovate 198 offerte MC2/Sprayground attive senza il +10% (DE 98, FR 97, IT 2, ES 1). Il motore le prezza gia' giuste; il runner dei lavori in coda non aveva la maggiorazione. Validazione Amazon (lavori `2026-12-28-*-piu10-validazione`, file in `ops/amazon/price-fix/`): 179 accettate, 19 rifiutate per 8541/5995. NESSUN PREZZO ANCORA CAMBIATO.
   - Devid Label senza codice a barre: risulta che Channable non ne scriva il prezzo (sotto 50 euro sono al barrato, senza il +8%). Quelle con codice a barre le prezza Channable, anche con lo sconto di stagione: per loro serve una regola in Channable.
   - Regola nel motore e nel runner pronta sul branch `claude/prezzi-devid-label-piu5` (prove passate), NON unita.
-  - ASPETTA IL SI' di Davide prima di scrivere i prezzi e unire il branch. Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
+  - SI' di Davide arrivato alle 16:21 (vedi la voce successiva). Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
   - Preparato per Davide il foglio foto da girare a chi scatta (foto principali, marche, cartellini, etichette).
 - 2026-12-28 16:15 CET, Claude, SPARTOO, FEED E CATEGORIE:
   - Spartoo ha provato il nostro feed: nessun errore grave. Il cambio del link sull'account vero e' fissato per mercoledi' 30 dicembre.
@@ -969,3 +969,9 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Resi Spartoo: la lettura da un solo sito e' attiva (primo giro alle 16:06).
   - Limite noto: i pacchi spediti con ShippyPro restano senza eventi in Shopify, quindi il controllo pacchi non li vede. Vanno letti su ShippyPro.
   - Ordini, tracking e stock verso Spartoo restano spenti fino al si' di Davide, dopo 48 ore di controllo dal cambio.
+- 2026-12-28 16:37 CET, Claude, IT/DE/FR/ES, PREZZI SCRITTI (si' di Davide in chat alle 16:21).
+  - Regola nel motore: PR #534 unita e pubblicata. Devid Label almeno barrato +5% (sotto 50 euro +8%); Sprayground e MC2 Saint Barth barrato +10%, anche nei lavori in coda.
+  - MC2 e Sprayground: 179 offerte accettate (DE 88, FR 88, IT 2, ES 1). 19 scartate da Amazon per conflitti di scheda (8541 colore, nome o taglia; 5995 marca): restano da sistemare.
+  - Devid Label: prova 20/20 accettata; invio a tutte le 5.114 offerte senza codice a barre (IT/DE/FR 1.285, ES 1.259) partito alle 16:35, lavori `2026-12-28-*-dl-tutti`.
+  - NON toccate le Devid Label con codice a barre (IT 16, DE/FR/ES 18): le prezza Channable, per loro serve una regola in Channable.
+  - Da fare: dopo il prossimo report Amazon, controllare su D1 che i prezzi siano rimasti. Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
