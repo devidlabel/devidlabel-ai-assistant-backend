@@ -7,17 +7,19 @@ import type { AmazonMarket } from "./marketplace-amazon-rules.js";
 import { engineDb, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
 
 /**
- * The words on the pages of our own brand, put right in the country's own language and sizes. Most of these pages were
- * made in Italy only: abroad Amazon translated them by itself and turned men's trousers into women's sizes (an Italian 48
- * was sold as 42 in Germany, where it is 48), and plain garments were called "multicolour".
+ * The name, colour and size on the pages of our own brand, put right in the country's own language and sizes. Most of
+ * these pages were made in Italy only: abroad Amazon translated them by itself and turned men's trousers into women's sizes
+ * (an Italian 48 was sold as 42 in Germany, where it is 48), and plain garments were called "multicolour".
  *
- * Only what describes the article is sent: price, quantity, codes, family, pictures and safety contacts stay as they are.
- * It runs when a person asks for given articles; Amazon checks every page first, and only what it finds valid is written.
+ * Nothing else is sent: texts, price, quantity, codes, family, pictures and safety contacts stay as they are. Here it runs
+ * when a person asks for given articles; Amazon checks every page first, and only what it finds valid is written.
  */
 const API = "https://sellingpartnerapi-eu.amazon.com/listings/2021-08-01/items", CALL_EVERY_MS = 260, TOO_FAST_MS = 1500;
 export const OWN = "Devid Label";
 const MAX_SKUS = 10;
-const LEAVE = /image|purchasable_offer|fulfillment|list_price|gpsr|dsa_|condition_type|merchant_suggested|externally_assigned|exemption|parent|variation_theme|country_of_origin|supplier_declared|batteries|^brand$|^manufacturer$|item_package_quantity|number_of_items/;
+const SIZE = /^(?:apparel|bottoms|footwear|headwear|shapewear|shirt|skirt)_size$/;
+/** Amazon takes a size only together with whom it is for (90248, 99022). */
+const WHOM = ["target_gender", "department", "age_range_description"];
 
 type Row = { sku: string; size: string; product_id: string; node: string; kind: string | null; composition: string | null };
 type Node = { title: string; vendor: string; productType: string; descriptionHtml: string | null; psc1?: { value?: string } | null; model?: { value?: string } | null; color?: { reference?: { field?: { value?: string } | null } | null } | null };
@@ -39,9 +41,8 @@ export async function ownPageWords(db: D1Like, market: AmazonMarket, skus: reado
     for (const item of page.items) {
       const kind = mine.find(r => r.sku === item.sku)?.kind, blazer = kind === "BLAZER" && item.productType === "COAT"; // the same facts, on a shelf of their own
       if (kind && kind !== item.productType && !blazer) { refused[item.sku] = `page_is_${kind}`; continue; }
-      const attributes = Object.fromEntries(Object.entries(item.attributes).filter(([key]) => !LEAVE.test(key)));
-      // Spain only takes a fabric with its percentages (90004200): when our text does not give them, what is there stays.
-      if (market === "ES" && !/\d ?%/.test(JSON.stringify(attributes.fabric_type ?? ""))) delete attributes.fabric_type;
+      const sized = Object.keys(item.attributes).some(key => SIZE.test(key));
+      const attributes = Object.fromEntries(Object.entries(item.attributes).filter(([key]) => key === "item_name" || key === "color" || SIZE.test(key) || (sized && WHOM.includes(key))));
       items.push({ sku: item.sku, productType: blazer ? "BLAZER" : item.productType, attributes });
     }
   }

@@ -26,6 +26,9 @@ const tint = (market, ours, colour, title, sku) => on(market, "numeric_48", ours
 equal([tint("DE", "Schwarz", "Mehrfarbig"), tint("IT", "Nero", "Multicolore"), tint("IT", "Nero", "Nero", "Pantaloni - Multicolore - 48"), tint("IT", "Multicolore", "Multicolore"), tint("DE", "Schwarz", "Denimblau"), tint("DE", "Dunkelbraun", "Braun"), tint("DE", "Haselnussbraun", "Haselnuss"), tint("IT", "Verde militare", "Stone"), tint("IT", "Moro", "Moro"), tint("IT", "Celeste", "Azzurro"), tint("DE", "Orange", null)],
   ["colour", "colour", "colour", "", "colour", "", "", "colour", "", "", ""], "plain garments are not multicolour; a word we do not know proves nothing abroad");
 equal([tint("DE", "Graublau", "Grau"), tint("IT", "Verde scuro", "Viola Scuro", null, "DL_SIVIGLIA VI SCURO_48"), tint("IT", "Ottanio", "Turchese", null, "DL_DL006_22815_OTTANIO_SCURO_48")], ["", "colour", ""], "the shade our SKU says");
+const read = (fixes, detail, wrong, later) => { const r = m.readAgain({fixes, detail, at: 0}, wrong, later); return [r.state, r.detail, r.fixes.join(",")]; };
+equal([read("size", null, [], 3 * HOUR), read("size", "not_yet", ["size"], 6 * HOUR), read("size", "not_yet", ["size"], DAY), read("family", null, [], 3 * HOUR), read("family", "seen", [], 8 * DAY)],
+  [["sent", "seen", "size"], ["sent", "not_yet", "size"], ["unchanged", null, "size"], ["sent", null, "family"], ["sent", "seen", "family"]], "written and read: there, not yet, or as it was; only a wrong size or colour now gone proves anything");
 
 // ---- a shop and an Amazon -----------------------------------------------------------------------------------------------
 const asinOf = sku => `B0${[...sku].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36).toUpperCase().padStart(8, "0").slice(-8)}`;
@@ -43,12 +46,12 @@ const shop = async (products, markets = ["IT", "DE"]) => {
   }
   return db;
 };
-/** Amazon as its buyers see it: one page by country and article. What is written shows at once, unless somebody else holds the page. */
+/** Amazon as its buyers see it: one page by country and article. What is written shows at once, unless the page is held: then only when Amazon catches up. */
 const amazon = () => {
-  const pages = new Map(), calls = [], held = new Set(), names = new Map();
+  const pages = new Map(), calls = [], held = new Set(), late = new Map();
   let answer = () => null;
   return {
-    pages, calls, held, say: f => { answer = f; }, set: (market, sku, page) => { names.set(asinOf(sku), sku); pages.set(`${market} ${asinOf(sku)}`, page); },
+    pages, calls, held, say: f => { answer = f; }, set: (market, sku, page) => { pages.set(`${market} ${asinOf(sku)}`, page); }, catchUp: () => { for (const [key, page] of late) pages.set(key, page); late.clear(); held.clear(); },
     fetchImpl: async (input, init = {}) => {
       const url = new URL(String(input)), market = MARKETS[url.searchParams.get("marketplaceIds")], last = decodeURIComponent(url.pathname.split("/").pop());
       equal([init.redirect, init.headers["x-amz-access-token"]], ["manual", "t"]);
@@ -63,9 +66,9 @@ const amazon = () => {
       calls.push(`${step} ${market} ${last}`);
       const other = answer(step, market, last);
       if (other) return other;
-      if (step === "write" && !held.has(`${market} ${last}`)) {
+      if (step === "write") {
         const a = Object.fromEntries(JSON.parse(init.body).patches.map(p => [p.path.split("/").pop(), p.value[0]])), size = a.bottoms_size?.size ?? a.apparel_size?.size;
-        pages.set(`${market} ${asinOf(last)}`, {title: a.item_name.value, colour: a.color.value, size: /^numeric_/.test(size) ? size.slice(8) : size.toUpperCase().replace("_", "")});
+        (held.has(`${market} ${last}`) ? late : pages).set(`${market} ${asinOf(last)}`, {title: a.item_name.value, colour: a.color.value, size: /^numeric_/.test(size) ? size.slice(8) : size.toUpperCase().replace("_", "")});
       }
       return Response.json({status: step === "check" ? "VALID" : "ACCEPTED", submissionId: "s1", issues: []});
     },
@@ -102,12 +105,12 @@ await db.prepare("UPDATE products SET fetched_at = 2, node = json_set(node, '$.s
 run = await go(db, a);
 equal([run.waiting, a.calls, db.raw.prepare("SELECT DISTINCT fetched_at FROM amazon_own_brand WHERE sku LIKE 'DL_CH%'").all().map(r => r.fetched_at)], [0, [], [2]], "nothing a page is made of has changed");
 const describe = (text, at) => db.prepare("UPDATE products SET fetched_at = ?2, node = json_set(node, '$.descriptionHtml', ?1) WHERE id = 'gid://shopify/Product/1'").bind(text, at).run();
-await describe("<p>Un pantalone da portare ogni giorno. 97% cotone, 3% elastan</p>", 3);
+await describe("<p>Un pantalone da portare ogni giorno. 100% cotone</p>", 3);
 run = await go(db, a);
-equal([run.waiting, run.right, run.would_fix, table(db)["FR DL_CH-COL108_48"], table(db)["IT DL_CH-COL108_48"]], [5, 1, 4, "right", "planned | text"], "the Italian text is on the Italian page; abroad only what it says about the article");
-await describe("<p>Un pantalone da portare ogni giorno. 100% cotone</p>", 4);
+equal([run.waiting, run.right, run.would_fix, table(db)["FR DL_CH-COL108_48"], table(db)["IT DL_CH-COL108_48"]], [5, 3, 2, "right", "right"], "texts are not ours to send: only name, colour and size");
+await db.prepare("UPDATE products SET fetched_at = 4, node = json_set(node, '$.title', 'Stanford - Pantalone Chino - Slim') WHERE id = 'gid://shopify/Product/1'").run();
 run = await go(db, a);
-equal([run.would_fix, table(db)["FR DL_CH-COL108_48"]], [5, "planned | text"], "a new fact in the shop reaches every page");
+equal([run.would_fix, table(db)["FR DL_CH-COL108_48"], table(db)["IT DL_CH-COL108_48"]], [5, "planned | text", "planned | text"], "a new name in the shop reaches every page");
 
 // ---- switched on --------------------------------------------------------------------------------------------------------
 now += HOUR;
@@ -154,7 +157,7 @@ run = await go(db, a, ON);
 equal([run.sent, table(db), db.raw.prepare("SELECT status FROM amazon_writes ORDER BY id").all().map(r => r.status)], [1, {"DE DL_CH-COL108_48": "sent | size,colour"}, ["refused_503", "accepted"]], "a write Amazon could not take is tried again at the next round");
 a.pages.delete(`DE ${asinOf("DL_CH-COL108_46")}`);
 run = await go(db, a, ON);
-equal([run.waiting, table(db)["DE DL_CH-COL108_46"], table(db)["DE DL_CH-COL108_48"]], [2, "skipped | no_page", "sent"], "its family is looked at with it");
+equal([run.waiting, table(db)["DE DL_CH-COL108_46"], table(db)["DE DL_CH-COL108_48"]], [2, "skipped | no_page", "sent | size,colour | seen"], "its family is looked at with it");
 await assert.rejects(go(await shop([CHINO], ["DE"]), a, names({AMAZON_SP_API_SELLER_ID: ""})), /amazon_seller_missing/); checks++;
 
 // ---- a hundred first, the others if those are still on sale ----------------------------------------------------------------
@@ -168,11 +171,42 @@ equal([run.waiting, run.sent, a.calls], [160, 0, []], "then it waits for Amazon"
 now += 4 * HOUR;
 await db.prepare("UPDATE amazon_listings SET problem = 'not_active' WHERE market = 'DE' AND sku IN (SELECT sku FROM amazon_own_brand ORDER BY sku LIMIT 6)").run();
 run = await go(db, a, ON);
-equal([run.held, run.sent, a.calls, alerts(db)], [true, 0, [], ["high: Pagine Amazon del nostro marchio: invii fermati, 6 offerte su 100 uscite dalla vendita dopo la correzione"]], "six out of a hundred is too many");
+equal([run.held, run.sent, run.seen, a.calls.every(c => c.startsWith("look DE")), alerts(db)], [true, 0, 100, true, ["high: Pagine Amazon del nostro marchio: invii fermati, 6 offerte su 100 uscite dalla vendita dopo la correzione"]], "six out of a hundred is too many");
 await db.prepare("UPDATE amazon_listings SET problem = NULL").run();
 now += 300_000;
 run = await go(db, a, ON);
 equal([run.held, run.sent, run.waiting, alerts(db)], [false, 160, 160, []]);
 check(db.raw.prepare("SELECT COUNT(*) AS n FROM amazon_own_brand WHERE state = 'sent'").get().n === 260);
+
+// ---- accepted and not shown: the first hundred are all that go until they are seen ------------------------------------------
+db = await shop(many); a = amazon();
+for (const [, , sizes] of many) for (const sku of Object.keys(sizes)) for (const market of ["IT", "DE"]) { a.set(market, sku, {title: "x", size: sizes[sku], colour: market === "IT" ? "Multicolore" : "Mehrfarbig"}); a.held.add(`${market} ${sku}`); }
+run = await go(db, a, ON);
+equal(run.sent, 100);
+now += 4 * HOUR;
+run = await go(db, a, ON);
+equal([run.sent, run.seen, run.unchanged, run.held, a.calls.length > 0 && a.calls.every(c => c.startsWith("look DE")), alerts(db)], [0, 0, 0, false, true, []], "not there yet: read, and nothing more goes");
+now += HOUR;
+run = await go(db, a, ON);
+equal(a.calls, [], "read again every few hours, not at every round");
+now += DAY;
+run = await go(db, a, ON);
+equal([run.sent, run.unchanged, run.held, alerts(db)], [0, 100, true, ["high: Pagine Amazon del nostro marchio: invii fermati, 100 pagine rimaste com'erano dopo la correzione e 0 corrette"]], "as they were after a day: somebody has to see why");
+a.catchUp();
+now += DAY + HOUR;
+run = await go(db, a, ON);
+equal([run.seen, run.held, run.sent, alerts(db)], [100, false, 160, []], "shown at last: the others follow");
+
+// ---- a written page that cannot be read today stays written ----------------------------------------------------------------
+db = await shop([CHINO], ["DE"]); a = amazon();
+for (const sku of Object.keys(CHINO[2])) a.set("DE", sku, {title: "x", size: null, colour: "Mehrfarbig"});
+await go(db, a, ON);
+a.pages.clear();
+now += 4 * HOUR;
+await go(db, a, ON);
+equal(Object.values(table(db)), ["sent | size,colour | not_yet", "sent | size,colour | not_yet"]);
+now += DAY;
+await go(db, a, ON);
+equal([Object.values(table(db)), (await go(db, a, ON)).waiting], [["sent | size,colour", "sent | size,colour"], 0], "nothing to judge by: left to the weekly look");
 
 console.log(`marketplace amazon own pages keeper: ${checks} checks passed`);
