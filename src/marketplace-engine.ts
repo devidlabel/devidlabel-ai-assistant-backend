@@ -22,7 +22,7 @@ import { pushSpartooStock } from "./marketplace-spartoo-stock.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
 import { createEngineShopify, createShopifyOrder, updateShopifyTracking, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
 import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
-import { syncAmazonOrders, syncShopOrders, syncSpartooOrders } from "./marketplace-orders-sync.js";
+import { syncAmazonOrders, syncShopOrders, syncSpartooOrders, syncSpartooReturns } from "./marketplace-orders-sync.js";
 import { watchOrders } from "./marketplace-orders-watch.js";
 import { spartooConfigured, type SpartooEnv } from "./marketplace-spartoo.js";
 import { repairTrackingLinks, trackingLinksMode } from "./marketplace-tracking-links.js";
@@ -209,6 +209,10 @@ export const ENGINE_STEPS: readonly Step[] = [
     name: "spartoo_orders", everyMs: 10 * MINUTE, heavy: false, ready: c => spartooConfigured(c.env),
     run: c => syncSpartooOrders(c.db, c.env, fetchOf(c), c.now),
   },
+  {
+    name: "spartoo_returns", everyMs: HOUR, heavy: false, ready: c => spartooConfigured(c.env),
+    run: c => syncSpartooReturns(c.db, c.env, fetchOf(c), c.now),
+  },
   // The four steps below write to a marketplace or to Shopify only for flows a person has handed over in the registry
   // (MARKETPLACE_CUTOVER_MODES). Until then they count what they would do.
   {
@@ -248,7 +252,7 @@ export const ENGINE_STEPS: readonly Step[] = [
   },
   {
     name: "watch_orders", everyMs: 30 * MINUTE, heavy: false, ready: c => freshStep(c, "shop_orders", HOUR),
-    run: async c => watchOrders(c.db, c.now(), { amazon: await freshStep(c, "amazon_orders", 3 * HOUR), spartoo: await freshStep(c, "spartoo_orders", 2 * HOUR) }),
+    run: async c => watchOrders(c.db, c.now(), { amazon: await freshStep(c, "amazon_orders", 3 * HOUR), spartoo: await freshStep(c, "spartoo_orders", 2 * HOUR), returns: await freshStep(c, "spartoo_returns", 6 * HOUR) }),
   },
   { name: "watch_engine", everyMs: 30 * MINUTE, heavy: false, run: watchEngine },
   {

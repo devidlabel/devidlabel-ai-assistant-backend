@@ -4,7 +4,7 @@ import { readAmazonOrdersPilot } from "./marketplace-amazon-orders-readonly.js";
 import type { ShopifyQuery } from "./marketplace-catalog-sync.js";
 import { jsonChunks } from "./marketplace-catalog-sync.js";
 import { readState, writeState, type D1Like } from "./marketplace-engine-store.js";
-import { SPARTOO_WS_HOSTS, readSpartooOrders, spartooConfigured, type SpartooEnv, type SpartooMarket } from "./marketplace-spartoo.js";
+import { SPARTOO_WS_HOSTS, readSpartooOrders, readSpartooReturns, spartooConfigured, type SpartooEnv, type SpartooMarket } from "./marketplace-spartoo.js";
 
 /**
  * Two views of the same orders: what the marketplaces say and what Shopify has. Only order numbers, products, amounts,
@@ -155,6 +155,37 @@ export async function syncSpartooOrders(db: D1Like, env: SpartooEnv, fetchImpl: 
     }
   }
   if (failed === Object.keys(SPARTOO_WS_HOSTS).length) throw new Error(`spartoo_orders_all_hosts_failed:${JSON.stringify(out).slice(0, 160)}`);
+  return out;
+}
+
+/** Returns opened in the last months, country by country: they stay open for weeks, so all of them are read again every time. */
+export async function syncSpartooReturns(db: D1Like, env: SpartooEnv, fetchImpl: typeof fetch, now: () => number, days = 120): Promise<Record<string, unknown>> {
+  if (!spartooConfigured(env)) throw new Error("spartoo_partner_id_missing");
+  const out: Record<string, unknown> = {};
+  let failed = 0;
+  for (const market of Object.keys(SPARTOO_WS_HOSTS) as SpartooMarket[]) {
+    try {
+      const result = await readSpartooReturns(env, { sinceMs: now() - days * 86_400_000, market }, { fetchImpl });
+      if (result.code !== 1) throw new Error(`spartoo_returns_${result.code_text}`);
+      const rows = result.returns.map(r => ({ return_id: r.id, order_id: r.order_id, market, status: r.status_id, status_name: r.status_name, reason: r.reason, product: r.name, size: r.size, created_at: ms(r.created_at_iso) }));
+      const columns = ["return_id", "order_id", "market", "status", "status_name", "reason", "product", "size", "created_at"];
+      const statements = jsonChunks(rows).map(chunk => db.prepare(
+        `INSERT INTO spartoo_returns (${columns.join(", ")}, status_at, first_seen, seen_at) SELECT ${columns.map(c => `json_extract(value, '$.${c}')`).join(", ")}, ?2, ?2, ?2 FROM json_each(?1) WHERE true
+         ON CONFLICT (return_id) DO UPDATE SET status_at = CASE WHEN spartoo_returns.status IS excluded.status THEN spartoo_returns.status_at ELSE excluded.status_at END,
+           status = excluded.status, status_name = excluded.status_name, reason = excluded.reason, product = excluded.product, size = excluded.size,
+           created_at = COALESCE(excluded.created_at, spartoo_returns.created_at), seen_at = excluded.seen_at`,
+      ).bind(chunk, now()));
+      if (statements.length) await db.batch(statements);
+      const statuses: Record<string, number> = {};
+      for (const r of result.returns) { const k = `${r.status_id ?? "?"} ${r.status_name}`.trim(); statuses[k] = (statuses[k] ?? 0) + 1; }
+      out[market] = { returns: rows.length, statuses, date_format: result.date_format };
+    } catch (error) {
+      failed++;
+      const message = error instanceof Error ? error.message : "";
+      out[market] = { error: /^spartoo_[a-z_0-9-]+$/.test(message) ? message : "spartoo_returns_failed" };
+    }
+  }
+  if (failed === Object.keys(SPARTOO_WS_HOSTS).length) throw new Error(`spartoo_returns_all_hosts_failed:${JSON.stringify(out).slice(0, 160)}`);
   return out;
 }
 

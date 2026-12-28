@@ -161,9 +161,10 @@ export function spartooLocalToIso(raw: string): string | null {
 // ---------------------------------------------------------------------------
 // Error codes and limits (from the service pages and "Vedi i limiti di chiamata").
 // ---------------------------------------------------------------------------
-export type SpartooService = "export_orders" | "maj_orders" | "maj_stock_batch";
+export type SpartooService = "export_orders" | "export_returns" | "maj_orders" | "maj_stock_batch";
 const SERVICES: Readonly<Record<SpartooService, { file: string; partnerParam: string; write: boolean }>> = {
   export_orders: { file: "xml_export_orders.php", partnerParam: "partenaire", write: false },
+  export_returns: { file: "xml_export_returns.php", partnerParam: "partenaire", write: false },
   maj_orders: { file: "xml_maj_orders.php", partnerParam: "partenaire", write: true },
   // NB: the stock batch page documents "partner", not "partenaire".
   maj_stock_batch: { file: "xml_maj_stock_batch.php", partnerParam: "partner", write: true },
@@ -173,6 +174,7 @@ const COMMON_ERRORS: Readonly<Record<number, string>> = {
 };
 const SERVICE_ERRORS: Readonly<Record<SpartooService, Readonly<Record<number, string>>>> = {
   export_orders: { [-3]: "date_or_oid_missing", [-4]: "date_format_invalid" },
+  export_returns: { [-3]: "date_or_id_missing", [-4]: "date_format_invalid" },
   maj_orders: {
     [-5]: "oid_or_statut_missing", [-6]: "order_not_found", [-8]: "tracking_invalid", [-9]: "status_unchanged",
     [-10]: "status_unknown", [-11]: "xml_missing", [-14]: "product_not_found", [-17]: "crossdock_parcel_required",
@@ -277,6 +279,43 @@ export async function readSpartooOrderXml(env: SpartooEnv, options: { orderId: s
   const raw = await post(env, "export_orders", { oID: options.orderId }, deps, options.market);
   if (raw.http !== 200) throw new Error(`spartoo_order_http_${raw.http}`);
   return raw.body;
+}
+
+// ---------------------------------------------------------------------------
+// Returns. One product each; this service carries no customer data.
+// ---------------------------------------------------------------------------
+/** Documented states: 2 to be received, 3 refused, 4 received and accepted, 5 settled, 7 refund, 14 waiting for the label. */
+export const SPARTOO_RETURN_CLOSED: ReadonlySet<number> = new Set([4, 5, 7]);
+export type SpartooReturn = { id: string; order_id: string; status_id: number | null; status_name: string; created_at_iso: string | null; reason: string; reference: string; name: string; size: string };
+
+export function parseSpartooReturns(xml: string): { code: number | null; returns: SpartooReturn[] } {
+  const root = parseXml(xml);
+  if (root.name !== "root") throw new Error("spartoo_xml_unexpected_root");
+  const list = child(root, "returns"), entries = childrenOf(list, "return");
+  // Code 1 is "no error"; the other codes come at the root or inside an entry. <statut> repeats the filter, unless negative.
+  const errors = [child(root, "errors"), ...entries.map(r => child(r, "errors"))].flatMap(e => childrenOf(e, "error")).map(e => intValue(textOf(e, "id"))).filter(id => id !== 1);
+  const statut = intValue(textOf(child(root, "statut"), "id"));
+  const code = errors.length > 0 ? errors[0] : statut !== null && statut < 0 ? statut : list !== undefined ? 1 : null;
+  if (code !== 1) return { code, returns: [] };
+  return {
+    code, returns: entries.map(r => {
+      const p = child(r, "product");
+      return {
+        id: textOf(r, "return_id"), order_id: textOf(r, "order").replace(/[^A-Za-z0-9]/g, ""), status_id: intValue(textOf(r, "return_status")), status_name: textOf(r, "return_status_name"),
+        created_at_iso: spartooLocalToIso(textOf(r, "return_date")), reason: textOf(r, "return_reason"),
+        reference: textOf(p, "products_reference"), name: textOf(p, "products_name"), size: textOf(p, "products_size"),
+      };
+    }).filter(r => r.id !== "" && r.order_id !== ""),
+  };
+}
+
+/** Returns opened since `sinceMs`. The page asks for a "timestamp" and does not say which: the date of the orders service first, then seconds. */
+export async function readSpartooReturns(env: SpartooEnv, options: { sinceMs: number; market: SpartooMarket }, deps: SpartooDeps = {}): Promise<{ code: number | null; code_text: string; date_format: "date" | "seconds"; returns: SpartooReturn[] }> {
+  const read = async (date: string) => parseSpartooReturns((await post(env, "export_returns", { date }, deps, options.market)).body);
+  const first = await read(toSpartooDate(options.sinceMs));
+  if (first.code !== -3 && first.code !== -4) return { ...first, code_text: explainSpartooCode("export_returns", first.code), date_format: "date" };
+  const second = await read(String(Math.floor(options.sinceMs / 1000)));
+  return { ...second, code_text: explainSpartooCode("export_returns", second.code), date_format: "seconds" };
 }
 
 /**

@@ -5,7 +5,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 // Synthetic orders only: no network, no customer, no secret.
 const built = await build({stdin: {contents: `
   export * from './src/marketplace-orders-sync.ts'; export * from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-working-time.ts';
-  export {ensureEngineSchema, readState} from './src/marketplace-engine-store.ts'; export {SPARTOO_WS_HOSTS} from './src/marketplace-spartoo.ts';`, resolveDir: process.cwd(), loader: "ts"},
+  export {ensureEngineSchema, readState} from './src/marketplace-engine-store.ts'; export {SPARTOO_WS_HOSTS, parseSpartooReturns} from './src/marketplace-spartoo.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent"});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 let checks = 0;
@@ -100,6 +100,33 @@ down = new Set(["sws.spartoo.it", "sws.spartoo.com", "sws.spartoo.es", "sws.spar
 await rejects(m.syncSpartooOrders(db, env, fetchImpl, () => NOW), /spartoo_orders_all_hosts_failed/);
 await rejects(m.syncSpartooOrders(db, {}, fetchImpl, () => NOW), /spartoo_partner_id_missing/);
 
+// ---- Spartoo returns ------------------------------------------------------------------------------------------------
+const returnXml = (id, orderId, status, date = "2026-12-05 21:48:00") => `<return><return_id>${id}</return_id><return_date>${date}</return_date><return_status_name><![CDATA[In attesa di ricevimento]]></return_status_name><return_status>${status}</return_status><return_reason><![CDATA[Troppo largo]]></return_reason><order>${orderId}</order><product><products_reference><![CDATA[115]]></products_reference><products_name><![CDATA[Zaino]]></products_name><products_spartoo>123</products_spartoo><products_size>M</products_size></product></return>`;
+equal(m.parseSpartooReturns(`<root><returns>${returnXml("ABHDEJIH", "2000051--776994848", 2)}</returns><errors><error><id>1</id><description>ok</description></error></errors><statut><id>4</id><description>x</description></statut></root>`), {code: 1, returns: [{id: "ABHDEJIH", order_id: "2000051776994848", status_id: 2, status_name: "In attesa di ricevimento", created_at_iso: "2026-12-05T20:48:00.000Z", reason: "Troppo largo", reference: "115", name: "Zaino", size: "M"}]}, "the documented good answer: error 1 means no error, <statut> is the filter, the order number loses its dashes");
+equal(m.parseSpartooReturns("<root><returns><return><return_id></return_id><errors><error><id>-3</id></error></errors></return></returns><statut><id>3</id></statut></root>"), {code: -3, returns: []}, "the documented bad answer: the error is inside an entry");
+equal([m.parseSpartooReturns("<root><errors/><returns/></root>").code, m.parseSpartooReturns("<root><statut><id>-429</id></statut></root>").code, m.parseSpartooReturns("<root/>").code], [1, -429, null]);
+const returnCalls = []; let returnsOf = {"sws.spartoo.it": [], "sws.spartoo.com": [["R1", "2000051--776994848", 2], ["R2", "901", 5]], "sws.spartoo.es": [], "sws.spartoo.de": [["R3", "902", 2]]}, refuseDates = false;
+const returnsFetch = async (input, init) => {
+  const url = new URL(String(input)), body = Object.fromEntries(new URLSearchParams(String(init.body)));
+  returnCalls.push({host: url.hostname, path: url.pathname, date: body.date});
+  if (!returnsOf[url.hostname]) return new Response("no", {status: 500});
+  if (refuseDates && !/^\d+$/.test(body.date)) return new Response("<root><errors><error><id>-3</id></error></errors></root>");
+  return new Response(`<?xml version="1.0"?><root><errors/><returns>${returnsOf[url.hostname].map(r => returnXml(...r)).join("")}</returns></root>`);
+};
+let read = await m.syncSpartooReturns(db, env, returnsFetch, () => NOW);
+equal([read.IT.returns, read.FR, read.DE.returns], [0, {returns: 2, statuses: {"2 In attesa di ricevimento": 1, "5 In attesa di ricevimento": 1}, date_format: "date"}, 1]);
+check(returnCalls.length === 4 && returnCalls.every(c => c.path === "/mp/xml_export_returns.php" && c.date === "2026-08-25:17:00:00"), "read service only, four months back");
+const savedReturn = id => ({...db.raw.prepare("SELECT order_id, market, status, status_at, first_seen, seen_at FROM spartoo_returns WHERE return_id = ?1").get(id)});
+equal(savedReturn("R1"), {order_id: "2000051776994848", market: "FR", status: 2, status_at: NOW, first_seen: NOW, seen_at: NOW});
+returnsOf = {...returnsOf, "sws.spartoo.com": [["R1", "2000051--776994848", 5], ["R2", "901", 5]], "sws.spartoo.de": undefined}; refuseDates = true; returnCalls.length = 0;
+read = await m.syncSpartooReturns(db, env, returnsFetch, () => NOW + 9000);
+equal([savedReturn("R1").status_at, savedReturn("R2").status_at, savedReturn("R2").seen_at, savedReturn("R3").seen_at], [NOW + 9000, NOW, NOW + 9000, NOW], "the time of the state moves only with the state; a country that is down keeps its rows");
+equal([read.FR.date_format, read.DE.error, returnCalls.filter(c => c.host === "sws.spartoo.com").map(c => c.date)], ["seconds", "spartoo_returns_unparsed", ["2026-08-25:17:00:09", String(Math.floor((NOW + 9000) / 1000) - 120 * 86_400)]].map((v, i) => i === 1 ? read.DE.error : v), "the other date format is tried when the first is refused");
+check(typeof read.DE.error === "string" && !JSON.stringify(db.raw.prepare("SELECT * FROM spartoo_returns").all()).includes(PARTNER));
+returnsOf = {};
+await rejects(m.syncSpartooReturns(db, env, returnsFetch, () => NOW), /spartoo_returns_all_hosts_failed/);
+await rejects(m.syncSpartooReturns(db, {}, returnsFetch, () => NOW), /spartoo_partner_id_missing/);
+
 // ---- Amazon -------------------------------------------------------------------------------------------------------
 let asked2;
 const amazonRead = async input => { asked2 = input; return {orders: [{order_id: "403-10", marketplace_id: "APJ6JRA9NG5V4", created_at: "2026-12-21T09:00:00Z", last_updated_at: "2026-12-21T12:00:00Z", fulfillment_status: "SHIPPED", items: [{seller_sku: "AB_1", asin: "B0", quantity_ordered: 1}]}, {order_id: "403-99", marketplace_id: "A13V1IB3VIYZZH", created_at: "2026-12-22T09:00:00Z", last_updated_at: "2026-12-22T09:00:00Z", fulfillment_status: "UNSHIPPED", items: []}]}; };
@@ -123,6 +150,9 @@ equal(kinds([row(1, {in_transit_at: at("2026-12-15T20:00:00Z"), country: "FR"})]
 equal(kinds([row(1, {in_transit_at: at("2026-12-01T20:00:00Z"), country: "FR"})]), ["parcel_late/high"]);
 equal(kinds([row(1, {in_transit_at: at("2026-12-01T20:00:00Z"), refunded: 97.9, refunded_at: at("2026-12-20T00:00:00Z")})]), [], "already refunded: nothing to chase");
 equal(kinds([row(1, {parcel: "NOT_DELIVERED"})]), ["parcel_problem/medium"]);
+const twice = m.orderAlerts([row(1, {parcel: "NOT_DELIVERED", delivered_at: at("2026-12-09T10:57:00Z"), in_transit_at: at("2026-12-07T13:56:00Z")})], [], NOW);
+equal(twice.map(a => a.kind), ["parcel_problem"], "marked as delivered, then impossible to deliver: still a problem, and not also late");
+check(twice[0].title.includes("dopo averla segnata come consegnata"));
 equal(kinds([row(1, {parcel: "DELIVERED", delivered_at: at("2026-12-22T14:32:00Z"), refunded: 50, refunded_at: at("2026-12-22T10:29:00Z")})]), ["refunded_then_delivered/medium"]);
 equal(kinds([row(1, {parcel: "DELIVERED", delivered_at: at("2026-12-20T14:32:00Z"), refunded: 50, refunded_at: at("2026-12-22T10:29:00Z")})]), [], "refund after delivery is a return");
 const chan = (over = {}) => ({provider: "amazon", market: "IT", order_id: "403-1", status: "SHIPPED", created_at: at("2026-12-21T09:00:00Z"), total: null, first_seen: 0, ...over});
@@ -132,6 +162,15 @@ equal(kinds([], [chan({status: "PENDING"}), chan({status: "CANCELLED"}), chan({c
 equal(kinds([row(1)], [chan({status: "UNSHIPPED"})]), ["tracking_not_on_channel/high"]);
 equal(kinds([row(1, {shipped_at: NOW - 3 * 3_600_000, in_transit_at: null})], [chan({status: "UNSHIPPED"})]), [], "the writer sends tracking after some hours");
 equal(kinds([row(1, {source: "spartoo", channel_order_id: "901"})], [chan({provider: "spartoo", order_id: "901", status: "2", market: "FR"})]), ["tracking_not_on_channel/high"]);
+const spartooRow = (over = {}) => row(1, {source: "spartoo", channel_order_id: "901", ...over}), spartooState = (status, over = {}) => chan({provider: "spartoo", order_id: "901", market: "FR", status, ...over});
+for (const status of ["45", "47", "48"]) equal(kinds([spartooRow()], [spartooState(status)]), ["refund_not_in_shopify/high"], "Spartoo has paid the customer back for a parcel lost or not delivered");
+equal([kinds([spartooRow({refunded: 97.9, refunded_at: NOW})], [spartooState("48")]), kinds([spartooRow({cancelled_at: 1})], [spartooState("45")]), kinds([spartooRow()], [spartooState("3")])], [[], [], []], "registered, cancelled or simply shipped");
+const back = (over = {}) => ({return_id: "ABC", order_id: "901", market: "FR", status: 2, status_name: "x", product: "Zaino", size: "M", created_at: at("2026-12-10T10:00:00Z"), status_at: at("2026-12-10T10:00:00Z"), ...over});
+const returnKinds = (r, shopRow = spartooRow()) => m.returnAlerts([back(r)], [shopRow], NOW).map(a => `${a.kind}/${a.severity}`);
+equal(returnKinds({}), [], "two weeks on the road are normal");
+equal([returnKinds({created_at: at("2026-11-28T10:00:00Z")}), returnKinds({created_at: at("2026-11-01T10:00:00Z")})], [["return_not_arrived/medium"], ["return_not_arrived/high"]]);
+for (const status of [4, 5, 7]) equal(returnKinds({status}), ["return_not_refunded/high"]);
+equal([returnKinds({status: 5}, spartooRow({refunded: 92.9})), returnKinds({status: 5, status_at: NOW - 3_600_000}), returnKinds({status: 3}), returnKinds({status: 14}), returnKinds({status: 5}, spartooRow({cancelled_at: 1})), returnKinds({status: 5}, spartooRow({channel_order_id: "other"}))], [[], [], [], [], [], []], "registered, closed today, refused, waiting for the label, cancelled, or an order we do not hold");
 const week = Array.from({length: 30}, (_, i) => row(100 + i));
 equal(kinds([...week, row(200, {cancelled_at: 1})]), ["cancellations_high/high"], "1 of 31 is over 2.5%");
 equal(kinds(week), []);
