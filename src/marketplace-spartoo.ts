@@ -460,7 +460,8 @@ export type OrderUpdatePlan =
   | { ok: false; reason: string };
 
 /** A parcel number, or the full address of the carrier page (home-delivery mode). */
-const TRACKING_RE = /^(?:[A-Za-z0-9][A-Za-z0-9._-]{3,63}|https:\/\/[a-z0-9.-]+\/[A-Za-z0-9/._?=&%-]{4,180})$/;
+const TRACKING_RE = /^(?:[A-Za-z0-9][A-Za-z0-9._-]{3,63}|https:\/\/[a-z0-9.-]+\/[A-Za-z0-9/._?=&%#:+~,-]{4,180})$/;
+export const spartooTakesTracking = (value: string): boolean => TRACKING_RE.test(value);
 const REF_RE = /^[A-Za-z0-9._-]{1,64}$/;
 const SIZE_REF_RE = /^[A-Za-z0-9._-]{1,80}$/;
 const xmlEscape = (v: string) => v.replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c] as string));

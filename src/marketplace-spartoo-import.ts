@@ -1,8 +1,9 @@
 import { decideWrite } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
 import { claimOrder, closeClaim, safeReason } from "./marketplace-order-claims.js";
+import { parcelLink } from "./marketplace-orders-sync.js";
 import {
-  child, childrenOf, parseSpartooOrders, parseXml, planOrderUpdate, readSpartooOrderXml, textOf, writeSpartoo, explainSpartooCode,
+  child, childrenOf, parseSpartooOrders, parseXml, planOrderUpdate, readSpartooOrderXml, spartooTakesTracking, textOf, writeSpartoo, explainSpartooCode,
   type SpartooEnv, type SpartooMarket, type SpartooOrder, type XmlNode,
 } from "./marketplace-spartoo.js";
 
@@ -161,17 +162,21 @@ export function trackingLink(carrier: string | null, number: string): string | n
   return null;
 }
 
-export type TrackingRun = { waiting: number; would_send: number; sent: string[]; failed: string[] };
+export type TrackingRun = { waiting: number; would_send: number; sent: string[]; failed: string[]; no_link: string[] };
 export async function sendSpartooTracking(db: D1Like, env: SpartooEnv & { SPARTOO_TRACKING_MODE?: string }, deps: SpartooWriteDeps): Promise<TrackingRun> {
-  const run: TrackingRun = { waiting: 0, would_send: 0, sent: [], failed: [] };
+  const run: TrackingRun = { waiting: 0, would_send: 0, sent: [], failed: [], no_link: [] };
   const rows = (await db.prepare(
-    `SELECT c.order_id, c.market, c.status, s.name, s.tracking, s.carrier FROM channel_orders c JOIN shop_orders s ON s.source = 'spartoo' AND s.channel_order_id = c.order_id
+    `SELECT c.order_id, c.market, c.status, s.name, s.tracking, s.carrier, l.url FROM channel_orders c JOIN shop_orders s ON s.source = 'spartoo' AND s.channel_order_id = c.order_id
+     LEFT JOIN shop_parcel_links l ON l.order_id = s.id
      WHERE c.provider = 'spartoo' AND c.status IN ('2', '11') AND s.cancelled_at IS NULL AND s.shipped_at IS NOT NULL AND s.tracking IS NOT NULL ORDER BY s.shipped_at LIMIT ?1`,
-  ).bind(MAX_PER_RUN).all<{ order_id: string; market: SpartooMarket; status: string; name: string; tracking: string; carrier: string | null }>()).results ?? [];
+  ).bind(MAX_PER_RUN).all<{ order_id: string; market: SpartooMarket; status: string; name: string; tracking: string; carrier: string | null; url: string | null }>()).results ?? [];
   run.waiting = rows.length;
   for (const r of rows) {
     if (!decideWrite(env, { ...GATE, flow: "tracking" }, r.order_id).allowed) { run.would_send++; continue; }
-    const tracking = env.SPARTOO_TRACKING_MODE === "url" ? trackingLink(r.carrier, r.tracking) ?? r.tracking : r.tracking;
+    // Every order carries the page of its own carrier. For a carrier not listed above, the page written on the Shopify shipment.
+    const shopPage = parcelLink(r.url, r.tracking), page = trackingLink(r.carrier, r.tracking) ?? (shopPage && spartooTakesTracking(shopPage) ? shopPage : null);
+    if (env.SPARTOO_TRACKING_MODE === "url" && !page) run.no_link.push(r.name);
+    const tracking = env.SPARTOO_TRACKING_MODE === "url" ? page ?? r.tracking : r.tracking;
     // An order still to be accepted has to be accepted first: Spartoo allows "shipped" only from "accepted".
     const ready = r.status === "2" || await updateOrder(db, env, deps, r.market, r.order_id, 11, 2, "tracking");
     if (ready && await updateOrder(db, env, deps, r.market, r.order_id, 2, 3, "tracking", tracking)) {

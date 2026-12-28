@@ -79,6 +79,8 @@ export const ENGINE_SCHEMA = [
      cancelled_at INTEGER, country TEXT, total REAL, refunded REAL, refunded_at INTEGER, financial TEXT, fulfillment TEXT, shipped_at INTEGER, carrier TEXT, tracking TEXT,
      parcel TEXT, in_transit_at INTEGER, delivered_at INTEGER, units INTEGER, unlinked_lines INTEGER NOT NULL DEFAULT 0, lines TEXT, read_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS shop_orders_by_channel ON shop_orders (channel_order_id)`,
+  // The carrier page of the last parcel, as written on the Shopify shipment: used for the carriers we have no address for.
+  `CREATE TABLE IF NOT EXISTS shop_parcel_links (order_id TEXT PRIMARY KEY, url TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS channel_orders (
      provider TEXT NOT NULL, order_id TEXT NOT NULL, market TEXT NOT NULL, status TEXT NOT NULL, created_at INTEGER, modified_at INTEGER, total REAL, country TEXT,
      units INTEGER, lines TEXT, first_seen INTEGER NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (provider, order_id))`,
