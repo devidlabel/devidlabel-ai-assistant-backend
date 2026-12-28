@@ -44458,6 +44458,90 @@
       "mode": "PREVIEW",
       "marketplace": "IT",
       "spec": "ops/amazon/price-fix/2026-12-28-it-piu10.json"
+    },
+    {
+      "id": "2026-12-28-it-piu10-live",
+      "kind": "patch",
+      "marketplace": "IT",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-it-piu10.json"
+    },
+    {
+      "id": "2026-12-28-de-piu10-live",
+      "kind": "patch",
+      "marketplace": "DE",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-de-piu10.json"
+    },
+    {
+      "id": "2026-12-28-fr-piu10-live",
+      "kind": "patch",
+      "marketplace": "FR",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-fr-piu10.json"
+    },
+    {
+      "id": "2026-12-28-es-piu10-live",
+      "kind": "patch",
+      "marketplace": "ES",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-es-piu10.json"
+    },
+    {
+      "id": "2026-12-28-it-dl-prova",
+      "kind": "patch",
+      "marketplace": "IT",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-it.json",
+      "only": [
+        "DL_ALICANTE BIANCO_L",
+        "DL_MOSCA TABACCO_XXL",
+        "DL_CHINO IMP ESS1086 NERO_38",
+        "DL_DL015_22824_VERDE_SCURO_S",
+        "DL_ML921_PIOMBO_L"
+      ]
+    },
+    {
+      "id": "2026-12-28-de-dl-prova",
+      "kind": "patch",
+      "marketplace": "DE",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-de.json",
+      "only": [
+        "DL_ALICANTE BIANCO_L",
+        "DL_MOSCA TABACCO_XXL",
+        "DL_CHINO IMP ESS1086 NERO_38",
+        "DL_DL015_22824_VERDE_SCURO_S",
+        "DL_ML921_PIOMBO_L"
+      ]
+    },
+    {
+      "id": "2026-12-28-fr-dl-prova",
+      "kind": "patch",
+      "marketplace": "FR",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-fr.json",
+      "only": [
+        "DL_ALICANTE BIANCO_L",
+        "DL_MOSCA TABACCO_XXL",
+        "DL_CHINO IMP ESS1086 NERO_38",
+        "DL_DL015_22824_VERDE_SCURO_S",
+        "DL_ML921_PIOMBO_L"
+      ]
+    },
+    {
+      "id": "2026-12-28-es-dl-prova",
+      "kind": "patch",
+      "marketplace": "ES",
+      "mode": "PREVIEW_THEN_LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-es.json",
+      "only": [
+        "DL_ALICANTE BIANCO_L",
+        "DL_MOSCA TABACCO_XXL",
+        "DL_CHINO IMP ESS1086 SABBIA_42",
+        "DL_DL015_GRIGIO_CAMPIONE_M",
+        "DL_ML922_NOCCIOLA_M"
+      ]
     }
   ]
 }
