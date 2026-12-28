@@ -976,3 +976,7 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - NON toccate le Devid Label con codice a barre (IT 16, DE/FR/ES 18): le prezza Channable, per loro serve una regola in Channable.
   - Da fare: dopo il prossimo report Amazon, controllare su D1 che i prezzi siano rimasti. Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
 - 2026-12-28 17:06 CET, Claude, IT/DE/FR/ES, PREZZI: invio finito. Devid Label 5.114 su 5.114 accettate (IT 1.285, DE 1.285, FR 1.285, ES 1.259), nessun errore; con MC2 e Sprayground (179) sono 5.293 offerte aggiornate. Accettato non vuol dire ancora verificato: controllo su D1 alle 20:45 (prossimo report Amazon), anche per vedere se Channable li riscrive.
+- 2026-12-28 20:50 CET, Claude, IT/DE/FR/ES, PREZZI VERIFICATI sul report Amazon delle 20:20.
+  - Devid Label senza codice a barre: 5.114 su 5.114 al nuovo prezzo.
+  - MC2 e Sprayground: 175 su 179 al nuovo prezzo; 1 (FR) tornata al prezzo di prima dopo averlo mostrato (probabile Channable); 3 non piu' in vendita.
+  - Restano: 15 offerte Devid Label per Paese con codice a barre sotto il listino (le prezza Channable), le 19 rifiutate, e 3 offerte MC2 tornate disponibili stasera senza +10% (DE, FR, ES). Nessuna riscrittura.
