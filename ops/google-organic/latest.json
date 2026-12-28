@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-12-28T14:08:53.313Z",
+  "generated_at": "2026-12-28T14:11:09.284Z",
   "search_console": {
     "permission_level": "siteFullUser",
     "timeframe": {
@@ -30,7 +30,7 @@
     "realtime_rows": 4
   },
   "daily_pulse": {
-    "ga4_yesterday_ok": true,
+    "ga4_yesterday_ok": false,
     "ga4_last_7_days_ok": true,
     "search_console_last_7_days_ok": true
   }
