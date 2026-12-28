@@ -956,3 +956,9 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Primo giro (15:12 CET): 101 offerte DE accettate da Amazon, nessuna rifiutata. Accettata non vuol dire ancora vista sulla pagina: la prima rilettura parte dopo le 18:15 CET.
   - Per ChatGPT/Codex: resta valido non mandare titoli, colori e taglie sugli articoli DL_, li scrive il motore.
   - Decisioni di Davide di oggi: il repository resta pubblico; non serve sapere chi legge i due CSV di Channable, perche' si gestisce tutto da Shopify (punto chiuso).
+- 2026-12-28 16:25 CET, Claude, IT/DE/FR/ES, PREZZI (decisione di Davide in chat alle 15:41): Sprayground e MC2 Saint Barth restano a prezzo barrato +10%; Devid Label va tenuto sopra il prezzo barrato, almeno +5% (sotto 50 euro resta +8%).
+  - Trovate 198 offerte MC2/Sprayground attive senza il +10% (DE 98, FR 97, IT 2, ES 1). Il motore le prezza gia' giuste; il runner dei lavori in coda non aveva la maggiorazione. Validazione Amazon (lavori `2026-12-28-*-piu10-validazione`, file in `ops/amazon/price-fix/`): 179 accettate, 19 rifiutate per 8541/5995. NESSUN PREZZO ANCORA CAMBIATO.
+  - Devid Label senza codice a barre: risulta che Channable non ne scriva il prezzo (sotto 50 euro sono al barrato, senza il +8%). Quelle con codice a barre le prezza Channable, anche con lo sconto di stagione: per loro serve una regola in Channable.
+  - Regola nel motore e nel runner pronta sul branch `claude/prezzi-devid-label-piu5` (prove passate), NON unita.
+  - ASPETTA IL SI' di Davide prima di scrivere i prezzi e unire il branch. Per ChatGPT/Codex: non mandare prezzi Amazon su Devid Label, MC2 e Sprayground.
+  - Preparato per Davide il foglio foto da girare a chi scatta (foto principali, marche, cartellini, etichette).
