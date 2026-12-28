@@ -44542,6 +44542,34 @@
         "DL_DL015_GRIGIO_CAMPIONE_M",
         "DL_ML922_NOCCIOLA_M"
       ]
+    },
+    {
+      "id": "2026-12-28-it-dl-tutti",
+      "kind": "patch",
+      "marketplace": "IT",
+      "mode": "LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-it.json"
+    },
+    {
+      "id": "2026-12-28-de-dl-tutti",
+      "kind": "patch",
+      "marketplace": "DE",
+      "mode": "LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-de.json"
+    },
+    {
+      "id": "2026-12-28-fr-dl-tutti",
+      "kind": "patch",
+      "marketplace": "FR",
+      "mode": "LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-fr.json"
+    },
+    {
+      "id": "2026-12-28-es-dl-tutti",
+      "kind": "patch",
+      "marketplace": "ES",
+      "mode": "LIVE",
+      "spec": "ops/amazon/price-fix/2026-12-28-dl-es.json"
     }
   ]
 }
