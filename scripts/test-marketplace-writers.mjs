@@ -127,6 +127,24 @@ equal([m.trackingLink("brt", "179283134389745"), m.trackingLink("FedExv2", "3862
 db.raw.exec("UPDATE channel_orders SET status = '2' WHERE order_id = 'T1'"); reset();
 await m.sendSpartooTracking(db, {...open, SPARTOO_TRACKING_MODE: "url"}, deps);
 equal(calls.at(-1).tracking_number, "https://services.brt.it/it/tracking?CD=179283134389745", "full address when the account works that way");
+// Each order goes with the page of the carrier it was sent with, whatever the carrier set on the Spartoo account.
+db = await newDb(); await seed(db, [["C1", "FR", "2"], ["C2", "DE", "2"], ["C3", "ES", "2"], ["C4", "FR", "2"], ["C5", "IT", "2"], ["C6", "FR", "2"], ["C7", "IT", "2"], ["C8", "IT", "2"], ["C9", "FR", "2"]]);
+const page = (id, url) => db.prepare("INSERT INTO shop_parcel_links (order_id, url, at) VALUES (?1, ?2, 1)").bind(id, url).run();
+await ship("C1", "#C1"); await ship("C2", "#C2", {tracking: "386262738331", carrier: "FedExv2"}); await ship("C3", "#C3", {tracking: "JD0146000009", carrier: "DHL Express"});
+await ship("C4", "#C4", {tracking: "1Z2AVALI0012345678", carrier: "UPS"}); await ship("C5", "#C5", {tracking: "AB123456789", carrier: "GLS"});
+await ship("C6", "#C6", {tracking: "6A12345678901", carrier: "Colissimo"}); await page("C6", "https://www.laposte.fr/outils/suivre-vos-envois?code=6A12345678901");
+await ship("C7", "#C7", {tracking: "ZZ00000001", carrier: "Corriere nuovo"}); await page("C7", "https://carrier.example/another-parcel");
+await ship("C8", "#C8", {tracking: "3UW1YZT146116", carrier: "Poste Italiane"}); await page("C8", "https://www.poste.it/cerca/index.html#/risultati-spedizioni/3UW1YZT146116");
+await ship("C9", "#C9", {tracking: "LONG00000001", carrier: "Corriere nuovo"}); await page("C9", "https://carrier.example/LONG00000001?x=" + "a".repeat(200));
+reset();
+sent = await m.sendSpartooTracking(db, {...open, SPARTOO_TRACKING_MODE: "url"}, deps);
+equal(Object.fromEntries(calls.filter(c => c.statut === "3").map(c => [c.oID, c.tracking_number])), {
+  C1: "https://services.brt.it/it/tracking?CD=179283134389745", C2: "https://www.fedex.com/fedextrack/?trknbr=386262738331", C3: "https://www.dhl.com/it-it/home/tracking.html?tracking-id=JD0146000009",
+  C4: "https://www.ups.com/track?tracknum=1Z2AVALI0012345678", C5: "https://gls-group.com/IT/it/servizi-online/ricerca-spedizioni?match=AB123456789",
+  C6: "https://www.laposte.fr/outils/suivre-vos-envois?code=6A12345678901", C7: "ZZ00000001",
+  C8: "https://www.poste.it/cerca/index.html#/risultati-spedizioni/3UW1YZT146116", C9: "LONG00000001",
+}, "one carrier per order; an unlisted carrier uses the page on the Shopify shipment, never another parcel's");
+equal([sent.sent.length, sent.no_link.sort(), sent.failed], [9, ["#C7", "#C9"], []], "the orders without a page are named, and still go out with the number");
 
 // ======== Spartoo stock ===========================================================================================================
 db = await newDb();

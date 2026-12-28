@@ -21,7 +21,7 @@ const ORDERS_QUERY = `
         shippingAddress { countryCodeV2 }
         refunds(first: 3) { createdAt }
         lineItems(first: 20) { nodes { sku quantity variant { id } } }
-        fulfillments(first: 5) { status createdAt displayStatus inTransitAt deliveredAt trackingInfo { company number } }
+        fulfillments(first: 5) { status createdAt displayStatus inTransitAt deliveredAt trackingInfo { company number url } }
       }
     }
   }`;
@@ -35,7 +35,7 @@ export type ShopOrderNode = {
   displayFinancialStatus: string | null; displayFulfillmentStatus: string | null; customAttributes: Array<{ key: string; value: string | null }>;
   totalPriceSet: Money; totalRefundedSet: Money; shippingAddress: { countryCodeV2: string | null } | null; refunds: Array<{ createdAt: string | null }>;
   lineItems: { nodes: Array<{ sku: string | null; quantity: number; variant: { id: string } | null }> };
-  fulfillments: Array<{ status: string; createdAt: string; displayStatus: string | null; inTransitAt: string | null; deliveredAt: string | null; trackingInfo: Array<{ company: string | null; number: string | null }> }>;
+  fulfillments: Array<{ status: string; createdAt: string; displayStatus: string | null; inTransitAt: string | null; deliveredAt: string | null; trackingInfo: Array<{ company: string | null; number: string | null; url?: string | null }> }>;
 };
 export type ShopOrderRow = {
   id: string; name: string; source: string; market: string | null; channel_order_id: string | null; created_at: number; updated_at: number; cancelled_at: number | null;
@@ -47,13 +47,21 @@ export type ShopOrderRow = {
 const ms = (iso: string | null | undefined): number | null => { const n = Date.parse(iso ?? ""); return Number.isFinite(n) ? n : null; };
 const amount = (m: Money): number | null => { const n = Number(m?.shopMoney.amount); return Number.isFinite(n) ? n : null; };
 
+/** The latest parcel that was not cancelled is the one that matters. */
+const lastParcel = (node: ShopOrderNode) => node.fulfillments.filter(f => f.status !== "CANCELLED").sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))[0] ?? null;
+
+/** A carrier page a customer can open: https, about this parcel, and not one of the addresses the apps leave half written. */
+export function parcelLink(url: string | null | undefined, number: string | null | undefined): string | null {
+  const link = String(url ?? "").trim(), n = String(number ?? "").trim();
+  if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(link) || link.length > 400 || /[\s"<>\\]/.test(link)) return null;
+  return n.length >= 6 && link.toLowerCase().includes(n.toLowerCase()) ? link : null;
+}
+
 export function shopOrderRow(node: ShopOrderNode): ShopOrderRow {
   const source = (node.sourceName ?? "").toLowerCase();
   const attribute = node.customAttributes.find(a => /^(amazon|spartoo) order id$/i.test(a.key))?.value ?? null;
   const country = node.shippingAddress?.countryCodeV2 ?? null;
-  // The latest parcel that was not cancelled is the one that matters.
-  const parcels = node.fulfillments.filter(f => f.status !== "CANCELLED").sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-  const parcel = parcels[0] ?? null;
+  const parcel = lastParcel(node);
   return {
     id: node.id, name: node.name, source, market: /^Amazon ([A-Z]{2})$/.exec(node.tags.find(t => /^Amazon [A-Z]{2}$/.test(t)) ?? "")?.[1] ?? country,
     channel_order_id: attribute?.trim() || null, created_at: ms(node.createdAt) ?? 0, updated_at: ms(node.updatedAt) ?? 0, cancelled_at: ms(node.cancelledAt),
@@ -76,6 +84,15 @@ async function saveShopOrders(db: D1Like, rows: readonly ShopOrderRow[], now: nu
   if (statements.length) await db.batch(statements);
 }
 
+async function saveParcelLinks(db: D1Like, nodes: readonly ShopOrderNode[], now: number): Promise<void> {
+  const links = nodes.flatMap(n => { const t = lastParcel(n)?.trackingInfo[0], url = parcelLink(t?.url, t?.number); return url ? [{ id: n.id, url }] : []; });
+  const statements = jsonChunks(links).map(chunk => db.prepare(
+    `INSERT INTO shop_parcel_links (order_id, url, at) SELECT json_extract(value, '$.id'), json_extract(value, '$.url'), ?2 FROM json_each(?1) WHERE true
+     ON CONFLICT (order_id) DO UPDATE SET url = excluded.url, at = excluded.at`,
+  ).bind(chunk, now));
+  if (statements.length) await db.batch(statements);
+}
+
 /** Orders of the two marketplaces that changed since the last read (parcel events change the order too). */
 export async function syncShopOrders(db: D1Like, query: ShopifyQuery, now: () => number, deadline: number): Promise<{ read: number; complete: boolean }> {
   const cursor = await readState<{ updated_at: number }>(db, "shop_orders");
@@ -86,8 +103,9 @@ export async function syncShopOrders(db: D1Like, query: ShopifyQuery, now: () =>
     const data: { orders: { pageInfo: { hasNextPage: boolean; endCursor: string | null }; nodes: ShopOrderNode[] } } = await query(ORDERS_QUERY, { first: PAGE, after, query: filter });
     if (!Array.isArray(data.orders?.nodes)) throw new Error("engine_orders_invalid");
     // The search could match other channels in the future: keep only what we asked for.
-    const rows = data.orders.nodes.map(shopOrderRow).filter(r => r.source === "amazon" || r.source === "spartoo");
+    const nodes = data.orders.nodes.filter(n => /^(amazon|spartoo)$/i.test(n.sourceName ?? "")), rows = nodes.map(shopOrderRow);
     await saveShopOrders(db, rows, now());
+    await saveParcelLinks(db, nodes, now());
     read += rows.length;
     for (const n of data.orders.nodes) last = Math.max(last, ms(n.updatedAt) ?? 0);
     after = data.orders.pageInfo.endCursor;

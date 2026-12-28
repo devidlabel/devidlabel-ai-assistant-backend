@@ -53,6 +53,26 @@ await m.syncShopOrders(db, query, () => NOW, NOW + 60_000);
 check(asked.at(-1).includes("2026-12-22T09:50:00.000Z"), "then only what changed, with ten minutes of overlap");
 equal(db.raw.prepare("SELECT parcel, delivered_at FROM shop_orders WHERE name = '#12'").get().parcel, "DELIVERED");
 
+// ---- the carrier page of each parcel ---------------------------------------------------------------------------
+equal([
+  m.parcelLink("https://www.dhl.com/it-it/home/tracking.html?tracking-id=JD0146000", "JD0146000"), m.parcelLink("https://carrier.example/t/ab123456", "AB123456"),
+  m.parcelLink("https://services.brt.it/it/tracking?CD=%5Btracking%5D", "179283134389745"), m.parcelLink("http://carrier.example/t/AB123456", "AB123456"), m.parcelLink("javascript:alert(1)//AB123456", "AB123456"),
+  m.parcelLink("https://carrier.example/t/AB123456 <x>", "AB123456"), m.parcelLink("https://carrier.example/t/1", "1"), m.parcelLink(null, "AB123456"), m.parcelLink("https://carrier.example/t/AB123456", null),
+], ["https://www.dhl.com/it-it/home/tracking.html?tracking-id=JD0146000", "https://carrier.example/t/ab123456", null, null, null, null, null, null, null], "only a complete page about this very parcel");
+const parcel = (company, number, url, over = {}) => ({...node(1).fulfillments[0], trackingInfo: [{company, number, url}], ...over});
+const pageOf = n => db.raw.prepare("SELECT url FROM shop_parcel_links WHERE order_id = ?1").get(`gid://shopify/Order/${n}`)?.url ?? null;
+shop = [
+  node(20, {updatedAt: "2026-12-23T10:00:00Z", fulfillments: [parcel("Colissimo", "6A12345678901", "https://www.laposte.fr/outils/suivre-vos-envois?code=6A12345678901")]}),
+  node(21, {updatedAt: "2026-12-23T10:00:00Z", fulfillments: [parcel("brt", "179000000000001", "https://services.brt.it/it/tracking?CD=%5Btracking%5D")]}),
+  node(22, {updatedAt: "2026-12-23T10:00:00Z", fulfillments: [parcel("x", "OLD0000001", "https://carrier.example/OLD0000001", {status: "CANCELLED", createdAt: "2026-12-23T00:00:00Z"}), parcel("DPD", "NEW0000001", "https://carrier.example/NEW0000001")]}),
+  node(23, {updatedAt: "2026-12-23T10:00:00Z", sourceName: "web", fulfillments: [parcel("DPD", "WEB0000001", "https://carrier.example/WEB0000001")]}),
+];
+await m.syncShopOrders(db, query, () => NOW, NOW + 60_000);
+equal([pageOf(20), pageOf(21), pageOf(22), pageOf(23)], ["https://www.laposte.fr/outils/suivre-vos-envois?code=6A12345678901", null, "https://carrier.example/NEW0000001", null], "marketplace orders only, latest good parcel only, half-written pages left out");
+shop = [node(20, {updatedAt: "2026-12-23T11:00:00Z", fulfillments: [parcel("DHL", "JD0146000009", "https://www.dhl.com/it-it/home/tracking.html?tracking-id=JD0146000009")]})];
+await m.syncShopOrders(db, query, () => NOW, NOW + 60_000);
+equal(pageOf(20), "https://www.dhl.com/it-it/home/tracking.html?tracking-id=JD0146000009", "a parcel sent again with another carrier");
+
 // ---- Spartoo: four hosts ---------------------------------------------------------------------------------------
 const PARTNER = "partner-fixture-1234";
 const order = (id, status) => `<order><orders_id>${id}</orders_id><orders_status_id>${status}</orders_status_id><orders_status_name>stato</orders_status_name><date_purchased>2026-12-20 10:00:00</date_purchased><last_modified>2026-12-21 10:00:00</last_modified><order_total>99.5</order_total><customers><name>MAI</name></customers><delivery><delivery_name>MAI LEGGERE</delivery_name><delivery_country>FR</delivery_country></delivery><products><product><products_reference>101</products_reference><products_size_reference>1010</products_size_reference><products_size>M</products_size><products_qty>1</products_qty><products_price_unit>99.5</products_price_unit></product></products></order>`;
