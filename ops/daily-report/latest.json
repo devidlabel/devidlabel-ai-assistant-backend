@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "complete": false,
-  "generated_at": "2026-12-28T11:15:28.000Z",
+  "generated_at": "2026-12-29T11:15:28.000Z",
   "missing_required_sources": [
     "sales_1d",
     "sales_3d",
     "sales_7d"
   ],
   "commerce_reconciled": false,
-  "run_id": 52299569925,
-  "artifact_name": "daily-business-report-52299569925"
+  "run_id": 52518786620,
+  "artifact_name": "daily-business-report-52518786620"
 }
