@@ -33,6 +33,13 @@ export async function stockChanges(db: D1Like): Promise<SentRow[]> {
 export type StockRun = { changes: number; would_send: number; sent: number; refused: Record<string, number>; calls: number };
 const MAX_CALLS = 2; // Spartoo allows about eleven an hour for our catalogue; the engine runs six times an hour
 
+/** The start of a reply, without the partner id or anything that looks like a key. */
+function replyExcerpt(body: string, secret: string | undefined): string {
+  const key = (secret ?? "").trim();
+  const clean = key ? body.split(key).join("<partner>") : body;
+  return clean.replace(/\s+/g, " ").trim().replace(/[A-Za-z0-9_-]{20,}/g, "<id>").slice(0, 180) || "empty";
+}
+
 export async function pushSpartooStock(db: D1Like, env: SpartooEnv, fetchImpl: typeof fetch, now: () => number): Promise<StockRun> {
   const changes = await stockChanges(db), run: StockRun = { changes: changes.length, would_send: 0, sent: 0, refused: {}, calls: 0 };
   const allowed = changes.filter(c => decideWrite(env, { provider: "spartoo", market: "IT", flow: "stock" }, c.variant_id).allowed);
@@ -47,7 +54,10 @@ export async function pushSpartooStock(db: D1Like, env: SpartooEnv, fetchImpl: t
     run.calls++;
     const raw = await writeSpartoo(env, "maj_stock_batch", { xml: buildStockBatchXml(chunk) }, { flow: "stock", item: chunk[0].sizes[0].size_reference }, { fetchImpl });
     if (raw.http !== 200) throw new Error(`spartoo_stock_http_${raw.http}`);
-    const reply = parseStockBatchResponse(raw.body);
+    let reply: ReturnType<typeof parseStockBatchResponse>;
+    // A reply in an unknown shape marks nothing as sent: its beginning is kept with the error, to read what Spartoo said.
+    try { reply = parseStockBatchResponse(raw.body); }
+    catch { throw new Error(`spartoo_stock_reply_unreadable ${replyExcerpt(raw.body, env.SPARTOO_PARTNER_ID)}`); }
     if (reply.top_code !== null && reply.top_code !== 1) throw new Error(`spartoo_stock_code_${reply.top_code}`);
     for (const [code, n] of Object.entries(reply.by_code)) if (code !== "ok" && code !== "stock_identical") run.refused[code] = (run.refused[code] ?? 0) + n;
     // Told once: a size Spartoo does not know (not validated yet) is not repeated at every round, the feed carries it.

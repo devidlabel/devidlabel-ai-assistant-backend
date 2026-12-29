@@ -190,6 +190,13 @@ equal([pushed.sent, pushed.calls, pushed.refused], [2, 1, {size_reference_unknow
 equal(stockCalls[0], ["https://sws.spartoo.it/mp/xml_maj_stock_batch.php", "<catalogue><products><product><reference_partenaire>1</reference_partenaire><size_list><size><size_reference>12</size_reference><size_quantity>0</size_quantity></size><size><size_reference>13</size_reference><size_quantity>5</size_quantity></size></size_list></product></products></catalogue>"]);
 equal((await m.pushSpartooStock(db, open, stockFetch, () => NOW)).changes, 0, "told once");
 
+// A reply the engine cannot read marks nothing as sent and says what came back, never the partner id.
+await db.prepare("UPDATE variants SET qty = 4 WHERE id = 'gid://shopify/ProductVariant/13'").run();
+let unreadable = null;
+try { await m.pushSpartooStock(db, open, strict(async () => new Response("<root>\n  <errors>partner-fixture-1234 refused</errors></root>")), () => NOW); } catch (e) { unreadable = e.message; }
+equal(unreadable, "spartoo_stock_reply_unreadable <root> <errors><partner> refused</errors></root>");
+equal((await m.stockChanges(db)).length, 1, "still to be told");
+
 // ======== Amazon offers =============================================================================================================
 db = await newDb();
 const variant = (sku, qty, price, compare, vendor = "K-Way") => db.batch([
