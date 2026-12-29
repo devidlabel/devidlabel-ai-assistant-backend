@@ -162,6 +162,9 @@ equal(kinds([], [chan({status: "PENDING"}), chan({status: "CANCELLED"}), chan({c
 equal(kinds([row(1)], [chan({status: "UNSHIPPED"})]), ["tracking_not_on_channel/high"]);
 equal(kinds([row(1, {shipped_at: NOW - 3 * 3_600_000, in_transit_at: null})], [chan({status: "UNSHIPPED"})]), [], "the writer sends tracking after some hours");
 equal(kinds([row(1, {source: "spartoo", channel_order_id: "901"})], [chan({provider: "spartoo", order_id: "901", status: "2", market: "FR"})]), ["tracking_not_on_channel/high"]);
+const spartoo901 = () => chan({provider: "spartoo", order_id: "901", market: "FR", status: "3"});
+equal(kinds([row(1, {source: "spartoo", channel_order_id: "901"}), row(2, {source: "spartoo", channel_order_id: "901"})], [spartoo901()]).filter(k => k.startsWith("order_")), ["order_duplicated/high"], "the same marketplace order twice in the shop");
+equal(kinds([row(1, {source: "spartoo", channel_order_id: "901"}), row(2, {source: "spartoo", channel_order_id: "901", cancelled_at: 1})], [spartoo901()]).filter(k => k === "order_duplicated/high"), [], "the extra one already cancelled");
 const spartooRow = (over = {}) => row(1, {source: "spartoo", channel_order_id: "901", ...over}), spartooState = (status, over = {}) => chan({provider: "spartoo", order_id: "901", market: "FR", status, ...over});
 for (const status of ["45", "47", "48"]) equal(kinds([spartooRow()], [spartooState(status)]), ["refund_not_in_shopify/high"], "Spartoo has paid the customer back for a parcel lost or not delivered");
 equal([kinds([spartooRow({refunded: 97.9, refunded_at: NOW})], [spartooState("48")]), kinds([spartooRow({cancelled_at: 1})], [spartooState("45")]), kinds([spartooRow()], [spartooState("3")])], [[], [], []], "registered, cancelled or simply shipped");

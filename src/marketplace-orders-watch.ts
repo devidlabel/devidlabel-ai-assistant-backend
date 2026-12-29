@@ -26,7 +26,7 @@ const SPARTOO_NOT_DELIVERED = new Set(["45", "47", "48"]);
 const RETURN_LATE_DAYS = 21;
 const waitsForTracking = (o: WatchedChannelOrder) => o.provider === "amazon" ? /^(UNSHIPPED|PARTIALLY_SHIPPED)$/i.test(o.status) : ["2", "11"].includes(o.status);
 
-export const ORDER_ALERT_KINDS = ["order_not_in_shopify", "order_not_linked", "order_not_shipped", "parcel_never_taken", "parcel_late", "parcel_problem", "tracking_not_on_channel", "refunded_then_delivered", "refund_not_in_shopify", "cancellations_high"] as const;
+export const ORDER_ALERT_KINDS = ["order_duplicated", "order_not_in_shopify", "order_not_linked", "order_not_shipped", "parcel_never_taken", "parcel_late", "parcel_problem", "tracking_not_on_channel", "refunded_then_delivered", "refund_not_in_shopify", "cancellations_high"] as const;
 export const RETURN_ALERT_KINDS = ["return_not_refunded", "return_not_arrived"] as const;
 
 export function orderAlerts(shop: readonly WatchedShopOrder[], channel: readonly WatchedChannelOrder[], now: number): Alert[] {
@@ -35,6 +35,12 @@ export function orderAlerts(shop: readonly WatchedShopOrder[], channel: readonly
     alerts.push({ key: `${kind}:${subject}`, kind, severity, title, detail });
   const byChannelId = new Map(shop.filter(o => o.channel_order_id).map(o => [`${o.source}:${o.channel_order_id}`, o]));
   const base = (o: WatchedShopOrder) => ({ order: o.name, channel: o.source, market: o.market, country: o.country, total: o.total, carrier: o.carrier, tracking: o.tracking });
+  // One marketplace order must be one Shopify order: two would send the goods twice.
+  const twins = new Map<string, WatchedShopOrder[]>();
+  for (const o of shop) if (o.channel_order_id && o.cancelled_at === null) twins.set(`${o.source}:${o.channel_order_id}`, [...(twins.get(`${o.source}:${o.channel_order_id}`) ?? []), o]);
+  for (const [key, same] of twins) if (same.length > 1)
+    add("order_duplicated", "high", key, `${same.map(o => o.name).join(" e ")}: stesso ordine ${same[0].source === "amazon" ? "Amazon" : "Spartoo"} due volte in Shopify, annullarne uno prima di spedire`,
+      { channel: same[0].source, channel_order_id: same[0].channel_order_id, orders: same.map(o => o.name) });
   for (const o of shop) {
     const where = `${o.source === "amazon" ? "Amazon" : "Spartoo"} ${o.market ?? ""}`.trim();
     if (o.cancelled_at !== null) continue;

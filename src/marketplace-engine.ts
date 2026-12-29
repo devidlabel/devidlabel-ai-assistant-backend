@@ -20,7 +20,7 @@ import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel }
 import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
 import { pushSpartooStock } from "./marketplace-spartoo-stock.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
-import { createEngineShopify, createShopifyOrder, updateShopifyTracking, type EngineShopifyDeps } from "./marketplace-engine-shopify.js";
+import { createEngineShopify, createShopifyOrder, updateShopifyTracking, type EngineShopifyDeps, marketplaceOrderFinder } from "./marketplace-engine-shopify.js";
 import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
 import { syncAmazonOrders, syncShopOrders, syncSpartooOrders, syncSpartooReturns } from "./marketplace-orders-sync.js";
 import { watchOrders } from "./marketplace-orders-watch.js";
@@ -101,7 +101,7 @@ function writeDeps(c: StepContext): SpartooWriteDeps & AmazonWriteDeps {
   const { query } = createEngineShopify(c.env, c.deps);
   return {
     fetchImpl: fetchOf(c), now: c.now, query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), createOrder: input => createShopifyOrder(c.env, input, c.deps),
-    findOrder: async id => (await query<{ orders: { nodes: Array<{ id: string; name: string }> } }>("query FindMarketplaceOrder($query: String!) { orders(first: 2, query: $query) { nodes { id name } } }", { query: `source_identifier:'${id.replace(/[^A-Za-z0-9._-]/g, "")}'` })).orders.nodes[0] ?? null,
+    findOrder: marketplaceOrderFinder(query, c.now),
   };
 }
 

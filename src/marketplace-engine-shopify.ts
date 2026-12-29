@@ -49,6 +49,42 @@ export function createEngineShopify(env: { SHOPIFY_SHOP_DOMAIN?: string; SHOPIFY
 }
 export type EngineShopify = ReturnType<typeof createEngineShopify>;
 
+export type FoundOrder = { id: string; name: string };
+const FIND_BY_SOURCE = "query FindMarketplaceOrder($query: String!) { orders(first: 2, query: $query) { nodes { id name } } }";
+const RECENT_MARKETPLACE = `query RecentMarketplaceOrders($query: String!, $after: String) {
+  orders(first: 100, after: $after, query: $query) { pageInfo { hasNextPage endCursor } nodes { id name customAttributes { key value } } }
+}`;
+const RECENT_DAYS = 20, RECENT_PAGES = 15;
+type RecentNode = FoundOrder & { customAttributes: Array<{ key: string; value: string | null }> };
+
+/**
+ * The Shopify order of a marketplace order, whoever created it. Ours carry the marketplace id as source identifier;
+ * Channable's only as the attribute "Spartoo Order ID" / "Amazon Order ID", which the order search cannot filter on, so
+ * the marketplace orders of the last days are read once and compared. Without this an order Channable had just created,
+ * not yet in our picture of the shop, would be created a second time. A list read only in part is an error: no order then.
+ */
+export function marketplaceOrderFinder(query: <T>(document: string, variables?: Record<string, unknown>) => Promise<T>, now: () => number) {
+  let recent: Promise<Map<string, FoundOrder>> | null = null;
+  const readRecent = async (): Promise<Map<string, FoundOrder>> => {
+    const found = new Map<string, FoundOrder>(), since = new Date(now() - RECENT_DAYS * 86_400_000).toISOString();
+    let after: string | null = null;
+    for (let page = 0; page < RECENT_PAGES; page++) {
+      const data: { orders: { pageInfo: { hasNextPage: boolean; endCursor: string | null }; nodes: RecentNode[] } } =
+        await query(RECENT_MARKETPLACE, { query: `(source_name:amazon OR source_name:spartoo) AND created_at:>='${since}'`, after });
+      for (const node of data.orders.nodes) for (const a of node.customAttributes) if (/^(Spartoo|Amazon) Order ID$/.test(a.key) && a.value) found.set(a.value.trim(), { id: node.id, name: node.name });
+      if (!data.orders.pageInfo.hasNextPage) return found;
+      after = data.orders.pageInfo.endCursor;
+    }
+    throw new Error("shopify_recent_orders_incomplete");
+  };
+  return async (orderId: string): Promise<FoundOrder | null> => {
+    const own = (await query<{ orders: { nodes: FoundOrder[] } }>(FIND_BY_SOURCE, { query: `source_identifier:'${orderId.replace(/[^A-Za-z0-9._-]/g, "")}'` })).orders.nodes[0];
+    if (own) return own;
+    recent ??= readRecent();
+    return (await recent).get(orderId) ?? null;
+  };
+}
+
 /**
  * The Shopify writes of the engine, two in all: the order of a marketplace (reached only from the importer, which asks the
  * cutover registry first) and the carrier address of a shipment (only when MARKETPLACE_TRACKING_LINKS says so).
@@ -81,7 +117,15 @@ const ORDER_CREATE = `mutation MarketplaceOrderCreate($order: OrderCreateOrderIn
   orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } }
 }`;
 export async function createShopifyOrder(env: ShopEnv, input: { order: Record<string, unknown>; options: Record<string, unknown> }, deps: EngineShopifyDeps = {}): Promise<{ id: string; name: string }> {
-  const result = (await shopifyWrite<{ orderCreate: { order: { id: string; name: string } | null; userErrors: Array<{ field?: string[] | null }> } }>(env, ORDER_CREATE, input, deps, "shopify_order_refused"))?.orderCreate;
+  const create = async (variables: { order: Record<string, unknown>; options: Record<string, unknown> }) =>
+    (await shopifyWrite<{ orderCreate: { order: { id: string; name: string } | null; userErrors: Array<{ field?: string[] | null }> } }>(env, ORDER_CREATE, variables, deps, "shopify_order_refused"))?.orderCreate;
+  // Linking a customer already on file needs write_customers: without it Shopify refuses the whole order (nothing is
+  // created), so it goes in again with the email on the order and no customer record.
+  const result = await create(input).catch(error => {
+    if (!(error instanceof Error && error.message === "shopify_order_refused:permission_missing" && "customer" in input.order)) throw error;
+    const { customer: _customer, ...order } = input.order;
+    return create({ order, options: input.options });
+  });;
   if (result?.userErrors?.length) throw new Error(`shopify_order_field:${(result.userErrors[0].field ?? ["unknown"]).filter(f => /^[A-Za-z0-9]+$/.test(f)).join("_").toLowerCase().slice(0, 40)}`);
   if (!result?.order) throw new Error("shopify_order_empty");
   return result.order;
