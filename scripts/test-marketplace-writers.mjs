@@ -102,6 +102,12 @@ equal(calls.map(c => [c.host, c.service, c.oID, c.statut]), [["sws.spartoo.com",
 equal({...db.raw.prepare("SELECT state, attempts, shop_order_id FROM order_imports WHERE order_id = '2000A'").get()}, {state: "created", attempts: 1, shop_order_id: "gid://shopify/Order/1"});
 check(!JSON.stringify([...db.raw.prepare("SELECT * FROM order_imports").all(), ...db.raw.prepare("SELECT * FROM channel_writes").all(), ...db.raw.prepare("SELECT * FROM channel_orders").all()]).match(/PERSONA|example\.test|rue Finta|\+33/), "no customer data stays in our database");
 
+// The result may also come as <errors>1</errors>, the shape the live stock service was seen using.
+const plain = strict(async (input, init) => { const reply = await spartoo(input, init); return String(input).endsWith("xml_maj_orders.php") ? new Response("<root><errors>1</errors></root>") : reply; });
+const other = await newDb(); await seed(other, [["2000A", "FR", "11"]]); reset(); orders = [["2000A", {}], ["2000B", {status: 2}]];
+const accepted = await m.importSpartooOrders(other, flows({"spartoo:IT:order_import": "LIVE"}, ["spartoo:IT:order_import"]), {...deps, fetchImpl: plain});
+equal([accepted.imported.length, accepted.accepted], [1, 1]);
+
 // ---- never twice ----------------------------------------------------------------------------------------------------------
 const open = flows({"spartoo:IT:order_import": "LIVE", "spartoo:IT:tracking": "LIVE", "spartoo:IT:stock": "LIVE"}, ["spartoo:IT:order_import", "spartoo:IT:tracking", "spartoo:IT:stock"]);
 reset();
@@ -196,6 +202,17 @@ let unreadable = null;
 try { await m.pushSpartooStock(db, open, strict(async () => new Response("<root>\n  <errors>partner-fixture-1234 refused</errors></root>")), () => NOW); } catch (e) { unreadable = e.message; }
 equal(unreadable, "spartoo_stock_reply_unreadable <root> <errors><partner> refused</errors></root>");
 equal((await m.stockChanges(db)).length, 1, "still to be told");
+
+// The shape the live service answered on 2026-12-29 is read like the documented one.
+const live = `<?xml version="1.0" encoding="UTF-8"?><root> <errors>1</errors> <catalogue> <products> <product> <reference_partenaire>1</reference_partenaire> <errors>1</errors> <size_list> <size> <size_reference>13</size_reference> <errors>1</errors> </size> </size_list> </product> </products> </catalogue></root>`;
+pushed = await m.pushSpartooStock(db, open, strict(async () => new Response(live)), () => NOW);
+equal([pushed.sent, pushed.calls, pushed.refused], [1, 1, {}]);
+equal((await m.stockChanges(db)).length, 0);
+await db.prepare("UPDATE variants SET qty = 6 WHERE id = 'gid://shopify/ProductVariant/13'").run();
+let limited = null;
+try { await m.pushSpartooStock(db, open, strict(async () => new Response("<root><errors>-429</errors></root>")), () => NOW); } catch (e) { limited = e.message; }
+equal(limited, "spartoo_stock_code_-429", "a refused call marks nothing");
+equal((await m.stockChanges(db)).length, 1);
 
 // ======== Amazon offers =============================================================================================================
 db = await newDb();

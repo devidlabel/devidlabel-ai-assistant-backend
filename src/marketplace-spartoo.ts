@@ -591,12 +591,19 @@ export function chunkStockBatch(products: readonly SpartooStockProduct[]): Spart
 }
 
 export function parseStockBatchResponse(xml: string): { top_code: number | null; by_code: Record<string, number>; failed_sizes: number } {
-  const root = parseXml(xml);
-  if (root.name !== "catalogue") throw new Error("spartoo_xml_unexpected_root");
-  const top = child(root, "errors") ? intValue(textOf(root, "errors")) : null;
+  const reply = parseXml(xml);
+  // Read live on 2026-12-29: the service answers <root><errors>1</errors><catalogue>...</catalogue></root>, not the bare
+  // <catalogue> of its documentation. A refusal of the whole call may come without any catalogue.
+  const catalogue = reply.name === "root" ? child(reply, "catalogue") : reply.name === "catalogue" ? reply : undefined;
+  const holder = reply.name === "root" ? reply : catalogue;
+  const top = child(holder, "errors") ? intValue(textOf(holder, "errors")) : null;
+  if (!catalogue) {
+    if (reply.name === "root" && top !== null && top !== 1) return { top_code: top, by_code: {}, failed_sizes: 0 };
+    throw new Error("spartoo_xml_unexpected_root");
+  }
   const byCode: Record<string, number> = {};
   let failed = 0;
-  for (const p of childrenOf(child(root, "products"), "product"))
+  for (const p of childrenOf(child(catalogue, "products"), "product"))
     for (const s of childrenOf(child(p, "size_list"), "size")) {
       const code = intValue(textOf(s, "errors"));
       const label = explainSpartooCode("maj_stock_batch", code);

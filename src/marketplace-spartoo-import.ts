@@ -101,8 +101,12 @@ async function updateOrder(db: D1Like, env: SpartooEnv, deps: SpartooWriteDeps, 
   let status = "failed";
   try {
     const raw = await writeSpartoo(env, "maj_orders", plan.params, { flow, item: orderId }, { fetchImpl: deps.fetchImpl }, market);
-    const root = parseXml(raw.body), code = Number(textOf(child(root, "statut"), "id") || textOf(root, "id") || root.text || "NaN");
-    status = explainSpartooCode("maj_orders", Number.isFinite(code) ? code : null);
+    // The result comes as <statut><id> in the documentation; the stock service was seen answering <errors>1</errors>.
+    const root = parseXml(raw.body), statut = textOf(child(root, "statut"), "id"), errors = child(root, "errors");
+    const error = textOf(child(errors, "error"), "id") || (errors?.text ?? "").trim();
+    const code = Number((Number(statut) < 0 ? statut : error || statut) || textOf(root, "id") || root.text || "NaN");
+    // Unreadable replies keep their element names only, never their content.
+    status = Number.isFinite(code) ? explainSpartooCode("maj_orders", code) : `unparsed ${[root.name, ...root.children.map(c => c.name)].slice(0, 6).join(",")}`;
   } catch (error) { status = error instanceof Error ? error.message.slice(0, 80) : "failed"; }
   await record(db, deps.now(), market, orderId, `status_${target}`, status);
   return status === "ok" || status === "status_unchanged";
