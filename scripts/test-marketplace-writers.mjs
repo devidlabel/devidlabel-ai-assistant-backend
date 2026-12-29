@@ -5,7 +5,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
   export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {storeListings} from './src/marketplace-amazon-shadow.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
-  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
+  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking, marketplaceOrderFinder} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
@@ -17,6 +17,26 @@ const NOW = Date.parse("2026-12-23T15:00:00Z");
 const strict = f => function (...args) { if (this !== undefined) throw new TypeError("Illegal invocation"); return f(...args); };
 const newDb = async () => { const db = memoryD1(); await m.ensureEngineSchema(db); return db; };
 const flows = (modes, off = [], canary = {}) => ({SPARTOO_PARTNER_ID: "partner-fixture-1234", AMAZON_SP_API_SELLER_ID: "A1SELLERFIXTURE", MARKETPLACE_CUTOVER_MODES: JSON.stringify(modes), MARKETPLACE_CHANNABLE_DISABLED: JSON.stringify(off), MARKETPLACE_CANARY_KEYS: JSON.stringify(canary)});
+
+// ======== The order already in the shop, whoever created it ===========================================================
+const shopAsked = [];
+const shopQuery = pages => async (document, variables) => {
+  shopAsked.push([document.match(/query (\w+)/)[1], variables.query, variables.after ?? null]);
+  if (document.includes("FindMarketplaceOrder")) return {orders: {nodes: variables.query === "source_identifier:'OURS1'" ? [{id: "o1", name: "#1"}] : []}};
+  const page = pages(variables.after);
+  return {orders: {pageInfo: {hasNextPage: !!page.next, endCursor: page.next ?? null}, nodes: page.nodes}};
+};
+const channableNode = (n, key, value) => ({id: "gid://shopify/Order/" + n, name: "#" + n, customAttributes: [{key, value}]});
+let find = m.marketplaceOrderFinder(shopQuery(after => after ? {nodes: [channableNode(7, "Amazon Order ID", "408-7")]} : {nodes: [channableNode(5, "Spartoo Order ID", " 2000X "), channableNode(6, "Note", "408-9")], next: "p2"}), () => NOW);
+equal(await find("OURS1"), {id: "o1", name: "#1"});
+equal(shopAsked.length, 1, "our own order is found by its source identifier, nothing else is read");
+equal(await find("2000X"), {id: "gid://shopify/Order/5", name: "#5"}, "an order Channable created carries the id only as an attribute");
+equal(await find("408-7"), {id: "gid://shopify/Order/7", name: "#7"});
+equal(await find("408-9"), null);
+equal(shopAsked.filter(a => a[0] === "RecentMarketplaceOrders").map(a => a[2]), [null, "p2"], "the recent orders are read once, page by page");
+equal(shopAsked.find(a => a[0] === "RecentMarketplaceOrders")[1], "(source_name:amazon OR source_name:spartoo) AND created_at:>='2026-12-03T15:00:00.000Z'");
+find = m.marketplaceOrderFinder(shopQuery(() => ({nodes: [], next: "more"})), () => NOW);
+await assert.rejects(find("2000Z"), /shopify_recent_orders_incomplete/); checks++;
 
 // ======== Spartoo orders ============================================================================================
 const order = (id, over = {}) => {
