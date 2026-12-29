@@ -1002,3 +1002,4 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
 - Regole del canale Spartoo in Channable invariate (28 attive, 4 spente). Confronto feed delle 16:15: listini uguali; differenze su sconto (2 schede), taglie (1 scheda), 1 scheda solo nostra e 1 solo Channable.
 - Le 4 connessioni ordini Spartoo in Channable restano spente.
 - **NON mettere in pausa il canale feed "Spartoo" in Channable** finche' Spartoo non legge il nostro link (cambio previsto il 30/12) e senza il si' di Davide: Spartoo legge ancora il feed di Channable.
+- 2026-12-29 22:30, Davide: si' allo spegnimento del feed Spartoo in Channable il 30/12, dopo la verifica che Spartoo legge il nostro link. Lo fa Claude (canale in pausa, non cancellato); ChatGPT/Codex non lo toccano.
