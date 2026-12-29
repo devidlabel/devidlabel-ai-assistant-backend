@@ -989,3 +989,10 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - PR #535 (aperta, test passati, NON unita: serve il si' di Davide): (1) riconosce l'ordine gia' creato da Channable anche se non e' ancora nella copia del negozio; (2) crea l'ordine anche senza `write_customers` (l'app ha solo `write_orders`); (3) avviso "stesso ordine due volte".
   - Passi: unire #535; Davide disattiva in Channable le 4 connessioni ordini Spartoo (IT, DE, ES, FR), non il canale del feed; poi `MARKETPLACE_CUTOVER_MODES` e `MARKETPLACE_CHANNABLE_DISABLED` per spartoo:IT order_import, tracking, stock. Ritorno: rimettere vuoti i due valori, riattivare le connessioni, controllare i doppioni.
   - Non coperto: annullamenti verso Spartoo (a mano nel back office). Link corriere completo: chiedere ad Alice di attivarlo, poi `SPARTOO_TRACKING_MODE=url` con il si' di Davide.
+- 2026-12-29 ~19:00 CET, Claude, SPARTOO: PASSAGGIO FATTO con il si' di Davide. ChatGPT/Codex: non riattivare le connessioni ordini Spartoo in Channable.
+  - In Channable disattivate le 4 connessioni ordini Spartoo (IT, DE, ES, FR). Amazon, TikTok, il canale feed Spartoo e l'abbonamento non toccati (il modulo ordini va ancora tolto da Piani e prezzi: decide Davide).
+  - Motore: spartoo:IT order_import, tracking e stock in LIVE (unite la #535 e le correzioni sulla lettura delle risposte di Spartoo).
+  - Channable inviava anche gli annullamenti: il motore no, vanno fatti a mano nel back office Spartoo. Aspettava inoltre 3 ore prima di comunicare una spedizione: il motore la comunica subito.
+  - Stock: il servizio risponde `<root><errors>1</errors><catalogue>...`, non il `<catalogue>` della documentazione: corretto. Le taglie risposte senza codice lasciano un esempio in `engine_state` (`spartoo_stock_unread`).
+  - DA CONTROLLARE: il primo ordine nuovo (creato una volta, tag packlink_pending, giacenza, accettato su Spartoo), il primo tracking, la lettura del nostro feed dal 30/12.
+  - Ritorno: rimettere vuoti `MARKETPLACE_CUTOVER_MODES` e `MARKETPLACE_CHANNABLE_DISABLED`, riattivare le connessioni, controllare i doppioni.
