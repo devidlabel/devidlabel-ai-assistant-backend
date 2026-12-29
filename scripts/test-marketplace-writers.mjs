@@ -132,6 +132,15 @@ equal(await m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"},
 check(shopifyCalls[0][1].query.includes("orderCreate(") && !/(orderUpdate|Delete|Cancel)/.test(shopifyCalls[0][1].query));
 shopifyAnswer = {data: {orderCreate: {order: null, userErrors: [{field: ["order", "shippingAddress", "zip"], message: "69001 rue Finta is invalid"}]}}};
 await assert.rejects(m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, plan.input, shop), e => e.message === "shopify_order_field:order_shippingaddress_zip"); checks++;
+const orderSends = [];
+const noCustomers = {token: async () => "t", fetchImpl: strict(async (url, init) => { const {variables} = JSON.parse(init.body); orderSends.push(variables.order);
+  return Response.json(variables.order.customer ? {data: {orderCreate: null}, errors: [{message: "Access denied for orderCreate field. Required access: `write_customers`", extensions: {code: "ACCESS_DENIED"}}]} : {data: {orderCreate: {order: {id: "gid://shopify/Order/10", name: "#10"}, userErrors: []}}}); })};
+equal(await m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, plan.input, noCustomers), {id: "gid://shopify/Order/10", name: "#10"}, "without write_customers the order still goes in");
+equal([orderSends.length, "customer" in orderSends[1], orderSends[1].email], [2, false, plan.input.order.email]);
+const denied = {token: async () => "t", fetchImpl: strict(async () => { orderSends.push(null); return Response.json({errors: [{message: "Access denied", extensions: {code: "ACCESS_DENIED"}}]}); })};
+orderSends.length = 0;
+await assert.rejects(m.createShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, plan.input, denied), e => e.message === "shopify_order_refused:permission_missing"); checks++;
+equal(orderSends.length, 2, "one retry, not more");
 
 // ======== Spartoo tracking =====================================================================================================
 db = await newDb(); await seed(db, [["T1", "FR", "2"], ["T2", "DE", "11"], ["T3", "FR", "3"], ["T4", "ES", "2"]]);

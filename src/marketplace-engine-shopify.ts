@@ -117,7 +117,15 @@ const ORDER_CREATE = `mutation MarketplaceOrderCreate($order: OrderCreateOrderIn
   orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } }
 }`;
 export async function createShopifyOrder(env: ShopEnv, input: { order: Record<string, unknown>; options: Record<string, unknown> }, deps: EngineShopifyDeps = {}): Promise<{ id: string; name: string }> {
-  const result = (await shopifyWrite<{ orderCreate: { order: { id: string; name: string } | null; userErrors: Array<{ field?: string[] | null }> } }>(env, ORDER_CREATE, input, deps, "shopify_order_refused"))?.orderCreate;
+  const create = async (variables: { order: Record<string, unknown>; options: Record<string, unknown> }) =>
+    (await shopifyWrite<{ orderCreate: { order: { id: string; name: string } | null; userErrors: Array<{ field?: string[] | null }> } }>(env, ORDER_CREATE, variables, deps, "shopify_order_refused"))?.orderCreate;
+  // Linking a customer already on file needs write_customers: without it Shopify refuses the whole order (nothing is
+  // created), so it goes in again with the email on the order and no customer record.
+  const result = await create(input).catch(error => {
+    if (!(error instanceof Error && error.message === "shopify_order_refused:permission_missing" && "customer" in input.order)) throw error;
+    const { customer: _customer, ...order } = input.order;
+    return create({ order, options: input.options });
+  });;
   if (result?.userErrors?.length) throw new Error(`shopify_order_field:${(result.userErrors[0].field ?? ["unknown"]).filter(f => /^[A-Za-z0-9]+$/.test(f)).join("_").toLowerCase().slice(0, 40)}`);
   if (!result?.order) throw new Error("shopify_order_empty");
   return result.order;
