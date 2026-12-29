@@ -91,11 +91,12 @@ equal(m.decideWrite(canaryEnv, ch("spartoo", "IT", "order_import"), "1234"), {al
 equal(m.decideWrite({...canaryEnv, MARKETPLACE_CUTOVER_MODES: JSON.stringify({"amazon:IT:cancellation_return": "CANARY"}), MARKETPLACE_CANARY_KEYS: JSON.stringify({"amazon:IT:cancellation_return": ["1234"]})}, ch("amazon", "IT", "cancellation_return"), "1234"),
   {allowed: false, mode: "SHADOW", reason: "writer_not_implemented"}, "returns and cancellations stay with a person");
 
-// The configuration in the repository hands over nothing: every write to a marketplace is refused until a person changes it.
+// The configuration in the repository hands over only what a person has approved: every other write to a marketplace is
+// refused. Spartoo orders, tracking and stock were handed over on 2026-12-29, with Channable's order connections off.
 const {readFileSync} = await import("node:fs");
 const shipped = Object.fromEntries([...readFileSync("wrangler.toml", "utf8").matchAll(/^(MARKETPLACE_[A-Z_]+) = (["'])(.*)\2$/gm)].map(x => [x[1], x[3]]));
 check(Object.keys(shipped).length >= 5, "the marketplace settings are read from wrangler.toml");
-equal(m.allChannels().filter(c => m.decideWrite(shipped, c, "ANY").allowed), []);
+equal(m.allChannels().filter(c => m.decideWrite(shipped, c, "ANY").allowed).map(m.channelKey).sort(), ["spartoo:IT:order_import", "spartoo:IT:stock", "spartoo:IT:tracking"]);
 
 // 6. Steps: machine prerequisites and state.
 const noSecrets = m.readSignals({}, null);

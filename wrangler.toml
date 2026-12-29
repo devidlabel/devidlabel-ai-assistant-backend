@@ -46,8 +46,9 @@ AMAZON_SHIPMENT_CARRIER_MAP_JSON = '{"brt":{"carrier_code":"BRT"},"BRT":{"carrie
 # unless a mode is listed. Kill switch stops OUR writes. See ops/amazon/PIANO-SOSTITUZIONE-CHANNABLE.md.
 # SPARTOO_PARTNER_ID is a Cloudflare secret (Workers > Settings > Variables and Secrets), never a var.
 MARKETPLACE_KILL_SWITCH = "false"
-MARKETPLACE_CUTOVER_MODES = '{}'
-MARKETPLACE_CHANNABLE_DISABLED = '[]'
+MARKETPLACE_CUTOVER_MODES = '{"spartoo:IT:order_import":"LIVE","spartoo:IT:tracking":"LIVE","spartoo:IT:stock":"LIVE"}'
+# Attested 2026-12-29: the four Spartoo order connections (IT, DE, ES, FR) are off in Channable.
+MARKETPLACE_CHANNABLE_DISABLED = '["spartoo:IT:order_import","spartoo:IT:tracking","spartoo:IT:stock"]'
 MARKETPLACE_CANARY_KEYS = '{}'
 ASSISTANT_MODEL = "gpt-4o-mini"
 # Comma-separated list. The Worker also derives the exact *.myshopify.com preview origin from SHOPIFY_SHOP_DOMAIN.
