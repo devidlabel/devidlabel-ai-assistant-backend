@@ -996,3 +996,9 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Stock: il servizio risponde `<root><errors>1</errors><catalogue>...`, non il `<catalogue>` della documentazione: corretto. Le taglie risposte senza codice lasciano un esempio in `engine_state` (`spartoo_stock_unread`).
   - DA CONTROLLARE: il primo ordine nuovo (creato una volta, tag packlink_pending, giacenza, accettato su Spartoo), il primo tracking, la lettura del nostro feed dal 30/12.
   - Ritorno: rimettere vuoti `MARKETPLACE_CUTOVER_MODES` e `MARKETPLACE_CHANNABLE_DISABLED`, riattivare le connessioni, controllare i doppioni.
+
+### 2026-12-29 22:15 — Claude: primo ordine Spartoo e controllo regole
+- Primo ordine importato dal motore (#97206): creato una volta, accettato su Spartoo, giacenza 0 inviata. La risposta di Spartoo a quell'invio ha il codice annidato che il parser stock non legge ancora (da sistemare).
+- Regole del canale Spartoo in Channable invariate (28 attive, 4 spente). Confronto feed delle 16:15: listini uguali; differenze su sconto (2 schede), taglie (1 scheda), 1 scheda solo nostra e 1 solo Channable.
+- Le 4 connessioni ordini Spartoo in Channable restano spente.
+- **NON mettere in pausa il canale feed "Spartoo" in Channable** finche' Spartoo non legge il nostro link (cambio previsto il 30/12) e senza il si' di Davide: Spartoo legge ancora il feed di Channable.
