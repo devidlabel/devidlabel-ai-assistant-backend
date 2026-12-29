@@ -214,6 +214,13 @@ try { await m.pushSpartooStock(db, open, strict(async () => new Response("<root>
 equal(limited, "spartoo_stock_code_-429", "a refused call marks nothing");
 equal((await m.stockChanges(db)).length, 1);
 
+// A size answered without a code is counted, and what it looked like is kept to be read.
+await db.prepare("UPDATE variants SET qty = 9 WHERE id = 'gid://shopify/ProductVariant/13'").run();
+const bare = "<root><errors>1</errors><catalogue><products><product><reference_partenaire>1</reference_partenaire><errors>-31</errors><size_list><size><size_reference>13</size_reference></size></size_list></product></products></catalogue></root>";
+pushed = await m.pushSpartooStock(db, open, strict(async () => new Response(bare)), () => NOW);
+equal([pushed.sent, pushed.refused], [1, {unparsed: 1}]);
+equal(JSON.parse(db.raw.prepare("SELECT v FROM engine_state WHERE k = 'spartoo_stock_unread'").get().v), {sample: "product_errors=-31 size=size_reference:13", sizes: 1});
+
 // ======== Amazon offers =============================================================================================================
 db = await newDb();
 const variant = (sku, qty, price, compare, vendor = "K-Way") => db.batch([

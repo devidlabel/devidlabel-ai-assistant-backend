@@ -1,6 +1,6 @@
 import { decideWrite } from "./marketplace-cutover.js";
 import { jsonChunks } from "./marketplace-catalog-sync.js";
-import type { D1Like } from "./marketplace-engine-store.js";
+import { writeState, type D1Like } from "./marketplace-engine-store.js";
 import type { FeedItem } from "./marketplace-spartoo-feed.js";
 import { buildStockBatchXml, chunkStockBatch, parseStockBatchResponse, writeSpartoo, type SpartooEnv, type SpartooStockProduct } from "./marketplace-spartoo.js";
 
@@ -60,6 +60,7 @@ export async function pushSpartooStock(db: D1Like, env: SpartooEnv, fetchImpl: t
     catch { throw new Error(`spartoo_stock_reply_unreadable ${replyExcerpt(raw.body, env.SPARTOO_PARTNER_ID)}`); }
     if (reply.top_code !== null && reply.top_code !== 1) throw new Error(`spartoo_stock_code_${reply.top_code}`);
     for (const [code, n] of Object.entries(reply.by_code)) if (code !== "ok" && code !== "stock_identical") run.refused[code] = (run.refused[code] ?? 0) + n;
+    if (reply.unread) await writeState(db, "spartoo_stock_unread", { sample: reply.unread, sizes: reply.by_code.unparsed ?? 0 }, now());
     // Told once: a size Spartoo does not know (not validated yet) is not repeated at every round, the feed carries it.
     const rows = chunk.flatMap(p => p.sizes.map(s => ({ variant_id: s.size_reference, qty: s.quantity })));
     await db.batch(jsonChunks(rows).map(part => db.prepare(
