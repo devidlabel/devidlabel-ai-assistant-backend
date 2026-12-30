@@ -1019,3 +1019,8 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Alice e' d'accordo sul cambio di oggi, ma il 28/12 aveva chiesto di correggere le categorie: la nostra conferma (con la richiesta di attivare l'URL di tracking completo) aspetta il si' di Davide. Il canale feed "Spartoo" in Channable resta ACCESO.
   - Ordini, tracking e stock del motore a posto: il primo ordine risulta spedito anche nel back office Spartoo, con il tracking.
   - Fuori dall'Italia Spartoo collega ogni numero alla pagina FedEx, anche se il corriere e' un altro. Si risolve solo con l'URL completo: attivazione di Spartoo e `SPARTOO_TRACKING_MODE=url` nello stesso momento, con il si' di Davide.
+- 2026-12-30 ~13:05 CET, Claude, AMAZON, Packlink PRO collegato all'account venditore (autorizzazione data da Davide):
+  - Packlink importa gli ordini Amazon come bozze. Nessuna etichetta comprata da Claude. Nessun interruttore del motore cambiato.
+  - ATTENZIONE: l'autorizzazione Amazon di Packlink comprende anche offerte, contenuti A+ e inventario (pacchetto unico). Packlink si usa SOLO per spedire: prezzi, giacenze e schede restano a un writer unico.
+  - Da verificare: se Packlink rimanda il tracking ad Amazon; doppie bozze quando lo stesso ordine arriva anche da Shopify (una sola etichetta per ordine); indirizzo e servizio preselezionato nelle bozze Amazon prima di pagare.
+  - Da controllare su Seller Central: metriche di spedizione e fatture (dettagli dati a Davide in chat).
