@@ -233,6 +233,16 @@ const stockResponse = s.parseStockBatchResponse(`<catalogue><products>
 </products></catalogue>`);
 equal(stockResponse, {top_code: null, by_code: {ok: 1, stock_identical: 1, size_reference_unknown: 1, size_reference_missing: 1}, failed_sizes: 2});
 equal(s.parseStockBatchResponse(`<catalogue><products></products><errors>-1</errors></catalogue>`).top_code, -1);
+// The same codes written as a list, as the other services do (seen live on 29 December 2026 for a size just sold).
+const listed = sizes => `<root><errors>1</errors><catalogue><products><product><reference_partenaire>A</reference_partenaire><errors>1</errors><size_list>${sizes}</size_list></product></products></catalogue></root>`;
+const size = (ref, errors) => `<size><size_reference>${ref}</size_reference><errors>${errors}</errors></size>`;
+const nested = s.parseStockBatchResponse(listed(
+  size("A_1", "<error><id>-18</id><description>x</description></error>") + size("A_2", "<error><id>1</id></error>") +
+  size("A_3", "<error><id>1</id></error><error><id>-31</id></error>") + size("A_4", "<error>-18</error>")));
+equal(nested, {top_code: 1, by_code: {stock_identical: 2, ok: 1, size_reference_unknown: 1}, failed_sizes: 1});
+const strange = s.parseStockBatchResponse(listed(size("A_1", "<error><libelle>testo libero</libelle><num>7</num></error>")));
+equal([strange.by_code, strange.failed_sizes], [{unparsed: 1}, 1]);
+equal(strange.unread, "product_errors=1 size=size_reference:A_1,errors:error(libelle+num=7)");
 
 // ---- Documented call limits ---------------------------------------------------------------------------------
 const limits = s.spartooHourlyLimits({products: 1177, sizes: 2252, ordersLastMonth: 6});

@@ -590,6 +590,21 @@ export function chunkStockBatch(products: readonly SpartooStockProduct[]): Spart
   return chunks;
 }
 
+/**
+ * The code of one size in a stock reply: written directly (<errors>1</errors>) or as a list, the shape of the other services
+ * (<errors><error><id>-18</id>...</error></errors>). With several entries, the first one that is a real problem.
+ */
+function sizeReplyCode(errors: XmlNode | undefined): number | null {
+  const direct = intValue(errors?.text ?? "");
+  if (direct !== null) return direct;
+  const codes = childrenOf(errors, "error").map(e => intValue(textOf(e, "id") || e.text)).filter((c): c is number => c !== null);
+  return codes.find(c => c !== 1 && c !== -18) ?? codes[0] ?? null;
+}
+
+/** One element of an unreadable entry: its names, and a value only when it is a short number. */
+const shapeOf = (node: XmlNode): string =>
+  node.children.length ? `${node.name}(${node.children.map(c => (/^-?\d{1,4}$/.test(c.text.trim()) ? `${c.name}=${c.text.trim()}` : c.name)).join("+")})` : node.name;
+
 export function parseStockBatchResponse(xml: string): { top_code: number | null; by_code: Record<string, number>; failed_sizes: number; unread?: string } {
   const reply = parseXml(xml);
   // Read live on 2026-12-29: the service answers <root><errors>1</errors><catalogue>...</catalogue></root>, not the bare
@@ -605,11 +620,11 @@ export function parseStockBatchResponse(xml: string): { top_code: number | null;
   let failed = 0, unread = "";
   for (const p of childrenOf(child(catalogue, "products"), "product"))
     for (const s of childrenOf(child(p, "size_list"), "size")) {
-      const code = intValue(textOf(s, "errors"));
+      const code = sizeReplyCode(child(s, "errors"));
       const label = explainSpartooCode("maj_stock_batch", code);
       byCode[label] = (byCode[label] ?? 0) + 1;
       // What an entry without a readable code looks like (names and short codes, no free text), to learn what it means.
-      if (code === null && !unread) unread = `product_errors=${textOf(p, "errors").slice(0, 20)} size=${s.children.map(c => `${c.name}:${c.children.length ? c.children.map(g => g.name).join("+") : c.text.slice(0, 20)}`).join(",")}`.slice(0, 200);
+      if (code === null && !unread) unread = `product_errors=${textOf(p, "errors").slice(0, 20)} size=${s.children.map(c => `${c.name}:${c.children.length ? c.children.map(shapeOf).join("+") : c.text.slice(0, 20)}`).join(",")}`.slice(0, 200);
       // -18 (stock identical) is benign: nothing to change.
       if (code !== 1 && code !== -18) failed++;
     }
