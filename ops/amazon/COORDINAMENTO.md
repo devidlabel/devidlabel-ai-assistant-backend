@@ -1014,3 +1014,8 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Con Marketplace Connect: tenere spenti stock, prezzi e schede (un solo scrittore) e importazione su "Nessun ordine" fino al cambio.
   - Annullamenti e resi: il motore non li gestisce ancora.
   - Obiettivo invariato: Amazon passato entro l'8 gennaio; prezzi e stock accesi solo col si' di Davide.
+- 2026-12-30 ~12:40 CET, Claude, SPARTOO, controllo del cambio di feed (sola lettura, nessun interruttore cambiato):
+  - Il cambio NON c'e' ancora: l'ultima importazione di Spartoo (11:29) legge il feed di Channable, 1.121 prodotti di cui 1.060 validi. Il nostro feed e' online e aggiornato (1.120 prodotti, 2.239 taglie, nessun blocco), ma Spartoo non lo legge dal 28/12 alle 15:34.
+  - Alice e' d'accordo sul cambio di oggi, ma il 28/12 aveva chiesto di correggere le categorie: la nostra conferma (con la richiesta di attivare l'URL di tracking completo) aspetta il si' di Davide. Il canale feed "Spartoo" in Channable resta ACCESO.
+  - Ordini, tracking e stock del motore a posto: il primo ordine risulta spedito anche nel back office Spartoo, con il tracking.
+  - Fuori dall'Italia Spartoo collega ogni numero alla pagina FedEx, anche se il corriere e' un altro. Si risolve solo con l'URL completo: attivazione di Spartoo e `SPARTOO_TRACKING_MODE=url` nello stesso momento, con il si' di Davide.
