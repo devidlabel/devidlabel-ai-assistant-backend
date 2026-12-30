@@ -1003,3 +1003,9 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
 - Le 4 connessioni ordini Spartoo in Channable restano spente.
 - **NON mettere in pausa il canale feed "Spartoo" in Channable** finche' Spartoo non legge il nostro link (cambio previsto il 30/12) e senza il si' di Davide: Spartoo legge ancora il feed di Channable.
 - 2026-12-29 22:30, Davide: si' allo spegnimento del feed Spartoo in Channable il 30/12, dopo la verifica che Spartoo legge il nostro link. Lo fa Claude (canale in pausa, non cancellato); ChatGPT/Codex non lo toccano.
+- 2026-12-30 ~09:45 CET, Claude, SPARTOO e AMAZON:
+  - Ordini, tracking e stock Spartoo: nessun errore stamattina. Il primo ordine e' in Shopify una volta sola.
+  - Spartoo non ha ancora letto il nostro feed: il canale feed "Spartoo" in Channable resta ACCESO. Si spegne solo dopo la prima lettura senza errori (si' di Davide del 29/12). ChatGPT/Codex: non toccarlo.
+  - Correzione pubblicata (d714d3f): la risposta stock con l'errore annidato per taglia ora si legge.
+  - Alice aveva chiesto il 28/12 di correggere quattro categorie (fatto, PR #533): la conferma da mandarle, con la richiesta del link di tracking completo, aspetta il si' di Davide.
+  - Amazon, per spegnere Channable: stock e prezzi il motore li sa gia' scrivere (passi amazon_offers_*, spenti: interruttori solo col si' di Davide). Manca l'indirizzo di spedizione per gli ordini (ruolo PII): proposta Shopify Marketplace Connect per ordini e tracking, account Amazon da collegare a cura di Davide, importazione spenta fino al giorno del cambio.
