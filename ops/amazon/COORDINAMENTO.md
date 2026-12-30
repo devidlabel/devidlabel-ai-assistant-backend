@@ -1009,3 +1009,8 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Correzione pubblicata (d714d3f): la risposta stock con l'errore annidato per taglia ora si legge.
   - Alice aveva chiesto il 28/12 di correggere quattro categorie (fatto, PR #533): la conferma da mandarle, con la richiesta del link di tracking completo, aspetta il si' di Davide.
   - Amazon, per spegnere Channable: stock e prezzi il motore li sa gia' scrivere (passi amazon_offers_*, spenti: interruttori solo col si' di Davide). Manca l'indirizzo di spedizione per gli ordini (ruolo PII): proposta Shopify Marketplace Connect per ordini e tracking, account Amazon da collegare a cura di Davide, importazione spenta fino al giorno del cambio.
+- 2026-12-30 ~10:45 CET, Claude, AMAZON IT/DE/FR/ES, verifica in sola lettura per l'uscita da Channable (nessun interruttore cambiato):
+  - Lo scrittore ordini del motore (`amazon_import`) esiste ma crea l'ordine senza indirizzo: oggi Packlink fa l'etichetta dall'ordine Shopify, quindi serve decidere da dove arriva l'indirizzo (Marketplace Connect, oppure Packlink collegato direttamente ad Amazon, da provare). Decide Davide.
+  - Con Marketplace Connect: tenere spenti stock, prezzi e schede (un solo scrittore) e importazione su "Nessun ordine" fino al cambio.
+  - Annullamenti e resi: il motore non li gestisce ancora.
+  - Obiettivo invariato: Amazon passato entro l'8 gennaio; prezzi e stock accesi solo col si' di Davide.
