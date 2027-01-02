@@ -4,7 +4,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
-  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {storeListings} from './src/marketplace-amazon-shadow.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
+  export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export {offersPlan} from './src/marketplace-amazon-rules.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {storeListings} from './src/marketplace-amazon-shadow.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
   export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking, marketplaceOrderFinder} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
@@ -265,6 +265,24 @@ equal([offers.stopped, offers.messages, amazonCalls.length], ["too_many_price_ch
 equal((await m.syncAmazonOffers(db, {...amazonOpen, MARKETPLACE_AMAZON_BULK_RELEASE: "ES"}, "ES", adeps)).messages, 20, "released for that market");
 db.raw.exec("DELETE FROM variants WHERE CAST(substr(sku, 2) AS INTEGER) < 10");
 equal((await m.syncAmazonOffers(db, amazonOpen, "ES", adeps)).stopped, "too_many_offers_to_zero");
+
+// the whole wave is judged, not only the part that fits in one file: 5,000 reductions first must not let 1,800 price changes pass later
+db = await newDb(); amazonCalls.length = 0;
+const series = "WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 6799) ";
+db.raw.exec(series + "INSERT INTO variants (id, product_id, title, sku, qty, price, compare_at, product_updated_at, changed_at) SELECT 'gid://shopify/ProductVariant/B' || i, 'gid://shopify/Product/B' || i, 'M', 'B' || i, 1, '100.00', NULL, '', 0 FROM n");
+db.raw.exec(series + "INSERT INTO products (id, shop_updated_at, fetched_at, node) SELECT 'gid://shopify/Product/B' || i, '', 0, '" + JSON.stringify({vendor: "K-Way", publishedAt: "2026-01-01", season: null}) + "' FROM n");
+db.raw.exec(series + "INSERT INTO amazon_listings (market, sku, status, channel, qty, price, seen_at) SELECT 'ES', 'B' || i, 'Active', 'DEFAULT', CASE WHEN i < 5000 THEN 2 ELSE 1 END, CASE WHEN i < 5000 THEN 100 ELSE 50 END, 0 FROM n");
+offers = await m.syncAmazonOffers(db, amazonOpen, "ES", adeps);
+equal([offers.stopped, offers.messages, amazonCalls.length], ["too_many_price_changes", 0, 0]);
+
+// ---- the dry run: what the writer would send, without sending ----
+const wantOf = (qty, price) => ({sku: "", qty, reason: qty ? null : "no_stock", price: {price, min: price * 0.8, max: price * 1.3}, vendor: "K-Way", variantId: "v"});
+const dryRow = (sku, qty, price, over = {}) => ({sku, status: "Active", channel: "DEFAULT", qty, price, ...over});
+const dry = m.offersPlan([dryRow("UP", 2, 50), dryRow("DOWN", 5, 100), dryRow("OUT", 3, 40), dryRow("BACK", 0, 40), dryRow("GONE", 1, 20), dryRow("SAME", 2, 10), dryRow("FBA", 9, 10, {channel: "AMAZON_EU"})],
+  new Map([["UP", wantOf(2, 70)], ["DOWN", wantOf(4, 90)], ["OUT", wantOf(0, 40)], ["BACK", wantOf(3, 40)], ["SAME", wantOf(2, 10)]]));
+equal(dry.plan, {on_sale: 6, messages: 5, stock: {changes: 4, fewer: 3, more: 1, to_zero: 2, back_from_zero: 1}, price: {changes: 2, up: 1, down: 1, over_20_percent: 1}, held: null});
+equal([dry.detail.zero_by_reason, dry.detail.price_by_vendor], [{no_stock: 1, not_on_shopify: 1}, {"K-Way": {up: 1, down: 1}}]);
+equal(dry.detail.largest_price_changes.map(p => [p.sku, p.from, p.to]), [["UP", 50, 70], ["DOWN", 100, 90]]);
 
 // ======== Why an offer is not on sale (read-only) ======================================================================================
 db = await newDb();

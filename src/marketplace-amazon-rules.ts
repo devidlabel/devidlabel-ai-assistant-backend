@@ -103,3 +103,70 @@ export function listingProblem(listing: ListingRow | null, wanted: WantedOffer |
   if (want > 0 && wanted?.price && listing.price !== null && Math.abs(listing.price - wanted.price.price) > 0.021) return "price";
   return null;
 }
+
+// ---------------------------------------------------------------------------
+// What differs between the live offers and the shop, and whether it is too much to send unseen.
+// ---------------------------------------------------------------------------
+export type ListedOffer = { sku: string; status: string | null; channel: string | null; price: number | null; qty: number | null };
+export type OfferChange = { sku: string; qty: { from: number; to: number } | null; price: { from: number | null; to: OfferPrice } | null };
+
+export function offerChanges(listed: readonly ListedOffer[], offers: ReadonlyMap<string, WantedOffer>): OfferChange[] {
+  const out: OfferChange[] = [];
+  for (const l of listed) {
+    if (l.qty === null || (l.channel && !/^DEFAULT$/i.test(l.channel))) continue; // not on Amazon yet, or stock held by Amazon
+    const want = offers.get(l.sku), qty = want?.qty ?? 0;
+    const price = want?.price && qty > 0 && (l.price === null || Math.abs(l.price - want.price.price) > 0.021) ? { from: l.price, to: want.price } : null;
+    const change = l.qty !== qty ? { from: l.qty, to: qty } : null;
+    if (change || price) out.push({ sku: l.sku, qty: change, price });
+  }
+  // Fewer pieces first: overselling costs more than a missed sale.
+  return out.sort((a, b) => ((a.qty ? a.qty.to - a.qty.from : 0) - (b.qty ? b.qty.to - b.qty.from : 0)) || a.sku.localeCompare(b.sku));
+}
+
+/** A wrong rule or a wrong reading shows up as a wave of changes. Above this share of the live offers a person decides. */
+const MAX_PRICE_SHARE = 0.25, MAX_ZERO_SHARE = 0.15;
+export type BulkHold = "too_many_offers_to_zero" | "too_many_price_changes";
+export function bulkHold(listed: readonly ListedOffer[], changes: readonly OfferChange[]): BulkHold | null {
+  const live = listed.filter(l => (l.qty ?? 0) > 0).length;
+  if (live < 40) return null;
+  if (changes.filter(c => c.qty && c.qty.from > 0 && c.qty.to === 0).length > live * MAX_ZERO_SHARE) return "too_many_offers_to_zero";
+  return changes.filter(c => c.price).length > live * MAX_PRICE_SHARE ? "too_many_price_changes" : null;
+}
+
+export type OffersPlan = {
+  on_sale: number; messages: number;
+  stock: { changes: number; fewer: number; more: number; to_zero: number; back_from_zero: number };
+  price: { changes: number; up: number; down: number; over_20_percent: number };
+  held: BulkHold | null;
+};
+const SAMPLES = 15;
+/**
+ * The dry run of the writer: what it would send if the market were ours. Nothing is sent from here. `plan` is numbers only;
+ * `detail` names brands and SKUs and stays in the private report.
+ */
+export function offersPlan(listed: readonly ListedOffer[], offers: ReadonlyMap<string, WantedOffer>) {
+  const changes = offerChanges(listed, offers);
+  const stock = changes.flatMap(c => c.qty ? [{ sku: c.sku, ...c.qty }] : []);
+  const price = changes.flatMap(c => c.price ? [{ sku: c.sku, from: c.price.from, to: c.price.to.price }] : []);
+  const toZero = stock.filter(s => s.from > 0 && s.to === 0);
+  const ratio = (p: { from: number | null; to: number }) => p.from ? (p.to - p.from) / p.from : 0;
+  const plan: OffersPlan = {
+    on_sale: listed.filter(l => (l.qty ?? 0) > 0).length, messages: changes.length,
+    stock: {
+      changes: stock.length, fewer: stock.filter(s => s.to < s.from).length, more: stock.filter(s => s.to > s.from).length,
+      to_zero: toZero.length, back_from_zero: stock.filter(s => s.from === 0 && s.to > 0).length,
+    },
+    price: { changes: price.length, up: price.filter(p => ratio(p) > 0).length, down: price.filter(p => ratio(p) < 0).length, over_20_percent: price.filter(p => Math.abs(ratio(p)) > 0.2).length },
+    held: bulkHold(listed, changes),
+  };
+  const vendorOf = (sku: string) => offers.get(sku)?.vendor ?? "not_on_shopify";
+  const priceByVendor: Record<string, { up: number; down: number }> = {}, zeroByReason: Record<string, number> = {};
+  for (const p of price) { const v = (priceByVendor[vendorOf(p.sku)] ??= { up: 0, down: 0 }); if (ratio(p) > 0) v.up++; else if (ratio(p) < 0) v.down++; }
+  for (const z of toZero) { const reason = offers.get(z.sku)?.reason ?? "not_on_shopify"; zeroByReason[reason] = (zeroByReason[reason] ?? 0) + 1; }
+  const detail = {
+    price_by_vendor: priceByVendor, zero_by_reason: zeroByReason,
+    largest_price_changes: [...price].sort((a, b) => Math.abs(ratio(b)) - Math.abs(ratio(a)) || a.sku.localeCompare(b.sku)).slice(0, SAMPLES).map(p => ({ ...p, vendor: vendorOf(p.sku) })),
+    to_zero: toZero.slice(0, SAMPLES).map(z => ({ sku: z.sku, from: z.from, vendor: vendorOf(z.sku) })),
+  };
+  return { plan, detail };
+}

@@ -1,6 +1,6 @@
 import { saveReport, type D1Like } from "./marketplace-engine-store.js";
 import { downloadListings, findListingReport, requestListingReport } from "./marketplace-amazon-report.js";
-import { listingProblem, wantedOffers, type AmazonMarket, type ListingProblem, type ListingRow, type OfferSource, type WantedOffer } from "./marketplace-amazon-rules.js";
+import { listingProblem, wantedOffers, type AmazonMarket, type ListingProblem, type ListingRow, type OfferSource, type WantedOffer, offersPlan, type OffersPlan } from "./marketplace-amazon-rules.js";
 import { jsonChunks } from "./marketplace-catalog-sync.js";
 
 /**
@@ -60,7 +60,7 @@ export async function storeListings(db: D1Like, market: AmazonMarket, rows: read
   await db.batch(statements);
 }
 
-export type MarketRun = { market: AmazonMarket; report_created_at: number | null; listings: number; counts: Record<string, number>; note: string | null };
+export type MarketRun = { market: AmazonMarket; report_created_at: number | null; listings: number; counts: Record<string, number>; note: string | null; plan?: OffersPlan };
 const REPORT_MAX_AGE_MS = 3 * 3_600_000;
 
 export async function checkAmazonMarket(db: D1Like, market: AmazonMarket, token: string, fetchImpl: typeof fetch, now: () => number): Promise<MarketRun> {
@@ -84,10 +84,11 @@ export async function checkAmazonMarket(db: D1Like, market: AmazonMarket, token:
     counts[key] = (counts[key] ?? 0) + 1;
     if (r.problem) { const v = (byVendor[r.vendor ?? "not_on_shopify"] ??= {}); v[r.problem] = (v[r.problem] ?? 0) + 1; }
   }
-  const run: MarketRun = { market, report_created_at: latest.created_at, listings: listings.length, counts, note };
+  const dryRun = offersPlan(rows, offers);
+  const run: MarketRun = { market, report_created_at: latest.created_at, listings: listings.length, counts, note, plan: dryRun.plan };
   await saveReport(db, `amazon_${market}`, {
     ...run, active: listings.filter(l => /^active$/i.test(l.status)).length, sellable_on_shopify: [...offers.values()].filter(o => o.qty > 0).length,
-    duplicated_skus: [...new Set(duplicated)].slice(0, 100), variants_without_sku: withoutSku, by_vendor: byVendor,
+    duplicated_skus: [...new Set(duplicated)].slice(0, 100), variants_without_sku: withoutSku, by_vendor: byVendor, plan_detail: dryRun.detail,
   }, at);
   return run;
 }

@@ -1,6 +1,6 @@
 import { AMAZON_EU_MARKETPLACES } from "./amazon-marketplaces.js";
-import type { AmazonMarket, OfferPrice, WantedOffer } from "./marketplace-amazon-rules.js";
-import { wantedOffers } from "./marketplace-amazon-rules.js";
+import type { AmazonMarket, ListedOffer, OfferChange } from "./marketplace-amazon-rules.js";
+import { bulkHold, offerChanges, wantedOffers } from "./marketplace-amazon-rules.js";
 import { loadOfferSources } from "./marketplace-amazon-shadow.js";
 import { decideWrite, type CutoverEnv } from "./marketplace-cutover.js";
 import type { D1Like } from "./marketplace-engine-store.js";
@@ -9,24 +9,11 @@ import type { D1Like } from "./marketplace-engine-store.js";
  * Prices and quantities of the Amazon offers, from Shopify straight to Amazon. Every ten minutes the stored picture of the
  * live offers is compared with the fresh catalogue and only the differences are sent, one market at a time.
  *
- * Nothing is sent while the cutover registry says Channable owns the flow: differences are only counted.
+ * Nothing is sent while the cutover registry says Channable owns the flow: the engine does not even run this writer, and
+ * the hourly comparison of each market records what it would send (`offersPlan`).
  */
 const API = "https://sellingpartnerapi-eu.amazon.com";
-type Listed = { sku: string; status: string | null; channel: string | null; price: number | null; qty: number | null };
-export type OfferChange = { sku: string; qty: { from: number; to: number } | null; price: { from: number | null; to: OfferPrice } | null };
-
-export function offerChanges(listed: readonly Listed[], offers: ReadonlyMap<string, WantedOffer>): OfferChange[] {
-  const out: OfferChange[] = [];
-  for (const l of listed) {
-    if (l.qty === null || (l.channel && !/^DEFAULT$/i.test(l.channel))) continue; // not on Amazon yet, or stock held by Amazon
-    const want = offers.get(l.sku), qty = want?.qty ?? 0;
-    const price = want?.price && qty > 0 && (l.price === null || Math.abs(l.price - want.price.price) > 0.021) ? { from: l.price, to: want.price } : null;
-    const change = l.qty !== qty ? { from: l.qty, to: qty } : null;
-    if (change || price) out.push({ sku: l.sku, qty: change, price });
-  }
-  // Fewer pieces first: overselling costs more than a missed sale.
-  return out.sort((a, b) => ((a.qty ? a.qty.to - a.qty.from : 0) - (b.qty ? b.qty.to - b.qty.from : 0)) || a.sku.localeCompare(b.sku));
-}
+export { offerChanges, type OfferChange } from "./marketplace-amazon-rules.js";
 
 type Patch = { op: "replace"; path: string; value: unknown[] };
 export function offerPatches(change: OfferChange, market: AmazonMarket, allow: { stock: boolean; price: boolean }): Patch[] {
@@ -44,8 +31,6 @@ export function offerPatches(change: OfferChange, market: AmazonMarket, allow: {
 
 export type OffersRun = { market: AmazonMarket; differences: { qty: number; price: number }; would_send: number; feed: string | null; messages: number; stopped: string | null };
 const MAX_MESSAGES = 5000;
-/** A wrong rule or a wrong reading shows up as a wave of changes. Above this share of the live offers a person decides. */
-const MAX_PRICE_SHARE = 0.25, MAX_ZERO_SHARE = 0.15;
 
 async function send(token: string, seller: string, market: AmazonMarket, messages: unknown[], fetchImpl: typeof fetch): Promise<string> {
   const headers = { "x-amz-access-token": token, Accept: "application/json", "Content-Type": "application/json" };
@@ -70,26 +55,27 @@ export async function syncAmazonOffers(
   deps: { token: () => Promise<string>; fetchImpl: typeof fetch; now: () => number },
 ): Promise<OffersRun> {
   const run: OffersRun = { market, differences: { qty: 0, price: 0 }, would_send: 0, feed: null, messages: 0, stopped: null };
-  const listed = (await db.prepare("SELECT sku, status, channel, price, qty FROM amazon_listings WHERE market = ?1 AND qty IS NOT NULL").bind(market).all<Listed>()).results ?? [];
+  const listed = (await db.prepare("SELECT sku, status, channel, price, qty FROM amazon_listings WHERE market = ?1 AND qty IS NOT NULL").bind(market).all<ListedOffer>()).results ?? [];
   if (listed.length === 0) return { ...run, stopped: "no_picture_of_the_market" };
   const { offers } = wantedOffers(await loadOfferSources(db));
   if (offers.size === 0) return { ...run, stopped: "catalogue_empty" };
   const changes = offerChanges(listed, offers);
   run.differences = { qty: changes.filter(c => c.qty).length, price: changes.filter(c => c.price).length };
-  const messages: unknown[] = [], sent: OfferChange[] = [];
+  const messages: unknown[] = [], sent: OfferChange[] = [], wave: OfferChange[] = [];
   for (const change of changes) {
     const allow = { stock: decideWrite(env, { provider: "amazon", market, flow: "stock" }, change.sku).allowed, price: decideWrite(env, { provider: "amazon", market, flow: "price" }, change.sku).allowed };
     const patches = offerPatches(change, market, allow);
     if (patches.length === 0) { run.would_send++; continue; }
-    if (messages.length >= MAX_MESSAGES) break;
+    const allowed = { sku: change.sku, qty: allow.stock ? change.qty : null, price: allow.price ? change.price : null };
+    wave.push(allowed);
+    if (messages.length >= MAX_MESSAGES) continue;
     messages.push({ messageId: messages.length + 1, sku: change.sku, operationType: "PATCH", productType: "PRODUCT", patches });
-    sent.push({ sku: change.sku, qty: allow.stock ? change.qty : null, price: allow.price ? change.price : null });
+    sent.push(allowed);
   }
   if (messages.length === 0) return run;
-  const live = listed.filter(l => (l.qty ?? 0) > 0).length;
-  const zeroes = sent.filter(c => c.qty && c.qty.from > 0 && c.qty.to === 0).length, prices = sent.filter(c => c.price).length;
-  if (live >= 40 && (zeroes > live * MAX_ZERO_SHARE || prices > live * MAX_PRICE_SHARE) && env.MARKETPLACE_AMAZON_BULK_RELEASE !== market)
-    return { ...run, stopped: zeroes > live * MAX_ZERO_SHARE ? "too_many_offers_to_zero" : "too_many_price_changes" };
+  // The whole wave is judged, not only what fits in one file: otherwise a wrong rule would go out in slices.
+  const held = bulkHold(listed, wave);
+  if (held && env.MARKETPLACE_AMAZON_BULK_RELEASE !== market) return { ...run, stopped: held };
   const seller = env.AMAZON_SP_API_SELLER_ID ?? "";
   if (!/^[A-Z0-9]{8,30}$/.test(seller)) throw new Error("amazon_seller_missing");
   run.feed = await send(await deps.token(), seller, market, messages, deps.fetchImpl);

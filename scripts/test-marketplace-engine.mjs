@@ -289,6 +289,9 @@ amazon.created = new Date(clock).toISOString();
 amazon.rows.IT = [listing("KW_102_M"), listing("KW_102_L", {qty: "8"}), listing("KW_103_M", {price: "210.00"}), listing("GHOST_1", {qty: "2"}), listing("GHOST_0", {qty: "0"}), listing("KW_103_L", {status: "Inactive"})];
 let run = await m.checkAmazonMarket(db, "IT", "amz-fixture", fetchImpl, () => clock);
 equal([run.listings, run.note, run.counts.ok, run.counts.too_many, run.counts.price, run.counts.sells_without_stock, run.counts.not_active], [6, null, 2, 1, 1, 1, 1]);
+// the dry run of the writer travels with the comparison: numbers in the step, brands and SKUs only in the private report
+equal(run.plan, {on_sale: 5, messages: 3, stock: {changes: 2, fewer: 2, more: 0, to_zero: 1, back_from_zero: 0}, price: {changes: 1, up: 0, down: 1, over_20_percent: 0}, held: null});
+check(!!JSON.parse(db.raw.prepare("SELECT summary FROM reports WHERE kind = 'amazon_IT' ORDER BY id DESC LIMIT 1").get().summary).plan_detail.price_by_vendor, "the report keeps the detail");
 check(run.counts.missing > 40, "what is in stock and not on Amazon is listed as missing");
 equal(await row("SELECT asin, status, qty, want_qty, want_price, reason, problem FROM amazon_listings WHERE market = 'IT' AND sku = 'GHOST_1'"), {asin: "B000000001", status: "Active", qty: 2, want_qty: 0, want_price: null, reason: "not_for_sale_on_shopify", problem: "sells_without_stock"});
 const since = (await row("SELECT problem_since FROM amazon_listings WHERE sku = 'KW_102_L' AND market = 'IT'")).problem_since;
