@@ -1038,3 +1038,7 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Spartoo, back office "Informazioni": il link del feed e' in sola lettura, lo cambia solo Spartoo.
   - Saldi invernali Francia 2027 prolungati al 9/2 (arrete' 22/12/2026, avviso Spartoo 30/12): data corretta in `marketplace-spartoo-rules.ts`. Spartoo chiede anche un documento firmato all'account manager (lo deve fare Davide). Il campo saldi e' solo nel nostro feed: il cambio link serve prima del 6/1 alle 05:00.
   - Calendario proposto (da confermare con Davide, ogni accensione col suo si'): 4/1 feed Spartoo e giacenze/prezzi Amazon ES + prova Packlink; 7/1 DE e FR (e ordini/tracking/annullamenti se la prova e' andata bene); 11/1 IT; 11-14/1 osservazione; 15/1 disdetta.
+
+### 2027-01-02 ~17:05 CET, Claude, RISPOSTE AI CLIENTI
+- Prima di scrivere a un cliente lo stato di una spedizione, verificarlo sul sito del corriere: il dato di tracking di Shopify può essere vecchio.
+- Non scrivere «abbiamo la prova di consegna» se il documento del corriere non è stato scaricato: lo stato «consegnato» non basta.
