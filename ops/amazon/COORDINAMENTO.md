@@ -1032,3 +1032,9 @@ Richiesta di Davide: avanzare su tutti i marchi e su tutti i mercati UE, Devid L
   - Annullamenti: nuovo passo `amazon_cancel`, SPENTO (flusso `cancellation_return` di Amazon). Quando si accende annulla in Shopify solo ordini non spediti, rimette lo stock, nessun rimborso e nessuna mail al cliente. Si accende solo col si' di Davide, insieme allo spegnimento degli aggiornamenti cancellazioni nella connessione ordini Amazon di Channable. I resi restano a mano.
   - Gia' attivo: avviso "annullato su Amazon ma ancora aperto in Shopify, non spedirlo".
   - Tracking verso Amazon (passo spento): aspetta 3 ore dalla spedizione, come fa Channable.
+- 2027-01-02 ~16:40 CET, Claude, CHANNABLE e SPARTOO (nessun interruttore del motore cambiato):
+  - Su richiesta di Davide disattivati in Channable i feed "Custom (CSV)" e "OptiFeed_FULL" (non li usa nessuno; impostazioni conservate, si riattivano).
+  - Disdetta Channable (guida ufficiale): se inviata prima del 20, il servizio resta attivo fino a fine mese, senza fattura per il mese dopo, ed e' annullabile da Fatturazione. Quindi: disdetta entro il 15/1, Channable resta di riserva fino al 31/1.
+  - Spartoo, back office "Informazioni": il link del feed e' in sola lettura, lo cambia solo Spartoo.
+  - Saldi invernali Francia 2027 prolungati al 9/2 (arrete' 22/12/2026, avviso Spartoo 30/12): data corretta in `marketplace-spartoo-rules.ts`. Spartoo chiede anche un documento firmato all'account manager (lo deve fare Davide). Il campo saldi e' solo nel nostro feed: il cambio link serve prima del 6/1 alle 05:00.
+  - Calendario proposto (da confermare con Davide, ogni accensione col suo si'): 4/1 feed Spartoo e giacenze/prezzi Amazon ES + prova Packlink; 7/1 DE e FR (e ordini/tracking/annullamenti se la prova e' andata bene); 11/1 IT; 11-14/1 osservazione; 15/1 disdetta.

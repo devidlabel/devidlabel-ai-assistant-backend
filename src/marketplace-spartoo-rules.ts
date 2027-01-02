@@ -285,12 +285,12 @@ export function chooseCategory(input: { liveCode: string | null | undefined; pro
 // ---------------------------------------------------------------------------
 export type SalesWindow = { from: string; to: string };
 /**
- * Mainland France, from the arrêté of 27 May 2019: winter 2027 from Wednesday 6 January 8:00 to Tuesday 2 February;
- * summer 2027 from Wednesday 23 June 8:00 to Tuesday 20 July. The flag goes up at 05:00 Paris time because Spartoo asks
+ * Mainland France, from the arrêté of 27 May 2019: winter 2027 from Wednesday 6 January 8:00 to Tuesday 9 February
+ * (five weeks instead of four, arrêté of 22 December 2026); summer 2027 from Wednesday 23 June 8:00 to Tuesday 20 July. The flag goes up at 05:00 Paris time because Spartoo asks
  * for the sales to be in the feed before 07:00 and reads it about once an hour.
  */
 export const FRENCH_SALES: readonly SalesWindow[] = [
-  { from: "2027-01-06T05:00:00+01:00", to: "2027-02-02T23:59:59+01:00" },
+  { from: "2027-01-06T05:00:00+01:00", to: "2027-02-09T23:59:59+01:00" },
   { from: "2027-06-23T05:00:00+02:00", to: "2027-07-20T23:59:59+02:00" },
 ];
 const MONTH_MS = 30 * 86_400_000;

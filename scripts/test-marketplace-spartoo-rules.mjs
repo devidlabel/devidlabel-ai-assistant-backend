@@ -85,7 +85,7 @@ equal(r.colorNameIn(null, "FR"), "");
 
 // ---- French sales --------------------------------------------------------------------------------------
 const at = iso => Date.parse(iso), old = "2026-10-01T00:00:00Z";
-equal([r.inFrenchSales(at("2027-01-06T04:59:00+01:00"), old), r.inFrenchSales(at("2027-01-06T05:00:00+01:00"), old), r.inFrenchSales(at("2027-02-02T23:59:00+01:00"), old), r.inFrenchSales(at("2027-02-03T00:01:00+01:00"), old)], [false, true, true, false]);
+equal([r.inFrenchSales(at("2027-01-06T04:59:00+01:00"), old), r.inFrenchSales(at("2027-01-06T05:00:00+01:00"), old), r.inFrenchSales(at("2027-02-09T23:59:00+01:00"), old), r.inFrenchSales(at("2027-02-10T00:01:00+01:00"), old)], [false, true, true, false]);
 equal(r.inFrenchSales(at("2027-01-10T12:00:00+01:00"), "2026-12-20T00:00:00Z"), false, "on sale for less than a month before the start");
 equal(r.inFrenchSales(at("2027-01-10T12:00:00+01:00"), null), false, "unknown date: not declared as sales");
 
