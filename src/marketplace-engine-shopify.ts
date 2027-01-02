@@ -86,8 +86,9 @@ export function marketplaceOrderFinder(query: <T>(document: string, variables?: 
 }
 
 /**
- * The Shopify writes of the engine, two in all: the order of a marketplace (reached only from the importer, which asks the
- * cutover registry first) and the carrier address of a shipment (only when MARKETPLACE_TRACKING_LINKS says so).
+ * The Shopify writes of the engine, three in all: the order of a marketplace and its cancellation (reached only from the
+ * Amazon and Spartoo order steps, which ask the cutover registry first) and the carrier address of a shipment (only when
+ * MARKETPLACE_TRACKING_LINKS says so).
  * Errors carry field names, never the customer's data.
  */
 type ShopEnv = { SHOPIFY_SHOP_DOMAIN?: string; SHOPIFY_API_VERSION?: string };
@@ -111,6 +112,16 @@ export async function updateShopifyTracking(env: ShopEnv, fix: { fulfillmentId: 
   const data = await shopifyWrite<{ fulfillmentTrackingInfoUpdate: { fulfillment: { id: string } | null; userErrors: unknown[] } }>(env, TRACKING_UPDATE,
     { fulfillmentId: fix.fulfillmentId, trackingInfoInput: { company: fix.company, number: fix.number, url: fix.url }, notifyCustomer: fix.email }, deps, "shopify_tracking_refused");
   if (data?.fulfillmentTrackingInfoUpdate?.userErrors?.length || !data?.fulfillmentTrackingInfoUpdate?.fulfillment) throw new Error("shopify_tracking_refused");
+}
+
+const ORDER_CANCEL = `mutation MarketplaceOrderCancel($orderId: ID!, $staffNote: String) {
+  orderCancel(orderId: $orderId, reason: OTHER, restock: true, notifyCustomer: false, staffNote: $staffNote) { job { id } orderCancelUserErrors { field message } }
+}`;
+/** No refund is asked for: the money of a marketplace order is the marketplace's to give back, and it has. */
+export async function cancelShopifyOrder(env: ShopEnv, input: { orderId: string; note: string }, deps: EngineShopifyDeps = {}): Promise<void> {
+  const data = await shopifyWrite<{ orderCancel: { job: { id: string } | null; orderCancelUserErrors: unknown[] } }>(env, ORDER_CANCEL,
+    { orderId: input.orderId, staffNote: input.note.slice(0, 255) }, deps, "shopify_cancel_refused");
+  if (data?.orderCancel?.orderCancelUserErrors?.length || !data?.orderCancel?.job) throw new Error("shopify_cancel_refused");
 }
 
 const ORDER_CREATE = `mutation MarketplaceOrderCreate($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {

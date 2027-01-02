@@ -5,7 +5,7 @@ import {memoryD1} from "./lib/d1-memory.mjs";
 // Writers of the marketplace engine: closed by default, and exact when open. Synthetic orders and customers, no network.
 const built = await build({stdin: {contents: `
   export * from './src/marketplace-spartoo-import.ts'; export * from './src/marketplace-spartoo-stock.ts'; export * from './src/marketplace-amazon-offers.ts'; export {offersPlan} from './src/marketplace-amazon-rules.ts'; export * from './src/marketplace-amazon-diagnosis.ts'; export * from './src/marketplace-amazon-order-facts.ts'; export * from './src/marketplace-amazon-import.ts'; export * from './src/marketplace-amazon-new-offers.ts'; export {storeListings} from './src/marketplace-amazon-shadow.ts'; export {businessInvoiceAlerts} from './src/marketplace-orders-watch.ts'; export * from './src/marketplace-tracking-links.ts';
-  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, updateShopifyTracking, marketplaceOrderFinder} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
+  export {ensureEngineSchema} from './src/marketplace-engine-store.ts'; export {createShopifyOrder, cancelShopifyOrder, updateShopifyTracking, marketplaceOrderFinder} from './src/marketplace-engine-shopify.ts';`, resolveDir: process.cwd(), loader: "ts"},
   bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent",
   plugins: [{name: "no-index", setup(b) { b.onResolve({filter: /\/index\.js$/}, () => ({path: "index", namespace: "fixture"})); b.onLoad({filter: /.*/, namespace: "fixture"}, () => ({contents: "export async function getShopifyAdminAccessToken(){ return 'fixture-token'; }"})); }}]});
 const m = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
@@ -392,13 +392,47 @@ db.raw.exec("DELETE FROM order_imports"); existing = {"408-1": {id: "gid://shopi
 equal([(await m.importAmazonOrders(db, amazonIt, wdeps)).adopted, created.length], [["#9"], 1]);
 
 // ---- tracking back to Amazon ----
-await db.prepare("INSERT INTO shop_orders (id, name, source, channel_order_id, created_at, updated_at, shipped_at, tracking, carrier, read_at) VALUES ('s1', '#S1', 'amazon', '408-1', 1, 1, ?1, '179283134389745', 'brt', 1)").bind(NOW).run();
+await db.prepare("INSERT INTO shop_orders (id, name, source, channel_order_id, created_at, updated_at, shipped_at, tracking, carrier, read_at) VALUES ('s1', '#S1', 'amazon', '408-1', 1, 1, ?1, '179283134389745', 'brt', 1)").bind(NOW - 2 * 3_600_000).run();
+equal((await m.sendAmazonTracking(db, amazonIt, wdeps)).waiting, 0, "a label two hours old can still be made again");
+await db.prepare("UPDATE shop_orders SET shipped_at = ?1 WHERE id = 's1'").bind(NOW - 4 * 3_600_000).run();
 equal([await m.sendAmazonTracking(db, flows({}), wdeps), posts.length], [{waiting: 1, would_send: 1, sent: [], failed: []}, 0]);
 equal((await m.sendAmazonTracking(db, amazonIt, wdeps)).sent, ["#S1"]);
-equal(posts[0], ["POST", "/orders/v0/orders/408-1/shipmentConfirmation", {marketplaceId: "APJ6JRA9NG5V4", packageDetail: {packageReferenceId: "1", carrierCode: "BRT", trackingNumber: "179283134389745", shipDate: new Date(NOW - 60_000).toISOString(), orderItems: [{orderItemId: "72933670561122", quantity: 1}]}}], "a shipping time in the future would be refused");
+equal(posts[0], ["POST", "/orders/v0/orders/408-1/shipmentConfirmation", {marketplaceId: "APJ6JRA9NG5V4", packageDetail: {packageReferenceId: "1", carrierCode: "BRT", trackingNumber: "179283134389745", shipDate: new Date(NOW - 4 * 3_600_000).toISOString(), orderItems: [{orderItemId: "72933670561122", quantity: 1}]}}], "the time the parcel left");
 equal((await m.sendAmazonTracking(db, amazonIt, wdeps)).waiting, 0, "told once");
 db.raw.exec("UPDATE amazon_order_facts SET status = 'UNSHIPPED' WHERE order_id = '408-1'"); confirmStatus = 400;
 equal([(await m.sendAmazonTracking(db, amazonIt, wdeps)).failed, db.raw.prepare("SELECT status FROM channel_writes ORDER BY id DESC LIMIT 1").get().status], [["#S1"], "http_400"]);
+// ---- Amazon cancellations into Shopify ----
+db = await newDb();
+const gone = async (id, name, extra = {}) => {
+  await db.prepare("INSERT INTO channel_orders (provider, market, order_id, status, created_at, first_seen, seen_at) VALUES ('amazon', 'IT', ?1, ?2, ?3, 0, 0)").bind(id, extra.status ?? "CANCELLED", NOW - 86_400_000).run();
+  await db.prepare("INSERT INTO shop_orders (id, name, source, channel_order_id, created_at, updated_at, shipped_at, cancelled_at, read_at) VALUES (?1, ?2, 'amazon', ?3, 1, 1, ?4, ?5, 1)").bind(`gid://shopify/Order/${id}`, name, id, extra.shipped ?? null, extra.cancelled ?? null).run();
+};
+await gone("171-1", "#C1"); await gone("171-2", "#C2", {shipped: 5}); await gone("171-3", "#C3", {cancelled: 5}); await gone("171-4", "#C4", {status: "UNSHIPPED"}); await gone("171-5", "#C5");
+const cancels = []; let refuseCancel = false, clockC = NOW;
+const shopState = {"gid://shopify/Order/171-5": {cancelledAt: null, displayFulfillmentStatus: "FULFILLED", fulfillments: [{status: "SUCCESS"}]}};
+const cdeps = {...wdeps, now: () => clockC, query: async (document, v) => ({order: shopState[v.id] ?? {cancelledAt: null, displayFulfillmentStatus: "UNFULFILLED", fulfillments: []}}),
+  cancelOrder: async input => { if (refuseCancel) throw new Error("shopify_cancel_refused"); cancels.push(input); }};
+equal([await m.cancelAmazonOrders(db, flows({}), cdeps), cancels], [{waiting: 3, would_cancel: 3, cancelled: [], left_to_a_person: [], failed: []}, []], "closed by default: only counted");
+const cancelIt = flows({"amazon:IT:cancellation_return": "LIVE"}, ["amazon:IT:cancellation_return"]);
+equal(await m.cancelAmazonOrders(db, cancelIt, cdeps), {waiting: 3, would_cancel: 0, cancelled: ["#C1"], left_to_a_person: ["#C2", "#C5"], failed: []}, "shipped, here or in Shopify just now: left alone");
+equal(cancels, [{orderId: "gid://shopify/Order/171-1", note: "Annullato su Amazon (ordine 171-1)"}]);
+equal([(await m.cancelAmazonOrders(db, cancelIt, cdeps)).cancelled, cancels.length], [[], 1], "never twice, even before our copy of the order is read again");
+db.raw.exec("DELETE FROM channel_writes"); refuseCancel = true;
+equal((await m.cancelAmazonOrders(db, cancelIt, cdeps)).failed, ["#C1"]);
+equal((await m.cancelAmazonOrders(db, cancelIt, cdeps)).failed, [], "not again within the hour");
+for (let i = 0; i < 4; i++) { clockC += 2 * 3_600_000; await m.cancelAmazonOrders(db, cancelIt, cdeps); }
+equal(db.raw.prepare("SELECT COUNT(*) AS n FROM channel_writes WHERE action = 'cancel' AND status = 'shopify_cancel_refused'").get().n, 3, "three refusals, then the alert of the order watch is enough");
+shopState["gid://shopify/Order/171-1"] = {cancelledAt: "2026-12-23T14:00:00Z", displayFulfillmentStatus: "UNFULFILLED", fulfillments: []};
+db.raw.exec("DELETE FROM channel_writes"); refuseCancel = false;
+equal([(await m.cancelAmazonOrders(db, cancelIt, cdeps)).cancelled, cancels.length], [[], 1], "already cancelled by hand or by Channable");
+
+const cancelSends = [];
+const canceller = answer => ({token: async () => "t", fetchImpl: strict(async (url, init) => { cancelSends.push(JSON.parse(init.body)); return Response.json(answer); })});
+await m.cancelShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, {orderId: "gid://shopify/Order/9", note: "Annullato su Amazon"}, canceller({data: {orderCancel: {job: {id: "j"}, orderCancelUserErrors: []}}}));
+check(/orderCancel\(orderId: \$orderId, reason: OTHER, restock: true, notifyCustomer: false, staffNote: \$staffNote\)/.test(cancelSends[0].query) && !/refund/i.test(cancelSends[0].query), "stock back, no message to the customer, no money moved");
+equal(cancelSends[0].variables, {orderId: "gid://shopify/Order/9", staffNote: "Annullato su Amazon"});
+await assert.rejects(m.cancelShopifyOrder({SHOPIFY_SHOP_DOMAIN: "fixture.myshopify.com"}, {orderId: "gid://shopify/Order/9", note: "x"}, canceller({data: {orderCancel: {job: null, orderCancelUserErrors: [{message: "already"}]}}})), e => e.message === "shopify_cancel_refused"); checks++;
+
 equal([m.amazonCarrier("FedExv2", "386262738331"), m.amazonCarrier("Altro", "179042134710473"), m.amazonCarrier(null, "1Z2AVALI0012345678"), m.amazonCarrier("Poste Italiane", "AB1")], [{carrierCode: "FedEx"}, {carrierCode: "BRT"}, {carrierCode: "UPS"}, {carrierCode: "Other", carrierName: "Poste Italiane"}]);
 equal(m.businessInvoiceAlerts([{order_id: "1", market: "IT", name: "#96995", total: 99, shipped_at: NOW - 86_400_000, created_at: 0}, {order_id: "2", market: "IT", name: "#1", total: 9, shipped_at: NOW - 11 * 86_400_000, created_at: 0}], NOW).map(a => a.title), ["#96995: cliente Amazon Business, serve la fattura su Seller Central"]);
 

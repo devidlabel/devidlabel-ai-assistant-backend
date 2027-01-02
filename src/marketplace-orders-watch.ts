@@ -26,7 +26,7 @@ const SPARTOO_NOT_DELIVERED = new Set(["45", "47", "48"]);
 const RETURN_LATE_DAYS = 21;
 const waitsForTracking = (o: WatchedChannelOrder) => o.provider === "amazon" ? /^(UNSHIPPED|PARTIALLY_SHIPPED)$/i.test(o.status) : ["2", "11"].includes(o.status);
 
-export const ORDER_ALERT_KINDS = ["order_duplicated", "order_not_in_shopify", "order_not_linked", "order_not_shipped", "parcel_never_taken", "parcel_late", "parcel_problem", "tracking_not_on_channel", "refunded_then_delivered", "refund_not_in_shopify", "cancellations_high"] as const;
+export const ORDER_ALERT_KINDS = ["order_duplicated", "order_not_in_shopify", "order_not_linked", "order_not_shipped", "parcel_never_taken", "parcel_late", "parcel_problem", "tracking_not_on_channel", "refunded_then_delivered", "refund_not_in_shopify", "cancellations_high", "cancelled_still_open"] as const;
 export const RETURN_ALERT_KINDS = ["return_not_refunded", "return_not_arrived"] as const;
 
 export function orderAlerts(shop: readonly WatchedShopOrder[], channel: readonly WatchedChannelOrder[], now: number): Alert[] {
@@ -76,6 +76,9 @@ export function orderAlerts(shop: readonly WatchedShopOrder[], channel: readonly
         add("order_not_in_shopify", "high", `${c.provider}:${c.order_id}`, `Ordine ${name} ${c.market} ${c.order_id} non presente in Shopify`, { channel: c.provider, market: c.market, status: c.status, total: c.total, created_at: c.created_at });
       continue;
     }
+    // Amazon has cancelled, the shop still holds the order: shipping it would give the goods away.
+    if (c.provider === "amazon" && c.status === "CANCELLED" && mine.cancelled_at === null)
+      add("cancelled_still_open", "high", mine.id, mine.shipped_at === null ? `${mine.name}: annullato su Amazon ma ancora aperto in Shopify, non spedirlo` : `${mine.name}: annullato su Amazon, ma in Shopify risulta spedito`, { ...base(mine), shipped_at: mine.shipped_at });
     if (c.provider === "spartoo" && SPARTOO_NOT_DELIVERED.has(c.status) && mine.cancelled_at === null && (mine.refunded ?? 0) === 0)
       add("refund_not_in_shopify", "high", mine.id, `${mine.name}: Spartoo ha rimborsato il cliente per un pacco non consegnato, in Shopify il rimborso manca`, { ...base(mine), channel_status: c.status });
     if (waitsForTracking(c) && mine.cancelled_at === null && mine.shipped_at !== null && workingHours(mine.shipped_at, now) > 6)

@@ -6,8 +6,8 @@ import type { D1Like } from "./marketplace-engine-store.js";
 import { claimOrder, closeClaim, safeReason } from "./marketplace-order-claims.js";
 
 /**
- * Amazon orders into Shopify, and tracking back to Amazon, with the permissions the account already has: prices, totals
- * and parcels, no buyer and no address. The order takes the stock down and keeps the accounts; the label is made by a
+ * Amazon orders into Shopify, tracking back to Amazon and Amazon's cancellations into Shopify, with the permissions the
+ * account already has: prices, totals and parcels, no buyer and no address. The order takes the stock down and keeps the accounts; the label is made by a
  * tool that has the address. On 39 real orders the total read this way was the same as the one Channable wrote.
  *
  * Nothing is written while the cutover registry says Channable owns the flow: every order is only counted.
@@ -16,6 +16,8 @@ export type AmazonWriteDeps = {
   fetchImpl: typeof fetch; now: () => number; token: () => Promise<string>; query: ShopifyQuery;
   createOrder: (input: { order: Record<string, unknown>; options: Record<string, unknown> }) => Promise<{ id: string; name: string }>;
   findOrder: (orderId: string) => Promise<{ id: string; name: string } | null>;
+  /** Cancels in Shopify, puts the pieces back and moves no money: Amazon has already given it back. */
+  cancelOrder: (input: { orderId: string; note: string }) => Promise<void>;
 };
 type Money = { amount?: string | number; currencyCode?: string } | null | undefined;
 type Breakdown = { type?: string | null; subtotal?: Money };
@@ -72,6 +74,8 @@ export async function variantsBySku(query: ShopifyQuery, skus: readonly string[]
 
 export type AmazonImportRun = { waiting: number; would_import: number; imported: string[]; adopted: string[]; refused: Record<string, string> };
 const MAX_PER_RUN = 25, DAY = 86_400_000;
+/** As long as Channable waits on this account: a label made again in the meantime never reaches Amazon. */
+const TRACKING_AFTER_MS = 3 * 3_600_000;
 
 export async function importAmazonOrders(db: D1Like, env: CutoverEnv, deps: AmazonWriteDeps): Promise<AmazonImportRun> {
   const run: AmazonImportRun = { waiting: 0, would_import: 0, imported: [], adopted: [], refused: {} };
@@ -104,6 +108,43 @@ export async function importAmazonOrders(db: D1Like, env: CutoverEnv, deps: Amaz
 }
 
 // ---------------------------------------------------------------------------
+// Cancellations: an order cancelled on Amazon is cancelled in Shopify, as long as nothing has left
+// ---------------------------------------------------------------------------
+const SHOP_ORDER_STATE = "query MarketplaceOrderState($id: ID!) { order(id: $id) { cancelledAt displayFulfillmentStatus fulfillments { status } } }";
+type ShopOrderState = { order: { cancelledAt: string | null; displayFulfillmentStatus: string; fulfillments: Array<{ status: string }> } | null };
+const HOUR = 3_600_000, CANCEL_TRIES = 3;
+
+export type AmazonCancelRun = { waiting: number; would_cancel: number; cancelled: string[]; left_to_a_person: string[]; failed: string[] };
+
+export async function cancelAmazonOrders(db: D1Like, env: CutoverEnv, deps: AmazonWriteDeps): Promise<AmazonCancelRun> {
+  const run: AmazonCancelRun = { waiting: 0, would_cancel: 0, cancelled: [], left_to_a_person: [], failed: [] };
+  const rows = (await db.prepare(
+    `SELECT c.order_id, c.market, s.id, s.name, s.shipped_at FROM channel_orders c JOIN shop_orders s ON s.source = 'amazon' AND s.channel_order_id = c.order_id
+     WHERE c.provider = 'amazon' AND c.status = 'CANCELLED' AND s.cancelled_at IS NULL AND c.created_at > ?1 ORDER BY c.created_at LIMIT ?2`,
+  ).bind(deps.now() - 45 * DAY, MAX_PER_RUN).all<{ order_id: string; market: AmazonMarket; id: string; name: string; shipped_at: number | null }>()).results ?? [];
+  run.waiting = rows.length;
+  for (const r of rows) {
+    if (!decideWrite(env, { provider: "amazon", market: r.market, flow: "cancellation_return" }, r.order_id).allowed) { run.would_cancel++; continue; }
+    if (r.shipped_at !== null) { run.left_to_a_person.push(r.name); continue; }
+    const tried = await db.prepare("SELECT COUNT(*) AS n, MAX(status = 'ok') AS done, MAX(at) AS last FROM channel_writes WHERE provider = 'amazon' AND order_id = ?1 AND action = 'cancel'")
+      .bind(r.order_id).first<{ n: number; done: number | null; last: number | null }>();
+    // Done already (our copy of the order is a few minutes behind), asked an hour ago, or refused too often.
+    if (tried?.done || (tried?.last ?? 0) > deps.now() - HOUR || (tried?.n ?? 0) >= CANCEL_TRIES) continue;
+    let status = "ok";
+    try {
+      // Shopify is asked again just before: a parcel may have left since the last copy. Anything shipped stays with a person.
+      const now = (await deps.query<ShopOrderState>(SHOP_ORDER_STATE, { id: r.id })).order;
+      if (!now || now.cancelledAt) continue;
+      if (now.displayFulfillmentStatus !== "UNFULFILLED" || now.fulfillments.some(f => f.status !== "CANCELLED")) { run.left_to_a_person.push(r.name); continue; }
+      await deps.cancelOrder({ orderId: r.id, note: `Annullato su Amazon (ordine ${r.order_id})` });
+    } catch (error) { status = safeReason(error); }
+    await db.prepare("INSERT INTO channel_writes (at, provider, market, order_id, action, status) VALUES (?1, 'amazon', ?2, ?3, 'cancel', ?4)").bind(deps.now(), r.market, r.order_id, status).run();
+    (status === "ok" ? run.cancelled : run.failed).push(r.name);
+  }
+  return run;
+}
+
+// ---------------------------------------------------------------------------
 // Tracking: allowed by the "orders and stock" role, no personal data involved
 // ---------------------------------------------------------------------------
 /** Carrier codes as Amazon shows them on the orders of this account; anything else goes as "Other" with its name. */
@@ -122,8 +163,8 @@ export async function sendAmazonTracking(db: D1Like, env: CutoverEnv, deps: Amaz
   const run: AmazonTrackingRun = { waiting: 0, would_send: 0, sent: [], failed: [] };
   const rows = (await db.prepare(
     `SELECT f.order_id, f.market, f.facts, s.name, s.tracking, s.carrier, s.shipped_at FROM amazon_order_facts f JOIN shop_orders s ON s.source = 'amazon' AND s.channel_order_id = f.order_id
-     WHERE f.status = 'UNSHIPPED' AND s.cancelled_at IS NULL AND s.shipped_at IS NOT NULL AND s.tracking IS NOT NULL ORDER BY s.shipped_at LIMIT ?1`,
-  ).bind(MAX_PER_RUN).all<{ order_id: string; market: AmazonMarket; facts: string; name: string; tracking: string; carrier: string | null; shipped_at: number }>()).results ?? [];
+     WHERE f.status = 'UNSHIPPED' AND s.cancelled_at IS NULL AND s.shipped_at IS NOT NULL AND s.shipped_at <= ?1 AND s.tracking IS NOT NULL ORDER BY s.shipped_at LIMIT ?2`,
+  ).bind(deps.now() - TRACKING_AFTER_MS, MAX_PER_RUN).all<{ order_id: string; market: AmazonMarket; facts: string; name: string; tracking: string; carrier: string | null; shipped_at: number }>()).results ?? [];
   run.waiting = rows.length;
   let token: string | null = null;
   const { fetchImpl } = deps;
@@ -137,7 +178,7 @@ export async function sendAmazonTracking(db: D1Like, env: CutoverEnv, deps: Amaz
         const response = await fetchImpl(`https://sellingpartnerapi-eu.amazon.com/orders/v0/orders/${encodeURIComponent(r.order_id)}/shipmentConfirmation`, {
           method: "POST", redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "x-amz-access-token": token, "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ marketplaceId: AMAZON_EU_MARKETPLACES[r.market], packageDetail: {
-            packageReferenceId: "1", ...amazonCarrier(r.carrier, r.tracking), trackingNumber: r.tracking, shipDate: new Date(Math.min(r.shipped_at, deps.now() - 60_000)).toISOString(),
+            packageReferenceId: "1", ...amazonCarrier(r.carrier, r.tracking), trackingNumber: r.tracking, shipDate: new Date(r.shipped_at).toISOString(),
             orderItems: items.map(i => ({ orderItemId: i.id, quantity: i.qty })),
           } }),
         });

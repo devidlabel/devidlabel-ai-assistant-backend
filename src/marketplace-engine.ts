@@ -4,7 +4,7 @@ import { checkAmazonMarket } from "./marketplace-amazon-shadow.js";
 import { createNewPages, pagesMode } from "./marketplace-amazon-new-pages.js";
 import { repairAmazonOffers, repairMode } from "./marketplace-amazon-repair.js";
 import { holdBlocked, runZeroGuard } from "./marketplace-amazon-zero-guard.js";
-import { importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
+import { cancelAmazonOrders, importAmazonOrders, sendAmazonTracking, type AmazonWriteDeps } from "./marketplace-amazon-import.js";
 import { syncAmazonOrderFacts } from "./marketplace-amazon-order-facts.js";
 import { readContacts } from "./marketplace-amazon-contacts.js";
 import { diagnoseAmazonOffers } from "./marketplace-amazon-diagnosis.js";
@@ -20,7 +20,7 @@ import { effectiveMode, parseCutoverConfig, zeroGuardMode, type CutoverChannel }
 import { importSpartooOrders, sendSpartooTracking, type SpartooWriteDeps } from "./marketplace-spartoo-import.js";
 import { pushSpartooStock } from "./marketplace-spartoo-stock.js";
 import { syncCatalog, type SyncState } from "./marketplace-catalog-sync.js";
-import { createEngineShopify, createShopifyOrder, updateShopifyTracking, type EngineShopifyDeps, marketplaceOrderFinder } from "./marketplace-engine-shopify.js";
+import { createEngineShopify, cancelShopifyOrder, createShopifyOrder, updateShopifyTracking, type EngineShopifyDeps, marketplaceOrderFinder } from "./marketplace-engine-shopify.js";
 import { acquireLease, engineDb, ensureEngineSchema, lastReport, readState, releaseLease, syncAlerts, writeState, type Alert, type D1Like, type EngineStoreEnv } from "./marketplace-engine-store.js";
 import { syncAmazonOrders, syncShopOrders, syncSpartooOrders, syncSpartooReturns } from "./marketplace-orders-sync.js";
 import { watchOrders } from "./marketplace-orders-watch.js";
@@ -101,6 +101,7 @@ function writeDeps(c: StepContext): SpartooWriteDeps & AmazonWriteDeps {
   const { query } = createEngineShopify(c.env, c.deps);
   return {
     fetchImpl: fetchOf(c), now: c.now, query, token: () => (c.deps.amazonToken ?? getAmazonAccessToken)(c.env), createOrder: input => createShopifyOrder(c.env, input, c.deps),
+    cancelOrder: input => cancelShopifyOrder(c.env, input, c.deps),
     findOrder: marketplaceOrderFinder(query, c.now),
   };
 }
@@ -245,6 +246,10 @@ export const ENGINE_STEPS: readonly Step[] = [
   {
     name: "amazon_import", everyMs: 10 * MINUTE, heavy: false, ready: async c => await freshStep(c, "amazon_order_facts", 15 * MINUTE) && await freshStep(c, "shop_orders", 15 * MINUTE),
     run: c => importAmazonOrders(c.db, c.env, writeDeps(c)),
+  },
+  {
+    name: "amazon_cancel", everyMs: 10 * MINUTE, heavy: false, ready: async c => await freshStep(c, "amazon_orders", 2 * HOUR) && await freshStep(c, "shop_orders", 15 * MINUTE),
+    run: c => cancelAmazonOrders(c.db, c.env, writeDeps(c)),
   },
   {
     name: "amazon_tracking", everyMs: 10 * MINUTE, heavy: false, ready: async c => await freshStep(c, "amazon_order_facts", 15 * MINUTE) && await freshStep(c, "shop_orders", 15 * MINUTE),

@@ -159,6 +159,9 @@ const chan = (over = {}) => ({provider: "amazon", market: "IT", order_id: "403-1
 equal(kinds([row(1)], [chan()]), []);
 equal(kinds([], [chan()]), ["order_not_in_shopify/high"]);
 equal(kinds([], [chan({status: "PENDING"}), chan({status: "CANCELLED"}), chan({created_at: NOW - 3_600_000}), chan({provider: "spartoo", status: "41"})]), [], "not paid yet, cancelled or just born");
+equal(kinds([row(1, {shipped_at: null, in_transit_at: null, delivered_at: null})], [chan({status: "CANCELLED"})]).filter(k => k.startsWith("cancelled")), ["cancelled_still_open/high"]);
+equal(m.orderAlerts([row(1, {shipped_at: null, in_transit_at: null, delivered_at: null})], [chan({status: "CANCELLED"})], NOW).find(a => a.kind === "cancelled_still_open").title, "#1: annullato su Amazon ma ancora aperto in Shopify, non spedirlo");
+equal(kinds([row(1, {cancelled_at: NOW})], [chan({status: "CANCELLED"})]).filter(k => k.startsWith("cancelled_")), [], "cancelled on both sides");
 equal(kinds([row(1)], [chan({status: "UNSHIPPED"})]), ["tracking_not_on_channel/high"]);
 equal(kinds([row(1, {shipped_at: NOW - 3 * 3_600_000, in_transit_at: null})], [chan({status: "UNSHIPPED"})]), [], "the writer sends tracking after some hours");
 equal(kinds([row(1, {source: "spartoo", channel_order_id: "901"})], [chan({provider: "spartoo", order_id: "901", status: "2", market: "FR"})]), ["tracking_not_on_channel/high"]);
